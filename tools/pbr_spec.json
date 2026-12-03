@@ -33,6 +33,30 @@
           "like": "items/turtle_helmet"
         }
       ]
+    },
+    "fuel_can": {
+      "regions": [
+        {
+          "select": "rest",
+          "like": "items/bucket_empty"
+        }
+      ]
+    },
+    "flamethrower": {
+      "regions": [
+        {
+          "select": "rest",
+          "like": "items/flint_and_steel"
+        }
+      ]
+    },
+    "chainsaw": {
+      "regions": [
+        {
+          "select": "rest",
+          "like": "items/iron_axe"
+        }
+      ]
     }
   }
 }

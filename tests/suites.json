@@ -1,10 +1,22 @@
 {
   "version": 1,
   "suites": {
-    "impact": ["impact_timing.mjs"],
-    "blast": ["blast_damage.mjs"],
-    "budget": ["blast_budget.mjs"],
-    "blocks": ["block_damage.mjs"]
+    "impact": [
+      "impact_timing.mjs"
+    ],
+    "blast": [
+      "blast_damage.mjs"
+    ],
+    "budget": [
+      "blast_budget.mjs"
+    ],
+    "blocks": [
+      "block_damage.mjs"
+    ],
+    "fuel": [
+      "fuel_rules.mjs",
+      "fuel_glue.mjs"
+    ]
   },
   "support_files": {}
 }

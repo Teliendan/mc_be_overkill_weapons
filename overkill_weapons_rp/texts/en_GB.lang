@@ -3,3 +3,6 @@
 item.okw:grenade=Grenade
 pack.name=Overkill Weapon Pack — Resource Pack
 pack.description=v0.9.1 · Overkill Weapon Pack resource pack: textures, models and text for the weapons.
+item.okw:fuel_can=Fuel Can
+item.okw:flamethrower=Flamethrower
+item.okw:chainsaw=Chainsaw

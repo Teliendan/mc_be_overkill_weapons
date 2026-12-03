@@ -1,0 +1,19 @@
+{
+    "format_version": "1.26.50",
+    "minecraft:item": {
+        "description": {
+            "identifier": "okw:fuel_can",
+            "menu_category": {
+                "category": "items"
+            }
+        },
+        "components": {
+            "minecraft:icon": {
+                "textures": {
+                    "default": "okw:fuel_can"
+                }
+            },
+            "minecraft:max_stack_size": 16
+        }
+    }
+}

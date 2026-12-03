@@ -2,3 +2,6 @@
 item.okw:grenade=Granada
 pack.name=Overkill Weapon Pack — Pack de recursos
 pack.description=v0.9.1 · Pack de recursos de Overkill Weapon Pack: texturas, modelos y textos de las armas.
+item.okw:fuel_can=Bidón de combustible
+item.okw:flamethrower=Lanzallamas
+item.okw:chainsaw=Motosierra

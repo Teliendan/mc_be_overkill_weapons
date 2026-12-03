@@ -14,6 +14,10 @@
     {
       "pattern": "overkill_weapons_bp/scripts/main.js",
       "featureId": "okw:grenade"
+    },
+    {
+      "pattern": "overkill_weapons_bp/scripts/fuel_*.js",
+      "reason": "Milestone 1 fuel system for the unreleased Flamethrower and Chainsaw; mapped to player features in the release-prep milestone."
     }
   ],
   "ruleValues": [

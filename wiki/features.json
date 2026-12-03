@@ -34,10 +34,23 @@
         },
         {
           "path": "overkill_weapons_bp/scripts/main.js",
-          "sha256": "da718c158fec495fe562e82bad78f56537a0cd867dfd45fac222f4c867d4f365"
+          "sha256": "5cf8c0827c641ba9a50305ce860f8260aba3436ab6cfa15784e7f3a0b942b3e2"
         }
       ]
     }
   ],
-  "exclusions": []
+  "exclusions": [
+    {
+      "id": "okw:fuel_can",
+      "reason": "Milestone 1 (fuel and items only): player wiki texts come in the release-prep milestone (docs/TODO.md)."
+    },
+    {
+      "id": "okw:flamethrower",
+      "reason": "Milestone 1 (fuel and items only): player wiki texts come in the release-prep milestone (docs/TODO.md)."
+    },
+    {
+      "id": "okw:chainsaw",
+      "reason": "Milestone 1 (fuel and items only): player wiki texts come in the release-prep milestone (docs/TODO.md)."
+    }
+  ]
 }

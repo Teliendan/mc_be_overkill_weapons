@@ -1,0 +1,327 @@
+# Flamethrower and chainsaw: design draft
+
+Planner draft, 2026-12-03. Tested game 1.26.65 (`reference/vanilla-pin.json`), Script API @minecraft/server 2.8.0,
+mod `mods/overkill_weapons` (prefix `okw:`). No pack code written. Evidence labels: **[V]** verified in game (with
+source), **[D]** documented (d.ts, Microsoft Learn, vanilla files, Minecraft Wiki), **[A]** assumed / to test in M0.
+
+## 1. Summary
+
+Two hold-to-use weapons sharing one fuel system. Each weapon's durability bar is its tank: drained only while use
+is held (also when hitting nothing), never refilled automatically, refilled by crafting weapon + fuel can or by a
+held reload action, consuming a full can each time. Hold detection is native (`minecraft:use_modifiers` with a very
+long `use_duration`, like the vanilla spear) plus `itemStartUse` / `itemStopUse` / `itemReleaseUse`; a per-tick
+loop runs only while at least one player is using a weapon. Slowness while in use is native
+(`use_modifiers.movement_modifier`), no effect icon.
+
+- **Flamethrower**: 3-block flame cone; burns and damages mobs (fire cause, attacker = user); ignites blocks through
+  the vanilla fire-spread roll per tick of exposure, governed by a new world setting (default on).
+- **Chainsaw**: 2-block reach; damages mobs (melee cause) and cuts wood-type blocks (axe-destructible blocks with the
+  `wood`/`log` tag, containers excluded) one at a time with vanilla drops; no dirt/stone.
+- The biggest unknowns (touch long-press, writing durability during use, crafting with a damaged weapon) get a
+  throw-away spike (M0) before any real build.
+
+## 2. Shared fuel system
+
+### Items
+
+| Item | Id (proposal) | Components (proposal) |
+|---|---|---|
+| Fuel can | `okw:fuel_can` ("Fuel Can"; alt "Blaze Fuel Can") | stack 16, `menu_category` items; no use, no `fuel` component (blaze powder is not furnace fuel either) |
+| Flamethrower | `okw:flamethrower` | stack 1, `durability` max 600, `use_modifiers` {use_duration 3600, movement_modifier 0.7}, `hand_equipped`, custom component `okw:fuel_weapon`; no `enchantable`, `repairable`, `digger`, `damage` |
+| Chainsaw | `okw:chainsaw` | same shape, durability max 1200, movement_modifier 0.6 |
+
+- Durability unit = 1 tick of use. Fuel = `maxDurability - damage`. Empty bar = `damage == max`; the item stays.
+- `use_duration` 3600 s: the use never completes in practice (vanilla bow and spear use 72000). The use cycle is
+  native, so the arm pose, slowdown, vibrations and the release event come from the engine.
+- Item format: new items at 1.26.50 (Miruvor's format, verified) unless M0 shows `start_using: if_first`
+  (default from format 1.26.30) misbehaves on blocks; then set `start_using: "always"`. The grenade stays 1.21.120.
+
+### Session loop (script `fuel_weapons.js` + a pure rules module)
+
+1. `world.afterEvents.itemStartUse` with a weapon typeId: open a session `{player, slot (selectedSlotIndex), kind,
+   fuel (read once), startTick, lastWrite}`; start one shared `system.runInterval(…, 1)` if none runs.
+2. `world.beforeEvents.itemUse` (read-only) on a weapon with fuel 0, not in Creative: cancel (no slowdown, no
+   animation; `system.run` plays an empty click) or start a reload (decision D3).
+3. Each tick per session: cheap checks first (player valid, `selectedSlotIndex` unchanged, selected item typeId
+   unchanged); then fuel -= 1 (not in Creative); every N ticks the weapon effect (sections 3, 4).
+4. Write `damage` back into the remembered slot every 20 ticks and at stop, if M0 shows `setItem` on the held stack
+   does not interrupt the use. Otherwise write only at stop (fallback; loss bounded to one burst, section 8).
+5. `itemStopUse` / `itemReleaseUse` / slot change / `entityDie` / dimension change / `playerLeave`: close the
+   session; write back to the remembered slot index if it still holds that weapon type. Stop the interval when no
+   session is left.
+6. Fuel reaches 0 mid-use: write `damage = max`, stop the effect, play a sputter; the native use continues harmlessly
+   until release.
+
+### Native durability traps
+
+- `ItemCustomComponent.onBeforeDurabilityDamage` exists because the engine damages durability items on a melee hit
+  [D, d.ts 2.8.0]. A punch at an empty tank adds one more point and would **break the weapon** (an item breaks only
+  when damage exceeds max [D, `bedrock-block-families` wood-interactions.md]). Set `durabilityDamage = 0` for both.
+  No `digger`, so left-click mining should not touch durability [A: M0].
+- `ItemDurabilityComponent.unbreakable = true` hides the bar [D]; unusable here.
+- No `enchantable`: no Mending (would refuel from XP), no Unbreaking; crafting loses nothing but an anvil name (D4).
+  No `repairable`: anvils cannot refuel. Grindstone combining two damaged weapons may be possible for custom
+  durability items [A: M0]; if it refuels, record a known limit or decide then.
+
+### Refuelling
+
+- **Crafting** (always): shapeless `okw:flamethrower` + `okw:fuel_can` -> `okw:flamethrower` (same for the chainsaw),
+  unlock blaze powder. The output is a fresh item: full tank, the can is consumed even at half a tank (owner).
+  Whether Bedrock matches a damaged durability item by its plain `item` id is [A] (M0).
+- **Reload action** (D3, recommended: hold use on an empty tank). With a can anywhere in the inventory, holding use
+  for 2.0 s (40 ticks) on an empty weapon consumes one can (Survival/Adventure) and fills the tank; release, slot
+  switch or death cancels with nothing consumed. Feedback: pour sound at start, ignite/rev sound at the end, smoke
+  particles meanwhile. No action-bar text (no new strings).
+
+## 3. Flamethrower
+
+### Hit model (a pulse every 5 ticks per user, staggered by player)
+
+- Origin: eye + 0.4 x view direction. Water check first: origin block water (head submerged) -> no flame, fizz
+  sound and bubbles; fuel still drains (owner: drain while in use).
+- **Blocks**: 3 rays per pulse (`dimension.getBlockFromRay`, maxDistance 3, `includePassableBlocks`,
+  `includeLiquidBlocks`): centre ray plus two at +-8 degrees on a rotating pattern, so a steady aim sweeps a ~2-block
+  patch. A liquid hit stops the ray (no roll).
+- **Entities**: `dimension.getEntities({location: origin + dir*1.5, maxDistance: 1.9, closest: 8, excludeTypes:
+  item, xp_orb, okw:grenade_projectile, arrows/other projectiles})`; keep those within 25 degrees of the view and 3.2
+  blocks of the origin, skip the user, then one line-of-sight `getBlockFromRay` each (solid blocks stop flames).
+  `closest` [D, d.ts `EntityQueryOptions.closest`] caps a packed mob farm natively.
+- **Damage** every second pulse (10 ticks = the vanilla hurt-immunity window): `applyDamage(3, {cause: fire,
+  damagingEntity: user})` then `setOnFire(4, true)` (vanilla burning adds 1 HP/s). Grenade attacker rule: the user is
+  named, so XP, kill credit and other packs see the user. Players per D7. Fire-immune mobs (blaze, strider, magma
+  cube, wither skeleton, ghast, zombified piglin) and Fire Resistance should ignore fire-cause damage natively
+  [A: M2]. In water or rain the hit damage stays; burning is extinguished natively.
+
+### Ignition: the vanilla "catch fire" roll (world setting `okw:flamethrower_fire`, toggle, default on)
+
+Owner 2026-12-03: use vanilla fire mechanics. The engine has no "try to ignite" call, so the flame acts as a fresh
+(age 0) vanilla fire beside every block it hits and rolls vanilla's spread chance for it, once per tick of exposure:
+a pulse every 5 ticks rolls 5 checks (`1 - (1-p)^5`, same odds, a fifth of the cost). No per-block memory.
+
+- Per-check chance `p`: vanilla spread formula `k = (igniteOdds + 40 + difficulty*7) / (age + 30)`, chance
+  `(k+1)/100` for an adjacent cell (Java formula from memory and minecraft.wiki "Fire"; Bedrock's exact formula and
+  its check rate are pinned in M3 [A]). Rough feel at Normal: planks ~2 %/check (mean ~2.5 s of steady aim), wool
+  ~3 % (~1.7 s), grass ~4 % (~1.2 s); a 0.25 s tap lights planks about 1 time in 10. Overall speed is tuned in game
+  with one multiplier; the ratios stay vanilla.
+- Ignite odds table: a pure `flammability.js` map (vanilla Fire table, id patterns `_log`, `_planks`, `_wool`...),
+  tested against `vanilla_item_ids.txt`; 2.8.0 cannot read flammability, so custom blocks count by tags (`wood`/`log`
+  -> 5, `leaves` -> 30), else non-flammable.
+- Non-flammable surface (D2, owner: same vanilla-based design): vanilla fire cannot spread onto it, so the flame only
+  lights it on the infiniburn blocks (netherrack, magma, soul sand/soil -> soul fire), as flint and steel would; plain
+  stone never catches.
+- Placing fire: `minecraft:fire` in the air cell on the hit face (a flammable plant is replaced); from then on vanilla
+  fire burns, spreads and dies by its own rules.
+- Flint-and-steel extras (D8, yes): campfires, candles lit; TNT primed on a successful roll. All behind the setting.
+- Gating: setting off, Adventure, `doFireTick` false (D1), waterlogged/liquid cell, rain with sky access -> no roll.
+
+## 4. Chainsaw
+
+- Every 2 ticks per user: one ray (`player.getBlockFromViewDirection`, maxDistance 2.5 from the eye ≈ 2 blocks in
+  front of the body, passable blocks excluded) finds the target.
+- **Cuttable rule** (owner 2026-12-03, superseded the same day: "it should work like an axe, chests too"): every block
+  tagged `minecraft:is_axe_item_destructible`, nothing else; vanilla blocks rely on the same runtime tag (owner: "let's
+  hope it is not hardcoded"; M0 dumps the tags). Earlier note: the whole wood family, also Lothlorien wood: logs, wood, planks, slabs,
+  stairs, buttons, plates, doors, trapdoors, fences, gates, shelves, bamboo...). Pure module, tested: custom blocks by
+  tags `minecraft:is_axe_item_destructible` + (`wood` or `log`) — every Mallorn wood block carries both (source
+  `lothlorien_bp/blocks`, 2026-12-03); vanilla blocks by the same tags where present, else a closed id list generated from
+  the vanilla data (species x shapes, bamboo block/planks/mosaic + bamboo stalk). No deny list. Script breaks use `setblock … destroy`, which fires custom `onBreak` [D, d.ts
+  2.8.0], so Mallorn leaf decay follows; Lothlorien hooks on `playerBreakBlock` (gate refresh, support, grass overlay)
+  do not see it — M4 checks Mallorn doors, gates and things standing on cut blocks. Runtime tags [V, `bedrock-blocks` support-and-pistons.md, 1.26.52]:
+  oak planks = axe tag + `wood`; chest = axe tag + `not_feature_replaceable` (no `wood`). Logs, doors, trapdoors,
+  signs, fences, crafting table, bookshelf: dump with `.claude/skills/bedrock-blocks/scripts/tag_inventory.js` in M0 [A].
+  Custom wood from other packs counts when it carries the same tags. Scope: D6.
+- **Cutting**: aim at the same cuttable block for 8 ticks (0.4 s, diamond axe on a log) -> break it with drops via
+  `dimension.runCommand("setblock x y z air destroy")` (native drops, break particles and sound; wood drops need no
+  tool) [D]. Alternative with tool-aware loot: `world.getLootTableManager().generateLootFromBlock(block, ironAxe)` +
+  `setType air` + `spawnItem` [D, d.ts 2.8.0]. Changing target resets the timer. Sawdust particles every 2 ticks while
+  cutting. One block at a time (<= 2.5 writes/s per user). No tree felling (not asked; would be growing work).
+- Adventure mode: no cutting (vanilla Adventure cannot break blocks). A script break fires no `playerBreakBlock`, so
+  other packs' break hooks do not see it (as with explosions) [D].
+- **Mobs** every 10 ticks: `getEntities({location: eye + dir*1.2, maxDistance: 1.3, closest: 4, …})` within 30 degrees,
+  LOS ray each, `applyDamage(6, {cause: entityAttack, damagingEntity: user})`.
+- Left click: plain fist (no `damage`, no `digger`); `onBeforeDurabilityDamage` -> 0.
+- No item tag `minecraft:is_axe`: if it gave native axe actions, use on a log would strip it and collide with hold-use
+  (reasoned omission; M0 checks whether the tag does anything on custom items).
+
+## 5. Balance proposal
+
+| Quantity | Proposal | Reasoning vs vanilla |
+|---|---|---|
+| Fuel can recipe | `"CBC"`, `"CCC"`: 5 copper ingots in a U + 1 blaze powder -> 1 can (owner) | One powder = one tank; copper is cheap, powder is the gate and the unlock; tuned in tests |
+| Flamethrower recipe | `"IIF"`, `"CK "`: 2 iron ingots, flint and steel, copper ingot, fuel can | Iron-axe cost plus an igniter; crafted full because the can is inside |
+| Chainsaw recipe | `"  H"`, `"IH "`, `"KI "`: 2 `minecraft:iron_chain`, 2 iron ingots, fuel can | ~4.5 iron, above an iron axe (3), below diamond |
+| Refuel recipes | shapeless weapon + can | Owner decision (full can consumed) |
+| Unlock | `minecraft:blaze_powder` on all recipes | Owner decision |
+| Flamethrower tank | 600 = 30 s of spraying | ~60 damage pulses per tank |
+| Chainsaw tank | 1200 = 60 s | ~150 blocks at 0.4 s: a few trees per tank with aiming slack |
+| Drain | 1 per tick held (Survival/Adventure); none in Creative | Vanilla tools lose no durability in Creative |
+| Flamethrower damage | proposal 7 (fire) per 0.5 s + burn 1 HP/s (~15 DPS per target, up to 8) — was 3 | ~7 DPS per target, up to 8 targets in a 3-block cone. Fire charge ~5 + ~5 s burn per shot; Fire Aspect II sword 7 + 8 s burn per click (wiki values recalled, re-read in M2) |
+| Chainsaw damage | proposal 8 (melee) per 0.5 s = 16 DPS, up to 4 targets, 2 blocks — was 6 | = iron-axe hit at the hurt-immunity rate (Bedrock axes 4/5/6/7/8 [D, wiki "Axe"]), hands-free and multi-target |
+| Cut time | 8 ticks per block | Log: diamond axe 0.4 s, iron 0.5 s, netherite 0.35 s [D, wiki "Axe"] |
+| Ignition | thresholds in section 3 | Scaled by vanilla ignite odds |
+| Slowdown | `movement_modifier` 0.7 / 0.6 (owner) | Eating 0.35, Miruvor 0.5; no icon, ends on release |
+| Reload | 2.0 s hold, 1 can | Crossbow load 1.25 s; a deliberate pause in a fight |
+
+## 6. Performance budget (target: the tablet)
+
+Work does not grow with the world: one session per user, per pulse a fixed number of rays and one capped entity query.
+By the rule in `bedrock-scripting` performance.md ("a per-player interval … keep it simple, no jobs") no job is needed;
+a counting-mock budget test still pins the caps.
+
+| Per active user | Every tick | Flame pulse (5 t) | Flame damage (10 t) | Chainsaw (2 t / 10 t) |
+|---|---|---|---|---|
+| Native reads | 2 (slot index, item type) | 3 block rays + <= 1 cell read | 1 `getEntities` (closest 8) + <= 8 LOS rays | 1 ray / 1 query + <= 4 rays |
+| Writes | fuel every 20 t | <= 1 fire placement | <= 8 `applyDamage` + `setOnFire` | <= 1 `setblock` per 8 t / <= 4 `applyDamage` |
+| Effects | - | 1 `spawnParticle` | - | 1 `spawnParticle` |
+
+- Worst single callback (flamethrower damage pulse): ~22 native calls, all cheap. Pulses are staggered by player index;
+  10 users average ~30 calls per tick. The interval exists only while someone holds use.
+- Ignition keeps no per-block state: no map, no sweep, no block timers, no saved data.
+- DIAG on the tablet in M5 (the mod needs a `diag` entry in `mods.json` first).
+
+## 7. Feasibility findings
+
+| # | Question | Finding | Label / source |
+|---|---|---|---|
+| F1 | Hold detection API | `world.afterEvents.itemStartUse`, `itemStopUse` (itemStack undefined on dimension change), `itemReleaseUse`, `itemCompleteUse`; component hooks `onUse`, `onCompleteUse`, `onHitEntity`, `onMineBlock`, `onBeforeDurabilityDamage` | [D] `reference/server-2.8.0.d.ts` |
+| F2 | A non-food custom item enters a use cycle | Miruvor (durability + `use_modifiers` + `use_animation: drink` + custom component) fires `onCompleteUse` and shows the bar | [V] Lothlorien TECHNICAL_NOTES, 1.26.52 |
+| F3 | Long hold-use weapon precedent | Vanilla spear: `use_duration 72000`, `start_sound`, `kinetic_weapon`; wiki: charged by "holding down on mobile" | [D] `vanilla_1.21.130/items/copper_spear.json`; minecraft.wiki/w/Spear |
+| F4 | Touch: the default Touch model mines a block on long-press; does a use-duration item use instead? | No authoritative answer found. Feedback threads report food eaten instead of mining in Crosshair/Classic touch modes (use wins there); nothing for the Touch model. `minecraft:interact_button` shows a touch "Use Item" button (whether holding it holds use is undocumented) | [A]; [D] Learn `minecraft_interact_button`; bug/feedback search 2026-12-03 |
+| F5 | `start_using` | Added 1.26.30; `always` / `if_first`; default `if_first` from item format 1.26.30 | [D] Learn `minecraft_use_modifiers`; wiki.bedrock.dev item-format-history |
+| F6 | Native slowdown while in use | `use_modifiers.movement_modifier` (<= 1) | [D] Learn; [V] Miruvor 0.5 |
+| F7 | Script durability writes | `damage` writable, `maxDurability` read-only; write back through the slot; at `damage == max` the item stays | [V] Miruvor write-back; [D] d.ts; break rule [D] |
+| F8 | Write-back while the item is in use | Unknown whether `setItem` on the held stack restarts or cancels the use | [A] M0 |
+| F9 | Native durability loss on a melee hit | Exists; cancellable via `onBeforeDurabilityDamage` (`durabilityDamage` writable) | [D] d.ts |
+| F10 | Crafting with a damaged weapon ingredient | Unknown; the output is a fresh item | [A] M0 |
+| F11 | Sneak on touch | `InputButton.Sneak` is pressed for <= 1 tick on touch; read `player.isSneaking` (posture) instead | [D] d.ts 2.8.0 |
+| F12 | Looping sound | 2.8.0: `playSound` has no handle, loop or stop; re-trigger short segments (or `/stopsound`). 2.11.0 (game 1.26.60+): `playSound` returns a `SoundInstance` with `loopCount: -1` and `stop()` | [D] d.ts 2.8.0 / 2.11.0; `bedrock-modding` 19-ambient-audio.md |
+| F13 | Fire rules | Bedrock fire uses random ticks; `doFireTick` false freezes fire (no spread, no burn-out); rain extinguishes (20 % + 3 %/age); ignite/burn odds table; burning 1 HP/s | [D] minecraft.wiki/w/Fire, 2026-12-03 |
+| F14 | Fire / gamerule API | `world.gameRules.doFireTick`, `.pvp`; `Entity.setOnFire(seconds, useEffects)`, `extinguishFire`; `EntityDamageCause.fire` / `fireTick` | [D] d.ts 2.8.0 |
+| F15 | Tool-aware loot | `world.getLootTableManager().generateLootFromBlock(block, tool)` | [D] d.ts 2.8.0 |
+| F16 | Entity query cap | `EntityQueryOptions.closest` | [D] d.ts 2.8.0 |
+| F17 | Dispensers | An item without `throwable`/`projectile`/`shooter` is dropped by a dispenser as an item; no handling | [D] vanilla dispenser behaviour |
+| F18 | Audio generation | The brief says "no audio generator", but `docs/local-audio.md` documents MOSS-SoundEffect (`E:\AI\scripts\moss_sfx.py`) on this machine | [D] workspace docs |
+
+## 8. Reachable edge cases
+
+| Case | Handling |
+|---|---|
+| Switch hotbar slot mid-use | The per-tick slot check ends the session even if `itemStopUse` is late; fuel goes to the old slot index |
+| Drop the weapon (Q) mid-use | Use stops; the dropped stack carries the last write-back (<= 1 s of fuel extra, or one burst in the fallback): accepted, bounded |
+| Death / respawn | `entityDie` (filter player) closes the session; the drop carries the last write-back |
+| Dimension change | `itemStopUse` without itemStack; write back to the slot |
+| Leave the world | `playerLeave` drops the session; the last write-back persists |
+| Underwater | No flame, fizz, drain continues; the chainsaw works (vanilla axes do) |
+| Rain | Flame works on mobs; no roll on rain-exposed cells |
+| Creative | No drain, works on an empty tank |
+| Adventure | Hurts mobs; no fire placement, no cutting |
+| Spectator | Cannot use items |
+| Aim at a door / chest / crafting table | Vanilla uses the block first (as with eating); sneak + use uses the weapon there |
+| Two users on one block | Two rolls per tick; faster ignition (intended) |
+| Fire-immune mobs | Native immunity to the flame; the chainsaw still hurts them |
+| Dispenser | Drops the weapon or can as an item |
+| Offhand | Not allowed (no `allow_off_hand`) |
+| Armor stands, boats, minecarts | Hit like the grenade does (not excluded); change only if the owner objects |
+
+## 9. Owner decisions (2026-12-03)
+
+- D1 `doFireTick` false: no block ignition (mobs still burn).
+- D2 Non-flammable surfaces: vanilla-based roll (section 3); only infiniburn blocks catch, as with flint and steel.
+- D3 Reload: hold use 2 s on an empty tank with a can in the inventory, plus crafting. Crafting with a damaged weapon
+  works (owner-verified, also with mod recipes).
+- D4 Enchantments: deferred by the owner (2026-12-03, "I'll think about it"). Wanted: Looting, Sharpness, Fire Aspect;
+  unwanted: Unbreaking, Knockback, Mending. Only slot `sword` has all three wanted ones. Open proposal: on
+  `playerInventoryItemChange` (includeItems = the weapons) move the unwanted ones onto enchanted books given to the
+  player (no lost XP) [A: event fires after the table/anvil; script-made books]. Until decided: no `enchantable`.
+- Arm pose (owner 2026-12-03): normal held-item arm; the attachable model is placed to look right. Own player animation
+  only if that looks bad.
+- Weapon recipes (owner 2026-12-03): section 5 grids accepted.
+- D5 Sound: segments now; the owner judges the final design (looped sound with the held models).
+- D6 Chainsaw: like an axe, chests too (section 4).
+- D7 Players: hit by design; no damage to players while the `pvp` gamerule is off.
+- D8 Flint-and-steel extras: yes.
+- D9 Damage: accepted: flamethrower 7 (fire) per 0.5 s + burning, chainsaw 8 per 0.5 s; may be tuned later.
+- D10 Fuel can: accepted: 5 copper ingots in a U + 1 blaze powder; tank lengths tuned in tests.
+- D11 Slowdown: movement_modifier 0.7 (flamethrower), 0.6 (chainsaw).
+- D12 Names: Fuel Can, Flamethrower, Chainsaw.
+- Touch: must behave like PC (use wins over mining, like the bow); without it the weapons are unusable. The owner has
+  no tablet: go with the bow's settings (long use duration, bow-like hold); touch check whenever any touch device is available.
+
+### 9a. Enchantments (proposal)
+
+`minecraft:enchantable` slot `sword` on both (enchanting table offers Sharpness, Smite, Bane of Arthropods, Knockback,
+Fire Aspect, Looting, Unbreaking). Script damage gets no native enchantment effects, so the script reads
+`ItemEnchantableComponent` once at session start and applies: Sharpness/Smite/Bane as vanilla Bedrock bonuses per hit;
+Looting native if a kill by `applyDamage` with `damagingEntity` = player uses the held weapon's Looting [A, M2];
+Unbreaking = fuel efficiency (each tick drains with chance 1/(level+1), as vanilla durability); Fire Aspect: chainsaw
+sets targets on fire, flamethrower burns longer; Knockback: chainsaw only. Mending must not refuel from XP:
+remove it from the weapon at session start or accept it [A: does an anvil allow it on slot `sword`; yes in vanilla].
+Efficiency for chainsaw cutting would need slot `axe`, which loses Looting: not taken.
+
+## 10. Build order
+
+**M0 spike** (probe build via `.\mods deploy overkill_weapons --from <dir>` from `git archive HEAD` plus probe files;
+never committed to the mod). Probe item with durability 600, `use_modifiers` 3600 s, `interact_button`, custom
+component; script logs start/stop/release and slot changes, writes damage every 20 ticks, zeroes durability damage;
+a shapeless recipe probe + can stub. Two copies: item format 1.21.120 and 1.26.50. Owner checks:
+1. PC: hold right click at the sky, on grass, on stone: one start and one stop each? Does the bar drop every second
+   without the arm pose or slowdown restarting?
+2. Tablet, default Touch controls: long-press at the sky, on dirt, on a log: use or mine? Same with the "Use Item"
+   button, and in Crosshair mode.
+3. Switch slot while holding, drop with Q, die while holding: stop events logged?
+4. Punch a mob with an empty bar: the probe must not break.
+5. Craft probe + can at half a bar: does it match? Grindstone two half-empty probes: allowed?
+6. Tag dump (`tag_inventory.js`) for logs, wood, doors, signs, bookshelf, crafting table, campfire.
+Exit: `temp/overkill_weapons/m0-report.md`; findings filed to `bedrock-items` / `bedrock-scripting` references.
+
+**M1 fuel + items + recipes.** Fuel can, both weapons (placeholder icons), recipes, session loop, write-back, empty
+cancel, reload (D3), Creative rule, placeholder sounds. Suite `fuel` (pure rules + a glue test through the
+registration path, `bedrock-scripting` js-traps-and-glue-tests.md). Owner checks: craft all three from blaze powder
+unlock; tank drains only while held, also at the sky; empty tank keeps the item; refuel by crafting and by reload;
+Creative never drains; slot switch / death / Q leave a sane fuel value.
+
+**M2 flamethrower combat.** Cone, LOS, damage cadence, burning, water fizz, stream particle. Suite `flame`. Owner
+checks: zombies burn and die with XP; mobs behind a wall are safe; blazes immune; underwater fizzles; players per D7.
+
+**M3 ignition.** Vanilla roll, fire placement, setting `okw:flamethrower_fire` (manifest + catalog key +
+wiki `settingBindings`), D1/D2/D8 gating. Suite `ignite` (seeded rolls, vanilla odds table, gating). Owner checks: a tap
+on planks lights nothing, 3-4 s does; grass lights within a second; setting off -> no fire; `doFireTick` per D1;
+rain; campfire/candle/TNT per D8.
+
+**M4 chainsaw.** Wood rule, cut timer, break with drops, mob hits, sawdust. Suite `saw`. Owner checks: cuts logs,
+planks, doors, fences in ~0.4 s each with normal drops; ignores dirt, stone, chests; hurts mobs; Adventure cannot cut.
+
+**M5 budget + DIAG.** Suite `use_budget` (counting mock: 4 users, a 200-mob farm, `closest` passed, per-callback
+counts). DIAG on the PC and the tablet with two users. Owner check: no hitch.
+
+**M6 polish and release prep.** Art, sounds, attachables; wiki records, nine locales, `changes/<slug>.md`, README
+(`player-readme`); parity rows in `VANILLA_PARITY.md`; design notes `docs/FUEL.md`, `docs/FLAMETHROWER.md`,
+`docs/CHAINSAW.md`; tag audit in `TAGS.md`. Version bump is the owner's call at release.
+
+## 11. Art and sound tasks (later; not designed here)
+
+- Icons 16x16: fuel can, flamethrower, chainsaw (`bedrock-art` workflow; refs: bucket, flint and steel, iron axe,
+  crossbow); PBR texture sets like the grenade.
+- Held models: attachables for both (first and third person, `bedrock-items` attachables.md); hold pose
+  (`use_animation`: none vs spear vs bow; the wiki calls "bow" broken in third person) and a muzzle locator for a later
+  client-side flame.
+- Particles: `okw:flame_stream` (directional via MolangVariableMap), `okw:fuel_smoke` (reload/empty), `okw:sawdust`;
+  water fizz from vanilla bubbles.
+- Sounds, placeholders first (vanilla ids to confirm in `sound_definitions`): flame segment `fire.fire`, start
+  `mob.blaze.shoot`, ignite `fire.ignite`, empty `random.click`, fizz `random.fizz`; chainsaw `mob.bee.loop` at low
+  pitch + `dig.wood`; reload `bucket.fill_lava`. Final sounds: MOSS-SoundEffect (`docs/local-audio.md`) or owner audio.
+- Pack icon / key art for a three-item pack.
+
+## 12. M0 results (owner, PC, 2026-12-03)
+
+- Hold use: one start + one stop per hold at sky, grass, stone; the bar drains; a write-back via the slot every 20 ticks
+  does not interrupt or restart the use (live fuel bar works). No arm pose without `use_animation` (re-test: A `bow`,
+  B `crossbow`). Engine reports useDuration 72000 ticks for `use_duration` 3600 (the bow's value).
+- Slot change and Q drop end the use (`itemStopUse`), the bar keeps the written value.
+- Punch with the probe: native durability damage 2 per hit, set to 0 in `onBeforeDurabilityDamage`; the item survives.
+- Crafting probe + can (shaped 1x2) with a damaged probe: works, full bar, can consumed. Grindstone merges two damaged
+  probes (refuel without a can): accepted as a known limit, it costs a whole second weapon (proposal).
+- Tag dump first run invalid: `BlockType` has no `getDefaultPermutation` in 2.8.0, the optional chain hid it. Fixed to
+  `BlockPermutation.resolve(id).getTags()`; re-run pending.
+- Missing vanilla ids (use these instead): `wooden_button`, `wooden_pressure_plate`, `wooden_door`, `trapdoor`,
+  `fence_gate`, `standing_sign`/`wall_sign`, `melon_block`.

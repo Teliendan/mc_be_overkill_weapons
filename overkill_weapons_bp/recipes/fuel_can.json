@@ -1,0 +1,14 @@
+{
+    "format_version": "1.20.10",
+    "minecraft:recipe_shaped": {
+        "description": { "identifier": "okw:fuel_can_recipe" },
+        "tags": ["crafting_table"],
+        "pattern": ["CBC", "CCC"],
+        "key": {
+            "C": { "item": "minecraft:copper_ingot" },
+            "B": { "item": "minecraft:blaze_powder" }
+        },
+        "unlock": [ { "item": "minecraft:blaze_powder" } ],
+        "result": { "item": "okw:fuel_can", "count": 1 }
+    }
+}

@@ -1,0 +1,16 @@
+{
+    "format_version": "1.20.10",
+    "minecraft:recipe_shaped": {
+        "description": { "identifier": "okw:flamethrower_recipe" },
+        "tags": ["crafting_table"],
+        "pattern": ["IIF", "CK "],
+        "key": {
+            "I": { "item": "minecraft:iron_ingot" },
+            "F": { "item": "minecraft:flint_and_steel" },
+            "C": { "item": "minecraft:copper_ingot" },
+            "K": { "item": "okw:fuel_can" }
+        },
+        "unlock": [ { "item": "minecraft:blaze_powder" } ],
+        "result": { "item": "okw:flamethrower", "count": 1 }
+    }
+}

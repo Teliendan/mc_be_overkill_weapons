@@ -2,3 +2,6 @@
 item.okw:grenade=Granate
 pack.name=Overkill Weapon Pack — Ressourcenpaket
 pack.description=v0.9.1 · Ressourcenpaket für Overkill Weapon Pack: Texturen, Modelle und Texte der Waffen.
+item.okw:fuel_can=Kraftstoffkanister
+item.okw:flamethrower=Flammenwerfer
+item.okw:chainsaw=Kettensäge

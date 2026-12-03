@@ -1,4 +1,5 @@
 import { world, system, EntityDamageCause } from "@minecraft/server";
+import "./fuel_weapons.js";
 
 const PROJECTILE_ID = "okw:grenade_projectile";
 // Adds the entity's harmless minecraft:explode group (vanilla fireball pattern): sound,

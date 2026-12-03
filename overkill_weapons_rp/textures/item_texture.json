@@ -4,6 +4,15 @@
     "texture_data": {
         "okw:grenade": {
             "textures": "textures/grenade"
+        },
+        "okw:fuel_can": {
+            "textures": "textures/fuel_can"
+        },
+        "okw:flamethrower": {
+            "textures": "textures/flamethrower"
+        },
+        "okw:chainsaw": {
+            "textures": "textures/chainsaw"
         }
     }
 }

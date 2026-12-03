@@ -18,7 +18,7 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/main.js",
-        "sha256": "da718c158fec495fe562e82bad78f56537a0cd867dfd45fac222f4c867d4f365"
+        "sha256": "5cf8c0827c641ba9a50305ce860f8260aba3436ab6cfa15784e7f3a0b942b3e2"
       },
       {
         "path": "overkill_weapons_rp/entity/grenade_projectile.entity.json",
@@ -49,7 +49,7 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/main.js",
-        "sha256": "da718c158fec495fe562e82bad78f56537a0cd867dfd45fac222f4c867d4f365"
+        "sha256": "5cf8c0827c641ba9a50305ce860f8260aba3436ab6cfa15784e7f3a0b942b3e2"
       }
     ]
   },
@@ -72,7 +72,7 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/main.js",
-        "sha256": "da718c158fec495fe562e82bad78f56537a0cd867dfd45fac222f4c867d4f365"
+        "sha256": "5cf8c0827c641ba9a50305ce860f8260aba3436ab6cfa15784e7f3a0b942b3e2"
       },
       {
         "path": "overkill_weapons_bp/manifest.json",
@@ -99,7 +99,7 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/main.js",
-        "sha256": "da718c158fec495fe562e82bad78f56537a0cd867dfd45fac222f4c867d4f365"
+        "sha256": "5cf8c0827c641ba9a50305ce860f8260aba3436ab6cfa15784e7f3a0b942b3e2"
       }
     ]
   },
@@ -122,7 +122,7 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/main.js",
-        "sha256": "da718c158fec495fe562e82bad78f56537a0cd867dfd45fac222f4c867d4f365"
+        "sha256": "5cf8c0827c641ba9a50305ce860f8260aba3436ab6cfa15784e7f3a0b942b3e2"
       }
     ]
   }

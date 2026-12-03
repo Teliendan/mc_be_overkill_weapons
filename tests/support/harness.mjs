@@ -2,7 +2,8 @@ import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 
 const source = readFileSync(new URL("../../overkill_weapons_bp/scripts/main.js", import.meta.url), "utf8")
-  .replace(/^import \{ world, system, EntityDamageCause \} from "@minecraft\/server";\r?\n/, "");
+  .replace(/^import \{ world, system, EntityDamageCause \} from "@minecraft\/server";\r?\n/, "")
+  .replace(/^import "\.\/[a-z_]+\.js";\r?\n/gm, ""); // sibling modules have their own suites
 
 const NORMALS = {
   Up: [0, 1, 0], Down: [0, -1, 0], East: [1, 0, 0], West: [-1, 0, 0], North: [0, 0, -1], South: [0, 0, 1],

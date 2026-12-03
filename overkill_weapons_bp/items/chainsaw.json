@@ -1,0 +1,28 @@
+{
+    "format_version": "1.26.50",
+    "minecraft:item": {
+        "description": {
+            "identifier": "okw:chainsaw",
+            "menu_category": {
+                "category": "equipment"
+            }
+        },
+        "components": {
+            "minecraft:icon": {
+                "textures": {
+                    "default": "okw:chainsaw"
+                }
+            },
+            "minecraft:max_stack_size": 1,
+            "minecraft:durability": {
+                "max_durability": 1200
+            },
+            "minecraft:use_modifiers": {
+                "use_duration": 3600,
+                "movement_modifier": 0.6
+            },
+            "minecraft:hand_equipped": true,
+            "okw:fuel_weapon": {}
+        }
+    }
+}

@@ -5,3 +5,9 @@ item.okw:grenade=Grenade
 pack.name=Overkill Weapon Pack — Resource Pack
 ## Context: Pack title or description for overkill_weapons_rp. BP means behavior pack; RP means resource pack. Keep mod brands unchanged.
 pack.description=v0.9.1 · Overkill Weapon Pack resource pack: textures, models and text for the weapons.
+## Context: Craftable canister of blaze fuel that refills the Flamethrower and the Chainsaw; one can refills one weapon fully.
+item.okw:fuel_can=Fuel Can
+## Context: Hold-to-use fire weapon whose fuel tank is shown as its durability bar (Flamethrower).
+item.okw:flamethrower=Flamethrower
+## Context: Hold-to-use motorised saw whose fuel tank is shown as its durability bar; not a vanilla axe (Chainsaw).
+item.okw:chainsaw=Chainsaw

@@ -344,6 +344,168 @@
               "status": "ai-draft"
             }
           }
+        },
+        "item.okw:fuel_can": {
+          "source": "Fuel Can",
+          "context": {
+            "meaning": "Craftable canister of blaze fuel that refills the Flamethrower and the Chainsaw; one can refills one weapon fully.",
+            "location": "overkill_weapons_rp: inventory/block tooltip, entity name or spawn egg",
+            "trigger": "Viewed in inventory, Creative inventory, block targeting or entity UI, as appropriate to this key.",
+            "tone": "Clear Minecraft UI",
+            "grammar": "Standalone noun phrase, no sentence punctuation.",
+            "constraints": "Preserve namespace IDs, commands, coordinates, color codes, placeholder order and lore proper names. Action-bar labels must stay short; no assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Kanystr s palivem",
+              "based_on": "7259f4b27f0547de48b147bc152798eba2372e3c54e4ffbafed4645401a1dc8d",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Bidón de combustible",
+              "based_on": "7259f4b27f0547de48b147bc152798eba2372e3c54e4ffbafed4645401a1dc8d",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Bidón de combustible",
+              "based_on": "7259f4b27f0547de48b147bc152798eba2372e3c54e4ffbafed4645401a1dc8d",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Jerricã de combustível",
+              "based_on": "7259f4b27f0547de48b147bc152798eba2372e3c54e4ffbafed4645401a1dc8d",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Galão de combustível",
+              "based_on": "7259f4b27f0547de48b147bc152798eba2372e3c54e4ffbafed4645401a1dc8d",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Kraftstoffkanister",
+              "based_on": "7259f4b27f0547de48b147bc152798eba2372e3c54e4ffbafed4645401a1dc8d",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Jerrican de carburant",
+              "based_on": "7259f4b27f0547de48b147bc152798eba2372e3c54e4ffbafed4645401a1dc8d",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Kanister z paliwem",
+              "based_on": "7259f4b27f0547de48b147bc152798eba2372e3c54e4ffbafed4645401a1dc8d",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "item.okw:flamethrower": {
+          "source": "Flamethrower",
+          "context": {
+            "meaning": "Hold-to-use fire weapon whose fuel tank is shown as its durability bar (Flamethrower).",
+            "location": "overkill_weapons_rp: inventory/block tooltip, entity name or spawn egg",
+            "trigger": "Viewed in inventory, Creative inventory, block targeting or entity UI, as appropriate to this key.",
+            "tone": "Clear Minecraft UI",
+            "grammar": "Standalone noun phrase, no sentence punctuation.",
+            "constraints": "Preserve namespace IDs, commands, coordinates, color codes, placeholder order and lore proper names. Action-bar labels must stay short; no assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Plamenomet",
+              "based_on": "45f306725ee03d8176f335ee1112c5a93829705378c24ea6586f4a1ff7d93788",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Lanzallamas",
+              "based_on": "45f306725ee03d8176f335ee1112c5a93829705378c24ea6586f4a1ff7d93788",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Lanzallamas",
+              "based_on": "45f306725ee03d8176f335ee1112c5a93829705378c24ea6586f4a1ff7d93788",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Lança-chamas",
+              "based_on": "45f306725ee03d8176f335ee1112c5a93829705378c24ea6586f4a1ff7d93788",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Lança-chamas",
+              "based_on": "45f306725ee03d8176f335ee1112c5a93829705378c24ea6586f4a1ff7d93788",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Flammenwerfer",
+              "based_on": "45f306725ee03d8176f335ee1112c5a93829705378c24ea6586f4a1ff7d93788",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Lance-flammes",
+              "based_on": "45f306725ee03d8176f335ee1112c5a93829705378c24ea6586f4a1ff7d93788",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Miotacz ognia",
+              "based_on": "45f306725ee03d8176f335ee1112c5a93829705378c24ea6586f4a1ff7d93788",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "item.okw:chainsaw": {
+          "source": "Chainsaw",
+          "context": {
+            "meaning": "Hold-to-use motorised saw whose fuel tank is shown as its durability bar; not a vanilla axe (Chainsaw).",
+            "location": "overkill_weapons_rp: inventory/block tooltip, entity name or spawn egg",
+            "trigger": "Viewed in inventory, Creative inventory, block targeting or entity UI, as appropriate to this key.",
+            "tone": "Clear Minecraft UI",
+            "grammar": "Standalone noun phrase, no sentence punctuation.",
+            "constraints": "Preserve namespace IDs, commands, coordinates, color codes, placeholder order and lore proper names. Action-bar labels must stay short; no assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Motorová pila",
+              "based_on": "d9ba6a8e97c161605cbcc2c04f2dc6abc54e2db41bc5ff11ca7cc384e53bbadc",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Motosierra",
+              "based_on": "d9ba6a8e97c161605cbcc2c04f2dc6abc54e2db41bc5ff11ca7cc384e53bbadc",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Motosierra",
+              "based_on": "d9ba6a8e97c161605cbcc2c04f2dc6abc54e2db41bc5ff11ca7cc384e53bbadc",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Motosserra",
+              "based_on": "d9ba6a8e97c161605cbcc2c04f2dc6abc54e2db41bc5ff11ca7cc384e53bbadc",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Motosserra",
+              "based_on": "d9ba6a8e97c161605cbcc2c04f2dc6abc54e2db41bc5ff11ca7cc384e53bbadc",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Kettensäge",
+              "based_on": "d9ba6a8e97c161605cbcc2c04f2dc6abc54e2db41bc5ff11ca7cc384e53bbadc",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Tronçonneuse",
+              "based_on": "d9ba6a8e97c161605cbcc2c04f2dc6abc54e2db41bc5ff11ca7cc384e53bbadc",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Piła łańcuchowa",
+              "based_on": "d9ba6a8e97c161605cbcc2c04f2dc6abc54e2db41bc5ff11ca7cc384e53bbadc",
+              "status": "ai-draft"
+            }
+          }
         }
       }
     }
