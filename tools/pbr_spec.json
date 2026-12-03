@@ -4,8 +4,34 @@
   "textures": {
     "grenade": {
       "regions": [
-        { "select": {"hue": [180, 220]}, "like": "items/bucket_empty" },
-        { "select": "rest", "like": "items/turtle_helmet" }
+        {
+          "select": {
+            "colors": [
+              "#2b2e3a",
+              "#525866",
+              "#858b94",
+              "#b9bdbc",
+              "#e6e5da"
+            ]
+          },
+          "like": "items/bucket_empty"
+        },
+        {
+          "select": {
+            "colors": [
+              "#4a2c17",
+              "#7c5124",
+              "#b0822f",
+              "#dcb64a",
+              "#f4e08a"
+            ]
+          },
+          "like": "items/gold_ingot"
+        },
+        {
+          "select": "rest",
+          "like": "items/turtle_helmet"
+        }
       ]
     }
   }

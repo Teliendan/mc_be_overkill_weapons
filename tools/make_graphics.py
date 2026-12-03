@@ -1,118 +1,126 @@
-"""Generate the grenade sprite (F5 frag shape, current palette) and matching pack badges. Run from any directory."""
+"""Generate the 16x16 grenade sprite (item icon and projectile texture). Run from any directory.
+
+Design (owner pick "olive-frag", 2026-12-03): a round olive body shaded by rule with no black outline (rim = the ramp's
+darkest step on the shadow side, one step lighter on the lit side, as vanilla egg and slimeball), frag relief in the
+body's own ramp (two latitude grooves that dip in the middle, staggered short notches), a steel fuse cap on a brass
+collar, the spoon arching over the right shoulder and down the side (the grenade cue), a pull ring joined by a pin.
+Pack icons: tools/make_pack_icon.py. After a change here rebuild the PBR map (docs/GRAPHICS_TASKS.md).
+"""
+import math
 from pathlib import Path
-from PIL import Image, ImageDraw
+
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-# Roles of the palette: ramp (groove, shade, mid, light), outline, rim light, steel (dark, mid, light, glint).
-RAMP = ['#26352c', '#3e5031', '#5e7339', '#899b49']
-OUTLINE = '#1a251f'
-RIM = '#bbc46b'
-STEEL = ['#303d47', '#657783', '#a6bbc0', '#e2ece4']
-# Lever: (x, y, steel index). Ring: 3x3 hollow, top-left corner below.
-LEVER = [(10, 3, 0), (11, 3, 2), (12, 4, 2), (12, 5, 1), (11, 4, 0),
-         (13, 4, 0), (13, 5, 0), (13, 6, 0), (12, 6, 0)]
-RING = (5, 0)
+
+# Ramps run dark -> light; index 0 is the shadow-side rim. Hue shifts: olive blue-green -> yellow, steel blue-violet ->
+# warm cream, brass brown-red -> yellow.
+OLIVE = ['#252e24', '#3b4a2f', '#566637', '#778640', '#9da653', '#c8c77c']
+STEEL = ['#2b2e3a', '#525866', '#858b94', '#b9bdbc', '#e6e5da']
+BRASS = ['#4a2c17', '#7c5124', '#b0822f', '#dcb64a', '#f4e08a']
+LIGHT = (-0.52, -0.62, 0.59)  # top-left, toward the viewer
+
+BODY_ROWS = [
+    '................',
+    '................',
+    '................',
+    '................',
+    '................',
+    '................',
+    '.....######.....',
+    '....########....',
+    '...##########...',
+    '...##########...',
+    '...##########...',
+    '...##########...',
+    '...##########...',
+    '....########....',
+    '.....######.....',
+    '................',
+]
+BODY_CENTRE, BODY_RADIUS = (8.0, 10.0), (5.0, 5.0)  # the ellipsoid that gives the body its normals
+SPECULAR = [(5, 8)]
+
+# Parts over the body. Digits = steel ramp step, letters = brass ramp step (a = 0 ... e = 4), '.' = nothing.
+# Ring upper left, pin (0) into the cap, cap 4x3, collar band (row 5), spoon over the right shoulder and down the side.
+PARTS = [
+    '................',
+    '..43............',
+    '.4..3.34433.....',
+    '.3..012332.4....',
+    '..10..1221.3....',
+    '......bdcb.3....',
+    '...........3....',
+    '............3...',
+    '.............3..',
+    '.............3..',
+    '.............1..',
+    '.............0..',
+    '................',
+    '................',
+    '................',
+    '................',
+]
+
+# Frag relief: two latitude grooves dipping in the middle, short vertical notches staggered band to band.
+GROOVES = [(3, 8), (12, 8)] + [(x, 9) for x in range(4, 12)] + [(3, 11), (12, 11)] + [(x, 12) for x in range(4, 12)]
+NOTCHES = [(8, 7), (8, 8), (6, 10), (6, 11), (10, 10), (8, 13)]
+SHARES = (0.22, 0.38, 0.28)  # interior texels ranked by light into ramp steps 4 / 3 / 2, the rest 1
 
 
-def rgba(h):
-    return tuple(int(h[i:i + 2], 16) for i in (1, 3, 5)) + (255,)
+def rgb(h):
+    return tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
 
 
-def body(img):
-    """Oval cast body: cells cut by one groove column and two groove rows, flat 3-tone
-    shading per cell (light from the top-left), lighter top/left cell edges, rim light."""
-    cx, cy, rx, ry = 7.5, 10.0, 5.5, 5.0
-    gx, gy = [7], [8, 11]
-    mask = {(x, y) for y in range(16) for x in range(16)
-            if ((x + .5 - cx) / rx) ** 2 + ((y + .5 - cy) / ry) ** 2 <= 1.0}
-    cells = {}
+def body():
+    """{(x, y): colour}: ellipsoid normal dotted with LIGHT, ranked into the ramp by SHARES; grooves two steps darker
+    (never the rim colour) with a lit lip below them where the surface faces the light; notches one step darker and
+    no lip (lips beside notches paired the segments into 'eyes'); rim darkest on the shadow side."""
+    mask = {(x, y) for y, row in enumerate(BODY_ROWS) for x, ch in enumerate(row) if ch == '#'}
+    (cx, cy), (rx, ry) = BODY_CENTRE, BODY_RADIUS
+    n = math.sqrt(sum(c * c for c in LIGHT))
+    light = tuple(c / n for c in LIGHT)
+    lum = {}
     for x, y in mask:
-        key = (sum(x > l for l in gx), sum(y > l for l in gy))
-        cells.setdefault(key, []).append((x, y))
-    for pts in cells.values():
-        mx = sum(p[0] for p in pts) / len(pts)
-        my = sum(p[1] for p in pts) / len(pts)
-        lum = -0.6 * (mx + .5 - cx) / rx - 0.7 * (my + .5 - cy) / ry
-        base = 1 if lum < -0.15 else (2 if lum < 0.35 else 3)
-        x0, x1 = min(p[0] for p in pts), max(p[0] for p in pts)
-        y0, y1 = min(p[1] for p in pts), max(p[1] for p in pts)
-        for x, y in pts:
-            t = base
-            if len(pts) >= 6:
-                if (x == x0 or y == y0) and base < 3:
-                    t = base + 1
-                elif (x == x1 or y == y1) and base > 1:
-                    t = base - 1
-            img.putpixel((x, y), rgba(RAMP[t]))
+        nx, ny = (x + .5 - cx) / rx, (y + .5 - cy) / ry
+        nz = math.sqrt(max(0.0, 1 - nx * nx - ny * ny))
+        lum[x, y] = nx * light[0] + ny * light[1] + nz * light[2]
+    order = sorted(mask, key=lambda p: -lum[p])
+    cut = [round(len(order) * SHARES[0]), round(len(order) * (SHARES[0] + SHARES[1])), round(len(order) * sum(SHARES))]
+    base = {p: 4 if i < cut[0] else 3 if i < cut[1] else 2 if i < cut[2] else 1 for i, p in enumerate(order)}
+    step = dict(base)
+    grooves, notches = set(GROOVES) & mask, set(NOTCHES) & mask
+    for p in grooves:
+        step[p] = max(1, base[p] - 2)
+    for p in notches:
+        step[p] = max(1, base[p] - 1)
     for x, y in mask:
-        if x in gx or y in gy:
-            img.putpixel((x, y), rgba(RAMP[0]))
-    edge = {(x, y) for x, y in mask
-            if any((x + dx, y + dy) not in mask for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))}
-    for p in edge:
-        img.putpixel(p, rgba(OUTLINE))
-    for x, y in sorted(mask - edge):
-        if (x - 1, y) in edge or (x, y - 1) in edge:
-            img.putpixel((x, y), rgba(RIM))
+        if (x, y - 1) in grooves and (x, y) not in grooves | notches and base[x, y] >= 3:
+            step[x, y] = min(4, base[x, y] + 1)
+    for x, y in mask:
+        if any((x + dx, y + dy) not in mask for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+            nx, ny = (x + .5 - cx) / rx, (y + .5 - cy) / ry
+            step[x, y] = 1 if (0.75 * nx + ny) < -0.35 else 0
+    for p in SPECULAR:
+        step[p] = 5
+    return {p: rgb(OLIVE[i]) for p, i in step.items()}
 
 
-def head(img):
-    """Steel fuse head, a 5x3 block with a glint."""
-    for y in range(3, 6):
-        for x in range(5, 10):
-            edge = x in (5, 9) or y in (3, 5)
-            img.putpixel((x, y), rgba(OUTLINE if edge else (STEEL[2] if x == 6 else STEEL[1])))
-    img.putpixel((6, 4), rgba(STEEL[3]))
-
-
-def ring(img):
-    x, y = RING
-    for dx, dy in [(0, 0), (1, 0), (2, 0), (0, 1), (2, 1), (0, 2), (1, 2), (2, 2)]:
-        img.putpixel((x + dx, y + dy), rgba(STEEL[2]))
-    for dx, dy in [(2, 1), (1, 2), (2, 2)]:
-        img.putpixel((x + dx, y + dy), rgba(STEEL[1]))
+def parts():
+    key = {str(i): c for i, c in enumerate(STEEL)}
+    key.update({ch: c for ch, c in zip('abcde', BRASS)})
+    return {(x, y): rgb(key[ch]) for y, row in enumerate(PARTS) for x, ch in enumerate(row) if ch != '.'}
 
 
 def sprite():
     img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
-    body(img)
-    head(img)
-    for x, y, k in LEVER:
-        img.putpixel((x, y), rgba(STEEL[k]))
-    ring(img)
+    for layer in (body(), parts()):
+        for (x, y), c in layer.items():
+            img.putpixel((x, y), c + (255,))
     assert set(img.getchannel('A').tobytes()) == {0, 255}
     return img
 
 
-def badge(item):
-    # Compose on a single 64px grid; export with nearest-neighbour scaling.
-    img = Image.new('RGBA', (64, 64), '#17262c')
-    d = ImageDraw.Draw(img)
-    d.rectangle((2, 2, 61, 61), fill='#34464b')
-    d.rectangle((4, 4, 59, 59), fill='#21343b')
-    d.polygon([(4, 4), (59, 4), (4, 59)], fill='#2a4045')
-    # A warm, angular blast halo sets off the cool steel and olive shell.
-    d.polygon([(13, 15), (26, 18), (33, 8), (39, 19), (53, 14),
-               (47, 29), (56, 36), (44, 41), (48, 54), (34, 48),
-               (23, 56), (21, 44), (8, 46), (14, 33), (7, 24),
-               (19, 24)], fill='#835039')
-    d.polygon([(19, 21), (29, 22), (33, 15), (38, 25), (47, 22),
-               (42, 32), (49, 37), (39, 40), (40, 47), (30, 43),
-               (24, 49), (23, 39), (15, 40), (20, 31), (14, 27)], fill='#d28d45')
-    large = item.resize((48, 48), Image.Resampling.NEAREST)
-    shadow = Image.new('RGBA', large.size, '#111e25')
-    shadow.putalpha(large.getchannel('A'))
-    img.alpha_composite(shadow, (11, 10))
-    img.alpha_composite(large, (8, 6))
-    for box in [(7, 8, 9, 10), (53, 49, 55, 51), (10, 53, 11, 54)]:
-        d.rectangle(box, fill='#edbc69')
-    return img.convert('RGB').resize((256, 256), Image.Resampling.NEAREST)
-
-
 if __name__ == '__main__':
-    item = sprite()
-    item.save(ROOT / 'overkill_weapons_rp/textures/grenade.png')
-    icon = badge(item)
-    for pack in ('overkill_weapons_bp', 'overkill_weapons_rp'):
-        icon.save(ROOT / pack / 'pack_icon.png')
-    print('Generated 16x16 item/projectile texture and both 256x256 pack icons.')
+    sprite().save(ROOT / 'overkill_weapons_rp/textures/grenade.png')
+    print('Generated the 16x16 item/projectile texture. Pack icons: tools/make_pack_icon.py')
