@@ -11,5 +11,5 @@ uses the same texture, and both packs share a 256x256 badge of it over an amber 
 
 `grenade.texture_set.json` and `grenade_mers.tga` sit at the textures root and are generated from
 `tools/pbr_spec.json` (steel pin and lever like `items/bucket_empty`, painted body like `items/turtle_helmet`).
-Rebuild after any change to `grenade.png`: `python -I .claude/skills/bedrock-art/scripts/pbr_mers.py build mods/grenade/tools/pbr_spec.json`
+Rebuild after any change to `grenade.png`: `python -I .claude/skills/bedrock-art/scripts/pbr_mers.py build mods/overkill_weapons/tools/pbr_spec.json`
 (from the workspace root); check with the same command plus `--check`.

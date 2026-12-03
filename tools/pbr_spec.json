@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "rp": "grenade_rp",
+  "rp": "overkill_weapons_rp",
   "textures": {
     "grenade": {
       "regions": [

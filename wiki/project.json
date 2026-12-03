@@ -1,36 +1,36 @@
 {
   "schemaVersion": 2,
-  "id": "grenade",
-  "name": "Grenade",
+  "id": "overkill_weapons",
+  "name": "Overkill Weapon Pack",
   "locale": "en_US",
   "adapter": "bedrock",
   "behaviorPacks": [
-    "grenade_bp"
+    "overkill_weapons_bp"
   ],
   "resourcePacks": [
-    "grenade_rp"
+    "overkill_weapons_rp"
   ],
   "coverage": [
     {
-      "pattern": "grenade_bp/scripts/main.js",
-      "featureId": "gm:grenade"
+      "pattern": "overkill_weapons_bp/scripts/main.js",
+      "featureId": "okw:grenade"
     }
   ],
   "ruleValues": [
     {
-      "id": "gm:grenade/damage-range",
-      "file": "grenade_bp/scripts/main.js",
+      "id": "okw:grenade/damage-range",
+      "file": "overkill_weapons_bp/scripts/main.js",
       "constant": "DAMAGE_RANGE",
       "label": "Damage range",
       "unit": "blocks",
-      "featureId": "gm:grenade"
+      "featureId": "okw:grenade"
     }
   ],
   "settingBindings": [
     {
-      "name": "gm:block_damage",
-      "featureId": "gm:grenade",
-      "behaviorId": "gm:grenade/setting"
+      "name": "okw:block_damage",
+      "featureId": "okw:grenade",
+      "behaviorId": "okw:grenade/setting"
     }
   ]
 }

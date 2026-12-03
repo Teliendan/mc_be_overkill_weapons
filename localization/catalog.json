@@ -13,14 +13,14 @@
   ],
   "policy": "AI-authored contextual translations; independent language review and in-game layout testing pending. en_GB aliases en_US and fr_CA aliases fr_FR. Preserve lore names and mod brands.",
   "packs": {
-    "grenade_bp": {
+    "overkill_weapons_bp": {
       "kind": "behavior",
       "entries": {
         "pack.name": {
-          "source": "Grenade — Behavior Pack",
+          "source": "Overkill Weapon Pack — Behavior Pack",
           "context": {
-            "meaning": "Pack title or description for grenade_bp. BP means behavior pack; RP means resource pack. Keep mod brands unchanged.",
-            "location": "grenade_bp: pack selection screen",
+            "meaning": "Pack title or description for overkill_weapons_bp. BP means behavior pack; RP means resource pack. Keep mod brands unchanged.",
+            "location": "overkill_weapons_bp: pack selection screen",
             "trigger": "Shown when the player views or uses this content.",
             "tone": "Clear Minecraft UI",
             "grammar": "Pack title or a complete description; localize pack type and descriptive words.",
@@ -29,52 +29,52 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Grenade — Balíček chování",
-              "based_on": "1c64c9f3d41d3d0030cb4905e0a8836b664cf3b9dc2f53f5627bcdd3a8c0099e",
+              "text": "Overkill Weapon Pack — Balíček chování",
+              "based_on": "3b0503b75cc1425d37a1171181dfa68b2e8c5e784e219b90812c9dfda2978557",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Grenade — Pack de comportamientos",
-              "based_on": "1c64c9f3d41d3d0030cb4905e0a8836b664cf3b9dc2f53f5627bcdd3a8c0099e",
+              "text": "Overkill Weapon Pack — Pack de comportamientos",
+              "based_on": "3b0503b75cc1425d37a1171181dfa68b2e8c5e784e219b90812c9dfda2978557",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Grenade — Pack de comportamiento",
-              "based_on": "1c64c9f3d41d3d0030cb4905e0a8836b664cf3b9dc2f53f5627bcdd3a8c0099e",
+              "text": "Overkill Weapon Pack — Pack de comportamiento",
+              "based_on": "3b0503b75cc1425d37a1171181dfa68b2e8c5e784e219b90812c9dfda2978557",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Grenade — Pack de Comportamento",
-              "based_on": "1c64c9f3d41d3d0030cb4905e0a8836b664cf3b9dc2f53f5627bcdd3a8c0099e",
+              "text": "Overkill Weapon Pack — Pack de Comportamento",
+              "based_on": "3b0503b75cc1425d37a1171181dfa68b2e8c5e784e219b90812c9dfda2978557",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Grenade — Pacote de comportamento",
-              "based_on": "1c64c9f3d41d3d0030cb4905e0a8836b664cf3b9dc2f53f5627bcdd3a8c0099e",
+              "text": "Overkill Weapon Pack — Pacote de comportamento",
+              "based_on": "3b0503b75cc1425d37a1171181dfa68b2e8c5e784e219b90812c9dfda2978557",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Grenade — Verhaltenspaket",
-              "based_on": "1c64c9f3d41d3d0030cb4905e0a8836b664cf3b9dc2f53f5627bcdd3a8c0099e",
+              "text": "Overkill Weapon Pack — Verhaltenspaket",
+              "based_on": "3b0503b75cc1425d37a1171181dfa68b2e8c5e784e219b90812c9dfda2978557",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Grenade — Pack de comportement",
-              "based_on": "1c64c9f3d41d3d0030cb4905e0a8836b664cf3b9dc2f53f5627bcdd3a8c0099e",
+              "text": "Overkill Weapon Pack — Pack de comportement",
+              "based_on": "3b0503b75cc1425d37a1171181dfa68b2e8c5e784e219b90812c9dfda2978557",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Grenade — Paczka zachowań",
-              "based_on": "1c64c9f3d41d3d0030cb4905e0a8836b664cf3b9dc2f53f5627bcdd3a8c0099e",
+              "text": "Overkill Weapon Pack — Paczka zachowań",
+              "based_on": "3b0503b75cc1425d37a1171181dfa68b2e8c5e784e219b90812c9dfda2978557",
               "status": "ai-draft"
             }
           }
         },
         "pack.description": {
-          "source": "Grenade behavior pack: throwable grenades, crafting and explosions.",
+          "source": "Overkill Weapon Pack behavior pack: a weapon pack, currently with throwable grenades.",
           "context": {
-            "meaning": "Pack title or description for grenade_bp. BP means behavior pack; RP means resource pack. Keep mod brands unchanged.",
-            "location": "grenade_bp: pack selection screen",
+            "meaning": "Pack title or description for overkill_weapons_bp. BP means behavior pack; RP means resource pack. Keep mod brands unchanged.",
+            "location": "overkill_weapons_bp: pack selection screen",
             "trigger": "Shown when the player views or uses this content.",
             "tone": "Clear Minecraft UI",
             "grammar": "Pack title or a complete description; localize pack type and descriptive words.",
@@ -83,43 +83,43 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Balíček chování Grenade: ruční granáty, jejich výroba a výbuchy.",
-              "based_on": "b8d37a6c22484ce3aa7f4f878c1aff79cc69e7187f3721cd53e3b722f8b3289c",
+              "text": "Balíček chování Overkill Weapon Pack: balíček zbraní, zatím s ručními granáty.",
+              "based_on": "2733af7ef2297adb9a500e1cfb2297f2c31dec5127ddc4664e106e972c109b1e",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Pack de comportamientos de Grenade: granadas arrojadizas, fabricación y explosiones.",
-              "based_on": "b8d37a6c22484ce3aa7f4f878c1aff79cc69e7187f3721cd53e3b722f8b3289c",
+              "text": "Pack de comportamientos de Overkill Weapon Pack: un pack de armas, por ahora con granadas arrojadizas.",
+              "based_on": "2733af7ef2297adb9a500e1cfb2297f2c31dec5127ddc4664e106e972c109b1e",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Pack de comportamiento de Grenade: granadas arrojadizas, fabricación y explosiones.",
-              "based_on": "b8d37a6c22484ce3aa7f4f878c1aff79cc69e7187f3721cd53e3b722f8b3289c",
+              "text": "Pack de comportamiento de Overkill Weapon Pack: un pack de armas, por ahora con granadas arrojadizas.",
+              "based_on": "2733af7ef2297adb9a500e1cfb2297f2c31dec5127ddc4664e106e972c109b1e",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Pack de comportamento do Grenade: granadas para atirar, a receita para as criar e as explosões.",
-              "based_on": "b8d37a6c22484ce3aa7f4f878c1aff79cc69e7187f3721cd53e3b722f8b3289c",
+              "text": "Pack de comportamento do Overkill Weapon Pack: um pack de armas, por agora com granadas para atirar.",
+              "based_on": "2733af7ef2297adb9a500e1cfb2297f2c31dec5127ddc4664e106e972c109b1e",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Pacote de comportamento de Grenade: granadas de arremesso, fabricação e explosões.",
-              "based_on": "b8d37a6c22484ce3aa7f4f878c1aff79cc69e7187f3721cd53e3b722f8b3289c",
+              "text": "Pacote de comportamento do Overkill Weapon Pack: um pacote de armas, por enquanto com granadas de arremesso.",
+              "based_on": "2733af7ef2297adb9a500e1cfb2297f2c31dec5127ddc4664e106e972c109b1e",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Verhaltenspaket für Grenade: Wurfgranaten, Herstellung und Explosionen.",
-              "based_on": "b8d37a6c22484ce3aa7f4f878c1aff79cc69e7187f3721cd53e3b722f8b3289c",
+              "text": "Verhaltenspaket für Overkill Weapon Pack: ein Waffenpaket, derzeit mit Wurfgranaten.",
+              "based_on": "2733af7ef2297adb9a500e1cfb2297f2c31dec5127ddc4664e106e972c109b1e",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Pack de comportement de Grenade : grenades à lancer, fabrication et explosions.",
-              "based_on": "b8d37a6c22484ce3aa7f4f878c1aff79cc69e7187f3721cd53e3b722f8b3289c",
+              "text": "Pack de comportement d'Overkill Weapon Pack : un pack d'armes, pour l'instant avec des grenades à lancer.",
+              "based_on": "2733af7ef2297adb9a500e1cfb2297f2c31dec5127ddc4664e106e972c109b1e",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Paczka zachowań Grenade: granaty do rzucania, wytwarzanie i wybuchy.",
-              "based_on": "b8d37a6c22484ce3aa7f4f878c1aff79cc69e7187f3721cd53e3b722f8b3289c",
+              "text": "Paczka zachowań Overkill Weapon Pack: paczka z bronią, na razie z granatami do rzucania.",
+              "based_on": "2733af7ef2297adb9a500e1cfb2297f2c31dec5127ddc4664e106e972c109b1e",
               "status": "ai-draft"
             }
           }
@@ -128,7 +128,7 @@
           "source": "Grenade explosions break blocks",
           "context": {
             "meaning": "Label of a world setting for the Grenade item. On: a grenade's explosion also breaks nearby blocks (weaker and smaller than TNT; nothing in water). Off (default): grenades hurt and push mobs but leave every block intact.",
-            "location": "grenade_bp: pack settings screen (edit world, the add-on's settings)",
+            "location": "overkill_weapons_bp: pack settings screen (edit world, the add-on's settings)",
             "trigger": "Opening the add-on's settings",
             "tone": "Clear concise UI, like a vanilla game rule toggle (e.g. TNT Explodes)",
             "grammar": "Toggle label, a statement of what happens when on. Plural: explosions of grenades in general.",
@@ -138,56 +138,56 @@
           "translations": {
             "cs_CZ": {
               "text": "Výbuchy granátů ničí bloky",
-              "based_on": "b48012c845e8b3199f72248cbadc6d5fd0c97c88747bd4ee48bb5643ba88614b",
+              "based_on": "0ed6f095f4cf66cbe5ddcd0b4627cae1c01d1ced99806bc2d376db3fe8e4724c",
               "status": "ai-draft"
             },
             "es_ES": {
               "text": "Las explosiones de granadas rompen bloques",
-              "based_on": "b48012c845e8b3199f72248cbadc6d5fd0c97c88747bd4ee48bb5643ba88614b",
+              "based_on": "0ed6f095f4cf66cbe5ddcd0b4627cae1c01d1ced99806bc2d376db3fe8e4724c",
               "status": "ai-draft"
             },
             "es_MX": {
               "text": "Las explosiones de granadas rompen bloques",
-              "based_on": "b48012c845e8b3199f72248cbadc6d5fd0c97c88747bd4ee48bb5643ba88614b",
+              "based_on": "0ed6f095f4cf66cbe5ddcd0b4627cae1c01d1ced99806bc2d376db3fe8e4724c",
               "status": "ai-draft"
             },
             "pt_PT": {
               "text": "As explosões de granadas destroem blocos",
-              "based_on": "b48012c845e8b3199f72248cbadc6d5fd0c97c88747bd4ee48bb5643ba88614b",
+              "based_on": "0ed6f095f4cf66cbe5ddcd0b4627cae1c01d1ced99806bc2d376db3fe8e4724c",
               "status": "ai-draft"
             },
             "pt_BR": {
               "text": "Explosões de granadas destroem blocos",
-              "based_on": "b48012c845e8b3199f72248cbadc6d5fd0c97c88747bd4ee48bb5643ba88614b",
+              "based_on": "0ed6f095f4cf66cbe5ddcd0b4627cae1c01d1ced99806bc2d376db3fe8e4724c",
               "status": "ai-draft"
             },
             "de_DE": {
               "text": "Granatenexplosionen zerstören Blöcke",
-              "based_on": "b48012c845e8b3199f72248cbadc6d5fd0c97c88747bd4ee48bb5643ba88614b",
+              "based_on": "0ed6f095f4cf66cbe5ddcd0b4627cae1c01d1ced99806bc2d376db3fe8e4724c",
               "status": "ai-draft"
             },
             "fr_FR": {
               "text": "Les explosions de grenades détruisent les blocs",
-              "based_on": "b48012c845e8b3199f72248cbadc6d5fd0c97c88747bd4ee48bb5643ba88614b",
+              "based_on": "0ed6f095f4cf66cbe5ddcd0b4627cae1c01d1ced99806bc2d376db3fe8e4724c",
               "status": "ai-draft"
             },
             "pl_PL": {
               "text": "Wybuchy granatów niszczą bloki",
-              "based_on": "b48012c845e8b3199f72248cbadc6d5fd0c97c88747bd4ee48bb5643ba88614b",
+              "based_on": "0ed6f095f4cf66cbe5ddcd0b4627cae1c01d1ced99806bc2d376db3fe8e4724c",
               "status": "ai-draft"
             }
           }
         }
       }
     },
-    "grenade_rp": {
+    "overkill_weapons_rp": {
       "kind": "resource",
       "entries": {
-        "item.gm:grenade": {
+        "item.okw:grenade": {
           "source": "Grenade",
           "context": {
             "meaning": "Grenade.",
-            "location": "grenade_rp: inventory/block tooltip, entity name or spawn egg",
+            "location": "overkill_weapons_rp: inventory/block tooltip, entity name or spawn egg",
             "trigger": "Viewed in inventory, Creative inventory, block targeting or entity UI, as appropriate to this key.",
             "tone": "Clear Minecraft UI",
             "grammar": "Standalone noun phrase, no sentence punctuation.",
@@ -197,51 +197,51 @@
           "translations": {
             "cs_CZ": {
               "text": "Granát",
-              "based_on": "ba714262f242517465c11cdc82cf2c91104181cf403043b68f2a55b14c97ebe8",
+              "based_on": "e1a6fb18b0ec795a061c81225495248113016266229a69e845d6f39a002feb6a",
               "status": "ai-draft"
             },
             "es_ES": {
               "text": "Granada",
-              "based_on": "ba714262f242517465c11cdc82cf2c91104181cf403043b68f2a55b14c97ebe8",
+              "based_on": "e1a6fb18b0ec795a061c81225495248113016266229a69e845d6f39a002feb6a",
               "status": "ai-draft"
             },
             "es_MX": {
               "text": "Granada",
-              "based_on": "ba714262f242517465c11cdc82cf2c91104181cf403043b68f2a55b14c97ebe8",
+              "based_on": "e1a6fb18b0ec795a061c81225495248113016266229a69e845d6f39a002feb6a",
               "status": "ai-draft"
             },
             "pt_PT": {
               "text": "Granada",
-              "based_on": "ba714262f242517465c11cdc82cf2c91104181cf403043b68f2a55b14c97ebe8",
+              "based_on": "e1a6fb18b0ec795a061c81225495248113016266229a69e845d6f39a002feb6a",
               "status": "ai-draft"
             },
             "pt_BR": {
               "text": "Granada",
-              "based_on": "ba714262f242517465c11cdc82cf2c91104181cf403043b68f2a55b14c97ebe8",
+              "based_on": "e1a6fb18b0ec795a061c81225495248113016266229a69e845d6f39a002feb6a",
               "status": "ai-draft"
             },
             "de_DE": {
               "text": "Granate",
-              "based_on": "ba714262f242517465c11cdc82cf2c91104181cf403043b68f2a55b14c97ebe8",
+              "based_on": "e1a6fb18b0ec795a061c81225495248113016266229a69e845d6f39a002feb6a",
               "status": "ai-draft"
             },
             "fr_FR": {
               "text": "Grenade",
-              "based_on": "ba714262f242517465c11cdc82cf2c91104181cf403043b68f2a55b14c97ebe8",
+              "based_on": "e1a6fb18b0ec795a061c81225495248113016266229a69e845d6f39a002feb6a",
               "status": "ai-draft"
             },
             "pl_PL": {
               "text": "Granat",
-              "based_on": "ba714262f242517465c11cdc82cf2c91104181cf403043b68f2a55b14c97ebe8",
+              "based_on": "e1a6fb18b0ec795a061c81225495248113016266229a69e845d6f39a002feb6a",
               "status": "ai-draft"
             }
           }
         },
         "pack.name": {
-          "source": "Grenade — Resource Pack",
+          "source": "Overkill Weapon Pack — Resource Pack",
           "context": {
-            "meaning": "Pack title or description for grenade_rp. BP means behavior pack; RP means resource pack. Keep mod brands unchanged.",
-            "location": "grenade_rp: pack selection screen",
+            "meaning": "Pack title or description for overkill_weapons_rp. BP means behavior pack; RP means resource pack. Keep mod brands unchanged.",
+            "location": "overkill_weapons_rp: pack selection screen",
             "trigger": "Shown when the player views or uses this content.",
             "tone": "Clear Minecraft UI",
             "grammar": "Pack title or a complete description; localize pack type and descriptive words.",
@@ -250,52 +250,52 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Grenade — Balíček zdrojů",
-              "based_on": "371d3a1fb30fa3a5b261a412e094c2d0bec37ef1f69e5c80c325580ac49e4856",
+              "text": "Overkill Weapon Pack — Balíček zdrojů",
+              "based_on": "31bcec572659a72cd492e3c433fbfa1f54d7e16bf2fa63e774bffabd2ab9b7d4",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Grenade — Paquete de recursos",
-              "based_on": "371d3a1fb30fa3a5b261a412e094c2d0bec37ef1f69e5c80c325580ac49e4856",
+              "text": "Overkill Weapon Pack — Paquete de recursos",
+              "based_on": "31bcec572659a72cd492e3c433fbfa1f54d7e16bf2fa63e774bffabd2ab9b7d4",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Grenade — Pack de recursos",
-              "based_on": "371d3a1fb30fa3a5b261a412e094c2d0bec37ef1f69e5c80c325580ac49e4856",
+              "text": "Overkill Weapon Pack — Pack de recursos",
+              "based_on": "31bcec572659a72cd492e3c433fbfa1f54d7e16bf2fa63e774bffabd2ab9b7d4",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Grenade — Pack de Recursos",
-              "based_on": "371d3a1fb30fa3a5b261a412e094c2d0bec37ef1f69e5c80c325580ac49e4856",
+              "text": "Overkill Weapon Pack — Pack de Recursos",
+              "based_on": "31bcec572659a72cd492e3c433fbfa1f54d7e16bf2fa63e774bffabd2ab9b7d4",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Grenade — Pacote de recursos",
-              "based_on": "371d3a1fb30fa3a5b261a412e094c2d0bec37ef1f69e5c80c325580ac49e4856",
+              "text": "Overkill Weapon Pack — Pacote de recursos",
+              "based_on": "31bcec572659a72cd492e3c433fbfa1f54d7e16bf2fa63e774bffabd2ab9b7d4",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Grenade — Ressourcenpaket",
-              "based_on": "371d3a1fb30fa3a5b261a412e094c2d0bec37ef1f69e5c80c325580ac49e4856",
+              "text": "Overkill Weapon Pack — Ressourcenpaket",
+              "based_on": "31bcec572659a72cd492e3c433fbfa1f54d7e16bf2fa63e774bffabd2ab9b7d4",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Grenade — Pack de ressources",
-              "based_on": "371d3a1fb30fa3a5b261a412e094c2d0bec37ef1f69e5c80c325580ac49e4856",
+              "text": "Overkill Weapon Pack — Pack de ressources",
+              "based_on": "31bcec572659a72cd492e3c433fbfa1f54d7e16bf2fa63e774bffabd2ab9b7d4",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Grenade — Paczka zasobów",
-              "based_on": "371d3a1fb30fa3a5b261a412e094c2d0bec37ef1f69e5c80c325580ac49e4856",
+              "text": "Overkill Weapon Pack — Paczka zasobów",
+              "based_on": "31bcec572659a72cd492e3c433fbfa1f54d7e16bf2fa63e774bffabd2ab9b7d4",
               "status": "ai-draft"
             }
           }
         },
         "pack.description": {
-          "source": "Grenade resource pack: textures, models and text.",
+          "source": "Overkill Weapon Pack resource pack: textures, models and text for the weapons.",
           "context": {
-            "meaning": "Pack title or description for grenade_rp. BP means behavior pack; RP means resource pack. Keep mod brands unchanged.",
-            "location": "grenade_rp: pack selection screen",
+            "meaning": "Pack title or description for overkill_weapons_rp. BP means behavior pack; RP means resource pack. Keep mod brands unchanged.",
+            "location": "overkill_weapons_rp: pack selection screen",
             "trigger": "Shown when the player views or uses this content.",
             "tone": "Clear Minecraft UI",
             "grammar": "Pack title or a complete description; localize pack type and descriptive words.",
@@ -304,43 +304,43 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Balíček zdrojů Grenade: textury, modely a texty.",
-              "based_on": "f72f3d2bcea7ee1ce56f0a8b85dffd6dd222c6f1fa26b00061cedc34692adc1b",
+              "text": "Balíček zdrojů Overkill Weapon Pack: textury, modely a texty zbraní.",
+              "based_on": "007044693749d6875b8d0821c663435389cd973ac062e93e4d69669803765363",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Paquete de recursos de Grenade: texturas, modelos y textos.",
-              "based_on": "f72f3d2bcea7ee1ce56f0a8b85dffd6dd222c6f1fa26b00061cedc34692adc1b",
+              "text": "Paquete de recursos de Overkill Weapon Pack: texturas, modelos y textos de las armas.",
+              "based_on": "007044693749d6875b8d0821c663435389cd973ac062e93e4d69669803765363",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Pack de recursos de Grenade: texturas, modelos y textos.",
-              "based_on": "f72f3d2bcea7ee1ce56f0a8b85dffd6dd222c6f1fa26b00061cedc34692adc1b",
+              "text": "Pack de recursos de Overkill Weapon Pack: texturas, modelos y textos de las armas.",
+              "based_on": "007044693749d6875b8d0821c663435389cd973ac062e93e4d69669803765363",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Pack de recursos do Grenade: texturas, modelos e textos.",
-              "based_on": "f72f3d2bcea7ee1ce56f0a8b85dffd6dd222c6f1fa26b00061cedc34692adc1b",
+              "text": "Pack de recursos do Overkill Weapon Pack: texturas, modelos e textos das armas.",
+              "based_on": "007044693749d6875b8d0821c663435389cd973ac062e93e4d69669803765363",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Pacote de recursos de Grenade: texturas, modelos e textos.",
-              "based_on": "f72f3d2bcea7ee1ce56f0a8b85dffd6dd222c6f1fa26b00061cedc34692adc1b",
+              "text": "Pacote de recursos do Overkill Weapon Pack: texturas, modelos e textos das armas.",
+              "based_on": "007044693749d6875b8d0821c663435389cd973ac062e93e4d69669803765363",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Ressourcenpaket für Grenade: Texturen, Modelle und Texte.",
-              "based_on": "f72f3d2bcea7ee1ce56f0a8b85dffd6dd222c6f1fa26b00061cedc34692adc1b",
+              "text": "Ressourcenpaket für Overkill Weapon Pack: Texturen, Modelle und Texte der Waffen.",
+              "based_on": "007044693749d6875b8d0821c663435389cd973ac062e93e4d69669803765363",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Pack de ressources de Grenade : textures, modèles et textes.",
-              "based_on": "f72f3d2bcea7ee1ce56f0a8b85dffd6dd222c6f1fa26b00061cedc34692adc1b",
+              "text": "Pack de ressources d'Overkill Weapon Pack : textures, modèles et textes des armes.",
+              "based_on": "007044693749d6875b8d0821c663435389cd973ac062e93e4d69669803765363",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Paczka zasobów Grenade: tekstury, modele i teksty.",
-              "based_on": "f72f3d2bcea7ee1ce56f0a8b85dffd6dd222c6f1fa26b00061cedc34692adc1b",
+              "text": "Paczka zasobów Overkill Weapon Pack: tekstury, modele i teksty broni.",
+              "based_on": "007044693749d6875b8d0821c663435389cd973ac062e93e4d69669803765363",
               "status": "ai-draft"
             }
           }

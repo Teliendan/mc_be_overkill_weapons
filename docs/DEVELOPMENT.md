@@ -1,7 +1,7 @@
 # Grenade: development
 
-- Item id `gm:grenade`, thrown as the hidden projectile `gm:grenade_projectile`.
-- Packs: `grenade_bp/` (JSON plus Script API in `scripts/`) and `grenade_rp/`.
+- Item id `okw:grenade`, thrown as the hidden projectile `okw:grenade_projectile`.
+- Packs: `overkill_weapons_bp/` (JSON plus Script API in `scripts/`) and `overkill_weapons_rp/`.
 - Deploy with `.\mods deploy grenade` from the workspace; build the add-on locally with
   `.\mods package grenade`.
 - Tests: `node tests/run.mjs` (also run by `.\mods verify grenade`).

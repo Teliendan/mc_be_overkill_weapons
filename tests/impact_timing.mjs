@@ -20,7 +20,7 @@ for (const kind of ["block", "entity"]) {
   assert.deepEqual(h.calls.map((c) => c.kind), ["stop", "land", "particle", "query", "detonate"]);
   for (const c of h.calls.slice(2)) assert.equal(c.tick, 4);
   assert.deepEqual(blastAt(h), { x: 10, y: 64, z: 20 });
-  assert.equal(h.calls[4].event, "gm:detonate");
+  assert.equal(h.calls[4].event, "okw:detonate");
   h.advance(10);
   assert.equal(h.calls.length, 5, "the engine explodes and removes the grenade");
   console.log(`ok ${kind} hit: landing, then poof, damage and the grenade's harmless explosion`);

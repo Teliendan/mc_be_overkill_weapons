@@ -12,8 +12,8 @@ enough to watch. No fuse, no custom launch script (native `minecraft:throwable` 
   10 degrees above the crosshair; vanilla potions use -20), `isolated_physics: true`.
   Entity format stays 1.21.120: newer formats change other projectile defaults.
 - Client entity: sprite drawn 1.5x (`scripts.scale`), own billboard
-  `animation.gm.grenade_projectile.billboard` = camera rotation minus `query.body_y_rotation`.
-- Trail `gm:grenade_trail`: a looping steady emitter started by a one-state animation
+  `animation.okw.grenade_projectile.billboard` = camera rotation minus `query.body_y_rotation`.
+- Trail `okw:grenade_trail`: a looping steady emitter started by a one-state animation
   controller; world-space particles stay behind the grenade and are drawn every frame by the
   client. Vanilla smoke flipbook tinted yellow-orange (fuse sparks) fading to grey.
 

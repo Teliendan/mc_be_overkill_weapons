@@ -1,6 +1,6 @@
 [
   {
-    "featureId": "gm:grenade",
+    "featureId": "okw:grenade",
     "details": {
       "summary": "A throwable explosive: it hurts every creature near the blast, you and your friends included, and leaves blocks alone unless a world setting lets it break them."
     },
@@ -10,16 +10,16 @@
         "sha256": "6b25bf4655482446ed206eb7f94401b5a0b367a66276be6519141279834834a3"
       },
       {
-        "path": "grenade_bp/entities/grenade_projectile.json",
-        "sha256": "60a96f8ca730cf214ad42843113bda4ff1c62460c390e08530eeb962e315a776"
+        "path": "overkill_weapons_bp/entities/grenade_projectile.json",
+        "sha256": "033f2ae55de711f243c1690cd4281559f921124fb0465944475af2a8fdcfbb1d"
       },
       {
-        "path": "grenade_bp/items/grenade.json",
-        "sha256": "8ee390e415ccd7d35d997e09fcf453cb59d2f21b83255092031f5989e32fa52e"
+        "path": "overkill_weapons_bp/items/grenade.json",
+        "sha256": "646b9f97cb45cd8d5cf9d1eade76c78d5c7d2f750f719209b8694873dddef804"
       },
       {
-        "path": "grenade_bp/scripts/main.js",
-        "sha256": "93ad1f1dedf58f32ad2954980c23d3a8039893b5ac0453f85539323d68e8a2c2"
+        "path": "overkill_weapons_bp/scripts/main.js",
+        "sha256": "da718c158fec495fe562e82bad78f56537a0cd867dfd45fac222f4c867d4f365"
       }
     ]
   }

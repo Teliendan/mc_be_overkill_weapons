@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 
-const source = readFileSync(new URL("../../grenade_bp/scripts/main.js", import.meta.url), "utf8")
+const source = readFileSync(new URL("../../overkill_weapons_bp/scripts/main.js", import.meta.url), "utf8")
   .replace(/^import \{ world, system, EntityDamageCause \} from "@minecraft\/server";\r?\n/, "");
 
 const NORMALS = {
@@ -65,7 +65,7 @@ export function harness(packSettings = {}) {
       return true;
     },
   });
-  const projectile = (id = "grenade-1", typeId = "gm:grenade_projectile") => ({
+  const projectile = (id = "grenade-1", typeId = "okw:grenade_projectile") => ({
     id, typeId, isValid: true,
     clearVelocity() { record("stop", {}); },
     teleport(location) { record("land", location); },

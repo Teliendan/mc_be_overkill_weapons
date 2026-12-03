@@ -8,7 +8,7 @@ Scope: 0 block definitions, 1 entity definitions, across every `*_bp` pack in th
 
 ## Recommendations and effects
 
-Approved and implemented 2026-10-13: `gm:grenade_projectile` now has family
+Approved and implemented 2026-10-13: `okw:grenade_projectile` now has family
 `projectile`. This enables projectile-family filters. Exact type-ID selection
 already identifies grenades specifically, so an own family is deliberately
 omitted. The projectile component/script retains flight and impact behavior.
@@ -28,7 +28,7 @@ Inspected all block permutations: 0 tag-component overrides. Other components st
 
 | Entity | Base families | Group overrides / decision |
 | --- | --- | --- |
-| [gm:grenade_projectile](../grenade_bp/entities/grenade_projectile.json) | `projectile` | Approved projectile family; own family omitted as redundant with exact type-ID selection |
+| [okw:grenade_projectile](../overkill_weapons_bp/entities/grenade_projectile.json) | `projectile` | Approved projectile family; own family omitted as redundant with exact type-ID selection |
 
 ## Related explicit item tags
 

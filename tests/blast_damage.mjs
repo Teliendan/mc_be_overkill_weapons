@@ -19,7 +19,7 @@ const damages = (h) => h.calls.filter((c) => c.kind === "damage");
   h.hit("block", grenade, { ...center }, player);
   h.advance(4);
   assert.deepEqual(plain(h.calls.find((c) => c.kind === "query").query), { location: center, maxDistance: 6,
-    excludeTypes: ["minecraft:item", "minecraft:xp_orb", "gm:grenade_projectile"] });
+    excludeTypes: ["minecraft:item", "minecraft:xp_orb", "okw:grenade_projectile"] });
   const [a, b, c] = damages(h);
   near(a.amount, 43);
   near(b.amount, 16.75);
@@ -30,7 +30,7 @@ const damages = (h) => h.calls.filter((c) => c.kind === "damage");
   }
   assert.deepEqual(plain(c.options), { cause: "entityExplosion" });
   const detonation = h.calls.find((call) => call.kind === "detonate");
-  assert.equal(detonation.event, "gm:detonate");
+  assert.equal(detonation.event, "okw:detonate");
   assert.ok(h.calls.indexOf(detonation) > h.calls.indexOf(c), "damage first, then the harmless engine blast");
   console.log("ok scripted blast: vanilla falloff, thrower credited, harmless visual blast");
 }

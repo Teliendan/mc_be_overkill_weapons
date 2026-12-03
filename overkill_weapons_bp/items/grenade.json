@@ -1,0 +1,29 @@
+{
+    "format_version": "1.21.120",
+    "minecraft:item": {
+        "description": {
+            "identifier": "okw:grenade",
+            "menu_category": {
+                "category": "equipment"
+            }
+        },
+        "components": {
+            "minecraft:icon": {
+                "textures": {
+                    "default": "okw:grenade"
+                }
+            },
+            "minecraft:max_stack_size": 16,
+            "minecraft:throwable": {
+                "do_swing_animation": true
+            },
+            "minecraft:cooldown": {
+                "category": "okw:grenade",
+                "duration": 0.5
+            },
+            "minecraft:projectile": {
+                "projectile_entity": "okw:grenade_projectile"
+            }
+        }
+    }
+}

@@ -111,8 +111,8 @@ def badge(item):
 
 if __name__ == '__main__':
     item = sprite()
-    item.save(ROOT / 'grenade_rp/textures/grenade.png')
+    item.save(ROOT / 'overkill_weapons_rp/textures/grenade.png')
     icon = badge(item)
-    for pack in ('grenade_bp', 'grenade_rp'):
+    for pack in ('overkill_weapons_bp', 'overkill_weapons_rp'):
         icon.save(ROOT / pack / 'pack_icon.png')
     print('Generated 16x16 item/projectile texture and both 256x256 pack icons.')

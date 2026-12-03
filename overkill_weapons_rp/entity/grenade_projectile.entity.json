@@ -1,0 +1,21 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "okw:grenade_projectile",
+            "materials": { "default": "entity_alphatest" },
+            "textures": { "default": "textures/grenade" },
+            "geometry": { "default": "geometry.item_sprite" },
+            "render_controllers": [ "controller.render.item_sprite" ],
+            "particle_effects": { "trail": "okw:grenade_trail" },
+            "animations": {
+                "flying": "animation.okw.grenade_projectile.billboard",
+                "trail": "controller.animation.okw.grenade_projectile.trail"
+            },
+            "scripts": {
+                "scale": "1.5",
+                "animate": [ "flying", "trail" ]
+            }
+        }
+    }
+}

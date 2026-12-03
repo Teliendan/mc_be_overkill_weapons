@@ -1,6 +1,6 @@
-# Grenade for Minecraft Bedrock
+# Overkill Weapon Pack for Minecraft Bedrock
 
-A throwable grenade that hurts creatures and leaves your blocks alone, unless a world setting lets it break them. One throw hits every creature within about 6 blocks, you and your friends included.
+A throwable grenade that hurts creatures and leaves your blocks alone, unless a world setting lets it break them. One throw hits every creature within about 6 blocks, you and your friends included. The Overkill Weapon Pack is a weapon pack; the grenade is what it holds so far.
 
 > **Status: Test version.** Things may still change before the public release, so back up any world you care about. Download: [Releases page](https://github.com/Teliendan/mc_be_grenade/releases).
 
@@ -22,7 +22,7 @@ A throwable grenade that hurts creatures and leaves your blocks alone, unless a 
 
 1. Download the `.mcaddon` from the [Releases page](https://github.com/Teliendan/mc_be_grenade/releases).
 2. Open the file with Minecraft on Windows, Android or iPhone/iPad; it imports both packs.
-3. In the world settings, turn on the Grenade **behavior pack** (its resource pack comes with it). New and existing worlds both work.
+3. In the world settings, turn on the Overkill Weapon Pack **behavior pack** (its resource pack comes with it). New and existing worlds both work.
 
 Xbox, PlayStation and Switch can't import add-on files directly, but console players can join a world that already has it.
 
