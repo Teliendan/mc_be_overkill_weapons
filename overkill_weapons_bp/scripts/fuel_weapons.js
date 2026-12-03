@@ -2,13 +2,17 @@
 // Rules are pure (fuel_rules.js); this file is the engine glue. Verified in game (M0 probe, 1.26.65): a write-back
 // through the remembered slot every 20 ticks does not interrupt the use; a slot switch or Q ends it (itemStopUse).
 import { world, system } from "@minecraft/server";
-import { WEAPON_IDS, FUEL_CAN, openSession, refuseUse, tick as stepSession, needsFinalWrite } from "./fuel_rules.js";
+import { WEAPON_IDS, FUEL_CAN, RELOAD_TICKS, openSession, refuseUse, tick as stepSession, cancelReload, needsFinalWrite } from "./fuel_rules.js";
 
 // Placeholder sounds, all vanilla ids (final audio comes with the art).
 const SOUND_RELOAD_START = "bucket.fill_lava";
 const SOUND_RELOAD_DONE = "fire.ignite";
 const SOUND_EMPTY_CLICK = "random.click";
 const SOUND_SPUTTER = "random.fizz";
+// Done signal: a short vanilla puff at hand height.
+const PARTICLE_DONE = "minecraft:basic_smoke_particle";
+// Reload sweep on the hotbar icon (items declare minecraft:cooldown with this category and duration 0).
+const RELOAD_COOLDOWN = "okw_reload";
 // A refused press repeats while the button is held: click at most this often per player.
 const CLICK_GAP_TICKS = 10;
 
@@ -52,9 +56,27 @@ function writeTank(session) {
   container.setItem(session.slot, stack);
 }
 
+// UNTESTED in game (M1b): may interrupt the hold. To drop the sweep, delete this function, its two callers and the
+// "minecraft:cooldown" component of both items.
+function setReloadSweep(player, ticks) {
+  try { player.startItemCooldown(RELOAD_COOLDOWN, ticks); } catch { /* player gone */ }
+}
+
+function puff(player) {
+  try {
+    const at = player.location;
+    player.dimension.spawnParticle(PARTICLE_DONE, { x: at.x, y: at.y + 1, z: at.z });
+  } catch { /* player gone */ }
+}
+
+// A cancelled reload puts the empty tank back (also on death, leave and slot switch: nothing is ever half-filled).
 function endSession(session, write) {
   sessions.delete(session.player.id);
-  if (write && needsFinalWrite(session)) writeTank(session);
+  if (session.mode === "reload") {
+    cancelReload(session);
+    setReloadSweep(session.player, 0);
+    if (needsFinalWrite(session)) { try { writeTank(session); } catch { /* player gone */ } }
+  } else if (write && needsFinalWrite(session)) writeTank(session);
   if (!sessions.size && interval !== undefined) {
     system.clearRun(interval);
     interval = undefined;
@@ -66,15 +88,19 @@ function finishReload(session) {
   const canSlot = session.creative ? -1 : findCan(container);
   if (!session.creative && canSlot < 0) { // the can left the inventory during the hold
     session.damage = session.max;
+    writeTank(session); // the bar was filling: put it back to empty
+    setReloadSweep(session.player, 0);
     play(session.player, SOUND_EMPTY_CLICK);
     return;
   }
+  session.damage = 0;
   writeTank(session);
   if (canSlot >= 0) {
     const cans = container.getItem(canSlot);
     if (cans.amount > 1) { cans.amount--; container.setItem(canSlot, cans); } else container.setItem(canSlot, undefined);
   }
   play(session.player, SOUND_RELOAD_DONE);
+  puff(session.player);
 }
 
 function onTick() {
@@ -104,7 +130,7 @@ world.afterEvents.itemStartUse.subscribe(({ source: player, itemStack }) => {
   session.slot = player.selectedSlotIndex;
   session.type = itemStack.typeId;
   sessions.set(player.id, session);
-  if (session.mode === "reload") play(player, SOUND_RELOAD_START);
+  if (session.mode === "reload") { play(player, SOUND_RELOAD_START); setReloadSweep(player, RELOAD_TICKS); }
   else if (session.mode === "dry") play(player, SOUND_EMPTY_CLICK);
   if (interval === undefined) interval = system.runInterval(onTick, 1);
 });

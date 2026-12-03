@@ -25,6 +25,11 @@ function makePlayer(id = "p1", creative = false) {
     getGameMode: () => (player.creative ? "Creative" : "Survival"),
     getComponent: (name) => (name === "minecraft:inventory" ? { container } : undefined),
     playSound: (sound) => sounds.push(sound),
+    cooldowns: [],
+    startItemCooldown: (category, ticks) => player.cooldowns.push([category, ticks]),
+    location: { x: 0, y: 64, z: 0 },
+    dimension: { spawnParticle: (id) => player.particles.push(id) },
+    particles: [],
   };
   return player;
 }
@@ -154,22 +159,29 @@ const use = (player) => {
   player.slots[5] = undefined;
   assert.equal(use(player).cancel, false, "Creative can always use");
 }
-{ // reload: 40 ticks of hold with a can in the inventory fills the tank and consumes exactly one can
+{ // reload: 40 ticks of hold: the bar rises every 4 ticks, one can is consumed only at the end, sweep + puff + sound
   const { player } = await scenario();
   player.slots[0] = new Stack("okw:flamethrower", 1, 600);
   player.slots[7] = new Stack("okw:fuel_can", 2);
   start(player);
   assert.deepEqual(player.sounds, ["bucket.fill_lava"]);
-  await mock.advance(39);
-  assert.equal(player.slots[0].damage, 600);
-  assert.equal(player.slots[7].amount, 2);
+  assert.deepEqual(player.cooldowns, [["okw_reload", 40]]);
+  await mock.advance(4);
+  assert.equal(player.slots[0].damage, 540, "bar rises after 4 ticks");
+  await mock.advance(16);
+  assert.equal(player.slots[0].damage, 300, "half full at 20 ticks");
+  await mock.advance(19);
+  assert.equal(player.slots[0].damage, 60);
+  assert.equal(player.slots[7].amount, 2, "can untouched before the end");
   await mock.advance(1);
   assert.equal(player.slots[0].damage, 0);
   assert.equal(player.slots[7].amount, 1);
   assert.ok(player.sounds.includes("fire.ignite"));
+  assert.deepEqual(player.particles, ["minecraft:basic_smoke_particle"]);
   await mock.advance(60);
   stop(player);
   assert.equal(player.slots[0].damage, 0, "the hold after the reload does not drain");
+  assert.equal(player.cooldowns.length, 1, "no cooldown clear after a finished reload");
   // the last can is used up and its stack is emptied
   player.slots[0] = new Stack("okw:flamethrower", 1, 600);
   start(player);
@@ -180,19 +192,35 @@ const use = (player) => {
   assert.equal(mock.errors.length, 0);
   console.log("ok reload consumes one can per full tank");
 }
-{ // releasing before 2 s cancels the reload with nothing consumed; a can that vanished gives no fuel
+{ // releasing before 2 s: the tank is back to empty, nothing consumed, the sweep is cleared
   const { player } = await scenario();
   player.slots[0] = new Stack("okw:flamethrower", 1, 600);
   player.slots[7] = new Stack("okw:fuel_can", 1);
   start(player);
-  await mock.advance(39);
+  await mock.advance(20);
+  assert.ok(player.slots[0].damage < 600, "bar is partway up");
+  await mock.advance(19);
   stop(player);
-  assert.equal(player.slots[0].damage, 600);
+  assert.equal(player.slots[0].damage, 600, "cancel restores empty");
   assert.equal(player.slots[7].amount, 1);
+  assert.deepEqual(player.cooldowns.at(-1), ["okw_reload", 0]);
+  // slot switch and death mid-reload restore empty too
+  start(player);
+  await mock.advance(20);
+  player.selectedSlotIndex = 1;
+  await mock.advance(2);
+  assert.equal(player.slots[0].damage, 600, "slot switch restores empty");
+  player.selectedSlotIndex = 0;
+  start(player);
+  await mock.advance(20);
+  mock.fire("entityDie", { deadEntity: player });
+  assert.equal(player.slots[0].damage, 600, "death restores empty");
+  // a can that vanished gives no fuel and the bar goes back to empty
   start(player);
   player.slots[7] = undefined;
   await mock.advance(40);
   assert.equal(player.slots[0].damage, 600, "no can, no fuel");
+  assert.equal(mock.errors.length, 0);
 }
 { // Creative reload fills the tank and consumes nothing
   const { player } = await scenario();

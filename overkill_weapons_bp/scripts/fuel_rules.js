@@ -7,10 +7,12 @@ export const FUEL_CAN = "okw:fuel_can";
 export const RELOAD_TICKS = 40;
 // The tank is written back to the item this often while the weapon is in use (verified not to interrupt the use).
 export const WRITE_EVERY = 20;
+// While a reload runs, the tank is written this often so the durability bar rises from empty to full.
+export const RELOAD_WRITE_EVERY = 4;
 
 // What a hold does:
 //   fire   - the weapon is in use and drains (Creative: in use, never drains)
-//   reload - empty tank and a can in the inventory: a timer runs, the use fires nothing
+//   reload - empty tank and a can in the inventory: a timer runs, the bar fills every 4 ticks, the use fires nothing
 //   dry    - empty tank without a can: nothing happens
 //   idle   - the tank ran out mid-hold or a reload finished: nothing until the player releases and presses again
 export function openSession({ damage, max, creative, hasCan }) {
@@ -43,12 +45,17 @@ export function tick(session) {
         return actions;
       }
     }
-  } else if (session.mode === "reload" && session.held >= RELOAD_TICKS) {
-    session.mode = "idle";
-    session.damage = 0;
-    session.sinceWrite = 0;
-    session.dirty = false;
-    actions.push("reloaded");
+  } else if (session.mode === "reload") {
+    if (session.held >= RELOAD_TICKS) {
+      session.mode = "idle";
+      session.damage = 0;
+      session.sinceWrite = 0;
+      session.dirty = false;
+      actions.push("reloaded");
+    } else if (session.held % RELOAD_WRITE_EVERY === 0) {
+      session.damage = session.max - Math.floor((session.max * session.held) / RELOAD_TICKS);
+      actions.push("write");
+    }
     return actions;
   }
   session.sinceWrite++;
@@ -60,7 +67,15 @@ export function tick(session) {
   return actions;
 }
 
-// At the end of a session: does the item still need the tank written back? A cancelled reload writes nothing.
+// A reload that ends before completion (release, slot switch, item gone, death) puts the tank back to empty.
+// Call before needsFinalWrite; a finished reload is "idle" and unaffected.
+export function cancelReload(session) {
+  if (session.mode !== "reload") return;
+  session.damage = session.max;
+  session.dirty = session.held >= RELOAD_WRITE_EVERY; // something was written, so empty must be written back
+}
+
+// At the end of a session: does the item still need the tank written back?
 export function needsFinalWrite(session) {
   return session.dirty;
 }

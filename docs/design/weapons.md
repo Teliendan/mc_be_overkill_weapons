@@ -65,13 +65,16 @@ loop runs only while at least one player is using a weapon. Slowness while in us
 
 ### Refuelling
 
-- **Crafting** (always): shapeless `okw:flamethrower` + `okw:fuel_can` -> `okw:flamethrower` (same for the chainsaw),
-  unlock blaze powder. The output is a fresh item: full tank, the can is consumed even at half a tank (owner).
-  Whether Bedrock matches a damaged durability item by its plain `item` id is [A] (M0).
+- **Crafting**: none. The two refuel recipes (weapon + can -> weapon) were removed by the owner 2026-12-04: the
+  recipe book shows one entry per result item, so the build recipe and the refuel recipe hid each other. A further
+  route using the Fuel Can itself may come later (not built).
 - **Reload action** (D3, recommended: hold use on an empty tank). With a can anywhere in the inventory, holding use
   for 2.0 s (40 ticks) on an empty weapon consumes one can (Survival/Adventure) and fills the tank; release, slot
-  switch or death cancels with nothing consumed. Feedback: pour sound at start, ignite/rev sound at the end, smoke
-  particles meanwhile. No action-bar text (no new strings).
+  switch or death cancels with nothing consumed. Feedback (M1b, 2026-12-04): pour sound at start; the durability bar
+  rises from empty to full, written every 4 ticks (cancel writes empty back); a `minecraft:cooldown` sweep on the
+  hotbar icon (category `okw_reload`, `duration` 0, `type` `attack`; script `startItemCooldown(category, 40)` at
+  start, `(category, 0)` on cancel; untested whether it interrupts the hold or clears); ignite sound plus a
+  `minecraft:basic_smoke_particle` puff at the end. No action-bar text (no new strings).
 
 ## 3. Flamethrower
 
@@ -150,7 +153,7 @@ a pulse every 5 ticks rolls 5 checks (`1 - (1-p)^5`, same odds, a fifth of the c
 | Fuel can recipe | `"CBC"`, `"CCC"`: 5 copper ingots in a U + 1 blaze powder -> 1 can (owner) | One powder = one tank; copper is cheap, powder is the gate and the unlock; tuned in tests |
 | Flamethrower recipe | `"IIF"`, `"CK "`: 2 iron ingots, flint and steel, copper ingot, fuel can | Iron-axe cost plus an igniter; crafted full because the can is inside |
 | Chainsaw recipe | `"  H"`, `"IH "`, `"KI "`: 2 `minecraft:iron_chain`, 2 iron ingots, fuel can | ~4.5 iron, above an iron axe (3), below diamond |
-| Refuel recipes | shapeless weapon + can | Owner decision (full can consumed) |
+| Refuel recipes | none | Removed by the owner 2026-12-04 (recipe book showed one entry per result item) |
 | Unlock | `minecraft:blaze_powder` on all recipes | Owner decision |
 | Flamethrower tank | 600 = 30 s of spraying | ~60 damage pulses per tank |
 | Chainsaw tank | 1200 = 60 s | ~150 blocks at 0.4 s: a few trees per tank with aiming slack |
@@ -227,8 +230,8 @@ a counting-mock budget test still pins the caps.
 
 - D1 `doFireTick` false: no block ignition (mobs still burn).
 - D2 Non-flammable surfaces: vanilla-based roll (section 3); only infiniburn blocks catch, as with flint and steel.
-- D3 Reload: hold use 2 s on an empty tank with a can in the inventory, plus crafting. Crafting with a damaged weapon
-  works (owner-verified, also with mod recipes).
+- D3 Reload: hold use 2 s on an empty tank with a can in the inventory. Refuel crafting removed by the owner
+  2026-12-04 (the recipe book hid the build recipe behind the refuel one). Grindstone merging stays an accepted known limit.
 - D4 Enchantments: deferred by the owner (2026-12-03, "I'll think about it"). Wanted: Looting, Sharpness, Fire Aspect;
   unwanted: Unbreaking, Knockback, Mending. Only slot `sword` has all three wanted ones. Open proposal: on
   `playerInventoryItemChange` (includeItems = the weapons) move the unwanted ones onto enchanted books given to the
@@ -277,7 +280,7 @@ Exit: `temp/overkill_weapons/m0-report.md`; findings filed to `bedrock-items` / 
 **M1 fuel + items + recipes.** Fuel can, both weapons (placeholder icons), recipes, session loop, write-back, empty
 cancel, reload (D3), Creative rule, placeholder sounds. Suite `fuel` (pure rules + a glue test through the
 registration path, `bedrock-scripting` js-traps-and-glue-tests.md). Owner checks: craft all three from blaze powder
-unlock; tank drains only while held, also at the sky; empty tank keeps the item; refuel by crafting and by reload;
+unlock; tank drains only while held, also at the sky; empty tank keeps the item; refuel by reload (crafting refuel removed in M1b);
 Creative never drains; slot switch / death / Q leave a sane fuel value.
 
 **M2 flamethrower combat.** Cone, LOS, damage cadence, burning, water fizz, stream particle. Suite `flame`. Owner

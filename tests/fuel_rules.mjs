@@ -1,6 +1,6 @@
 // Pure fuel rules: drain, Creative, write cadence, reload timer and cancel, refusing an empty use.
 import assert from "node:assert/strict";
-import { openSession, refuseUse, tick, needsFinalWrite, RELOAD_TICKS, WRITE_EVERY } from "../overkill_weapons_bp/scripts/fuel_rules.js";
+import { openSession, refuseUse, tick, cancelReload, needsFinalWrite, RELOAD_TICKS, WRITE_EVERY, RELOAD_WRITE_EVERY } from "../overkill_weapons_bp/scripts/fuel_rules.js";
 
 const run = (session, ticks) => {
   const log = [];
@@ -51,17 +51,42 @@ const tank = (damage, over = {}) => ({ damage, max: 600, creative: false, hasCan
   assert.equal(openSession(tank(600)).mode, "dry");
   assert.equal(openSession(tank(600, { hasCan: true })).mode, "reload");
 }
-{ // reload: nothing before 40 ticks, "reloaded" at exactly 40, damage 0, then idle (no firing until re-press)
+{ // reload: the bar is written every 4 ticks and rises to full; "reloaded" at exactly 40; then idle (no firing until re-press)
   const s = openSession(tank(600, { hasCan: true }));
-  assert.deepEqual(run(s, RELOAD_TICKS - 1), []);
-  assert.equal(s.damage, 600);
-  assert.ok(!needsFinalWrite(s), "a cancelled reload writes nothing");
+  assert.equal(RELOAD_WRITE_EVERY, 4);
+  const log = run(s, RELOAD_TICKS - 1);
+  assert.deepEqual(log.map(([n]) => n), [4, 8, 12, 16, 20, 24, 28, 32, 36]);
+  assert.ok(log.every(([, a]) => a === "write"));
+  assert.equal(s.damage, 60, "at tick 36 the tank is 90% full");
   assert.deepEqual(run(s, 1), [[1, "reloaded"]]);
   assert.equal(s.damage, 0);
   assert.equal(s.mode, "idle");
+  assert.ok(!needsFinalWrite(s));
   assert.deepEqual(run(s, 100), []);
   assert.equal(s.damage, 0, "the hold after a reload does not drain");
-  console.log("ok reload: 40 ticks, then a full tank, cancel leaves it untouched");
+  console.log("ok reload: bar rises every 4 ticks, full at 40");
+}
+{ // damage strictly falls during a reload
+  const s = openSession(tank(600, { hasCan: true }));
+  let last = 600;
+  for (let n = 1; n < RELOAD_TICKS; n++) for (const a of tick(s)) if (a === "write") { assert.ok(s.damage < last); last = s.damage; }
+}
+{ // cancel before the end: the tank is restored to empty and written back; before the first write nothing is needed
+  const s = openSession(tank(600, { hasCan: true }));
+  run(s, 20);
+  assert.ok(s.damage < 600);
+  cancelReload(s);
+  assert.equal(s.damage, 600, "cancelled reload leaves the tank empty");
+  assert.ok(needsFinalWrite(s), "the empty tank is written back over the partial one");
+  const early = openSession(tank(600, { hasCan: true }));
+  run(early, 3);
+  cancelReload(early);
+  assert.ok(!needsFinalWrite(early), "nothing was written yet, nothing to restore");
+  const done = openSession(tank(600, { hasCan: true }));
+  run(done, RELOAD_TICKS);
+  cancelReload(done);
+  assert.equal(done.damage, 0, "a finished reload is not undone");
+  console.log("ok cancelled reload restores empty");
 }
 { // reload in Creative still runs (the glue consumes no can there)
   const s = openSession(tank(600, { creative: true, hasCan: true }));

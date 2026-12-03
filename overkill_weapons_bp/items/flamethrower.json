@@ -21,6 +21,11 @@
                 "use_duration": 3600,
                 "movement_modifier": 0.7
             },
+            "minecraft:cooldown": {
+                "category": "okw_reload",
+                "duration": 0,
+                "type": "attack"
+            },
             "minecraft:hand_equipped": true,
             "okw:fuel_weapon": {}
         }
