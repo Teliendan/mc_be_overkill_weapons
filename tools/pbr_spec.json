@@ -1,6 +1,47 @@
 {
   "schema": 1,
   "rp": "overkill_weapons_rp",
+  "palettes": {
+    "IRON": [
+      "#353535",
+      "#5e5e5e",
+      "#727272",
+      "#828282",
+      "#a8a8a8",
+      "#d8d8d8",
+      "#ffffff"
+    ],
+    "COPPER": [
+      "#6d3421",
+      "#8a4129",
+      "#9c4529",
+      "#c15a36",
+      "#e77c56",
+      "#fc9982",
+      "#fbc3b6"
+    ],
+    "WOOD": [
+      "#281e0b",
+      "#493615",
+      "#684e1e",
+      "#896727"
+    ],
+    "GLOW": [
+      "#953300",
+      "#cd5600",
+      "#ffa300",
+      "#ffe000",
+      "#ffffb5"
+    ],
+    "PAINT": [
+      "#521a1a",
+      "#8c2620",
+      "#b83a26",
+      "#d9572e",
+      "#ef7d3e",
+      "#f9a865"
+    ]
+  },
   "textures": {
     "grenade": {
       "regions": [
@@ -37,24 +78,67 @@
     "fuel_can": {
       "regions": [
         {
-          "select": "rest",
+          "select": {
+            "palette": "IRON"
+          },
           "like": "items/bucket_empty"
+        },
+        {
+          "select": {
+            "palette": "COPPER"
+          },
+          "like": "items/copper_ingot"
+        },
+        {
+          "select": {
+            "palette": "GLOW"
+          },
+          "like": "items/blaze_powder",
+          "E": 0
         }
       ]
     },
     "flamethrower": {
       "regions": [
         {
-          "select": "rest",
-          "like": "items/flint_and_steel"
+          "select": {
+            "palette": "IRON"
+          },
+          "like": "items/bucket_empty"
+        },
+        {
+          "select": {
+            "palette": "COPPER"
+          },
+          "like": "items/copper_ingot"
+        },
+        {
+          "select": {
+            "palette": "WOOD"
+          },
+          "like": "items/stick"
+        },
+        {
+          "select": {
+            "palette": "GLOW"
+          },
+          "like": "items/blaze_powder"
         }
       ]
     },
     "chainsaw": {
       "regions": [
         {
-          "select": "rest",
-          "like": "items/iron_axe"
+          "select": {
+            "palette": "IRON"
+          },
+          "like": "items/bucket_empty"
+        },
+        {
+          "select": {
+            "palette": "PAINT"
+          },
+          "like": "items/turtle_helmet"
         }
       ]
     },

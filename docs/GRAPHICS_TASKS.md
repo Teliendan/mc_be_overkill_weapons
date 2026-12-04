@@ -16,9 +16,42 @@ texture.
 
 `grenade.texture_set.json` and `grenade_mers.tga` sit at the textures root and are generated from
 `tools/pbr_spec.json` (steel cap, spoon and ring like `items/bucket_empty`, brass collar like `items/gold_ingot`,
-painted body like `items/turtle_helmet`; regions chosen by palette colour).
+painted body like `items/turtle_helmet`; regions chosen by palette colour). The weapon icons' sets come from the
+same spec (below).
 Rebuild after any change to `grenade.png`: `python -I .claude/skills/bedrock-art/scripts/pbr_mers.py build mods/overkill_weapons/tools/pbr_spec.json`
 (from the workspace root); check with the same command plus `--check`.
+
+## Fuel Can, Flamethrower and Chainsaw icons
+
+`tools/make_weapon_icons.py` draws the three 16x16 item icons (replacing the bucket, flint-and-steel and iron-axe
+placeholders; 2026-12-04, contact sheets only, not yet seen in game). All three use vanilla's own iron
+(`items/iron_ingot`, `bucket_empty`) and copper (`items/copper_ingot`) ramps, light from the top-left and a derived
+rim in each part's own dark steps (no black outline, as the grenade). The weapons lie in the vanilla tool diagonal
+(grip bottom-left, business end top-right) and are authored as side-view grids in diagonal coordinates (explained in
+the script).
+
+- **Fuel Can**: a copper jerry can, front view: handle loop on top, iron screw cap on the chamfered top-left corner.
+  Candidates: `a` stamped X; **`b` X with a blaze-orange flame over its centre (default)**: the X says jerry can,
+  the flame says fuel and breaks the plain face (largest one-colour area 13 %); `c` flame on a recessed plate, no X.
+  An oxidised-teal accent was tried and dropped: at 16 px it read as dirt.
+- **Flamethrower**: gun profile: iron receiver, barrel and flared nozzle, a 3-texel igniter flame past the muzzle,
+  a wooden pistol grip under the receiver, a round copper tank on a valve under the barrel.
+  Candidates: **`a` (default)** tank under the barrel middle, grip hanging below the receiver; `b` tank further
+  forward under the nozzle, shorter grip at the rear. A long cylindrical tank parallel to the barrel read as two
+  sticks; a band round the tank split it into two lumps; a wooden stock at the rear read as feet.
+- **Chainsaw**: red-orange painted housing with a cooling slot, iron rear D-handle and front handle arching over the
+  top (both with open holes), iron clutch cover, guide bar whose edges are the chain (dark and light links
+  alternating). Candidates: **`a` red housing (default)**: stands apart from the two copper items; `b` copper housing.
+- Commands (from the mod folder): `python -B tools/make_weapon_icons.py` writes the defaults into the RP;
+  `--use chainsaw=b` (repeatable) writes another candidate; `--sheet` writes every candidate and
+  `temp/overkill_weapons/icons/weapon_icons_sheet.png` (1x slot and hotbar, 4x light and dark, 8x, vanilla references,
+  a 2x hotbar strip). To ship another candidate for good, change `DEFAULTS` in the script. Then rebuild the PBR maps.
+- PBR (same `pbr_spec.json` build as the grenade): iron parts like `items/bucket_empty`, copper like
+  `items/copper_ingot`, wood like `items/stick`, chainsaw paint like `items/turtle_helmet`; the flamethrower's
+  igniter flame like `items/blaze_powder` (emissive 3-28); the fuel can's flame is a painted label (emissive 0).
+- Pack icon: still the grenade alone; the "weapons in a V" composition is not done (not trivial with the extruded
+  3D pack-icon renderer).
+- Verdict: to check in game (owner).
 
 ## Particle textures (Flamethrower jet, Chainsaw sawdust)
 
