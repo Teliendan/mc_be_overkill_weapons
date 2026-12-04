@@ -1,0 +1,107 @@
+// Fake voxel world, player and mobs for the flame glue tests (the engine rules are NOT simulated: rays march a voxel
+// grid, queries filter by distance). Every native call is counted by name in `counts`.
+const PASSABLE = new Set(["minecraft:short_grass", "minecraft:poppy", "minecraft:fire", "minecraft:vine", "minecraft:tallgrass"]);
+const STEP = { x: ["East", "West"], y: ["Up", "Down"], z: ["South", "North"] };
+
+export class Stack {
+  constructor(typeId, amount = 1, damage = 0, max = 600) { Object.assign(this, { typeId, amount, damage, max }); }
+  getComponent(id) { return id === "minecraft:durability" ? this : undefined; }
+  get maxDurability() { return this.max; }
+  clone() { return new Stack(this.typeId, this.amount, this.damage, this.max); }
+}
+
+export function makeWorld() {
+  const counts = {};
+  const count = (name) => { counts[name] = (counts[name] ?? 0) + 1; };
+  const cells = new Map(); // "x,y,z" -> { typeId, tags, states, liquid, waterlogged }
+  const key = (x, y, z) => `${x},${y},${z}`;
+  const log = { sounds: [], particles: [], spawned: [], queries: [], placed: [] };
+  const mobs = [];
+  const world = { counts, log, cells, mobs, set(x, y, z, typeId, extra = {}) { cells.set(key(x, y, z), { typeId, tags: new Set(extra.tags ?? []), states: { ...extra.states }, liquid: !!extra.liquid, waterlogged: !!extra.waterlogged }); } };
+  const topY = { value: -64 }; // getTopmostBlock answer (roof height); tests change it
+  world.topY = topY;
+
+  function blockAt(x, y, z) {
+    const cell = cells.get(key(x, y, z)) ?? { typeId: "minecraft:air", tags: new Set(), states: {}, liquid: false, waterlogged: false };
+    const block = {
+      x, y, z, location: { x, y, z },
+      get typeId() { return (cells.get(key(x, y, z)) ?? cell).typeId; },
+      get isLiquid() { return !!cells.get(key(x, y, z))?.liquid; },
+      get isWaterlogged() { return !!cells.get(key(x, y, z))?.waterlogged; },
+      hasTag: (tag) => (cells.get(key(x, y, z)) ?? cell).tags.has(tag),
+      get permutation() {
+        const states = (cells.get(key(x, y, z)) ?? cell).states;
+        return { getState: (name) => states[name], withState: (name, value) => ({ getState: (n) => ({ ...states, [name]: value })[n], states: { ...states, [name]: value } }) };
+      },
+      setType(typeId) { count("setType"); log.placed.push({ x, y, z, typeId }); world.set(x, y, z, typeId); },
+      setPermutation(p) { count("setPermutation"); log.placed.push({ x, y, z, states: p.states }); const old = cells.get(key(x, y, z)); old.states = { ...p.states }; },
+    };
+    return block;
+  }
+
+  world.dimension = {
+    id: "minecraft:overworld",
+    getBlock(l) { count("getBlock"); return blockAt(Math.floor(l.x), Math.floor(l.y), Math.floor(l.z)); },
+    getBlockFromRay(origin, dir, options = {}) {
+      count("getBlockFromRay");
+      let px = Math.floor(origin.x), py = Math.floor(origin.y), pz = Math.floor(origin.z);
+      for (let d = 0.02; d <= options.maxDistance; d += 0.02) {
+        const x = Math.floor(origin.x + dir.x * d), y = Math.floor(origin.y + dir.y * d), z = Math.floor(origin.z + dir.z * d);
+        if (x === px && y === py && z === pz) continue;
+        const cell = cells.get(key(x, y, z));
+        if (cell && cell.typeId !== "minecraft:air" && (!PASSABLE.has(cell.typeId) || options.includePassableBlocks) && (!cell.liquid || options.includeLiquidBlocks)) {
+          const axis = x !== px ? "x" : y !== py ? "y" : "z";
+          const delta = axis === "x" ? x - px : axis === "y" ? y - py : z - pz;
+          return { block: blockAt(x, y, z), face: STEP[axis][delta > 0 ? 1 : 0], faceLocation: { x: 0, y: 0, z: 0 } };
+        }
+        px = x; py = y; pz = z;
+      }
+      return undefined;
+    },
+    getEntities(query) {
+      count("getEntities");
+      log.queries.push(query);
+      const c = query.location;
+      let list = mobs.filter((m) => m.isValid && !(query.excludeTypes ?? []).includes(m.typeId)
+        && Math.hypot(m.location.x - c.x, m.location.y - c.y, m.location.z - c.z) <= query.maxDistance);
+      list.sort((a, b) => Math.hypot(a.location.x - c.x, a.location.y - c.y, a.location.z - c.z) - Math.hypot(b.location.x - c.x, b.location.y - c.y, b.location.z - c.z));
+      return query.closest ? list.slice(0, query.closest) : list;
+    },
+    getTopmostBlock(l) { count("getTopmostBlock"); return { y: topY.value, x: l.x, z: l.z }; },
+    playSound(id) { count("playSound"); log.sounds.push(id); },
+    spawnParticle(id) { count("spawnParticle"); log.particles.push(id); },
+    spawnEntity(id, at) { count("spawnEntity"); log.spawned.push({ id, at }); },
+  };
+
+  world.mob = (id, x, y, z, typeId = "minecraft:zombie") => {
+    const mob = {
+      id, typeId, isValid: true, location: { x, y, z }, damage: [], burn: [],
+      getHeadLocation: () => ({ x, y: y + 1.6, z }),
+      applyDamage(amount, options) { count("applyDamage"); mob.damage.push({ amount, options }); return true; },
+      setOnFire(seconds, effects) { count("setOnFire"); mob.burn.push({ seconds, effects }); },
+    };
+    mobs.push(mob);
+    return mob;
+  };
+  return world;
+}
+
+// A player at the origin looking along +z (south) with the eye at y 65.62, using the world's dimension.
+export function makePlayer(world, id = "p1", options = {}) {
+  const slots = new Array(36).fill(undefined);
+  const stats = { sets: 0, reads: 0 };
+  const container = { size: 36, getItem: (i) => { stats.reads++; return slots[i]?.clone(); }, setItem: (i, s) => { stats.sets++; slots[i] = s?.clone(); } };
+  const player = {
+    id, isValid: true, selectedSlotIndex: 0, gameMode: options.gameMode ?? "Survival", slots, stats, sounds: [], cooldowns: [], particles: [],
+    dimension: world.dimension,
+    location: { x: 0, y: 64, z: 0 },
+    view: { x: 0, y: 0, z: 1 },
+    getGameMode: () => player.gameMode,
+    getHeadLocation: () => ({ x: player.location.x, y: player.location.y + 1.62, z: player.location.z }),
+    getViewDirection: () => player.view,
+    getComponent: (name) => (name === "minecraft:inventory" ? { container } : undefined),
+    playSound: (s) => player.sounds.push(s),
+    startItemCooldown: (category, ticks) => player.cooldowns.push([category, ticks]),
+  };
+  return player;
+}

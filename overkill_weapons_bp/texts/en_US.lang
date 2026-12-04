@@ -5,3 +5,5 @@ pack.name=Overkill Weapon Pack — Behavior Pack
 pack.description=v0.9.1 · Overkill Weapon Pack behavior pack: a weapon pack, currently with throwable grenades.
 ## Context: Label of a world setting for the Grenade item. On: a grenade's explosion also breaks nearby blocks (weaker and smaller than TNT; nothing in water). Off (default): grenades hurt and push mobs but leave every block intact.
 grenade.settings.block_damage=Grenade explosions break blocks
+## Context: Label of a world setting for the Flamethrower item. On (default): the flame can set flammable blocks on fire, light campfires and candles and ignite TNT, with odds like vanilla fire. Off: the flame still hurts and burns creatures but leaves every block alone.
+flamethrower.settings.fire=Flamethrower sets blocks on fire

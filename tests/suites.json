@@ -16,6 +16,15 @@
     "fuel": [
       "fuel_rules.mjs",
       "fuel_glue.mjs"
+    ],
+    "flame": [
+      "flame_rules.mjs",
+      "flame_glue.mjs",
+      "flame_budget.mjs"
+    ],
+    "ignite": [
+      "ignite_rules.mjs",
+      "ignite_glue.mjs"
     ]
   },
   "support_files": {}

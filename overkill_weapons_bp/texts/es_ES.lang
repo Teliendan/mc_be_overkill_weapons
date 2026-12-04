@@ -2,3 +2,4 @@
 pack.name=Overkill Weapon Pack — Pack de comportamientos
 pack.description=v0.9.1 · Pack de comportamientos de Overkill Weapon Pack: un pack de armas, por ahora con granadas arrojadizas.
 grenade.settings.block_damage=Las explosiones de granadas rompen bloques
+flamethrower.settings.fire=El lanzallamas prende fuego a los bloques

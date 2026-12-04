@@ -1,0 +1,113 @@
+// Pure rules for the Flamethrower (no engine API; tested in tests/flame_rules.mjs and tests/ignite_rules.mjs).
+
+// ---- cadence and geometry (owner D9; design weapons.md section 3) ----
+export const PULSE_TICKS = 5; // a pulse every 5 ticks per user
+export const DAMAGE_EVERY = 2; // pulses: damage every 10 ticks (the vanilla hurt-immunity window)
+export const DAMAGE = 7;
+export const BURN_SECONDS = 4;
+export const ORIGIN_OFFSET = 0.4; // flame origin: eye + 0.4 x view direction
+export const QUERY_AHEAD = 1.5; // entity query centre: origin + dir x 1.5
+export const QUERY_RADIUS = 1.9;
+export const QUERY_CAP = 8; // `closest`
+export const CONE_DEGREES = 25;
+export const CONE_COS = Math.cos((CONE_DEGREES * Math.PI) / 180);
+export const MAX_RANGE = 3.2; // blocks from the origin
+export const POINT_BLANK = 0.8; // closer than this the angle is ignored (a big mob right at the muzzle)
+export const RAY_DEGREES = 8;
+export const RAY_RANGE = 3;
+export const RAY_SPIN = Math.PI / 3; // the two side rays rotate 60 degrees per pulse
+// Entities the flame never touches (items, orbs, projectiles, our grenade).
+export const EXCLUDED_TYPES = [
+  "minecraft:item", "minecraft:xp_orb", "okw:grenade_projectile",
+  "minecraft:arrow", "minecraft:snowball", "minecraft:egg", "minecraft:thrown_trident", "minecraft:ender_pearl",
+  "minecraft:fireball", "minecraft:small_fireball", "minecraft:dragon_fireball", "minecraft:wither_skull",
+  "minecraft:wither_skull_dangerous", "minecraft:xp_bottle", "minecraft:splash_potion", "minecraft:lingering_potion",
+  "minecraft:fishing_hook", "minecraft:wind_charge_projectile", "minecraft:breeze_wind_charge_projectile",
+  "minecraft:llama_spit", "minecraft:shulker_bullet", "minecraft:firework_rocket",
+];
+
+export const damagePulse = (pulseNumber) => pulseNumber % DAMAGE_EVERY === 0; // the first pulse hurts at once
+
+// Players are hit by design (D7), but not while the pvp gamerule is off.
+export function canHurt(typeId, pvp) {
+  return !(typeId === "minecraft:player" && pvp === false);
+}
+
+// Is `point` inside the flame cone? `dir` must be unit length.
+export function inCone(origin, dir, point) {
+  const dx = point.x - origin.x;
+  const dy = point.y - origin.y;
+  const dz = point.z - origin.z;
+  const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
+  if (dist > MAX_RANGE) return false;
+  if (dist < POINT_BLANK) return true;
+  return (dx * dir.x + dy * dir.y + dz * dir.z) / dist >= CONE_COS;
+}
+
+// A creature counts when any of its feet, middle or head is inside the cone (a zombie in melee range stands below the
+// aim line). Returns that point (for the line-of-sight ray) or undefined.
+export function bodyInCone(origin, dir, feet, head) {
+  const mid = { x: feet.x, y: (feet.y + head.y) / 2, z: feet.z };
+  if (inCone(origin, dir, mid)) return mid;
+  if (inCone(origin, dir, head)) return head;
+  const low = { x: feet.x, y: feet.y + 0.2, z: feet.z };
+  return inCone(origin, dir, low) ? low : undefined;
+}
+
+// ---- the three block rays: the centre and two opposite side rays that spin pulse by pulse ----
+const SIDE_SIN = Math.sin((RAY_DEGREES * Math.PI) / 180);
+const SIDE_COS = Math.cos((RAY_DEGREES * Math.PI) / 180);
+export function flameRays(dir, pulseNumber) {
+  // u, v: any basis perpendicular to dir
+  let ux = dir.z;
+  let uz = -dir.x;
+  let len = Math.sqrt(ux * ux + uz * uz);
+  if (len < 1e-6) { ux = 1; uz = 0; len = 1; } // looking straight up or down
+  ux /= len;
+  uz /= len;
+  // v = dir x u
+  const vx = dir.y * uz;
+  const vy = dir.z * ux - dir.x * uz;
+  const vz = -dir.y * ux;
+  const phase = pulseNumber * RAY_SPIN;
+  const c = Math.cos(phase);
+  const s = Math.sin(phase);
+  const sideA = { x: dir.x * SIDE_COS + (ux * c + vx * s) * SIDE_SIN, y: dir.y * SIDE_COS + vy * s * SIDE_SIN, z: dir.z * SIDE_COS + (uz * c + vz * s) * SIDE_SIN };
+  const sideB = { x: dir.x * SIDE_COS - (ux * c + vx * s) * SIDE_SIN, y: dir.y * SIDE_COS - vy * s * SIDE_SIN, z: dir.z * SIDE_COS - (uz * c + vz * s) * SIDE_SIN };
+  return [dir, sideA, sideB];
+}
+
+// ---- ignition: the vanilla "catch fire" roll (milestone 3) ----
+// Vanilla fire in an air cell next to a flammable block: spread factor k = floor((igniteOdds + 40 + 7 x difficulty) / (age + 30)),
+// the cell catches with chance (k + 1) / 100 per check. A flame acts as a fresh fire (age 0). Source: minecraft.wiki
+// "Fire" (ignite odds table, difficulty 0-3) and the Java FireBlock formula from memory; Bedrock's exact formula and
+// check rate are not documented (design weapons.md, "Ignition formula").
+export const SPEED = 1.0; // the one tuning constant: multiplies the per-check chance
+export const CHECKS_PER_PULSE = 5; // 5 ticks of exposure per pulse
+export const DIFFICULTY_VALUE = { Peaceful: 0, Easy: 1, Normal: 2, Hard: 3 };
+
+export function checkChance(odds, difficulty = 2, speed = SPEED) {
+  const k = Math.floor((odds + 40 + 7 * difficulty) / 30);
+  return Math.min(1, ((k + 1) / 100) * speed);
+}
+// One pulse = 5 checks.
+export function pulseChance(odds, difficulty = 2, speed = SPEED) {
+  return 1 - Math.pow(1 - checkChance(odds, difficulty, speed), CHECKS_PER_PULSE);
+}
+export function rollIgnite(odds, difficulty, rng) {
+  return rng() < pulseChance(odds, difficulty);
+}
+
+// Gating that needs no roll (owner D1 and the setting): the setting on, not Adventure, doFireTick on.
+export function fireAllowed({ setting, gameMode, doFireTick }) {
+  return setting !== false && gameMode !== "Adventure" && doFireTick !== false;
+}
+// Per cell: not liquid or waterlogged, and no rain falling on it.
+export function cellAllowsFire({ liquid, waterlogged, raining, skyAccess }) {
+  return !liquid && !waterlogged && !(raining && skyAccess);
+}
+// The air-or-plant cell test for a flammable hit: where does the fire go?
+export function fireTargetKind(cellTypeId, isPlantCell) {
+  if (cellTypeId === "minecraft:air") return "place";
+  return isPlantCell ? "replace" : "none";
+}

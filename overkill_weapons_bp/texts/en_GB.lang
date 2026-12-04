@@ -3,3 +3,4 @@
 pack.name=Overkill Weapon Pack — Behavior Pack
 pack.description=v0.9.1 · Overkill Weapon Pack behavior pack: a weapon pack, currently with throwable grenades.
 grenade.settings.block_damage=Grenade explosions break blocks
+flamethrower.settings.fire=Flamethrower sets blocks on fire

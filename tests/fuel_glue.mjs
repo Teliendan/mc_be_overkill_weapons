@@ -4,6 +4,13 @@ import { register } from "node:module";
 register(new URL("../../../.claude/skills/bedrock-scripting/scripts/mock_loader.mjs", import.meta.url));
 const { __mock: mock } = await import("@minecraft/server");
 
+// The fuel suite is about fuel: the flamethrower's own effect (suite flame) is replaced by a recorder.
+const { flamethrower } = await import("../overkill_weapons_bp/scripts/flame_weapon.js");
+const pulses = [];
+const ends = [];
+flamethrower.onPulse = (session) => pulses.push([mock.tick, session.player.id, session.mode]);
+flamethrower.onEnd = (session) => ends.push(session.player.id);
+
 let runNo = 0;
 class Stack {
   constructor(typeId, amount = 1, damage = 0, max = 600) { Object.assign(this, { typeId, amount, damage, max }); }
@@ -37,6 +44,8 @@ function makePlayer(id = "p1", creative = false) {
 // A fresh copy of the script and a fresh mock for each scenario (module-global state).
 async function scenario() {
   mock.reset();
+  pulses.length = 0;
+  ends.length = 0;
   await import(`../overkill_weapons_bp/scripts/fuel_weapons.js?run=${++runNo}`);
   const components = {};
   mock.fire("startup", { itemComponentRegistry: { registerCustomComponent: (id, hooks) => { components[id] = hooks; } } }, "sysbefore");
@@ -239,6 +248,42 @@ const use = (player) => {
   await mock.advance(40);
   assert.equal(player.slots[0].damage, 0);
   assert.equal(player.slots[7].amount, 1);
+}
+
+{ // effect hook: pulses every `period` ticks only in mode "fire", staggered per player, onEnd when the session closes
+  const { player } = await scenario();
+  const other = makePlayer("p2");
+  player.slots[0] = new Stack("okw:flamethrower");
+  other.slots[0] = new Stack("okw:flamethrower");
+  start(player);
+  start(other);
+  await mock.advance(20);
+  const mine = pulses.filter(([, id]) => id === "p1").map(([t]) => t);
+  const theirs = pulses.filter(([, id]) => id === "p2").map(([t]) => t);
+  assert.equal(mine.length, 4);
+  assert.equal(theirs.length, 4);
+  assert.ok(mine.every((t, i) => i === 0 || t - mine[i - 1] === 5), "every 5 ticks");
+  assert.ok(mine.every((t) => !theirs.includes(t)), "staggered by player");
+  assert.ok(pulses.every(([, , mode]) => mode === "fire"));
+  stop(player);
+  assert.deepEqual(ends, ["p1"]);
+  const before = pulses.length;
+  await mock.advance(10);
+  assert.ok(pulses.slice(before).every(([, id]) => id === "p2"), "no pulses after the session closed");
+  // an empty tank and a reload never pulse
+  const { player: empty } = await scenario();
+  empty.slots[0] = new Stack("okw:flamethrower", 1, 600);
+  empty.slots[5] = new Stack("okw:fuel_can", 1);
+  start(empty);
+  await mock.advance(30);
+  assert.equal(pulses.length, 0, "reload mode does not fire");
+  // the chainsaw has no effect module here: nothing runs
+  const { player: saw } = await scenario();
+  saw.slots[0] = new Stack("okw:chainsaw", 1, 0, 1200);
+  start(saw);
+  await mock.advance(20);
+  assert.equal(pulses.length, 0);
+  console.log("ok effect hook cadence, stagger, mode and end");
 }
 
 // ---- Fuel Can ----

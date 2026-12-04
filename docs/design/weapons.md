@@ -98,8 +98,8 @@ loop runs only while at least one player is using a weapon. Slowness while in us
   item, xp_orb, okw:grenade_projectile, arrows/other projectiles})`; keep those within 25 degrees of the view and 3.2
   blocks of the origin, skip the user, then one line-of-sight `getBlockFromRay` each (solid blocks stop flames).
   `closest` [D, d.ts `EntityQueryOptions.closest`] caps a packed mob farm natively.
-- **Damage** every second pulse (10 ticks = the vanilla hurt-immunity window): `applyDamage(3, {cause: fire,
-  damagingEntity: user})` then `setOnFire(4, true)` (vanilla burning adds 1 HP/s). Grenade attacker rule: the user is
+- **Damage** every second pulse (10 ticks = the vanilla hurt-immunity window): `applyDamage(7, {cause: fire,
+  damagingEntity: user})` (D9; was 3) then `setOnFire(4, true)` (vanilla burning adds 1 HP/s). Grenade attacker rule: the user is
   named, so XP, kill credit and other packs see the user. Players per D7. Fire-immune mobs (blaze, strider, magma
   cube, wither skeleton, ghast, zombified piglin) and Fire Resistance should ignore fire-cause damage natively
   [A: M2]. In water or rain the hit damage stays; burning is extinguished natively.
@@ -112,7 +112,7 @@ a pulse every 5 ticks rolls 5 checks (`1 - (1-p)^5`, same odds, a fifth of the c
 
 - Per-check chance `p`: vanilla spread formula `k = (igniteOdds + 40 + difficulty*7) / (age + 30)`, chance
   `(k+1)/100` for an adjacent cell (Java formula from memory and minecraft.wiki "Fire"; Bedrock's exact formula and
-  its check rate are pinned in M3 [A]). Rough feel at Normal: planks ~2 %/check (mean ~2.5 s of steady aim), wool
+  its check rate: section 13 [A]). Rough feel at Normal: planks ~2 %/check (mean ~2.5 s of steady aim), wool
   ~3 % (~1.7 s), grass ~4 % (~1.2 s); a 0.25 s tap lights planks about 1 time in 10. Overall speed is tuned in game
   with one multiplier; the ratios stay vanilla.
 - Ignite odds table: a pure `flammability.js` map (vanilla Fire table, id patterns `_log`, `_planks`, `_wool`...),
@@ -341,3 +341,60 @@ counts). DIAG on the PC and the tablet with two users. Owner check: no hitch.
   `BlockPermutation.resolve(id).getTags()`; re-run pending.
 - Missing vanilla ids (use these instead): `wooden_button`, `wooden_pressure_plate`, `wooden_door`, `trapdoor`,
   `fence_gate`, `standing_sign`/`wall_sign`, `melon_block`.
+
+## 13. M2 + M3 built (2026-12-04, Bedrock 1.26.65, Script API 2.8.0; owner check pending)
+
+Files: `scripts/flame_rules.js` (pure: cone, rays, cadence, pvp, roll, gating), `scripts/flammability.js` (pure: odds
+table, block kinds), `scripts/flame_weapon.js` (engine glue), hook in `scripts/fuel_weapons.js`. Suites `flame` and
+`ignite` (pure rules, glue through the real registration path, counting-mock budget); every rule was broken once on
+purpose and caught (cone angle, cadence, line of sight, pvp, water, user skip, attacker, setting, doFireTick, rain,
+formula term, five checks, placement cap, side face, TNT, `closest`, waterlogged hit).
+
+**Effect hook (the Chainsaw plugs in here).** `fuel_weapons.js` holds `EFFECTS = { weaponId: module }`, a module is
+`{ period, init?(), onPulse(session), onEnd?(session) }`. `init` runs once when the file loads; `onPulse` runs while the
+session mode is "fire" (in use with fuel; Creative never drains) every `period` ticks, staggered per player by
+`session.phase` (a counter, so two users never pulse on one tick); `onEnd` runs when the session closes. `session.fx` is
+the module's own scratch object, `session.player`/`slot`/`type`/`held` are set. A module that throws is logged (Content
+Log) and the loop goes on. A chainsaw with `period: 2` keeps its own 10-tick mob cadence from a counter in `fx`.
+
+**Combat.** Pulse every 5 ticks; damage on the 1st, 3rd, ... pulse (a tap hurts at once). 7 fire damage with the user as
+`damagingEntity`, then `setOnFire(4, true)`; players only while `pvp` is not false; query `closest: 8`, radius 1.9 at
+origin + 1.5 x view, `excludeTypes` = items, orbs, our grenade and common projectiles; the user is skipped. Cone: a mob
+counts when its feet (+0.2), middle or head is within 25 degrees and 3.2 blocks (a zombie in melee range stands below
+the aim line, the middle alone missed it); closer than 0.8 blocks the angle is ignored; one `getBlockFromRay` (solid
+blocks only) to that point decides line of sight. Head in water or waterlogged: no flame, no damage, no ignition, fizz
+(every 4th pulse) plus `minecraft:basic_bubble_particle`, fuel still drains. Placeholder feedback, all vanilla:
+3 x `minecraft:basic_flame_particle` along the view ray per pulse (design said 1; cheap), sound `fire.fire` at the origin
+every 2nd pulse (volume 0.7), `random.fizz`; ids checked in the vanilla `sound_definitions.json` and particle files.
+Fire-immune mobs and Fire Resistance rely on native immunity: **untested**.
+
+**Ignition.** Gating once per pulse: setting `okw:flamethrower_fire` (manifest toggle, default on, treated as on when
+unreadable; read every pulse), game mode not Adventure, `doFireTick` not false; then per ray a roll, per cell the water
+and rain gate. Rays: centre + two opposite at 8 degrees rotating 60 degrees per pulse, `maxDistance 3`, passable and
+liquid included; the ray's hit ends it (a liquid or any non-flammable block gives no roll; a fire block in the way
+also ends it). Two rays on one block roll once. At most one placement per pulse. Placement: the air cell on the hit
+face; passable flammable plants (grass, flowers, vines...) are replaced by fire in their own cell; an occupied cell takes
+none; a waterlogged hit block never burns. Infiniburn blocks (netherrack, magma; soul sand/soil -> `minecraft:soul_fire`)
+light on their top face only; they and the extras use odds 60 (`EXTRA_ODDS`, about 1 s of aim), my choice. Extras
+(D8, same setting and gates, also rolled): campfire / soul campfire `extinguished` true -> false, candles and candle
+cakes `lit` false -> true (state names [A], untested), TNT -> air + `spawnEntity("minecraft:tnt")` (default fuse [A]).
+Custom blocks by tags: `wood`/`log` -> 5, `leaves` -> 30. Rain: **2.8.0 has no weather read** (`Dimension.getWeather`
+arrives in the 2.12 beta); the script tracks `weatherChange` per dimension and reads sky access with `getTopmostBlock`
+only while it rains. Limit: rain already falling when the world loads counts as clear until the first change.
+Difficulty from `world.getDifficulty()` (Peaceful 0 ... Hard 3).
+
+**The fire formula (source and solidity).** Per check, vanilla fire in an air cell beside a flammable block catches with
+chance `(k + 1) / 100`, `k = floor((igniteOdds + 40 + 7 x difficulty) / (age + 30))`, the flame is a fresh fire (age 0);
+one pulse = 5 checks = `1 - (1 - p)^5`; `SPEED` (1.0, in `flame_rules.js`) multiplies `p`. Odds are the wiki's "Ignite" column
+(planks/logs 5, TNT/vines 15, wool/leaves/bookshelf/carpet/one-block flowers 30, grass/hay/two-block flowers 60), the
+number fire reads next to a block (Java `getBurnChance` = first value of `registerFlammableBlock`; the second, "Burn",
+is the odds of the block being destroyed). Solidity: the wiki's formula text is garbled in the fetched page; the shape
+is Java `FireBlock` recalled from memory and agrees with the wiki table and the design's feel numbers; **Bedrock's
+exact formula and check rate are not documented** and Bedrock-only table differences (carpets 30, one-block flowers 30,
+shelf/straw bed unknown) follow the wiki's Bedrock column. Result on Normal: planks 2 %/check = 9.6 %/pulse = mean
+2.6 s of steady aim, wool/leaves 3 % = 1.7 s, grass 4 % = 1.3 s; a tap (one pulse) lights planks 1 time in 10.
+Tune with `SPEED` only.
+
+**Known limits.** No chunk-wide effect: fire that is placed then burns, spreads and dies by vanilla rules. Doors,
+trapdoors, signs, buttons, chests and nether wood do not catch (vanilla). Hit counting of armour stands, boats and
+minecarts as in section 8. Wiki: feature `okw:flamethrower` exists for the setting record only (texts come in M6).

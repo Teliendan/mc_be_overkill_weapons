@@ -177,6 +177,60 @@
               "status": "ai-draft"
             }
           }
+        },
+        "flamethrower.settings.fire": {
+          "source": "Flamethrower sets blocks on fire",
+          "context": {
+            "meaning": "Label of a world setting for the Flamethrower item. On (default): the flame can set flammable blocks on fire, light campfires and candles and ignite TNT, with odds like vanilla fire. Off: the flame still hurts and burns creatures but leaves every block alone.",
+            "location": "overkill_weapons_bp: pack settings screen (edit world, the add-on's settings)",
+            "trigger": "Opening the add-on's settings",
+            "tone": "Clear concise UI, like a vanilla game rule toggle (e.g. TNT Explodes)",
+            "grammar": "Toggle label, a statement of what happens when on. Subject: the Flamethrower item.",
+            "constraints": "Use the official Minecraft word for flamethrower-like fire wording and for blocks. Keep it short enough for a toggle label. No player gender assumptions."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Plamenomet zapaluje bloky",
+              "based_on": "da03334de9368778bfbb55033a2e0af52951f99685c09682337f053cf808c167",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "El lanzallamas prende fuego a los bloques",
+              "based_on": "da03334de9368778bfbb55033a2e0af52951f99685c09682337f053cf808c167",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "El lanzallamas prende fuego a los bloques",
+              "based_on": "da03334de9368778bfbb55033a2e0af52951f99685c09682337f053cf808c167",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "O lança-chamas incendeia blocos",
+              "based_on": "da03334de9368778bfbb55033a2e0af52951f99685c09682337f053cf808c167",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "O lança-chamas incendeia blocos",
+              "based_on": "da03334de9368778bfbb55033a2e0af52951f99685c09682337f053cf808c167",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Flammenwerfer setzt Blöcke in Brand",
+              "based_on": "da03334de9368778bfbb55033a2e0af52951f99685c09682337f053cf808c167",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Le lance-flammes enflamme les blocs",
+              "based_on": "da03334de9368778bfbb55033a2e0af52951f99685c09682337f053cf808c167",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Miotacz ognia podpala bloki",
+              "based_on": "da03334de9368778bfbb55033a2e0af52951f99685c09682337f053cf808c167",
+              "status": "ai-draft"
+            }
+          }
         }
       }
     },

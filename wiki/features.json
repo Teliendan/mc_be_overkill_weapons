@@ -37,15 +37,56 @@
           "sha256": "5cf8c0827c641ba9a50305ce860f8260aba3436ab6cfa15784e7f3a0b942b3e2"
         }
       ]
+    },
+    {
+      "id": "okw:flamethrower",
+      "slug": "flamethrower",
+      "name": "Flamethrower",
+      "kind": "item",
+      "aliases": [],
+      "nativeIds": [
+        "okw:flamethrower"
+      ],
+      "obtaining": [
+        {
+          "id": "okw:flamethrower/obtain",
+          "kind": "crafting",
+          "text": "Craft it at a crafting table from two Iron Ingots, a Flint and Steel, a Copper Ingot and a Fuel Can. The recipe unlocks once you pick up Blaze Powder, which the Fuel Can needs.",
+          "related": []
+        }
+      ],
+      "relations": [],
+      "evidence": [
+        {
+          "path": "overkill_weapons_bp/items/flamethrower.json",
+          "sha256": "a46814b750d58294a3f049353e82a9c47cd8ea61e6ae2c246b5589dcb5a190d2"
+        },
+        {
+          "path": "overkill_weapons_bp/manifest.json",
+          "sha256": "ec220654fd180623eb98e9e69318267e9a3caa6178065cf3c4bec756f2d7bec2"
+        },
+        {
+          "path": "overkill_weapons_bp/recipes/flamethrower.json",
+          "sha256": "f6818a72053905d23fca01e0ab3304166d6e99a58826f7a20fff4d2ef38dd340"
+        },
+        {
+          "path": "overkill_weapons_bp/scripts/flame_rules.js",
+          "sha256": "7df5be79d8c7cf39c05149f32b8ffcd852744573a9a6708f2ca1d61450cb7f32"
+        },
+        {
+          "path": "overkill_weapons_bp/scripts/flame_weapon.js",
+          "sha256": "79450b8e96153e45e9e03d324f5a2a40d85183f2f6d6249baed122005ce72401"
+        },
+        {
+          "path": "overkill_weapons_bp/scripts/flammability.js",
+          "sha256": "323a6b17eb7c16fbc3f8c815d0cac4cb12f84d1f44459d50f573ec23fee02941"
+        }
+      ]
     }
   ],
   "exclusions": [
     {
       "id": "okw:fuel_can",
-      "reason": "Milestone 1 (fuel and items only): player wiki texts come in the release-prep milestone (docs/TODO.md)."
-    },
-    {
-      "id": "okw:flamethrower",
       "reason": "Milestone 1 (fuel and items only): player wiki texts come in the release-prep milestone (docs/TODO.md)."
     },
     {

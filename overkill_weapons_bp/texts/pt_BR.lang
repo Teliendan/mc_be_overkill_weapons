@@ -2,3 +2,4 @@
 pack.name=Overkill Weapon Pack — Pacote de comportamento
 pack.description=v0.9.1 · Pacote de comportamento do Overkill Weapon Pack: um pacote de armas, por enquanto com granadas de arremesso.
 grenade.settings.block_damage=Explosões de granadas destroem blocos
+flamethrower.settings.fire=O lança-chamas incendeia blocos

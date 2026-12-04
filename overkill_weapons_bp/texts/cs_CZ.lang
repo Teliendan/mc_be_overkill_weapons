@@ -2,3 +2,4 @@
 pack.name=Overkill Weapon Pack — Balíček chování
 pack.description=v0.9.1 · Balíček chování Overkill Weapon Pack: balíček zbraní, zatím s ručními granáty.
 grenade.settings.block_damage=Výbuchy granátů ničí bloky
+flamethrower.settings.fire=Plamenomet zapaluje bloky

@@ -6,6 +6,14 @@ import {
   WEAPON_IDS, FUEL_CAN, RELOAD_TICKS, REFUEL_TICKS, HOTBAR_SLOTS, RELOAD_CATEGORY, CAN_CATEGORY,
   openSession, refuseUse, tick as stepSession, needsFinalWrite, pickRefuelTarget, refuelStillValid,
 } from "./fuel_rules.js";
+import { flamethrower } from "./flame_weapon.js";
+
+// Per-weapon effect hook: weapon id -> { period, onPulse(session), init?(), onEnd?(session) } (init runs once at load). While a session is in mode "fire"
+// (in use, with fuel) onPulse runs every `period` ticks, staggered per player by session.phase; `session.fx` is the
+// effect's own scratch state. The Chainsaw plugs in here with its own module.
+const EFFECTS = { "okw:flamethrower": flamethrower };
+let nextPhase = 0;
+for (const effect of Object.values(EFFECTS)) effect.init?.();
 
 // Placeholder sounds, all vanilla ids (final audio comes with the art).
 const SOUND_RELOAD_START = "bucket.fill_lava";
@@ -79,6 +87,7 @@ function puff(player) {
 // weapon is dropped mid-reload).
 function endSession(session, write) {
   sessions.delete(session.player.id);
+  runEffect(session, "onEnd");
   if (session.mode === "reload") setSweep(session.player, RELOAD_CATEGORY[session.type], 0);
   else if (write && needsFinalWrite(session)) writeTank(session);
   if (!sessions.size && interval !== undefined) {
@@ -137,6 +146,13 @@ function completeRefuel(player) {
   puff(player);
 }
 
+// An effect that throws must not stop the other sessions: log it (Content Log) and go on.
+function runEffect(session, hook) {
+  const effect = EFFECTS[session.type];
+  if (!effect?.[hook]) return;
+  try { effect[hook](session); } catch (error) { console.error(`okw effect ${hook} failed: ${error}`); }
+}
+
 function onTick() {
   for (const session of [...sessions.values()]) {
     const player = session.player;
@@ -148,6 +164,8 @@ function onTick() {
       else if (action === "sputter") play(player, SOUND_SPUTTER);
       else if (action === "reloaded") finishReload(session);
     }
+    const effect = EFFECTS[session.type];
+    if (effect && session.mode === "fire" && (session.held + session.phase) % effect.period === 0) runEffect(session, "onPulse");
   }
 }
 
@@ -173,6 +191,8 @@ world.afterEvents.itemStartUse.subscribe(({ source: player, itemStack }) => {
   session.player = player;
   session.slot = player.selectedSlotIndex;
   session.type = itemStack.typeId;
+  const effect = EFFECTS[session.type];
+  session.phase = effect ? nextPhase++ % effect.period : 0; // staggers the pulses of several users
   sessions.set(player.id, session);
   if (session.mode === "reload") { play(player, SOUND_RELOAD_START); setSweep(player, RELOAD_CATEGORY[session.type], RELOAD_TICKS); }
   else if (session.mode === "dry") play(player, SOUND_EMPTY_CLICK);

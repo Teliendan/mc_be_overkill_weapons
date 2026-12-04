@@ -2,3 +2,4 @@
 pack.name=Overkill Weapon Pack — Paczka zachowań
 pack.description=v0.9.1 · Paczka zachowań Overkill Weapon Pack: paczka z bronią, na razie z granatami do rzucania.
 grenade.settings.block_damage=Wybuchy granatów niszczą bloki
+flamethrower.settings.fire=Miotacz ognia podpala bloki

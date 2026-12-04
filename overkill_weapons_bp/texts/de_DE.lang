@@ -2,3 +2,4 @@
 pack.name=Overkill Weapon Pack — Verhaltenspaket
 pack.description=v0.9.1 · Verhaltenspaket für Overkill Weapon Pack: ein Waffenpaket, derzeit mit Wurfgranaten.
 grenade.settings.block_damage=Granatenexplosionen zerstören Blöcke
+flamethrower.settings.fire=Flammenwerfer setzt Blöcke in Brand

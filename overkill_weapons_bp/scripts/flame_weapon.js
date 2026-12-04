@@ -1,0 +1,168 @@
+// Flamethrower effect (milestones 2 and 3): plugs into the fuel session loop of fuel_weapons.js as an effect module
+// ({ period, onPulse(session) }). One pulse every 5 ticks per user while the weapon is in use with fuel.
+// Per pulse: <= 3 block rays + <= 1 cell read + <= 1 placement, and on every second pulse 1 capped entity query + <= 8
+// line-of-sight rays. Nothing grows with the world; no per-block memory.
+import { world } from "@minecraft/server";
+import {
+  PULSE_TICKS, ORIGIN_OFFSET, QUERY_AHEAD, QUERY_RADIUS, QUERY_CAP, EXCLUDED_TYPES, RAY_RANGE, DAMAGE, BURN_SECONDS,
+  DIFFICULTY_VALUE, damagePulse, canHurt, bodyInCone, flameRays, rollIgnite, fireAllowed, cellAllowsFire, fireTargetKind,
+} from "./flame_rules.js";
+import { describeBlock, isPlant } from "./flammability.js";
+
+export const FIRE_SETTING = "okw:flamethrower_fire";
+// Placeholder feedback, all vanilla ids (verified in the vanilla sound_definitions and particle files).
+const SOUND_FLAME = "fire.fire";
+const SOUND_FIZZ = "random.fizz";
+const PARTICLE_FLAME = "minecraft:basic_flame_particle";
+const PARTICLE_BUBBLE = "minecraft:basic_bubble_particle";
+const STREAM_DISTANCES = [0.7, 1.5, 2.3]; // a few flame particles along the view ray per pulse
+const FLAME_SOUND_EVERY = 2; // pulses between sound segments (0.5 s)
+const FIZZ_SOUND_EVERY = 4;
+const FLAME_OPTIONS = { volume: 0.7 };
+const FIRE = "minecraft:fire";
+const AIR = "minecraft:air";
+const FACE_STEP = {
+  Up: [0, 1, 0], Down: [0, -1, 0], East: [1, 0, 0], West: [-1, 0, 0], North: [0, 0, -1], South: [0, 0, 1],
+};
+const QUERY = { location: { x: 0, y: 0, z: 0 }, maxDistance: QUERY_RADIUS, closest: QUERY_CAP, excludeTypes: EXCLUDED_TYPES };
+const RAY_OPTIONS = { maxDistance: RAY_RANGE, includePassableBlocks: true, includeLiquidBlocks: true };
+
+// Rain per dimension, from the weather event: 2.8.0 has no weather read. Unknown at world load = clear (a limit).
+const raining = new Map();
+// Called once when fuel_weapons.js loads (the effect hook's optional init).
+function init() {
+  raining.clear();
+  world.afterEvents.weatherChange.subscribe(({ dimension, newWeather }) => {
+    raining.set(dimension, newWeather !== "Clear");
+  });
+}
+
+// Tests drive randomness through this hook.
+export const hooks = { random: Math.random };
+
+function isWater(block) {
+  return !!block && (block.isWaterlogged || block.typeId === "minecraft:water" || block.typeId === "minecraft:flowing_water");
+}
+
+function stateOf(session) {
+  return session.fx ?? (session.fx = { pulses: 0 });
+}
+
+function onPulse(session) {
+  const player = session.player;
+  const fx = stateOf(session);
+  const n = fx.pulses++;
+  const dimension = player.dimension;
+  const head = player.getHeadLocation();
+  const dir = player.getViewDirection();
+  const origin = { x: head.x + dir.x * ORIGIN_OFFSET, y: head.y + dir.y * ORIGIN_OFFSET, z: head.z + dir.z * ORIGIN_OFFSET };
+
+  if (isWater(dimension.getBlock(origin))) { // head under water: no flame, fuel still drains
+    if (n % FIZZ_SOUND_EVERY === 0) dimension.playSound(SOUND_FIZZ, origin);
+    dimension.spawnParticle(PARTICLE_BUBBLE, origin);
+    return;
+  }
+
+  if (n % FLAME_SOUND_EVERY === 0) dimension.playSound(SOUND_FLAME, origin, FLAME_OPTIONS);
+  for (const d of STREAM_DISTANCES) {
+    dimension.spawnParticle(PARTICLE_FLAME, { x: origin.x + dir.x * d, y: origin.y + dir.y * d, z: origin.z + dir.z * d });
+  }
+
+  if (damagePulse(n)) hurtMobs(player, dimension, origin, dir);
+  const gameMode = player.getGameMode();
+  if (fireAllowed({ setting: world.getPackSettings()[FIRE_SETTING], gameMode, doFireTick: world.gameRules.doFireTick })) {
+    igniteBlocks(dimension, origin, dir, n);
+  }
+}
+
+// ---- mobs ----
+function hurtMobs(player, dimension, origin, dir) {
+  const center = QUERY.location;
+  center.x = origin.x + dir.x * QUERY_AHEAD;
+  center.y = origin.y + dir.y * QUERY_AHEAD;
+  center.z = origin.z + dir.z * QUERY_AHEAD;
+  const found = dimension.getEntities(QUERY);
+  const pvp = world.gameRules.pvp;
+  for (const entity of found) {
+    if (entity.id === player.id || !entity.isValid || !canHurt(entity.typeId, pvp)) continue;
+    const body = bodyInCone(origin, dir, entity.location, entity.getHeadLocation());
+    if (!body) continue;
+    const dx = body.x - origin.x;
+    const dy = body.y - origin.y;
+    const dz = body.z - origin.z;
+    const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
+    if (dist > 0.3 && dimension.getBlockFromRay(origin, { x: dx / dist, y: dy / dist, z: dz / dist }, { maxDistance: dist })) continue; // a solid block is in the way
+    entity.applyDamage(DAMAGE, { cause: "fire", damagingEntity: player });
+    if (entity.isValid) entity.setOnFire(BURN_SECONDS, true);
+  }
+}
+
+// ---- blocks ----
+function igniteBlocks(dimension, origin, dir, pulse) {
+  const rays = flameRays(dir, pulse);
+  const difficulty = DIFFICULTY_VALUE[world.getDifficulty()] ?? 2;
+  let lastX = NaN;
+  let lastY = NaN;
+  let lastZ = NaN;
+  for (const ray of rays) {
+    const hit = dimension.getBlockFromRay(origin, ray, RAY_OPTIONS);
+    if (!hit) continue;
+    const block = hit.block;
+    // includeLiquidBlocks makes a liquid the ray's hit, and no liquid is flammable: the ray ends there without a roll.
+    if (block.x === lastX && block.y === lastY && block.z === lastZ) continue; // two rays on one block roll once
+    lastX = block.x; lastY = block.y; lastZ = block.z;
+    const info = describeBlock(block.typeId, (tag) => block.hasTag(tag));
+    if (!info || block.isWaterlogged || !rollIgnite(info.odds, difficulty, hooks.random)) continue;
+    if (apply(dimension, block, hit.face, info)) return; // at most one placement per pulse
+  }
+}
+
+function skyOpen(dimension, cell) {
+  const top = dimension.getTopmostBlock({ x: cell.x, z: cell.z });
+  return !top || top.y < cell.y;
+}
+
+// Returns true when something changed.
+function apply(dimension, block, face, info) {
+  if (info.kind === "tnt") return primeTnt(dimension, block);
+  if (info.kind === "campfire" || info.kind === "candle") return lightBlock(dimension, block, info.kind);
+  if (info.kind === "infiniburn" && face !== "Up") return false;
+  let cell = block;
+  if (info.kind !== "plant") {
+    const step = FACE_STEP[face];
+    if (!step) return false;
+    cell = dimension.getBlock({ x: block.x + step[0], y: block.y + step[1], z: block.z + step[2] });
+    if (!cell) return false;
+  }
+  const target = info.kind === "plant" ? "replace" : fireTargetKind(cell.typeId, isPlant(cell.typeId));
+  if (target === "none") return false;
+  const rain = raining.get(dimension.id) === true;
+  if (!cellAllowsFire({ liquid: cell.isLiquid, waterlogged: cell.isWaterlogged, raining: rain, skyAccess: rain && skyOpen(dimension, cell) })) return false;
+  cell.setType(info.kind === "infiniburn" ? info.fire : FIRE);
+  return true;
+}
+
+// Rain gate for the extras: the block's own cell.
+function extraAllowed(dimension, block) {
+  const rain = raining.get(dimension.id) === true;
+  return cellAllowsFire({ liquid: false, waterlogged: block.isWaterlogged, raining: rain, skyAccess: rain && skyOpen(dimension, block) });
+}
+
+function lightBlock(dimension, block, kind) {
+  if (!extraAllowed(dimension, block)) return false;
+  const permutation = block.permutation;
+  const state = kind === "campfire" ? "extinguished" : "lit";
+  const unlit = kind === "campfire"; // an extinguished campfire has extinguished=true, an unlit candle lit=false
+  if (permutation.getState(state) !== unlit) return false; // already burning
+  block.setPermutation(permutation.withState(state, !unlit));
+  return true;
+}
+
+function primeTnt(dimension, block) {
+  if (!extraAllowed(dimension, block)) return false;
+  block.setType(AIR);
+  dimension.spawnEntity("minecraft:tnt", { x: block.x + 0.5, y: block.y, z: block.z + 0.5 });
+  return true;
+}
+
+export const flamethrower = { period: PULSE_TICKS, init, onPulse };
