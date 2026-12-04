@@ -242,9 +242,9 @@ a counting-mock budget test still pins the caps.
 - D3 Reload: hold use 2 s on an empty tank with a can in the inventory. Refuel crafting removed by the owner
   2026-12-04 (the recipe book hid the build recipe behind the refuel one). Owner 2026-12-04 (M1b check): the sweep
   shows only on the reloading weapon (own category per weapon), the bar does not fill during a reload, and holding use
-  with a Fuel Can refills the emptiest hotbar weapon (new route, built M1c). Grindstone merging stays an accepted
-  known limit; the owner reports crafting-grid repair of two damaged copies works for vanilla bows, so check it for
-  these weapons too (M1c checklist).
+  with a Fuel Can refills the emptiest hotbar weapon (new route, built M1c). Grindstone merging and crafting-grid
+  repair of two damaged copies (owner-verified on the flamethrower, 2026-12-04) stay accepted known limits: a merge
+  costs a whole second weapon.
 - D4 Enchantments: deferred by the owner (2026-12-03, "I'll think about it"). Wanted: Looting, Sharpness, Fire Aspect;
   unwanted: Unbreaking, Knockback, Mending. Only slot `sword` has all three wanted ones. Open proposal: on
   `playerInventoryItemChange` (includeItems = the weapons) move the unwanted ones onto enchanted books given to the
