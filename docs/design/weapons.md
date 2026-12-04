@@ -398,3 +398,42 @@ Tune with `SPEED` only.
 **Known limits.** No chunk-wide effect: fire that is placed then burns, spreads and dies by vanilla rules. Doors,
 trapdoors, signs, buttons, chests and nether wood do not catch (vanilla). Hit counting of armour stands, boats and
 minecarts as in section 8. Wiki: feature `okw:flamethrower` exists for the setting record only (texts come in M6).
+
+## 14. M4 Chainsaw built (2026-12-04, Bedrock 1.26.65, Script API 2.8.0; owner check pending)
+
+Files: `scripts/saw_rules.js` (pure: cuttable rule, cut timer, cone, cadence, numbers), `scripts/saw_weapon.js` (engine glue),
+`"okw:chainsaw": saw` in the `EFFECTS` hook of `scripts/fuel_weapons.js`. Suite `saw` (rules, glue through the real
+registration path, counting-mock budget). Every rule was broken once on purpose and caught (Adventure, tag rule, air,
+timer length, reset on a new target, reset on a lost target, mob first pulse, cone, `closest`, pvp, user skip, line of
+sight, attacker, damage, `destroy` mode, period, passable rays, the hook itself). Wiki: features `okw:chainsaw` and
+`okw:fuel_can` with obtaining and one behavior record each (full texts in M6).
+
+**Pulse (every 2 ticks, staggered per user).** One `player.getBlockFromViewDirection({ maxDistance: 2.5,
+includePassableBlocks: false })`. Cuttable = Adventure not the mode, not a liquid, not air, and the block's runtime tag
+`minecraft:is_axe_item_destructible` (no deny list, no id list). The first pulse on a block only acquires it; each
+further pulse on the same cell adds 2 ticks; at 8 ticks the block is broken with
+`dimension.runCommand("setblock x y z air destroy")` (native drops, particles, sound, custom `onBreak`), the timer
+restarts. Another cell or no cuttable block resets it (the state is the one block in the sights, three numbers). So a cut
+takes 10 ticks from the first aim (2 to acquire + 8). **Limit:** one 8-tick time for every block (no hardness API in
+2.8.0); obsidian-like blocks are not axe-tagged anyway, but a chest takes as long as a log.
+
+**Mobs (every 5th pulse = 10 ticks, the first pulse hurts at once).** `getEntities` with `closest: 4`, radius 1.7, centre
+at eye + 1.2 x view **lowered by 0.8**. This differs from the design's 1.3 radius at eye height: the engine measures to an
+entity's feet and a standing mob's feet are 1.6 below the eye, so a 1.3 radius never found an adjacent zombie (caught by the
+budget test). Cone 30 degrees, 2.2 blocks, angle ignored closer than 0.8, feet (+0.2) / middle / head points (as the
+Flamethrower), one solid-block `getBlockFromRay` per candidate, user skipped, `excludeTypes` shared with the Flamethrower,
+players only while `pvp` is not false. `applyDamage(8, { cause: "entityAttack", damagingEntity: user })`; kills credit the
+user and XP follows (engine). Fire-immune and armoured mobs: untested.
+
+**Feedback (placeholders, all vanilla ids).** Engine sound `mob.bee.loop` (pitch 0.5, volume 0.6) at the head every 3rd pulse
+whenever the saw runs, `dig.wood` (pitch 1.4) at the cut point every 2nd pulse while sawing, `minecraft:basic_crit_particle`
+(small sparks, a stand-in for sawdust) at the hit face every pulse while cutting. `mob.bee.loop` is defined in the versioned
+`vanilla_1.14` sound pack, not the base `vanilla` one [D]; whether it is audible and loops cleanly is for the owner to hear.
+Underwater: the saw works (no special case).
+
+**Budget.** Plain pulse: 1 view ray (+ at most 1 particle, 2 sounds, 1 command on a cut). Mob pulse: + 1 query + at most 4
+rays + 4 damage calls. Nothing grows with the world or the crowd.
+
+**Known limits.** Lothlorien hooks on `playerBreakBlock` (gate refresh, support, grass overlay) do not see a script break;
+only `onBreak` does (design section 4, owner checks 8 to 10 in the checklist). Cutting a door's one half breaks both halves
+with one door drop per vanilla [A, owner check].

@@ -156,5 +156,43 @@
         "sha256": "323a6b17eb7c16fbc3f8c815d0cac4cb12f84d1f44459d50f573ec23fee02941"
       }
     ]
+  },
+  {
+    "featureId": "okw:chainsaw",
+    "id": "okw:chainsaw/use",
+    "text": "Hold use to run it; it burns fuel from its durability bar the whole time, even when it hits nothing, and slows you down. Aim at a block within about two blocks that an axe breaks quickly, such as wood, planks, doors, fences or chests, and keep it there for under half a second: the block breaks and drops what it normally drops. It cuts one block at a time and does not fell whole trees. Creatures in front of you take 8 damage twice a second, up to four at once, and other players too while player damage is on. It cuts nothing in Adventure mode and works under water. Left-click is a plain punch that never wears it down.",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/items/chainsaw.json",
+        "sha256": "a43700238740a77ccced4c96181f625ea03f7d104fffeb87001a18cd61241235"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/saw_rules.js",
+        "sha256": "542c71c96b4219f4d3cfbd39ac116db4a6c181d6d7da0acf36983d308529638a"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/saw_weapon.js",
+        "sha256": "c887a89b87690bdfd9e2d1510227270889b3d9b4af9e8611a1f1a300d99fb6ef"
+      }
+    ]
+  },
+  {
+    "featureId": "okw:fuel_can",
+    "id": "okw:fuel_can/refill",
+    "text": "Hold use for two seconds to refill the emptiest weapon in your hotbar, a Flamethrower or Chainsaw, to a full tank; the Fuel Can is used up. With nothing to refill it only clicks. You can also hold use on an empty weapon with a Fuel Can in your inventory to reload it.",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/items/fuel_can.json",
+        "sha256": "4c3f5e3250a3ba493e4fa705753e25b1525c9659c850f5559bf77df299605c77"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/fuel_rules.js",
+        "sha256": "1e32d591be31bdf604b20ecacf8ee3d8632f99ebdcd9eea9e21595ed8a87edb5"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/fuel_weapons.js",
+        "sha256": "e805622b8c577052e0f4abe0702524e71dc44e008d4cfae1e422be4bf3727d16"
+      }
+    ]
   }
 ]

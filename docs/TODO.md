@@ -9,6 +9,6 @@ Grenade: no open items (flight and blast accepted, [flight](FLIGHT.md), [blast](
 - [ ] M1c owner check: per-weapon sweep, empty bar during reload, Fuel Can refill, crafting-grid repair of two damaged weapons (temp/overkill_weapons/m1c-checklist.md)
 - [x] M2 flamethrower combat (cone, damage, burning, water): built 2026-12-04, suite `flame`; owner check pending (temp/overkill_weapons/flamethrower-checks.md)
 - [x] M3 ignition (vanilla roll, setting `okw:flamethrower_fire`): built 2026-12-04, suite `ignite`; owner check pending (same checklist); design section 13
-- [ ] M4 chainsaw (cutting, mob hits)
+- [x] M4 chainsaw (cutting, mob hits): built 2026-12-04, suite `saw`; owner check pending (temp/overkill_weapons/chainsaw-checks.md); design section 14
 - [ ] M5 budget suite + DIAG on PC and tablet
 - [ ] M6 art, sounds, attachables, wiki texts, README, parity rows, nine-locale review

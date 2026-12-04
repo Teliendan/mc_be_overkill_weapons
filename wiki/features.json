@@ -82,16 +82,81 @@
           "sha256": "323a6b17eb7c16fbc3f8c815d0cac4cb12f84d1f44459d50f573ec23fee02941"
         }
       ]
-    }
-  ],
-  "exclusions": [
+    },
     {
       "id": "okw:fuel_can",
-      "reason": "Milestone 1 (fuel and items only): player wiki texts come in the release-prep milestone (docs/TODO.md)."
+      "slug": "fuel-can",
+      "name": "Fuel Can",
+      "kind": "item",
+      "aliases": [],
+      "nativeIds": [
+        "okw:fuel_can"
+      ],
+      "obtaining": [
+        {
+          "id": "okw:fuel_can/obtain",
+          "kind": "crafting",
+          "text": "Craft it at a crafting table from five Copper Ingots and a Blaze Powder. The recipe unlocks once you pick up Blaze Powder.",
+          "related": []
+        }
+      ],
+      "relations": [],
+      "evidence": [
+        {
+          "path": "overkill_weapons_bp/items/fuel_can.json",
+          "sha256": "4c3f5e3250a3ba493e4fa705753e25b1525c9659c850f5559bf77df299605c77"
+        },
+        {
+          "path": "overkill_weapons_bp/recipes/fuel_can.json",
+          "sha256": "df620b91779b563cc7ee330e235dd852f0a8526152251412e546c88f28a87491"
+        },
+        {
+          "path": "overkill_weapons_bp/scripts/fuel_rules.js",
+          "sha256": "1e32d591be31bdf604b20ecacf8ee3d8632f99ebdcd9eea9e21595ed8a87edb5"
+        },
+        {
+          "path": "overkill_weapons_bp/scripts/fuel_weapons.js",
+          "sha256": "e805622b8c577052e0f4abe0702524e71dc44e008d4cfae1e422be4bf3727d16"
+        }
+      ]
     },
     {
       "id": "okw:chainsaw",
-      "reason": "Milestone 1 (fuel and items only): player wiki texts come in the release-prep milestone (docs/TODO.md)."
+      "slug": "chainsaw",
+      "name": "Chainsaw",
+      "kind": "item",
+      "aliases": [],
+      "nativeIds": [
+        "okw:chainsaw"
+      ],
+      "obtaining": [
+        {
+          "id": "okw:chainsaw/obtain",
+          "kind": "crafting",
+          "text": "Craft it at a crafting table from two Iron Ingots, two Iron Chains and a Fuel Can. The recipe unlocks once you pick up Blaze Powder, which the Fuel Can needs.",
+          "related": []
+        }
+      ],
+      "relations": [],
+      "evidence": [
+        {
+          "path": "overkill_weapons_bp/items/chainsaw.json",
+          "sha256": "a43700238740a77ccced4c96181f625ea03f7d104fffeb87001a18cd61241235"
+        },
+        {
+          "path": "overkill_weapons_bp/recipes/chainsaw.json",
+          "sha256": "f320e14925659155da4edb738b8c33b5c2ff03ac30cddddb74b859208bd4a171"
+        },
+        {
+          "path": "overkill_weapons_bp/scripts/saw_rules.js",
+          "sha256": "542c71c96b4219f4d3cfbd39ac116db4a6c181d6d7da0acf36983d308529638a"
+        },
+        {
+          "path": "overkill_weapons_bp/scripts/saw_weapon.js",
+          "sha256": "c887a89b87690bdfd9e2d1510227270889b3d9b4af9e8611a1f1a300d99fb6ef"
+        }
+      ]
     }
-  ]
+  ],
+  "exclusions": []
 }

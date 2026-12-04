@@ -25,6 +25,11 @@
     "ignite": [
       "ignite_rules.mjs",
       "ignite_glue.mjs"
+    ],
+    "saw": [
+      "saw_rules.mjs",
+      "saw_glue.mjs",
+      "saw_budget.mjs"
     ]
   },
   "support_files": {}

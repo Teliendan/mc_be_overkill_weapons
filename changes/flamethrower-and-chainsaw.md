@@ -1,4 +1,4 @@
 ---
 type: new
 ---
-Draft: Fuel Can, Flamethrower and Chainsaw. Craft the Fuel Can from five Copper Ingots and a Blaze Powder. Holding use drains a weapon's durability bar, its tank. Hold use two seconds on an empty weapon to reload, or hold a Fuel Can to refill the emptiest hotbar weapon. The Flamethrower burns mobs and lights blocks like vanilla fire (world setting). Chainsaw and looks come later.
+Draft: Fuel Can, Flamethrower and Chainsaw. Craft the Fuel Can from five Copper Ingots and a Blaze Powder; its durability bar is a weapon's tank, refilled by holding a Fuel Can. The Flamethrower burns mobs and lights blocks like vanilla fire (world setting). The Chainsaw cuts any axe-breakable block in under half a second and hurts mobs in front of you. Looks and sounds come later.

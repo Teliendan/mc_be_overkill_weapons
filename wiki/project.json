@@ -17,7 +17,7 @@
     },
     {
       "pattern": "overkill_weapons_bp/scripts/fuel_*.js",
-      "reason": "Milestone 1 fuel system for the unreleased Flamethrower and Chainsaw; mapped to player features in the release-prep milestone."
+      "featureId": "okw:fuel_can"
     },
     {
       "pattern": "overkill_weapons_bp/scripts/flame_*.js",
@@ -26,6 +26,10 @@
     {
       "pattern": "overkill_weapons_bp/scripts/flammability.js",
       "featureId": "okw:flamethrower"
+    },
+    {
+      "pattern": "overkill_weapons_bp/scripts/saw_*.js",
+      "featureId": "okw:chainsaw"
     }
   ],
   "ruleValues": [

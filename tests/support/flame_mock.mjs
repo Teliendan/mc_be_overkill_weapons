@@ -68,8 +68,15 @@ export function makeWorld() {
       return query.closest ? list.slice(0, query.closest) : list;
     },
     getTopmostBlock(l) { count("getTopmostBlock"); return { y: topY.value, x: l.x, z: l.z }; },
-    playSound(id) { count("playSound"); log.sounds.push(id); },
-    spawnParticle(id) { count("spawnParticle"); log.particles.push(id); },
+    playSound(id, at, options) { count("playSound"); log.sounds.push(id); (log.soundOptions ??= []).push({ id, options }); },
+    runCommand(command) {
+      count("runCommand");
+      (log.commands ??= []).push(command);
+      const m = /^setblock (-?\d+) (-?\d+) (-?\d+) air destroy$/.exec(command);
+      if (m) world.set(Number(m[1]), Number(m[2]), Number(m[3]), "minecraft:air");
+      return { successCount: m ? 1 : 0 };
+    },
+    spawnParticle(id, at) { count("spawnParticle"); log.particles.push(id); (log.particleAt ??= []).push(at); },
     spawnEntity(id, at) { count("spawnEntity"); log.spawned.push({ id, at }); },
   };
 
@@ -99,6 +106,7 @@ export function makePlayer(world, id = "p1", options = {}) {
     getGameMode: () => player.gameMode,
     getHeadLocation: () => ({ x: player.location.x, y: player.location.y + 1.62, z: player.location.z }),
     getViewDirection: () => player.view,
+    getBlockFromViewDirection: (options) => world.dimension.getBlockFromRay(player.getHeadLocation(), player.view, options),
     getComponent: (name) => (name === "minecraft:inventory" ? { container } : undefined),
     playSound: (s) => player.sounds.push(s),
     startItemCooldown: (category, ticks) => player.cooldowns.push([category, ticks]),

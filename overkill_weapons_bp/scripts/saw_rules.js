@@ -1,0 +1,70 @@
+// Pure rules for the Chainsaw (no engine API; tested in tests/saw_rules.mjs). Design: docs/design/weapons.md, sections 4 and 14.
+import { EXCLUDED_TYPES, canHurt } from "./flame_rules.js";
+
+export { EXCLUDED_TYPES, canHurt };
+
+// ---- cadence and geometry (owner D9) ----
+export const PULSE_TICKS = 2; // one block ray every 2 ticks
+export const CUT_TICKS = 8; // the same block in the sights for 8 ticks (0.4 s) is cut; one time for every block
+export const REACH = 2.5; // block ray length from the eye (about 2 blocks in front of the body)
+export const MOB_EVERY = 5; // pulses: mobs every 10 ticks
+export const DAMAGE = 8;
+export const QUERY_AHEAD = 1.2; // entity query centre: eye + dir x 1.2, lowered by QUERY_DROP
+export const QUERY_DROP = 0.8; // the engine measures to an entity's feet, a standing mob's feet are 1.6 below the eye
+export const QUERY_RADIUS = 1.7;
+export const QUERY_CAP = 4; // `closest`: at most 4 targets
+export const CONE_DEGREES = 30;
+export const CONE_COS = Math.cos((CONE_DEGREES * Math.PI) / 180);
+export const MAX_RANGE = 2.2; // blocks from the eye
+export const POINT_BLANK = 0.8; // closer than this the angle is ignored
+export const CUT_TAG = "minecraft:is_axe_item_destructible"; // the runtime tag vanilla axes read; no deny list
+
+// ---- what can be cut ----
+// `hasTag` is the block's runtime tag test. Liquids and air never; Adventure never (vanilla Adventure cannot break blocks).
+export function cuttable({ typeId, isLiquid, gameMode, hasTag }) {
+  if (gameMode === "Adventure" || isLiquid || typeId === "minecraft:air") return false;
+  return hasTag(CUT_TAG) === true;
+}
+
+// ---- the cut timer ----
+export const newAim = () => ({ x: NaN, y: NaN, z: NaN, ticks: 0 });
+export function clearAim(aim) {
+  aim.x = aim.y = aim.z = NaN;
+  aim.ticks = 0;
+}
+// One pulse on a cuttable block at (x, y, z): returns true when the block is to be cut now. Aiming at another block
+// restarts the count; the pulse that acquires a block counts nothing, so a cut takes CUT_TICKS ticks of steady aim.
+export function aimAt(aim, x, y, z) {
+  if (aim.x !== x || aim.y !== y || aim.z !== z) {
+    aim.x = x; aim.y = y; aim.z = z; aim.ticks = 0;
+    return false;
+  }
+  aim.ticks += PULSE_TICKS;
+  if (aim.ticks < CUT_TICKS) return false;
+  clearAim(aim); // the next block (or this one, if the cut failed) starts over
+  return true;
+}
+
+export const mobPulse = (pulseNumber) => pulseNumber % MOB_EVERY === 0; // the first pulse hurts at once
+
+// ---- mob cone ----
+// Is `point` inside the saw's cone from the eye? `dir` must be unit length.
+export function inCone(origin, dir, point) {
+  const dx = point.x - origin.x;
+  const dy = point.y - origin.y;
+  const dz = point.z - origin.z;
+  const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
+  if (dist > MAX_RANGE) return false;
+  if (dist < POINT_BLANK) return true;
+  return (dx * dir.x + dy * dir.y + dz * dir.z) / dist >= CONE_COS;
+}
+
+// A creature counts when its feet (+0.2), middle or head is inside the cone (a zombie in melee range stands below the
+// aim line). Returns that point (for the line-of-sight ray) or undefined.
+export function bodyInCone(origin, dir, feet, head) {
+  const mid = { x: feet.x, y: (feet.y + head.y) / 2, z: feet.z };
+  if (inCone(origin, dir, mid)) return mid;
+  if (inCone(origin, dir, head)) return head;
+  const low = { x: feet.x, y: feet.y + 0.2, z: feet.z };
+  return inCone(origin, dir, low) ? low : undefined;
+}

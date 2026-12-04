@@ -12,7 +12,7 @@ export const errors = [];
 console.error = (...args) => errors.push(args.join(" "));
 
 // `settings` = world.getPackSettings(), `rules` = world.gameRules, `difficulty` = world.getDifficulty().
-export async function scenario({ settings = {}, rules = { doFireTick: true, pvp: true }, difficulty = "Normal", random = () => 0 } = {}) {
+export async function scenario({ settings = {}, rules = { doFireTick: true, pvp: true }, difficulty = "Normal", random = () => 0, weapon = "okw:flamethrower", gameMode } = {}) {
   mock.reset();
   errors.length = 0;
   server.world.getPackSettings = () => settings;
@@ -23,7 +23,8 @@ export async function scenario({ settings = {}, rules = { doFireTick: true, pvp:
   mock.fire("startup", { itemComponentRegistry: { registerCustomComponent: () => {} } }, "sysbefore");
   const world = makeWorld();
   const player = makePlayer(world);
-  player.slots[0] = new Stack("okw:flamethrower");
+  player.slots[0] = new Stack(weapon, 1, 0, weapon === "okw:chainsaw" ? 1200 : 600);
+  if (gameMode) player.gameMode = gameMode;
   return { world, player, rules, settings };
 }
 export const startUse = (player) => mock.fire("itemStartUse", { source: player, itemStack: player.slots[player.selectedSlotIndex], useDuration: 72000 });

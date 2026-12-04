@@ -7,11 +7,12 @@ import {
   openSession, refuseUse, tick as stepSession, needsFinalWrite, pickRefuelTarget, refuelStillValid,
 } from "./fuel_rules.js";
 import { flamethrower } from "./flame_weapon.js";
+import { saw } from "./saw_weapon.js";
 
 // Per-weapon effect hook: weapon id -> { period, onPulse(session), init?(), onEnd?(session) } (init runs once at load). While a session is in mode "fire"
 // (in use, with fuel) onPulse runs every `period` ticks, staggered per player by session.phase; `session.fx` is the
-// effect's own scratch state. The Chainsaw plugs in here with its own module.
-const EFFECTS = { "okw:flamethrower": flamethrower };
+// effect's own scratch state. The Chainsaw is the second module.
+const EFFECTS = { "okw:flamethrower": flamethrower, "okw:chainsaw": saw };
 let nextPhase = 0;
 for (const effect of Object.values(EFFECTS)) effect.init?.();
 
