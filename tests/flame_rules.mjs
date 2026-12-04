@@ -2,8 +2,10 @@
 import assert from "node:assert/strict";
 import {
   bodyInCone, CONE_COS, MAX_RANGE, EXCLUDED_TYPES, damagePulse, canHurt, inCone, flameRays, DAMAGE, BURN_SECONDS, PULSE_TICKS,
-  RAY_RANGE, isFireBlock, tooCloseToBody, MIN_FIRE_DISTANCE, jetReach, JET_REACH, needsRoll, QUERY_AHEAD, QUERY_DROP, QUERY_RADIUS,
+  RAY_RANGE, isFireBlock, tooCloseToBody, MIN_FIRE_DISTANCE, jetReach, JET_REACH, jetShot, needsRoll, QUERY_AHEAD, QUERY_DROP, QUERY_RADIUS,
+  meltResult, meltAllowed, MELT_TICKS, fireAllowed,
 } from "../overkill_weapons_bp/scripts/flame_rules.js";
+import { newAim, aimAt } from "../overkill_weapons_bp/scripts/saw_rules.js";
 
 const origin = { x: 0, y: 65.6, z: 0 };
 const dir = { x: 0, y: 0, z: 1 };
@@ -121,3 +123,62 @@ const at = (angleDegrees, dist) => {
   assert.equal(jetReach(0.1), 0.5, "a floor so the lifetime never reaches zero");
 }
 console.log("ok flame rules");
+{ // cosmetic jet: leaves the nozzle, points from the nozzle to the centre ray's end point; the centre ray is not touched
+  const out = { x: 0, y: 0, z: 0, dx: 0, dy: 0, dz: 0, reach: 0 };
+  const head = { x: 10, y: 65.62, z: 5 };
+  const views = [{ x: 0, y: 0, z: 1 }, { x: 1, y: 0, z: 0 }, { x: 0.6, y: -0.8, z: 0 }, { x: 0, y: 1, z: 0 }, { x: 0, y: -1, z: 0 }];
+  for (const d of views) {
+    const ray = { x: d.x, y: d.y, z: d.z };
+    const o = { x: head.x + d.x * 0.4, y: head.y + d.y * 0.4, z: head.z + d.z * 0.4 };
+    const rayBefore = JSON.stringify([ray, o, head]);
+    for (const hit of [undefined, 2.5, 4, 9]) {
+      jetShot(head, ray, o, hit, out);
+      assert.equal(JSON.stringify([ray, o, head]), rayBefore, "damage/ignition inputs (origin, dir, head) are unchanged");
+      const range = hit === undefined || hit >= 4 ? 4 : hit;
+      const end = { x: o.x + d.x * range, y: o.y + d.y * range, z: o.z + d.z * range };
+      const to = { x: end.x - out.x, y: end.y - out.y, z: end.z - out.z };
+      const len = Math.hypot(to.x, to.y, to.z);
+      assert.ok(Math.abs(Math.hypot(out.dx, out.dy, out.dz) - 1) < 1e-9, "unit direction");
+      assert.ok(Math.abs(out.dx - to.x / len) + Math.abs(out.dy - to.y / len) + Math.abs(out.dz - to.z / len) < 1e-9, "points from the nozzle to the aim point");
+      assert.equal(out.reach, jetReach(len));
+      assert.ok(out.reach <= JET_REACH);
+      const offset = Math.hypot(out.x - head.x, out.y - head.y, out.z - head.z);
+      assert.ok(Math.abs(offset - Math.hypot(0.35, 0.3, 0.5)) < 1e-9, `nozzle ${offset.toFixed(3)} from the eye (also looking up/down)`);
+    }
+  }
+  jetShot(head, { x: 0, y: 0, z: 1 }, { x: 10, y: 65.62, z: 5.4 }, undefined, out);
+  assert.ok(out.x < head.x && out.y < head.y && out.z > head.z, "facing +z: nozzle to the right (-x), below, ahead");
+  jetShot(head, { x: 1, y: 0, z: 0 }, { x: 10.4, y: 65.62, z: 5 }, undefined, out);
+  assert.ok(out.z > head.z, "facing +x: right is +z");
+  console.log("ok jet nozzle");
+}
+
+{ // melting: what melts into what; packed and blue ice never; the Nether evaporates water
+  assert.equal(meltResult("minecraft:ice", "minecraft:overworld"), "minecraft:water");
+  assert.equal(meltResult("minecraft:frosted_ice", "minecraft:overworld"), "minecraft:water");
+  assert.equal(meltResult("minecraft:ice", "minecraft:nether"), "minecraft:air");
+  assert.equal(meltResult("minecraft:frosted_ice", "minecraft:nether"), "minecraft:air");
+  for (const id of ["minecraft:snow_layer", "minecraft:snow", "minecraft:powder_snow"]) {
+    assert.equal(meltResult(id, "minecraft:overworld"), "minecraft:air");
+    assert.equal(meltResult(id, "minecraft:nether"), "minecraft:air");
+  }
+  for (const id of ["minecraft:packed_ice", "minecraft:blue_ice", "minecraft:stone", "minecraft:water", "minecraft:air"]) assert.equal(meltResult(id, "minecraft:overworld"), undefined, id);
+}
+{ // melting gate: setting and game mode only, never doFireTick; ignition still needs doFireTick
+  const on = { setting: true, gameMode: "Survival" };
+  assert.equal(meltAllowed(on), true);
+  assert.equal(meltAllowed({ ...on, setting: undefined }), true, "default on");
+  assert.equal(meltAllowed({ ...on, setting: false }), false);
+  for (const gameMode of ["Adventure", "Spectator"]) assert.equal(meltAllowed({ ...on, gameMode }), false, gameMode);
+  assert.equal(meltAllowed({ ...on, doFireTick: false }), true, "doFireTick is irrelevant");
+  assert.equal(fireAllowed({ ...on, doFireTick: false }), false);
+}
+{ // heating time: the chainsaw's timer on the 5-tick pulse: seen on pulse 1, melts on pulse 2 (0.25 s)
+  const aim = newAim();
+  const results = [1, 2, 3].map(() => aimAt(aim, 1, 64, 2, PULSE_TICKS, MELT_TICKS));
+  assert.deepEqual(results, [false, true, false]);
+  const moved = newAim();
+  aimAt(moved, 1, 64, 2, PULSE_TICKS, MELT_TICKS);
+  assert.equal(aimAt(moved, 2, 64, 2, PULSE_TICKS, MELT_TICKS), false, "another block restarts");
+  assert.equal(MELT_TICKS, 5);
+}

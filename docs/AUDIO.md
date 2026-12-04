@@ -41,3 +41,16 @@ Playback (`scripts/weapon_sounds.js`): script cannot loop or stop a sound. Start
 Flamethrower from 0.5 s), stop on release; the last segment dies out within 0.6 s. The fizz plays for the user when a
 use is refused or stalls under water; running dry keeps vanilla `random.fizz`. Not judged in game yet: levels against
 vanilla, the seam between segments, and the 24-block reach.
+
+Playback position (2026-12-04, UNVERIFIED in game): owner heard the sound stronger in some directions, and walking forward left
+it behind and fading (walking backward was fine), because `dimension.playSound(id, at)` put each 0.6 s segment at a fixed world
+point. A first fix, `player.playSound(id, options)` with no location, changed nothing (owner, 1.26.65, 2026-12-04): per
+`PlayerSoundOptions.location` ("if not specified, the sound is played near a player") it is still a 3D sound at a fixed point.
+Now every mod sound has an `is3D: false` twin `<id>.self` in `sound_definitions.json` (same files, same category; each entry
+an object `{ "name": ..., "is3D": false }`, non-directional stereo at the listener; no `stream`, the run segments overlap).
+`playDef(player, def)` plays `def.selfId` (`okwDef(id)` builds `<id>.self`; a vanilla def such as `random.fizz` has none and
+plays its plain id) to the user with no location, and sends every other player within 24 blocks
+(`dimension.getPlayers({ location: head, maxDistance: 24 })`, one query per sound, at most one per 0.5 s per user) the 3D id:
+`other.playSound(id, { ...options, location: head })`. A `.self` id is never sent to others (it would play at full level
+everywhere). The water fizz for the user (`fuel_weapons.js` SOUND_WATER) is `okw.weapon.water_fizz.self`; vanilla clicks and
+reload sounds are unchanged. `tests/saw_rules.mjs` checks that every `.self` id has an `is3D: false` entry set and a base id.

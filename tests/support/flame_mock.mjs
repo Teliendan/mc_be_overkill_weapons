@@ -1,6 +1,6 @@
 // Fake voxel world, player and mobs for the flame glue tests (the engine rules are NOT simulated: rays march a voxel
 // grid, queries filter by distance). Every native call is counted by name in `counts`.
-const PASSABLE = new Set(["minecraft:short_grass", "minecraft:poppy", "minecraft:fire", "minecraft:soul_fire", "minecraft:vine", "minecraft:tallgrass"]);
+const PASSABLE = new Set(["minecraft:short_grass", "minecraft:poppy", "minecraft:fire", "minecraft:soul_fire", "minecraft:vine", "minecraft:tallgrass", "minecraft:snow_layer", "minecraft:powder_snow"]);
 const STEP = { x: ["East", "West"], y: ["Up", "Down"], z: ["South", "North"] };
 
 export class Stack {
@@ -17,13 +17,14 @@ export function makeWorld() {
   const key = (x, y, z) => `${x},${y},${z}`;
   const log = { sounds: [], particles: [], spawned: [], queries: [], placed: [] };
   const mobs = [];
+  const players = [];
   // Positions within 16 blocks of the world origin throw for sounds and particles (an unloaded chunk when the player is
   // far away: the real engine's LocationInUnloadedChunkError at 0,0,0). Off unless a test turns it on.
   const unloaded = { value: false };
   const checkLoaded = (at) => {
     if (unloaded.value && Math.abs(at.x) < 16 && Math.abs(at.z) < 16) throw new Error(`LocationInUnloadedChunkError: Trying to access location (${at.x}, ${at.y}, ${at.z})`);
   };
-  const world = { counts, log, cells, mobs, unloaded, set(x, y, z, typeId, extra = {}) { cells.set(key(x, y, z), { typeId, tags: new Set(extra.tags ?? []), states: { ...extra.states }, liquid: !!extra.liquid, waterlogged: !!extra.waterlogged }); } };
+  const world = { counts, log, cells, mobs, players, unloaded, set(x, y, z, typeId, extra = {}) { cells.set(key(x, y, z), { typeId, tags: new Set(extra.tags ?? []), states: { ...extra.states }, liquid: !!extra.liquid, waterlogged: !!extra.waterlogged }); } };
   const topY = { value: -64 }; // getTopmostBlock answer (roof height); tests change it
   world.topY = topY;
 
@@ -74,7 +75,13 @@ export function makeWorld() {
       return query.closest ? list.slice(0, query.closest) : list;
     },
     getTopmostBlock(l) { count("getTopmostBlock"); return { y: topY.value, x: l.x, z: l.z }; },
-    playSound(id, at, options) { count("playSound"); checkLoaded(at); log.sounds.push(id); (log.soundOptions ??= []).push({ id, options }); },
+    // Weapon sounds go through player.playSound (user: no location; others: positional), never this positional call.
+    playSound(id, at, options) { count("dimensionPlaySound"); checkLoaded(at); (log.dimensionSounds ??= []).push({ id, at, options }); },
+    getPlayers(query) {
+      count("getPlayers");
+      const c = query.location;
+      return players.filter((p) => p.isValid && Math.hypot(p.location.x - c.x, p.location.y - c.y, p.location.z - c.z) <= query.maxDistance);
+    },
     runCommand(command) {
       count("runCommand");
       (log.commands ??= []).push(command);
@@ -82,7 +89,7 @@ export function makeWorld() {
       if (m) world.set(Number(m[1]), Number(m[2]), Number(m[3]), "minecraft:air");
       return { successCount: m ? 1 : 0 };
     },
-    spawnParticle(id, at, variables) { count("spawnParticle"); checkLoaded(at); log.particles.push(id); (log.particleAt ??= []).push(at); (log.particleVars ??= []).push(variables?.v); },
+    spawnParticle(id, at, variables) { count("spawnParticle"); checkLoaded(at); log.particles.push(id); (log.particleAt ??= []).push({ x: at.x, y: at.y, z: at.z }); (log.particleVars ??= []).push(variables?.v); },
     spawnEntity(id, at) { count("spawnEntity"); log.spawned.push({ id, at }); },
   };
 
@@ -114,8 +121,16 @@ export function makePlayer(world, id = "p1", options = {}) {
     getViewDirection: () => player.view,
     getBlockFromViewDirection: (options) => world.dimension.getBlockFromRay(player.getHeadLocation(), player.view, options),
     getComponent: (name) => (name === "minecraft:inventory" ? { container } : undefined),
-    playSound: (s) => player.sounds.push(s),
+    // log.sounds keeps the ids every player heard; log.soundCalls the (listener, options) pairs: no `location` = non-positional
+    playSound: (s, options) => {
+      world.counts.playSound = (world.counts.playSound ?? 0) + 1;
+      if (options?.location && world.unloaded.value && Math.abs(options.location.x) < 16 && Math.abs(options.location.z) < 16) throw new Error("LocationInUnloadedChunkError");
+      player.sounds.push(s);
+      world.log.sounds.push(s);
+      (world.log.soundCalls ??= []).push({ listener: id, id: s, options });
+    },
     startItemCooldown: (category, ticks) => player.cooldowns.push([category, ticks]),
   };
+  world.players.push(player);
   return player;
 }

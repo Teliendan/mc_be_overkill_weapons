@@ -3,6 +3,7 @@
     python -B tools/make_weapon_icons.py                       write the default candidates (DEFAULTS) into the RP
     python -B tools/make_weapon_icons.py --use chainsaw=b      write another candidate for one item (repeatable)
     python -B tools/make_weapon_icons.py --sheet [DIR]         every candidate + contact sheet (default temp/overkill_weapons/icons)
+    python -B tools/make_weapon_icons.py --chain-sheet [DIR]   chainsaw run frames + contact sheet + GIF (default temp/overkill_weapons/chain_anim)
 
 Style (bedrock-art skill): vanilla's own iron and copper ramps shared by all three icons, light from the top-left, no
 black outline: the rim is derived (every empty texel beside a part takes that part's lit-side or shadow-side rim
@@ -277,13 +278,52 @@ CHAIN_A = [         # 0123456789012345
 
 def chainsaw_a():
     """Painted housing with a cooling slot, iron rear D-handle and front handle arching over the top, iron clutch
-    cover, guide bar whose edges are the chain (dark and light links alternating, no rim)."""
-    return side_view(CHAIN_A)
+    cover, guide bar whose edges are the chain (the sawtooth of run frame 0, so the icon equals the still held saw, no rim)."""
+    return chainsaw_frame(0)
 
 
 def chainsaw_b():
     """Copper housing instead of the painted one."""
-    return side_view(CHAIN_A, swap={'p': '0', 'q': '2', 'r': '3', 's': '3', 't': '4', 'u': '5'})
+    return chainsaw_frame(0, swap={'p': '0', 'q': '2', 'r': '3', 's': '3', 't': '4', 'u': '5'})
+
+
+# Held-chainsaw animation (attachables/chainsaw.json): CHAIN_FRAMES copies of chainsaw_a whose chain loops one texel per
+# frame. The chain is a closed loop of 12 positions as (grid row, grid column): along the top edge toward the tip, round
+# the tip, back along the bottom edge, then two positions hidden under the clutch cover (never drawn). The teeth repeat
+# every 4 positions as a sawtooth (CHAIN_TEETH, an asymmetric ramp so the direction reads); frame f shifts them f
+# positions toward the tip. The still icon (chainsaw.png) is frame 0, so the saw at rest in hand equals the hotbar icon.
+CHAIN_FRAMES = 4
+CHAIN_TEETH = 'klmn'
+CHAIN_PATH = [(6, c) for c in range(10, 14)] + [(7, 14), (8, 14)] + [(9, c) for c in range(13, 9, -1)] + [None, None]
+
+
+def chainsaw_frame(f, swap=None):
+    rows = [list(r) for r in CHAIN_A]
+    for p, cell in enumerate(CHAIN_PATH):
+        if cell:
+            rows[cell[0]][cell[1]] = CHAIN_TEETH[(p - f) % len(CHAIN_TEETH)]
+    return side_view([''.join(r) for r in rows], swap=swap)
+
+
+def chain_sheet(out_dir):
+    """Frames, a 1x/8x contact sheet and an animated GIF (8x, 100 ms per frame) for review."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    frames = [chainsaw_frame(f).image() for f in range(CHAIN_FRAMES)]
+    icon = Image.open(TEXTURES / 'chainsaw.png').convert('RGBA')
+    sheet = Image.new('RGBA', (16 * 8 * (CHAIN_FRAMES + 1) + 8 * (CHAIN_FRAMES + 2), 16 * 8 + 16), (198, 198, 198, 255))
+    d = ImageDraw.Draw(sheet)
+    for i, (name, img) in enumerate([('icon', icon)] + [(f'frame {f}', fr) for f, fr in enumerate(frames)]):
+        x = 8 + i * (16 * 8 + 8)
+        d.text((x, 2), name, fill=(0, 0, 0, 255))
+        sheet.alpha_composite(img.resize((128, 128), Image.NEAREST), (x, 14))
+    sheet.save(out_dir / 'chain_frames_sheet.png')
+    gif = []
+    for fr in frames:
+        bg = Image.new('RGBA', (128, 128), (139, 139, 139, 255))
+        bg.alpha_composite(fr.resize((128, 128), Image.NEAREST))
+        gif.append(bg.convert('P'))
+    gif[0].save(out_dir / 'chain_anim.gif', save_all=True, append_images=gif[1:], duration=100, loop=0)
+    return out_dir / 'chain_frames_sheet.png'
 
 
 CANDIDATES = {
@@ -356,7 +396,12 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument('--use', action='append', default=[], metavar='ITEM=CANDIDATE', help='write this candidate instead of the default')
     p.add_argument('--sheet', nargs='?', const=str(SHEET_DIR), metavar='DIR', help='write every candidate and the contact sheet, not the RP')
+    p.add_argument('--chain-sheet', nargs='?', const=str(WORKSPACE / 'temp/overkill_weapons/chain_anim'), metavar='DIR',
+                   help='write the chainsaw run frames, a contact sheet and a GIF for review, not the RP')
     args = p.parse_args(argv)
+    if args.chain_sheet:
+        print(chain_sheet(Path(args.chain_sheet)))
+        return 0
     if args.sheet:
         out_dir = Path(args.sheet)
         out_dir.mkdir(parents=True, exist_ok=True)
@@ -374,6 +419,10 @@ def main(argv=None):
     for item, cand in choice.items():
         build(item, cand).save(TEXTURES / f'{item}.png')
         print(f'{item}.png <- candidate {cand}')
+    (TEXTURES / 'attachables').mkdir(exist_ok=True)
+    for f in range(CHAIN_FRAMES):
+        chainsaw_frame(f).image().save(TEXTURES / f'attachables/chainsaw_run_{f}.png')
+    print(f'attachables/chainsaw_run_0..{CHAIN_FRAMES - 1}.png written (held chainsaw frames)')
     print('Now rebuild the PBR maps: python -I .claude/skills/bedrock-art/scripts/pbr_mers.py build mods/overkill_weapons/tools/pbr_spec.json')
     return 0
 

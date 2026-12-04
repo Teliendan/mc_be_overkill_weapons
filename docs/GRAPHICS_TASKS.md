@@ -40,8 +40,8 @@ the script).
   forward under the nozzle, shorter grip at the rear. A long cylindrical tank parallel to the barrel read as two
   sticks; a band round the tank split it into two lumps; a wooden stock at the rear read as feet.
 - **Chainsaw**: red-orange painted housing with a cooling slot, iron rear D-handle and front handle arching over the
-  top (both with open holes), iron clutch cover, guide bar whose edges are the chain (dark and light links
-  alternating). Candidates: **`a` red housing (default)**: stands apart from the two copper items; `b` copper housing.
+  top (both with open holes), iron clutch cover, guide bar whose edges are the chain (the sawtooth of run
+  frame 0, so the hotbar icon equals the still saw in hand). Candidates: **`a` red housing (default)**: stands apart from the two copper items; `b` copper housing.
 - Commands (from the mod folder): `python -B tools/make_weapon_icons.py` writes the defaults into the RP;
   `--use chainsaw=b` (repeatable) writes another candidate; `--sheet` writes every candidate and
   `temp/overkill_weapons/icons/weapon_icons_sheet.png` (1x slot and hotbar, 4x light and dark, 8x, vanilla references,

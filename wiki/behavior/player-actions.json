@@ -137,11 +137,11 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/flame_rules.js",
-        "sha256": "6bad1b217df26f7f03fd3d960441e1ae4e7eff0df9d865ab17f2a8f1617a47b6"
+        "sha256": "5a85a396e39c13115f5ab014afaa108ac1fff0b7ea4162ae56da8a570d7fec99"
       },
       {
         "path": "overkill_weapons_bp/scripts/flame_weapon.js",
-        "sha256": "aa839e28a0de7477fc302f86ee2b557a3ead6d7e748b4e2d0e0b1f314368e914"
+        "sha256": "a29b28e13e8a99ed3fd277b3d545cb22df86880fc8c6377c919db347afd53607"
       },
       {
         "path": "overkill_weapons_bp/scripts/fuel_rules.js",
@@ -152,7 +152,7 @@
   {
     "featureId": "okw:flamethrower",
     "id": "okw:flamethrower/setting",
-    "text": "Setting \"Flamethrower sets blocks on fire\": find it under edit world, then the add-on's settings; it applies to everyone in that world. On (the default), the flame can set flammable blocks on fire with the odds vanilla fire uses: a short burst rarely lights planks, steady aim does within a few seconds, grass and leaves catch faster, and stone never does. It also lights campfires and candles, sets off TNT, and lights Netherrack, Magma Blocks, Soul Sand and Soul Soil from above. It starts no fires in Adventure mode, underwater, in rain that falls on the spot, or while the fire spread game rule is off. Off, the flame still hurts and burns creatures but leaves every block alone.",
+    "text": "Setting \"Flamethrower sets blocks on fire\": find it under edit world, then the add-on's settings; it applies to everyone in that world. On (the default), the flame can set flammable blocks on fire with the odds vanilla fire uses: a short burst rarely lights planks, steady aim does within a few seconds, grass and leaves catch faster, and stone never does. It also lights campfires and candles, sets off TNT, and lights Netherrack, Magma Blocks, Soul Sand and Soul Soil from above. The block the flame hits also melts after a quarter of a second of steady aim: Ice and Frosted Ice turn into water (into nothing in the Nether), and snow layers, Snow Blocks and Powder Snow vanish; Packed Ice and Blue Ice never melt. It changes no blocks in Adventure mode; it starts no fires underwater, in rain that falls on the spot, or while the fire spread game rule is off (melting does not need fire spread). Off, the flame still hurts and burns creatures but leaves every block alone.",
     "evidence": [
       {
         "path": "overkill_weapons_bp/items/flamethrower.json",
@@ -168,11 +168,11 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/flame_rules.js",
-        "sha256": "6bad1b217df26f7f03fd3d960441e1ae4e7eff0df9d865ab17f2a8f1617a47b6"
+        "sha256": "5a85a396e39c13115f5ab014afaa108ac1fff0b7ea4162ae56da8a570d7fec99"
       },
       {
         "path": "overkill_weapons_bp/scripts/flame_weapon.js",
-        "sha256": "aa839e28a0de7477fc302f86ee2b557a3ead6d7e748b4e2d0e0b1f314368e914"
+        "sha256": "a29b28e13e8a99ed3fd277b3d545cb22df86880fc8c6377c919db347afd53607"
       },
       {
         "path": "overkill_weapons_bp/scripts/flammability.js",
@@ -191,11 +191,11 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/saw_rules.js",
-        "sha256": "ad0c4b5bcf35309bd8b16a3587ebb029eb175c3c423669cc6892b2d9712c0fb0"
+        "sha256": "2ba47e3a1294a1e71de4a8ee24bc5ea7089664c5649c4b187668b6f679396a5b"
       },
       {
         "path": "overkill_weapons_bp/scripts/saw_weapon.js",
-        "sha256": "8fd135abeb40625da319c73aeb5ef8eedef7c9b2d1e533c9a055a2d5157ca493"
+        "sha256": "e8063f5995e5ae64465c8fd68da7ef1535e26792cb0469267457e3bf6857e3f6"
       }
     ]
   },

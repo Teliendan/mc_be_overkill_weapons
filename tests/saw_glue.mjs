@@ -18,20 +18,20 @@ const planks = (world, x = 0, y = 65, z = 2) => world.set(x, y, z, "minecraft:oa
   assert.ok(world.log.particles.includes("okw:sawdust"), "sawdust while cutting");
   assert.ok(!world.log.particles.some((id) => id.startsWith("minecraft:")), "no vanilla stand-in particles any more");
   assert.deepEqual(world.log.particleVars[0]["variable.normal"], { x: 0, y: 0, z: -1 }, "the spray leaves along the normal of the cut face");
-  assert.deepEqual(world.log.sounds, ["okw.chainsaw.start"], "the rev-up first; no engine segment before pulse 5");
+  assert.deepEqual(world.log.sounds, ["okw.chainsaw.start.self"], "the rev-up first; no engine segment before pulse 5");
   assert.ok(!world.log.sounds.includes("mob.bee.loop"), "the lingering bee loop is gone");
   planks(world); // a fresh plank in the sights: the saw keeps cutting through pulse 5
   await mock.advance(4);
-  assert.deepEqual(world.log.sounds, ["okw.chainsaw.start", "okw.chainsaw.cut"], "pulse 5 on a cuttable block: the engine under load");
+  assert.deepEqual(world.log.sounds, ["okw.chainsaw.start.self", "okw.chainsaw.cut.self"], "pulse 5 on a cuttable block: the engine under load");
   await mock.advance(4); // the second plank is cut, nothing left in the sights
   await mock.advance(10);
-  assert.equal(world.log.sounds.at(-1), "okw.chainsaw.run", "nothing to cut any more: the plain running engine");
+  assert.equal(world.log.sounds.at(-1), "okw.chainsaw.run.self", "nothing to cut any more: the plain running engine");
   assert.equal(world.log.commands.length, 2, "two planks cut");
   assert.equal(world.log.commands.length, 2, "nothing more to cut");
   assert.deepEqual(errors, []);
   assert.equal(mock.errors.length, 0);
   stopUse(player);
-  assert.equal(world.log.sounds.at(-1), "okw.chainsaw.stop", "the rev-down on release");
+  assert.equal(world.log.sounds.at(-1), "okw.chainsaw.stop.self", "the rev-down on release");
   const calls = world.counts.getBlockFromRay;
   await mock.advance(10);
   assert.equal(world.counts.getBlockFromRay, calls, "no pulses after release");
@@ -170,7 +170,7 @@ const planks = (world, x = 0, y = 65, z = 2) => world.set(x, y, z, "minecraft:oa
   planks(broken.world);
   const bystander = broken.world.mob("z1", 0, 64, 1.5);
   broken.world.dimension.spawnParticle = () => { throw new Error("no particle"); };
-  broken.world.dimension.playSound = () => { throw new Error("no sound"); };
+  broken.player.playSound = () => { throw new Error("no sound"); };
   startUse(broken.player);
   await mock.advance(8);
   assert.deepEqual(broken.world.log.commands, ["setblock 0 65 2 air destroy"], "a failing particle or sound cannot block the cut");
@@ -187,7 +187,7 @@ const planks = (world, x = 0, y = 65, z = 2) => world.set(x, y, z, "minecraft:oa
   mock.fire("itemUse", refused, "before");
   assert.equal(refused.cancel, true, "a use with the head under water is refused");
   await mock.advance(1);
-  assert.deepEqual(player.sounds, ["okw.weapon.water_fizz"], "a fizz, not the empty click");
+  assert.deepEqual(player.sounds, ["okw.weapon.water_fizz.self"], "a fizz, not the empty click");
   startUse(player); // even if the engine started it anyway: the first loop check stalls it
   await mock.advance(20);
   assert.equal(world.log.commands?.length ?? 0, 0, "no cut under water");
@@ -205,7 +205,7 @@ const planks = (world, x = 0, y = 65, z = 2) => world.set(x, y, z, "minecraft:oa
   const rays = dive.world.counts.getBlockFromRay;
   await mock.advance(30);
   assert.equal(dive.world.counts.getBlockFromRay, rays, "no pulses after the stall");
-  assert.equal(dive.player.sounds.filter((x) => x === "okw.weapon.water_fizz").length, 1, "one fizz");
+  assert.equal(dive.player.sounds.filter((x) => x === "okw.weapon.water_fizz.self").length, 1, "one fizz");
   dive.world.cells.delete("0,65,0"); // surfacing does not restart it
   await mock.advance(20);
   assert.equal(dive.world.counts.getBlockFromRay, rays, "stalled until released and pressed again");

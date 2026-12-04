@@ -403,7 +403,7 @@ const canUse = (player) => { // what the engine does for a full hold: start, the
   player.water = true;
   assert.equal(use(player).cancel, true, "flamethrower refused under water");
   await mock.advance(1);
-  assert.deepEqual(player.sounds, ["okw.weapon.water_fizz"], "a fizz, not the click");
+  assert.deepEqual(player.sounds, ["okw.weapon.water_fizz.self"], "a fizz, not the click");
   assert.equal(use(player).cancel, true);
   await mock.advance(1);
   assert.equal(player.sounds.length, 1, "the fizz is rate limited like the click");
@@ -434,7 +434,7 @@ const canUse = (player) => { // what the engine does for a full hold: start, the
   await mock.advance(60);
   assert.equal(player.slots[0].damage, used, "no drain after the stall");
   assert.equal(pulses.length, pulseCount, "no effect pulses after the stall");
-  assert.equal(player.sounds.filter((x) => x === "okw.weapon.water_fizz").length, 1, "one fizz");
+  assert.equal(player.sounds.filter((x) => x === "okw.weapon.water_fizz.self").length, 1, "one fizz");
   player.water = false;
   await mock.advance(30);
   assert.equal(player.slots[0].damage, used, "surfacing does not restart it");
@@ -461,7 +461,7 @@ const canUse = (player) => { // what the engine does for a full hold: start, the
   await mock.advance(60);
   assert.equal(player.slots[0].damage, 600, "no reload completes under water");
   assert.equal(player.slots[7].amount, 2, "no can consumed");
-  assert.ok(player.sounds.includes("okw.weapon.water_fizz"));
+  assert.ok(player.sounds.includes("okw.weapon.water_fizz.self"));
 }
 
 // ---- Fuel Can: one fill per press ----

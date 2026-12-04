@@ -23,7 +23,7 @@ const SOUND_RELOAD_START = "bucket.fill_lava";
 const SOUND_RELOAD_DONE = "fire.ignite";
 const SOUND_EMPTY_CLICK = "random.click";
 const SOUND_SPUTTER = "random.fizz"; // ran dry mid-hold
-const SOUND_WATER = "okw.weapon.water_fizz"; // a use refused or stalled with the head under water (owner pick F-fizz-1)
+const SOUND_WATER = "okw.weapon.water_fizz.self"; // the user's is3D:false twin (docs/AUDIO.md); a use refused or stalled with the head under water (owner pick F-fizz-1)
 // Done signal: a short vanilla puff at hand height.
 const PARTICLE_DONE = "minecraft:basic_smoke_particle";
 // A refused press repeats while the button is held: click at most this often per player.

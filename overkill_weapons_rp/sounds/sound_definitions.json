@@ -64,6 +64,94 @@
       "sounds": [
         "sounds/okw/water_fizz"
       ]
+    },
+    "okw.chainsaw.start.self": {
+      "category": "player",
+      "min_distance": 4.0,
+      "max_distance": 24.0,
+      "sounds": [
+        {
+          "name": "sounds/okw/chainsaw_start",
+          "is3D": false
+        }
+      ]
+    },
+    "okw.chainsaw.run.self": {
+      "category": "player",
+      "min_distance": 4.0,
+      "max_distance": 24.0,
+      "sounds": [
+        {
+          "name": "sounds/okw/chainsaw_run",
+          "is3D": false
+        }
+      ]
+    },
+    "okw.chainsaw.cut.self": {
+      "category": "player",
+      "min_distance": 4.0,
+      "max_distance": 24.0,
+      "sounds": [
+        {
+          "name": "sounds/okw/chainsaw_cut",
+          "is3D": false
+        }
+      ]
+    },
+    "okw.chainsaw.stop.self": {
+      "category": "player",
+      "min_distance": 4.0,
+      "max_distance": 24.0,
+      "sounds": [
+        {
+          "name": "sounds/okw/chainsaw_stop",
+          "is3D": false
+        }
+      ]
+    },
+    "okw.flamethrower.start.self": {
+      "category": "player",
+      "min_distance": 4.0,
+      "max_distance": 24.0,
+      "sounds": [
+        {
+          "name": "sounds/okw/flame_start",
+          "is3D": false
+        }
+      ]
+    },
+    "okw.flamethrower.run.self": {
+      "category": "player",
+      "min_distance": 4.0,
+      "max_distance": 24.0,
+      "sounds": [
+        {
+          "name": "sounds/okw/flame_run",
+          "is3D": false
+        }
+      ]
+    },
+    "okw.flamethrower.stop.self": {
+      "category": "player",
+      "min_distance": 4.0,
+      "max_distance": 24.0,
+      "sounds": [
+        {
+          "name": "sounds/okw/flame_stop",
+          "is3D": false
+        }
+      ]
+    },
+    "okw.weapon.water_fizz.self": {
+      "category": "player",
+      "min_distance": 4.0,
+      "max_distance": 24.0,
+      "sounds": [
+        {
+          "name": "sounds/okw/water_fizz",
+          "is3D": false
+        }
+      ]
     }
   }
 }

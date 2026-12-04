@@ -1,0 +1,27 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.okw.chainsaw": {
+      "arrays": {
+        "textures": {
+          "array.okw_chain_frames": [
+            "texture.default",
+            "texture.run_1",
+            "texture.run_2",
+            "texture.run_3"
+          ]
+        }
+      },
+      "geometry": "geometry.default",
+      "materials": [
+        {
+          "*": "variable.is_enchanted ? material.enchanted : material.default"
+        }
+      ],
+      "textures": [
+        "array.okw_chain_frames[variable.chain_frame]",
+        "texture.enchanted"
+      ]
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "okw:chainsaw",
+      "materials": {
+        "default": "entity_alphatest",
+        "enchanted": "entity_alphatest_glint"
+      },
+      "textures": {
+        "default": "textures/attachables/chainsaw_run_0",
+        "run_1": "textures/attachables/chainsaw_run_1",
+        "run_2": "textures/attachables/chainsaw_run_2",
+        "run_3": "textures/attachables/chainsaw_run_3",
+        "enchanted": "textures/misc/enchanted_item_glint"
+      },
+      "geometry": {
+        "default": "geometry.okw_chainsaw"
+      },
+      "animations": {
+        "hold": "animation.okw.chainsaw.hold"
+      },
+      "scripts": {
+        "pre_animation": [
+          "variable.aim_raw = query.main_hand_item_use_duration > 0.0 ? math.max(variable.aim_raw ?? 0.0, math.clamp((query.main_hand_item_max_duration - query.main_hand_item_use_duration + query.frame_alpha) / 4.0, 0.0, 1.0)) : math.max((variable.aim_raw ?? 0.0) - query.delta_time * 5.0, 0.0);",
+          "variable.aim = variable.aim_raw * variable.aim_raw * (3.0 - 2.0 * variable.aim_raw);",
+          "variable.chain_frame = query.main_hand_item_use_duration > 0.0 ? math.mod(math.floor(query.life_time * 10.0), 4) : 0;"
+        ],
+        "animate": [
+          "hold"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.okw.chainsaw"
+      ]
+    }
+  }
+}

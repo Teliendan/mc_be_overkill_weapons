@@ -1,16 +1,18 @@
 // Flamethrower effect (milestones 2 and 3): plugs into the fuel session loop of fuel_weapons.js as an effect module
 // ({ period, onPulse(session) }). One pulse every 5 ticks per user while the weapon is in use with fuel.
 // Per pulse: <= 3 block rays (+ <= 3 solid-only continuation rays when a ray hits fire) + 1 jet-reach ray + <= 1 cell read
-// + <= 1 placement + 1 particle, and on every second pulse 1 capped entity query + <= 8 line-of-sight rays. Nothing grows
+// + <= 1 placement + <= 1 melt (the centre ray's hit is reused: no extra ray; one setType, one fizz sound, only when a block
+// melts) + 1 particle, and on every second pulse 1 capped entity query + <= 8 line-of-sight rays. Nothing grows
 // with the world; no per-block memory. Under water the session loop stalls the weapon, so no pulse runs there.
 import * as server from "@minecraft/server";
 import {
   PULSE_TICKS, ORIGIN_OFFSET, QUERY_AHEAD, QUERY_DROP, QUERY_RADIUS, QUERY_CAP, EXCLUDED_TYPES, RAY_RANGE, DAMAGE, BURN_SECONDS,
   DIFFICULTY_VALUE, damagePulse, canHurt, bodyInCone, flameRays, rollIgnite, fireAllowed, cellAllowsFire, fireTargetKind,
-  isFireBlock, tooCloseToBody, needsRoll, jetReach, JET_REACH,
+  isFireBlock, tooCloseToBody, needsRoll, jetShot, JET_REACH, meltAllowed, meltResult, MELT_TICKS, MELT_SOUND,
 } from "./flame_rules.js";
 import { describeBlock, isPlant } from "./flammability.js";
-import { playDef, runDue } from "./weapon_sounds.js";
+import { playDef, runDue, okwDef } from "./weapon_sounds.js";
+import { newAim, clearAim, aimAt } from "./saw_rules.js"; // the chainsaw's one-block-in-the-sights timer
 
 const { world } = server;
 
@@ -18,14 +20,16 @@ export const FIRE_SETTING = "okw:flamethrower_fire";
 // Sounds (owner picks 2026-12-04, docs/AUDIO.md): see weapon_sounds.js. A pulse is 5 ticks, so a segment every 2 pulses
 // = 0.5 s; the first segment starts at pulse 2 (0.5 s), over the tail of the 0.7 s ignition.
 export const SOUNDS = {
-  start: { id: "okw.flamethrower.start" },
-  run: { id: "okw.flamethrower.run", everyPulses: 2, firstPulse: 2 },
-  stop: { id: "okw.flamethrower.stop" },
+  start: okwDef("okw.flamethrower.start"),
+  run: okwDef("okw.flamethrower.run", { everyPulses: 2, firstPulse: 2 }),
+  stop: okwDef("okw.flamethrower.stop"),
 };
 // The jet: custom particle (RP particles/flame_jet.json). Molang variables: variable.direction (unit view vector) and
 // variable.reach (blocks, shortened to the first solid block on the centre ray). One emitter per pulse.
 const PARTICLE_JET = "okw:flame_jet";
-const JET_DROP = 0.2; // the jet leaves a little below the eye (the weapon in the hand)
+const JET_SHOT = { x: 0, y: 0, z: 0, dx: 0, dy: 0, dz: 1, reach: 0 }; // reused: nozzle point, aim direction, reach
+const JET_DIRECTION = { x: 0, y: 0, z: 1 }; // reused Molang vector
+const JET_AT = { x: 0, y: 0, z: 0 }; // reused spawn location
 const FIRE = "minecraft:fire";
 const AIR = "minecraft:air";
 const FACE_STEP = {
@@ -53,16 +57,16 @@ function init() {
 export const hooks = { random: Math.random, newMolangMap: () => new server.MolangVariableMap() };
 
 function stateOf(session) {
-  return session.fx ?? (session.fx = { pulses: 0, started: false });
+  return session.fx ?? (session.fx = { pulses: 0, started: false, aim: newAim() });
 }
 
 function onStart(session) {
   stateOf(session).started = true;
-  playDef(session.player.dimension, session.player.getHeadLocation(), SOUNDS.start);
+  playDef(session.player, SOUNDS.start);
 }
 
 function onEnd(session) {
-  if (session.fx?.started) playDef(session.player.dimension, session.player.getHeadLocation(), SOUNDS.stop);
+  if (session.fx?.started) playDef(session.player, SOUNDS.stop);
 }
 
 function onPulse(session) {
@@ -77,17 +81,25 @@ function onPulse(session) {
   // logic first, cosmetics last: a cosmetic failure must never block the damage or the ignition
   if (damagePulse(n)) hurtMobs(player, dimension, origin, dir);
   const gameMode = player.getGameMode();
-  if (fireAllowed({ setting: world.getPackSettings()[FIRE_SETTING], gameMode, doFireTick: world.gameRules.doFireTick })) {
-    igniteBlocks(dimension, origin, dir, n, player.location, head);
-  }
+  const setting = world.getPackSettings()[FIRE_SETTING];
+  const fire = fireAllowed({ setting, gameMode, doFireTick: world.gameRules.doFireTick });
+  const melt = meltAllowed({ setting, gameMode });
+  if (melt) {
+    const centre = castRay(dimension, origin, dir); // the centre ray: melting and ignition share it
+    meltBlock(player, dimension, centre, fx.aim);
+    if (fire) igniteBlocks(dimension, origin, dir, n, player.location, head, centre);
+  } else clearAim(fx.aim);
   try {
-    if (runDue(SOUNDS.run, n)) playDef(dimension, origin, SOUNDS.run);
-    spawnJet(dimension, origin, dir);
+    if (runDue(SOUNDS.run, n)) playDef(player, SOUNDS.run);
+    spawnJet(dimension, head, origin, dir);
   } catch (error) { console.error(`okw flame cosmetics failed: ${error}`); }
 }
 
 // ---- the visible jet ----
-function spawnJet(dimension, origin, dir) {
+// The particle leaves the weapon's nozzle (right, down, forward of the eye) and is aimed at the point the centre ray reaches;
+// the centre ray itself (damage, ignition) is untouched. One particle is seen by everybody: in third person the nozzle is
+// near the right hand.
+function spawnJet(dimension, head, origin, dir) {
   const hit = dimension.getBlockFromRay(origin, dir, JET_RAY_OPTIONS);
   let distance;
   if (hit) { // the hit point is the block corner + faceLocation (faceLocation is relative to the block)
@@ -98,9 +110,12 @@ function spawnJet(dimension, origin, dir) {
     distance = Math.hypot(px - origin.x, py - origin.y, pz - origin.z);
   }
   const variables = hooks.newMolangMap();
-  variables.setVector3("variable.direction", dir);
-  variables.setFloat("variable.reach", jetReach(distance));
-  dimension.spawnParticle(PARTICLE_JET, { x: origin.x, y: origin.y - JET_DROP, z: origin.z }, variables);
+  const shot = jetShot(head, dir, origin, distance, JET_SHOT);
+  JET_DIRECTION.x = shot.dx; JET_DIRECTION.y = shot.dy; JET_DIRECTION.z = shot.dz;
+  variables.setVector3("variable.direction", JET_DIRECTION);
+  variables.setFloat("variable.reach", shot.reach);
+  JET_AT.x = shot.x; JET_AT.y = shot.y; JET_AT.z = shot.z;
+  dimension.spawnParticle(PARTICLE_JET, JET_AT, variables);
 }
 
 // ---- mobs ----
@@ -126,16 +141,31 @@ function hurtMobs(player, dimension, origin, dir) {
 }
 
 // ---- blocks ----
-function igniteBlocks(dimension, origin, dir, pulse, feet, head) {
+// One block ray; a fire block does not end it: look behind it with a solid-only ray from the same origin.
+function castRay(dimension, origin, ray) {
+  const hit = dimension.getBlockFromRay(origin, ray, RAY_OPTIONS);
+  return hit && isFireBlock(hit.block.typeId) ? dimension.getBlockFromRay(origin, ray, SOLID_RAY_OPTIONS) : hit;
+}
+
+// Melting: only the block the centre ray hits (includePassableBlocks, so thin snow layers count) and only one block in the
+// sights per user (aim = three numbers + a tick count, restart on a new cell). No per-block memory.
+function meltBlock(player, dimension, hit, aim) {
+  const block = hit?.block;
+  const result = block && meltResult(block.typeId, dimension.id);
+  if (!result) { clearAim(aim); return; }
+  if (!aimAt(aim, block.x, block.y, block.z, PULSE_TICKS, MELT_TICKS)) return;
+  block.setType(result);
+  playDef(player, MELT_SOUND); // cosmetic: playDef never throws
+}
+
+function igniteBlocks(dimension, origin, dir, pulse, feet, head, centre) {
   const rays = flameRays(dir, pulse);
   const difficulty = DIFFICULTY_VALUE[world.getDifficulty()] ?? 2;
   let lastX = NaN;
   let lastY = NaN;
   let lastZ = NaN;
   for (const ray of rays) {
-    let hit = dimension.getBlockFromRay(origin, ray, RAY_OPTIONS);
-    // a fire block does not end the ray: look behind it with a solid-only ray from the same origin
-    if (hit && isFireBlock(hit.block.typeId)) hit = dimension.getBlockFromRay(origin, ray, SOLID_RAY_OPTIONS);
+    const hit = ray === dir ? centre : castRay(dimension, origin, ray); // rays[0] is the centre ray, already cast
     if (!hit) continue;
     const block = hit.block;
     // includeLiquidBlocks makes a liquid the ray's hit, and no liquid is flammable: the ray ends there without a roll.

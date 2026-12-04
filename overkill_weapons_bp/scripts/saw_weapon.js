@@ -8,7 +8,7 @@ import {
   mobPulse, canHurt, bodyInCone,
 } from "./saw_rules.js";
 import * as server from "@minecraft/server";
-import { playDef, runDue } from "./weapon_sounds.js";
+import { playDef, runDue, okwDef } from "./weapon_sounds.js";
 
 const { world } = server;
 
@@ -16,10 +16,10 @@ const { world } = server;
 // = 0.5 s; the first segment waits for the 1.0 s rev-up (pulse 5 = 0.5 s in, overlapping its tail). While the saw is on a
 // cuttable block the segment is `cut` (the engine under load) instead of `run`.
 export const SOUNDS = {
-  start: { id: "okw.chainsaw.start" },
-  run: { id: "okw.chainsaw.run", everyPulses: 5, firstPulse: 5 },
-  cut: { id: "okw.chainsaw.cut", everyPulses: 5, firstPulse: 5 },
-  stop: { id: "okw.chainsaw.stop" },
+  start: okwDef("okw.chainsaw.start"),
+  run: okwDef("okw.chainsaw.run", { everyPulses: 5, firstPulse: 5 }),
+  cut: okwDef("okw.chainsaw.cut", { everyPulses: 5, firstPulse: 5 }),
+  stop: okwDef("okw.chainsaw.stop"),
 };
 // Sawdust: custom particle (RP particles/sawdust.json), a short spray of wood bits and a few sparks from the cut point.
 // Molang variable.normal = the outward normal of the face being cut (the spray leaves along it).
@@ -40,11 +40,11 @@ function stateOf(session) {
 
 function onStart(session) {
   stateOf(session).started = true;
-  playDef(session.player.dimension, session.player.getHeadLocation(), SOUNDS.start);
+  playDef(session.player, SOUNDS.start);
 }
 
 function onEnd(session) {
-  if (session.fx?.started) playDef(session.player.dimension, session.player.getHeadLocation(), SOUNDS.stop);
+  if (session.fx?.started) playDef(session.player, SOUNDS.stop);
 }
 
 function onPulse(session) {
@@ -55,7 +55,7 @@ function onPulse(session) {
   cutBlock(player, dimension, fx, n);
   if (mobPulse(n)) hurtMobs(player, dimension);
   const engine = fx.cutting ? SOUNDS.cut : SOUNDS.run;
-  if (runDue(engine, n)) playDef(dimension, player.getHeadLocation(), engine);
+  if (runDue(engine, n)) playDef(player, engine);
 }
 
 // ---- blocks ----

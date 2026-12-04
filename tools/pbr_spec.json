@@ -168,6 +168,70 @@
           "like": "items/stick"
         }
       ]
+    },
+    "attachables/chainsaw_run_0": {
+      "regions": [
+        {
+          "select": {
+            "palette": "IRON"
+          },
+          "like": "items/bucket_empty"
+        },
+        {
+          "select": {
+            "palette": "PAINT"
+          },
+          "like": "items/turtle_helmet"
+        }
+      ]
+    },
+    "attachables/chainsaw_run_1": {
+      "regions": [
+        {
+          "select": {
+            "palette": "IRON"
+          },
+          "like": "items/bucket_empty"
+        },
+        {
+          "select": {
+            "palette": "PAINT"
+          },
+          "like": "items/turtle_helmet"
+        }
+      ]
+    },
+    "attachables/chainsaw_run_2": {
+      "regions": [
+        {
+          "select": {
+            "palette": "IRON"
+          },
+          "like": "items/bucket_empty"
+        },
+        {
+          "select": {
+            "palette": "PAINT"
+          },
+          "like": "items/turtle_helmet"
+        }
+      ]
+    },
+    "attachables/chainsaw_run_3": {
+      "regions": [
+        {
+          "select": {
+            "palette": "IRON"
+          },
+          "like": "items/bucket_empty"
+        },
+        {
+          "select": {
+            "palette": "PAINT"
+          },
+          "like": "items/turtle_helmet"
+        }
+      ]
     }
   }
 }

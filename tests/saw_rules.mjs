@@ -70,18 +70,51 @@ const block = (typeId, tags = [], extra = {}) => ({ typeId, isLiquid: false, gam
   console.log("ok mob rules");
 }
 { // sound plumbing shared by both weapons: a run segment every N pulses, silent when missing, never throws
-  const { runDue, playDef } = await import("../overkill_weapons_bp/scripts/weapon_sounds.js");
+  const { runDue, playDef, okwDef, SOUND_REACH } = await import("../overkill_weapons_bp/scripts/weapon_sounds.js");
   const def = { id: "x", everyPulses: 3 };
   assert.deepEqual([0, 1, 2, 3, 4, 6].map((n) => runDue(def, n)), [true, false, false, true, false, true]);
   assert.equal(runDue(undefined, 0), false, "no entry = silent");
   assert.equal(runDue({ id: "y" }, 7), true, "default: every pulse");
   const late = { id: "w", everyPulses: 5, firstPulse: 5 };
   assert.deepEqual([0, 4, 5, 6, 10, 15].map((n) => runDue(late, n)), [false, false, true, false, true, true], "nothing before firstPulse, then every 5");
-  const played = [];
-  playDef({ playSound: (id, at, options) => played.push([id, at, options]) }, { x: 1, y: 2, z: 3 }, { id: "z", options: { volume: 0.5 } });
-  assert.deepEqual(played, [["z", { x: 1, y: 2, z: 3 }, { volume: 0.5 }]]);
-  playDef({ playSound: () => { throw new Error("unloaded"); } }, { x: 0, y: 0, z: 0 }, { id: "z" }); // swallowed
-  playDef({ playSound: () => { throw new Error("never called"); } }, { x: 0, y: 0, z: 0 }, undefined);
+  // the user hears it non-positionally (no location), another player in reach hears it at the user's head
+  const heard = [];
+  const listener = (name) => ({ id: name, playSound: (id, options) => heard.push([name, id, options]) });
+  const user = { ...listener("u"), getHeadLocation: () => ({ x: 1, y: 2, z: 3 }), dimension: { getPlayers: (q) => { heard.push(["query", q]); return [listener("u"), listener("o")]; } } };
+  assert.deepEqual(okwDef("okw.a.b", { everyPulses: 2 }), { id: "okw.a.b", selfId: "okw.a.b.self", everyPulses: 2 });
+  playDef(user, okwDef("z", { options: { volume: 0.5 } }));
+  assert.deepEqual(heard, [
+    ["u", "z.self", { volume: 0.5 }],
+    ["query", { location: { x: 1, y: 2, z: 3 }, maxDistance: SOUND_REACH }],
+    ["o", "z", { volume: 0.5, location: { x: 1, y: 2, z: 3 } }],
+  ], "user: <id>.self without location; others: <id> at the head");
+  assert.equal(heard[0][2].location, undefined, "the user's own copy has no location");
+  heard.length = 0;
+  playDef(user, { id: "random.fizz" }); // vanilla def: no twin, the user hears the plain id
+  assert.equal(heard[0][1], "random.fizz");
+  assert.equal(heard[2][1], "random.fizz");
+  {
+    // every .self id used by scripts exists in sound_definitions.json, every entry is3D:false, and its base id exists
+    const { readFileSync, readdirSync } = await import("node:fs");
+    const defs = JSON.parse(readFileSync(new URL("../overkill_weapons_rp/sounds/sound_definitions.json", import.meta.url), "utf8")).sound_definitions;
+    const dir = new URL("../overkill_weapons_bp/scripts/", import.meta.url);
+    const src = readdirSync(dir).filter((f) => f.endsWith(".js")).map((f) => readFileSync(new URL(f, dir), "utf8")).join(" ");
+    const used = new Set([...src.matchAll(/"(okw\.[a-z_.]+)"/g)].map((m) => m[1]));
+    const selfIds = new Set([...used].map((id) => (id.endsWith(".self") ? id : id + ".self")));
+    assert.ok(selfIds.size >= 8, "found the weapon sound ids");
+    for (const sid of selfIds) {
+      assert.ok(defs[sid], sid + " exists");
+      assert.ok(defs[sid.slice(0, -5)], sid + " has its 3D base id");
+      assert.ok(defs[sid].sounds.every((e) => typeof e === "object" && e.is3D === false), sid + ": every entry is3D false");
+      assert.equal(defs[sid].category, defs[sid.slice(0, -5)].category, sid + ": same category");
+    }
+    for (const id of Object.keys(defs)) if (!id.endsWith(".self")) assert.ok(defs[id + ".self"], id + " has a .self twin");
+  }
+  heard.length = 0;
+  playDef(user, okwDef("z", { options: { volume: 0.5 } }));
+  playDef({ ...user, playSound: () => { throw new Error("gone"); } }, { id: "z" }); // swallowed, others still queried
+  playDef({ ...user, dimension: { getPlayers: () => { throw new Error("unloaded"); } } }, { id: "z" }); // swallowed
+  playDef({ playSound: () => { throw new Error("never called"); } }, undefined);
   console.log("ok sound plumbing");
 }
 console.log("ok saw rules");

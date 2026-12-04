@@ -19,6 +19,7 @@
     ],
     "flame": [
       "flame_rules.mjs",
+      "melt_glue.mjs",
       "flame_glue.mjs",
       "flame_budget.mjs"
     ],

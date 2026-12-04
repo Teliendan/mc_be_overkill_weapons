@@ -22,10 +22,18 @@ const noFire = { "okw:flamethrower_fire": false }; // keep these tests about cre
   await mock.advance(5);
   assert.equal(zombie.damage.length, 2, "damage every 10 ticks");
   assert.equal(player.slots[0].damage, 0, "written lazily, drain is the fuel suite's business");
-  assert.deepEqual(world.log.sounds, ["okw.flamethrower.start", "okw.flamethrower.run"], "ignition, then the first roar segment at pulse 2 (0.5 s); pulses 0-3 so far");
+  assert.deepEqual(world.log.sounds, ["okw.flamethrower.start.self", "okw.flamethrower.run.self"], "ignition, then the first roar segment at pulse 2 (0.5 s); pulses 0-3 so far");
   assert.ok(world.log.particles.includes("okw:flame_jet"), "the custom jet");
   assert.ok(!world.log.particles.some((id) => id.startsWith("minecraft:")), "the old vanilla flame stream is gone");
-  assert.deepEqual(world.log.particleVars[0], { "variable.direction": { x: 0, y: 0, z: 1 }, "variable.reach": 4 }, "view direction and full reach");
+  { // the jet leaves the nozzle (right, down, forward of the eye) and aims at the centre ray's end point (origin + dir x 4)
+    const v = world.log.particleVars[0];
+    const nozzle = world.log.particleAt[0];
+    const end = { x: 0, y: nozzle.y + (v["variable.direction"].y * v["variable.reach"]), z: 0.4 + 4 };
+    assert.ok(nozzle.x < -0.3 && nozzle.y < 65.62 - 0.25 && nozzle.z > 0.4, `nozzle right/down/forward of the eye, got ${JSON.stringify(nozzle)}`);
+    assert.ok(Math.abs(v["variable.reach"] - Math.hypot(0 - nozzle.x, end.y - nozzle.y, end.z - nozzle.z)) < 1e-9);
+    assert.ok(v["variable.direction"].x > 0 && v["variable.direction"].y > 0, "aimed back toward the centre line, up and left");
+    assert.ok(v["variable.reach"] > 3.8 && v["variable.reach"] <= 4, `reach ${v["variable.reach"]}`);
+  }
   assert.equal(world.log.particleAt.length, 3, "one emitter per pulse");
   const query = world.log.queries[0];
   assert.equal(query.closest, 8);
@@ -91,9 +99,9 @@ const noFire = { "okw:flamethrower_fire": false }; // keep these tests about cre
   grass.world.set(0, 65, 2, "minecraft:short_grass");
   startUse(grass.player);
   await mock.advance(5);
-  assert.equal(grass.world.log.particleVars[0]["variable.reach"], 4, "a plant does not stop the jet");
+  assert.ok(grass.world.log.particleVars[0]["variable.reach"] > 3.9, "a plant does not stop the jet (full reach, minus the nozzle offset)");
   const jetAt = world.log.particleAt[0];
-  assert.ok(Math.abs(jetAt.z - 0.4) < 0.01 && Math.abs(jetAt.y - (65.62 - 0.2)) < 0.01, "the jet leaves the muzzle, a little below the eye");
+  assert.ok(Math.abs(jetAt.z - 0.5) < 0.01 && Math.abs(jetAt.y - (65.62 - 0.3)) < 0.01 && Math.abs(jetAt.x + 0.35) < 0.01, "the jet leaves the nozzle: 0.35 right, 0.3 down, 0.5 forward of the eye");
   console.log("ok jet reach follows the first solid block");
 }
 { // head under water: the session stalls (refused start, then no pulses at all), one fizz, no fuel drains
@@ -107,8 +115,8 @@ const noFire = { "okw:flamethrower_fire": false }; // keep these tests about cre
   await mock.advance(20);
   assert.equal(world.counts.getEntities ?? 0, 0);
   assert.equal(world.counts.getBlockFromRay ?? 0, 0, "no rays, no jet");
-  assert.ok(player.sounds.includes("okw.weapon.water_fizz"), "a fizz for the player");
-  assert.ok(!world.log.sounds.includes("okw.flamethrower.run"), "no roar under water (the forced start above is a mock artefact: the game refuses the use)");
+  assert.ok(player.sounds.includes("okw.weapon.water_fizz.self"), "a fizz for the player");
+  assert.ok(!world.log.sounds.includes("okw.flamethrower.run.self"), "no roar under water (the forced start above is a mock artefact: the game refuses the use)");
   assert.equal(world.log.particles.length, 0, "no jet and no bubbles under water");
   assert.equal(world.counts.setType ?? 0, 0);
   stopUse(player);
@@ -125,7 +133,7 @@ const noFire = { "okw:flamethrower_fire": false }; // keep these tests about cre
   dive.world.cells.delete("0,65,0");
   await mock.advance(20);
   assert.equal(dive.world.counts.getEntities, queries, "stays stalled after surfacing");
-  assert.equal(dive.player.sounds.filter((x) => x === "okw.weapon.water_fizz").length, 1, "one fizz");
+  assert.equal(dive.player.sounds.filter((x) => x === "okw.weapon.water_fizz.self").length, 1, "one fizz");
   stopUse(dive.player);
   const used = dive.player.slots[0].damage;
   assert.ok(used >= 10 && used <= 15, `the tank was written at the stall (${used})`);
@@ -190,5 +198,25 @@ const noFire = { "okw:flamethrower_fire": false }; // keep these tests about cre
   assert.equal(mock.errors.length, 0, "the interval survives");
   stopUse(player);
   assert.equal(player.slots[0].damage, 10);
+}
+{ // sounds follow the user: the user's copy has no location, a listener in reach gets it at the head, one out of reach none
+  const { world, player } = await scenario({ settings: noFire });
+  const { makePlayer } = await import("./support/flame_mock.mjs");
+  const near = makePlayer(world, "near"); near.location = { x: 10, y: 64, z: 0 };
+  const far = makePlayer(world, "far"); far.location = { x: 100, y: 64, z: 0 };
+  startUse(player);
+  await mock.advance(16);
+  const calls = world.log.soundCalls;
+  assert.ok(calls.some((c) => c.listener === "p1" && c.id === "okw.flamethrower.start.self" && !c.options?.location), "user: non-positional start");
+  assert.ok(calls.some((c) => c.listener === "p1" && c.id === "okw.flamethrower.run.self" && !c.options?.location), "user: non-positional run");
+  assert.ok(calls.filter((c) => c.listener === "p1").every((c) => !c.options?.location && c.id.endsWith(".self")), "the user gets only non-positional .self twins");
+  assert.ok(calls.filter((c) => c.listener !== "p1").every((c) => !c.id.endsWith(".self")), "a .self id never reaches another player");
+  assert.ok(calls.some((c) => c.listener === "near" && c.id === "okw.flamethrower.start"), "others get the plain 3D id");
+  const heard = calls.filter((c) => c.listener === "near");
+  assert.ok(heard.length >= 2 && heard.every((c) => c.options.location.y === 65.62), "a listener in reach hears it positionally at the head");
+  assert.equal(calls.filter((c) => c.listener === "far").length, 0, "out of reach: silent");
+  assert.equal((world.log.dimensionSounds ?? []).length, 0, "no fixed-point dimension sound any more");
+  stopUse(player);
+  console.log("ok sounds follow the user, others hear them at the head");
 }
 console.log("ok flame glue");

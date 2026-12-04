@@ -238,6 +238,14 @@ a counting-mock budget test still pins the caps.
 ## 9. Owner decisions (2026-12-03)
 
 - D1 `doFireTick` false: no block ignition (mobs still burn).
+- D1b Melting (owner 2026-12-04, options 1a): the flamethrower melts ice and snow. `ice`, `frosted_ice` -> water source
+  (air in the Nether, where water evaporates); `snow_layer`, `snow`, `powder_snow` -> air; `packed_ice` and `blue_ice`
+  never melt (vanilla heat does not). Heating time like the chainsaw: its `aimAt` timer (one block in the sights, three
+  numbers + ticks, restart on a new cell) on the flame's 5-tick pulse, `MELT_TICKS` 5 = seen on pulse 1, melts on pulse 2
+  (0.25 s: the saw's 0.3 s rounded to the pulse grid). Target = the block the centre ray hits (the same ray as ignition,
+  includePassableBlocks so thin snow layers count; no extra ray, no minimum distance). Gating: melting follows the pack setting
+  and game mode like ignition, but not doFireTick (owner 2026-12-04: the mod setting is the "flamethrower destroys or not"
+  switch): `blocksAllowed` = setting on + not Adventure/Spectator; `fireAllowed` = that + `doFireTick`. Fizz sound `random.fizz` per melted block. Unverified in game.
 - D2 Non-flammable surfaces: vanilla-based roll (section 3); only infiniburn blocks catch, as with flint and steel.
 - D3 Reload: hold use 2 s on an empty tank with a can in the inventory. Refuel crafting removed by the owner
   2026-12-04 (the recipe book hid the build recipe behind the refuel one). Owner 2026-12-04 (M1b check): the sweep
@@ -333,6 +341,9 @@ counts). DIAG on the PC and the tablet with two users. Owner check: no hitch.
 - Hold use: one start + one stop per hold at sky, grass, stone; the bar drains; a write-back via the slot every 20 ticks
   does not interrupt or restart the use (live fuel bar works). No arm pose without `use_animation` (re-test: A `bow`,
   B `crossbow`). Engine reports useDuration 72000 ticks for `use_duration` 3600 (the bow's value).
+- Owner 2026-12-04: walking forward made the run/start sound fall behind and fade (positional segments left at the spawn
+  point); walking backward was fine; no use restart. First fix (`player.playSound` without a location) changed nothing (owner, 1.26.65, 2026-12-04): that is still a fixed-point
+  3D sound. Now the user hears `is3D: false` `<id>.self` twins, others in reach the 3D id at the user's head (docs/AUDIO.md). Unverified in game.
 - Slot change and Q drop end the use (`itemStopUse`), the bar keeps the written value.
 - Punch with the probe: native durability damage 2 per hit, set to 0 in `onBeforeDurabilityDamage`; the item survives.
 - Crafting probe + can (shaped 1x2) with a damaged probe: works, full bar, can consumed. Grindstone merges two damaged

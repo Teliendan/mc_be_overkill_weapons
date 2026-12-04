@@ -45,6 +45,36 @@ export function jetReach(hitDistance) {
   if (hitDistance === undefined || !(hitDistance < JET_REACH)) return JET_REACH;
   return Math.max(JET_MIN_REACH, hitDistance);
 }
+// Cosmetic jet nozzle: where the weapon's muzzle sits relative to the eye (right, down, forward in the view frame). The
+// jet spawns there and is aimed at the point the centre ray reaches, so it converges on the same target. Damage, ignition
+// and sounds keep using the centre ray; this is particle placement only.
+export const NOZZLE_RIGHT = 0.35;
+export const NOZZLE_DOWN = 0.3;
+export const NOZZLE_FORWARD = 0.5;
+// jetShot(head, dir, origin, hitDistance, out): out = { x, y, z (nozzle), dx, dy, dz (unit direction), reach }. `origin` and
+// `dir` are the centre ray; hitDistance is its first-solid-block distance (undefined = none). Writes into `out`, no allocation.
+export function jetShot(head, dir, origin, hitDistance, out) {
+  // right = normalize(cross(dir, worldUp)); looking straight up or down has no yaw: any horizontal right will do
+  let rx = -dir.z;
+  let rz = dir.x;
+  const horizontal = Math.hypot(rx, rz);
+  if (horizontal < 1e-4) { rx = 1; rz = 0; } else { rx /= horizontal; rz /= horizontal; }
+  // view up = cross(right, dir); the muzzle sits DOWN that axis, so it follows the view like a held item
+  const ux = -rz * dir.y;
+  const uy = rz * dir.x - rx * dir.z;
+  const uz = rx * dir.y;
+  out.x = head.x + rx * NOZZLE_RIGHT - ux * NOZZLE_DOWN + dir.x * NOZZLE_FORWARD;
+  out.y = head.y - uy * NOZZLE_DOWN + dir.y * NOZZLE_FORWARD;
+  out.z = head.z + rz * NOZZLE_RIGHT - uz * NOZZLE_DOWN + dir.z * NOZZLE_FORWARD;
+  const range = hitDistance === undefined || !(hitDistance < JET_REACH) ? JET_REACH : hitDistance;
+  const ex = origin.x + dir.x * range - out.x;
+  const ey = origin.y + dir.y * range - out.y;
+  const ez = origin.z + dir.z * range - out.z;
+  const length = Math.hypot(ex, ey, ez);
+  if (length < 1e-6) { out.dx = dir.x; out.dy = dir.y; out.dz = dir.z; } else { out.dx = ex / length; out.dy = ey / length; out.dz = ez / length; }
+  out.reach = jetReach(length);
+  return out;
+}
 export const RAY_SPIN = Math.PI / 3; // the two side rays rotate 60 degrees per pulse
 // Entities the flame never touches (items, orbs, projectiles, our grenade).
 export const EXCLUDED_TYPES = [
@@ -131,10 +161,16 @@ export function rollIgnite(odds, difficulty, rng) {
 export const INSTANT_KINDS = ["campfire", "candle", "tnt"];
 export const needsRoll = (kind) => !INSTANT_KINDS.includes(kind);
 
-// Gating that needs no roll (owner D1 and the setting): the setting on, not Adventure, doFireTick on.
-export function fireAllowed({ setting, gameMode, doFireTick }) {
-  return setting !== false && gameMode !== "Adventure" && doFireTick !== false;
+// Gating shared by ignition and melting: the pack setting on (unset = on) and no world changes in Adventure or Spectator.
+export function blocksAllowed({ setting, gameMode }) {
+  return setting !== false && gameMode !== "Adventure" && gameMode !== "Spectator";
 }
+// Ignition also needs fire spread on (owner D1).
+export function fireAllowed({ setting, gameMode, doFireTick }) {
+  return blocksAllowed({ setting, gameMode }) && doFireTick !== false;
+}
+// Melting is heat, not fire spread: the mod setting and game mode only, never doFireTick (owner 2026-12-04).
+export const meltAllowed = blocksAllowed;
 // Per cell: not liquid or waterlogged, and no rain falling on it.
 export function cellAllowsFire({ liquid, waterlogged, raining, skyAccess }) {
   return !liquid && !waterlogged && !(raining && skyAccess);
@@ -143,4 +179,20 @@ export function cellAllowsFire({ liquid, waterlogged, raining, skyAccess }) {
 export function fireTargetKind(cellTypeId, isPlantCell) {
   if (cellTypeId === "minecraft:air") return "place";
   return isPlantCell ? "replace" : "none";
+}
+
+// ---- melting (owner 2026-12-04) ----
+// The block the centre ray hits (no minimum distance) melts after steady aim: the chainsaw's timer (saw_rules.js aimAt)
+// with this weapon's 5-tick pulse. The saw's 0.3 s (6 ticks) rounds to the pulse grid: first pulse sees the block (tick 0),
+// the second (tick 5, 0.25 s) melts it. Packed and blue ice never melt (vanilla heat does not melt them).
+export const MELT_TICKS = 5;
+export const MELT_SOUND = { id: "random.fizz" };
+export const NETHER = "minecraft:nether";
+const MELT_TO_WATER = ["minecraft:ice", "minecraft:frosted_ice"]; // water source; air in the Nether (water evaporates there)
+const MELT_TO_AIR = ["minecraft:snow_layer", "minecraft:snow", "minecraft:powder_snow"];
+// The type a melting block becomes, or undefined when it does not melt.
+export function meltResult(typeId, dimensionId) {
+  if (MELT_TO_AIR.includes(typeId)) return "minecraft:air";
+  if (MELT_TO_WATER.includes(typeId)) return dimensionId === NETHER ? "minecraft:air" : "minecraft:water";
+  return undefined;
 }

@@ -36,14 +36,15 @@ export function clearAim(aim) {
 }
 // One pulse on a cuttable block at (x, y, z): returns true when the block is to be cut now. Aiming at another block
 // restarts the count; the pulse that first sees a block is tick 0 and each later pulse on it adds PULSE_TICKS, so the
-// cut comes CUT_TICKS ticks after that first pulse.
-export function aimAt(aim, x, y, z) {
+// cut comes CUT_TICKS ticks after that first pulse. `step` (ticks per pulse) and `needed` default to the saw's; the
+// flamethrower's melting reuses this timer with its own pulse length and time.
+export function aimAt(aim, x, y, z, step = PULSE_TICKS, needed = CUT_TICKS) {
   if (aim.x !== x || aim.y !== y || aim.z !== z) {
     aim.x = x; aim.y = y; aim.z = z; aim.ticks = 0;
     return false;
   }
-  aim.ticks += PULSE_TICKS;
-  if (aim.ticks < CUT_TICKS) return false;
+  aim.ticks += step;
+  if (aim.ticks < needed) return false;
   clearAim(aim); // the next block (or this one, if the cut failed) starts over
   return true;
 }
