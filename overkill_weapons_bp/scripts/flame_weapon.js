@@ -29,11 +29,13 @@ const RAY_OPTIONS = { maxDistance: RAY_RANGE, includePassableBlocks: true, inclu
 
 // Rain per dimension, from the weather event: 2.8.0 has no weather read. Unknown at world load = clear (a limit).
 const raining = new Map();
+// The event names the dimension as a plain string; key both sides without the namespace so they always match.
+const dimKey = (id) => (id.startsWith("minecraft:") ? id.slice(10) : id);
 // Called once when fuel_weapons.js loads (the effect hook's optional init).
 function init() {
   raining.clear();
   world.afterEvents.weatherChange.subscribe(({ dimension, newWeather }) => {
-    raining.set(dimension, newWeather !== "Clear");
+    raining.set(dimKey(dimension), newWeather !== "Clear");
   });
 }
 
@@ -136,7 +138,7 @@ function apply(dimension, block, face, info) {
   }
   const target = info.kind === "plant" ? "replace" : fireTargetKind(cell.typeId, isPlant(cell.typeId));
   if (target === "none") return false;
-  const rain = raining.get(dimension.id) === true;
+  const rain = raining.get(dimKey(dimension.id)) === true;
   if (!cellAllowsFire({ liquid: cell.isLiquid, waterlogged: cell.isWaterlogged, raining: rain, skyAccess: rain && skyOpen(dimension, cell) })) return false;
   cell.setType(info.kind === "infiniburn" ? info.fire : FIRE);
   return true;
@@ -144,7 +146,7 @@ function apply(dimension, block, face, info) {
 
 // Rain gate for the extras: the block's own cell.
 function extraAllowed(dimension, block) {
-  const rain = raining.get(dimension.id) === true;
+  const rain = raining.get(dimKey(dimension.id)) === true;
   return cellAllowsFire({ liquid: false, waterlogged: block.isWaterlogged, raining: rain, skyAccess: rain && skyOpen(dimension, block) });
 }
 
