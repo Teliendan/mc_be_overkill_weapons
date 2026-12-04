@@ -1,0 +1,69 @@
+{
+  "format_version": "1.14.0",
+  "sound_definitions": {
+    "okw.chainsaw.start": {
+      "category": "player",
+      "min_distance": 4.0,
+      "max_distance": 24.0,
+      "sounds": [
+        "sounds/okw/chainsaw_start"
+      ]
+    },
+    "okw.chainsaw.run": {
+      "category": "player",
+      "min_distance": 4.0,
+      "max_distance": 24.0,
+      "sounds": [
+        "sounds/okw/chainsaw_run"
+      ]
+    },
+    "okw.chainsaw.cut": {
+      "category": "player",
+      "min_distance": 4.0,
+      "max_distance": 24.0,
+      "sounds": [
+        "sounds/okw/chainsaw_cut"
+      ]
+    },
+    "okw.chainsaw.stop": {
+      "category": "player",
+      "min_distance": 4.0,
+      "max_distance": 24.0,
+      "sounds": [
+        "sounds/okw/chainsaw_stop"
+      ]
+    },
+    "okw.flamethrower.start": {
+      "category": "player",
+      "min_distance": 4.0,
+      "max_distance": 24.0,
+      "sounds": [
+        "sounds/okw/flame_start"
+      ]
+    },
+    "okw.flamethrower.run": {
+      "category": "player",
+      "min_distance": 4.0,
+      "max_distance": 24.0,
+      "sounds": [
+        "sounds/okw/flame_run"
+      ]
+    },
+    "okw.flamethrower.stop": {
+      "category": "player",
+      "min_distance": 4.0,
+      "max_distance": 24.0,
+      "sounds": [
+        "sounds/okw/flame_stop"
+      ]
+    },
+    "okw.weapon.water_fizz": {
+      "category": "player",
+      "min_distance": 4.0,
+      "max_distance": 24.0,
+      "sounds": [
+        "sounds/okw/water_fizz"
+      ]
+    }
+  }
+}

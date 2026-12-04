@@ -22,7 +22,7 @@ const noFire = { "okw:flamethrower_fire": false }; // keep these tests about cre
   await mock.advance(5);
   assert.equal(zombie.damage.length, 2, "damage every 10 ticks");
   assert.equal(player.slots[0].damage, 0, "written lazily, drain is the fuel suite's business");
-  assert.ok(world.log.sounds.includes("fire.fire"));
+  assert.deepEqual(world.log.sounds, ["okw.flamethrower.start", "okw.flamethrower.run"], "ignition, then the first roar segment at pulse 2 (0.5 s); pulses 0-3 so far");
   assert.ok(world.log.particles.includes("okw:flame_jet"), "the custom jet");
   assert.ok(!world.log.particles.some((id) => id.startsWith("minecraft:")), "the old vanilla flame stream is gone");
   assert.deepEqual(world.log.particleVars[0], { "variable.direction": { x: 0, y: 0, z: 1 }, "variable.reach": 4 }, "view direction and full reach");
@@ -107,8 +107,8 @@ const noFire = { "okw:flamethrower_fire": false }; // keep these tests about cre
   await mock.advance(20);
   assert.equal(world.counts.getEntities ?? 0, 0);
   assert.equal(world.counts.getBlockFromRay ?? 0, 0, "no rays, no jet");
-  assert.ok(player.sounds.includes("random.fizz"), "a fizz for the player");
-  assert.ok(!world.log.sounds.includes("fire.fire"));
+  assert.ok(player.sounds.includes("okw.weapon.water_fizz"), "a fizz for the player");
+  assert.ok(!world.log.sounds.includes("okw.flamethrower.run"), "no roar under water (the forced start above is a mock artefact: the game refuses the use)");
   assert.equal(world.log.particles.length, 0, "no jet and no bubbles under water");
   assert.equal(world.counts.setType ?? 0, 0);
   stopUse(player);
@@ -125,7 +125,7 @@ const noFire = { "okw:flamethrower_fire": false }; // keep these tests about cre
   dive.world.cells.delete("0,65,0");
   await mock.advance(20);
   assert.equal(dive.world.counts.getEntities, queries, "stays stalled after surfacing");
-  assert.equal(dive.player.sounds.filter((x) => x === "random.fizz").length, 1, "one fizz");
+  assert.equal(dive.player.sounds.filter((x) => x === "okw.weapon.water_fizz").length, 1, "one fizz");
   stopUse(dive.player);
   const used = dive.player.slots[0].damage;
   assert.ok(used >= 10 && used <= 15, `the tank was written at the stall (${used})`);

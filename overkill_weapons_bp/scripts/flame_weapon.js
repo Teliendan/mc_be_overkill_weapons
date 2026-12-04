@@ -15,12 +15,12 @@ import { playDef, runDue } from "./weapon_sounds.js";
 const { world } = server;
 
 export const FIRE_SETTING = "okw:flamethrower_fire";
-// Sounds (placeholders, vanilla ids): see weapon_sounds.js. start / stop are silent until the real audio arrives; run is
-// the segment that repeats every `everyPulses` pulses (a pulse is 5 ticks) while the flame burns.
+// Sounds (owner picks 2026-12-04, docs/AUDIO.md): see weapon_sounds.js. A pulse is 5 ticks, so a segment every 2 pulses
+// = 0.5 s; the first segment starts at pulse 2 (0.5 s), over the tail of the 0.7 s ignition.
 export const SOUNDS = {
-  start: undefined,
-  run: { id: "fire.fire", options: { volume: 0.7 }, everyPulses: 2 },
-  stop: undefined,
+  start: { id: "okw.flamethrower.start" },
+  run: { id: "okw.flamethrower.run", everyPulses: 2, firstPulse: 2 },
+  stop: { id: "okw.flamethrower.stop" },
 };
 // The jet: custom particle (RP particles/flame_jet.json). Molang variables: variable.direction (unit view vector) and
 // variable.reach (blocks, shortened to the first solid block on the centre ray). One emitter per pulse.

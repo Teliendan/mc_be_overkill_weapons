@@ -22,7 +22,8 @@ for (const effect of Object.values(EFFECTS)) effect.init?.();
 const SOUND_RELOAD_START = "bucket.fill_lava";
 const SOUND_RELOAD_DONE = "fire.ignite";
 const SOUND_EMPTY_CLICK = "random.click";
-const SOUND_SPUTTER = "random.fizz"; // ran dry mid-hold; also the fizz of a use refused or stalled under water
+const SOUND_SPUTTER = "random.fizz"; // ran dry mid-hold
+const SOUND_WATER = "okw.weapon.water_fizz"; // a use refused or stalled with the head under water (owner pick F-fizz-1)
 // Done signal: a short vanilla puff at hand height.
 const PARTICLE_DONE = "minecraft:basic_smoke_particle";
 // A refused press repeats while the button is held: click at most this often per player.
@@ -177,7 +178,7 @@ function onTick() {
     if (session.mode !== "idle" && waterCheckDue(session.held) && headUnderwater(player)) {
       // head under water: stall like a dry tank (no drain, no effect) until the player releases and presses again
       for (const action of submerge(session)) {
-        if (action === "fizz") play(player, SOUND_SPUTTER);
+        if (action === "fizz") play(player, SOUND_WATER);
         else if (action === "write") writeTank(session);
         else if (action === "clearSweep") setSweep(player, RELOAD_CATEGORY[session.type], 0);
       }
@@ -249,7 +250,7 @@ world.beforeEvents.itemUse.subscribe((event) => {
   const reason = refuseReason({ ...tank, creative, hasCan: tank.damage >= tank.max && findCan(container) >= 0, submerged: headUnderwater(player) });
   if (!reason) return;
   event.cancel = true;
-  clickLater(player, reason === "water" ? SOUND_SPUTTER : SOUND_EMPTY_CLICK);
+  clickLater(player, reason === "water" ? SOUND_WATER : SOUND_EMPTY_CLICK);
 });
 
 function clickLater(player, sound) {

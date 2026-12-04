@@ -12,14 +12,14 @@ import { playDef, runDue } from "./weapon_sounds.js";
 
 const { world } = server;
 
-// Sounds (placeholders, vanilla ids): see weapon_sounds.js. The engine is a short note (cannot linger or overlap into a
-// loop) repeated every `everyPulses` pulses (a pulse is 2 ticks) while the saw runs; start / stop are silent until the
-// real audio arrives. `cut` plays at the cut point while sawing a block.
+// Sounds (owner picks 2026-12-04, docs/AUDIO.md): see weapon_sounds.js. A pulse is 2 ticks, so a segment every 5 pulses
+// = 0.5 s; the first segment waits for the 1.0 s rev-up (pulse 5 = 0.5 s in, overlapping its tail). While the saw is on a
+// cuttable block the segment is `cut` (the engine under load) instead of `run`.
 export const SOUNDS = {
-  start: undefined,
-  run: { id: "note.bassattack", options: { pitch: 0.5, volume: 0.5 }, everyPulses: 3 },
-  stop: undefined,
-  cut: { id: "dig.wood", options: { pitch: 1.4, volume: 0.6 }, everyPulses: 2 },
+  start: { id: "okw.chainsaw.start" },
+  run: { id: "okw.chainsaw.run", everyPulses: 5, firstPulse: 5 },
+  cut: { id: "okw.chainsaw.cut", everyPulses: 5, firstPulse: 5 },
+  stop: { id: "okw.chainsaw.stop" },
 };
 // Sawdust: custom particle (RP particles/sawdust.json), a short spray of wood bits and a few sparks from the cut point.
 // Molang variable.normal = the outward normal of the face being cut (the spray leaves along it).
@@ -35,7 +35,7 @@ const DUST = { x: 0, y: 0, z: 0 };
 export const hooks = { newMolangMap: () => new server.MolangVariableMap() };
 
 function stateOf(session) {
-  return session.fx ?? (session.fx = { pulses: 0, aim: newAim(), started: false });
+  return session.fx ?? (session.fx = { pulses: 0, aim: newAim(), started: false, cutting: false });
 }
 
 function onStart(session) {
@@ -54,7 +54,8 @@ function onPulse(session) {
   const dimension = player.dimension;
   cutBlock(player, dimension, fx, n);
   if (mobPulse(n)) hurtMobs(player, dimension);
-  if (runDue(SOUNDS.run, n)) playDef(dimension, player.getHeadLocation(), SOUNDS.run);
+  const engine = fx.cutting ? SOUNDS.cut : SOUNDS.run;
+  if (runDue(engine, n)) playDef(dimension, player.getHeadLocation(), engine);
 }
 
 // ---- blocks ----
@@ -63,8 +64,10 @@ function cutBlock(player, dimension, fx, n) {
   const block = hit?.block;
   if (!block || !cuttable({ typeId: block.typeId, isLiquid: block.isLiquid, gameMode: player.getGameMode(), hasTag: (tag) => block.hasTag(tag) })) {
     clearAim(fx.aim);
+    fx.cutting = false;
     return;
   }
+  fx.cutting = true;
   const { x, y, z } = block;
   if (aimAt(fx.aim, x, y, z)) dimension.runCommand(`setblock ${x} ${y} ${z} air destroy`);
   // cosmetics last and guarded: a failure here must never block a cut
@@ -78,7 +81,6 @@ function cutBlock(player, dimension, fx, n) {
     const variables = hooks.newMolangMap();
     variables.setVector3("variable.normal", { x: normal[0], y: normal[1], z: normal[2] });
     dimension.spawnParticle(PARTICLE_DUST, DUST, variables);
-    if (runDue(SOUNDS.cut, n)) playDef(dimension, DUST, SOUNDS.cut);
   } catch (error) { console.error(`okw saw cosmetics failed: ${error}`); }
 }
 

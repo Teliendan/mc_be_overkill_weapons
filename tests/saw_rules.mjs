@@ -75,6 +75,8 @@ const block = (typeId, tags = [], extra = {}) => ({ typeId, isLiquid: false, gam
   assert.deepEqual([0, 1, 2, 3, 4, 6].map((n) => runDue(def, n)), [true, false, false, true, false, true]);
   assert.equal(runDue(undefined, 0), false, "no entry = silent");
   assert.equal(runDue({ id: "y" }, 7), true, "default: every pulse");
+  const late = { id: "w", everyPulses: 5, firstPulse: 5 };
+  assert.deepEqual([0, 4, 5, 6, 10, 15].map((n) => runDue(late, n)), [false, false, true, false, true, true], "nothing before firstPulse, then every 5");
   const played = [];
   playDef({ playSound: (id, at, options) => played.push([id, at, options]) }, { x: 1, y: 2, z: 3 }, { id: "z", options: { volume: 0.5 } });
   assert.deepEqual(played, [["z", { x: 1, y: 2, z: 3 }, { volume: 0.5 }]]);

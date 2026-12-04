@@ -1,0 +1,43 @@
+# Weapon sounds
+
+Owner picks 2026-12-04 (listening page with a game simulation, Bedrock 1.26.65); not yet heard in game.
+Shipped files are the exact audition Ogg bytes (mono 48 kHz Vorbis), in `overkill_weapons_rp/sounds/okw/`, ids in
+`overkill_weapons_rp/sounds/sound_definitions.json` (category `player`, distance 4-24).
+
+| Id | File | Take | Source |
+| --- | --- | --- | --- |
+| `okw.chainsaw.start` | `chainsaw_start.ogg` (1.0 s) | C-start-1 | MOSS seed 200, window 0.03-1.03 s |
+| `okw.chainsaw.run` | `chainsaw_run.ogg` (0.6 s segment) | C-run-2 | MOSS seed 101, window 4.30-4.90 s |
+| `okw.chainsaw.cut` | `chainsaw_cut.ogg` (0.6 s segment) | C-cut-3 | MOSS seed 102, window 6.90-7.50 s |
+| `okw.chainsaw.stop` | `chainsaw_stop.ogg` (1.0 s) | C-stop-1 | MOSS seed 200, window 4.00-5.00 s |
+| `okw.flamethrower.start` | `flame_start.ogg` (0.7 s) | F-start-2 | MOSS seed 201, window 0.85-1.55 s |
+| `okw.flamethrower.run` | `flame_run.ogg` (0.6 s segment) | F-run-4 | MOSS seed 103, window 5.60-6.20 s |
+| `okw.flamethrower.stop` | `flame_stop.ogg` (0.6 s) | F-stop-2 | MOSS seed 201, window 3.63-4.23 s |
+| `okw.weapon.water_fizz` | `water_fizz.ogg` (0.35 s) | F-fizz-1 | MOSS seed 200, window 2.94-3.29 s |
+
+Generator: MOSS-SoundEffect v2.0 (Apache-2.0 weights; workspace `docs/local-audio.md`), 50 steps; long takes 9 s
+(`--seed 100 --count 4`), short takes 5 s (`--seed 200 --count 3`). Prompts:
+- chainsaw_run: "A small petrol two-stroke chainsaw running at steady high throttle in open air, constant buzzing engine with
+  high chain whine, no starting, no cutting, continuous steady loop-like sound"
+- chainsaw_cut: "A petrol chainsaw cutting through a wooden log, engine strained and lower under load, chain chattering and
+  ripping wood, continuous steady cutting"
+- flame_run: "A handheld fuel flamethrower continuously spraying a steady roaring jet of fire, loud constant whooshing roar
+  with soft crackling, no ignition no ending"
+- chainsaw_start: "A small petrol chainsaw engine revving up from idle to high running speed, quick throttle squeeze, no
+  starter cord, then holding at full rev"
+- chainsaw_stop: "A petrol chainsaw engine at full revs dropping to idle, throttle released, rev-down, then the engine
+  sputters and stops"
+- flame_start: "A flamethrower igniting, a sharp whoomph ignition and a rushing whoosh of fire starting up"
+- flame_stop: "A flamethrower jet cutting off, the roar quickly dying into a short hiss and a few crackles"
+- fizz_water: "A short wet sputter and fizz of a flame being extinguished by water, quick hissing steam burst"
+
+Processing: 50 Hz high-pass, DC removal; run segments = the 0.6 s window with the steadiest simulated overlap-add at
+0.5 s spacing, 0.1 s sin/cos fades, RMS -20 dBFS, peak cap -6 dBFS; one-shots onset-trimmed (stop and fizz: the last
+part ending at the natural tail). ffmpeg libvorbis q5, bitexact. Candidate scripts and all 42 candidates: scratch
+`temp/overkill_weapons/sounds/` (delete after acceptance; this table keeps the provenance).
+
+Playback (`scripts/weapon_sounds.js`): script cannot loop or stop a sound. Start plays on use, a run segment every
+0.5 s (Chainsaw from 0.5 s, over the rev-up tail; `cut` instead of `run` while a cuttable block is in the sights;
+Flamethrower from 0.5 s), stop on release; the last segment dies out within 0.6 s. The fizz plays for the user when a
+use is refused or stalls under water; running dry keeps vanilla `random.fizz`. Not judged in game yet: levels against
+vanilla, the seam between segments, and the 24-block reach.
