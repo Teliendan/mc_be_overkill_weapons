@@ -30,6 +30,10 @@
     {
       "pattern": "overkill_weapons_bp/scripts/saw_*.js",
       "featureId": "okw:chainsaw"
+    },
+    {
+      "pattern": "overkill_weapons_bp/scripts/weapon_sounds.js",
+      "featureId": "okw:chainsaw"
     }
   ],
   "ruleValues": [

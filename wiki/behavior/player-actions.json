@@ -128,6 +128,29 @@
   },
   {
     "featureId": "okw:flamethrower",
+    "id": "okw:flamethrower/use",
+    "text": "Hold use to breathe fire; it burns fuel from its durability bar the whole time, even when it hits nothing, and slows you down. The flame reaches 4 blocks and stops at walls. Creatures in front of you, up to eight at a time, take 7 fire damage twice a second and catch fire, and so do other players while player damage is on. It does not work under water: you cannot start it there, and if you dive while holding it, it stops until you release and press again after surfacing. It never lights the block right next to you, only blocks a little further away. Left-click is a plain punch that never wears it down.",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/items/flamethrower.json",
+        "sha256": "a46814b750d58294a3f049353e82a9c47cd8ea61e6ae2c246b5589dcb5a190d2"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/flame_rules.js",
+        "sha256": "6bad1b217df26f7f03fd3d960441e1ae4e7eff0df9d865ab17f2a8f1617a47b6"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/flame_weapon.js",
+        "sha256": "1eade9f7858ecfd5cd9011a1f6b685bd5cfbbcb6b262bd7ad664d67028798c2f"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/fuel_rules.js",
+        "sha256": "338374b0215ed48c5e561e126a01b960121b9dec54419ee7426ee9fcfbdce99f"
+      }
+    ]
+  },
+  {
+    "featureId": "okw:flamethrower",
     "id": "okw:flamethrower/setting",
     "text": "Setting \"Flamethrower sets blocks on fire\": find it under edit world, then the add-on's settings; it applies to everyone in that world. On (the default), the flame can set flammable blocks on fire with the odds vanilla fire uses: a short burst rarely lights planks, steady aim does within a few seconds, grass and leaves catch faster, and stone never does. It also lights campfires and candles, sets off TNT, and lights Netherrack, Magma Blocks, Soul Sand and Soul Soil from above. It starts no fires in Adventure mode, underwater, in rain that falls on the spot, or while the fire spread game rule is off. Off, the flame still hurts and burns creatures but leaves every block alone.",
     "evidence": [
@@ -145,11 +168,11 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/flame_rules.js",
-        "sha256": "7df5be79d8c7cf39c05149f32b8ffcd852744573a9a6708f2ca1d61450cb7f32"
+        "sha256": "6bad1b217df26f7f03fd3d960441e1ae4e7eff0df9d865ab17f2a8f1617a47b6"
       },
       {
         "path": "overkill_weapons_bp/scripts/flame_weapon.js",
-        "sha256": "c2019a8020be2cc9bd970b0ff79fccc3d555fde3a8d1108175920b8df22ed321"
+        "sha256": "1eade9f7858ecfd5cd9011a1f6b685bd5cfbbcb6b262bd7ad664d67028798c2f"
       },
       {
         "path": "overkill_weapons_bp/scripts/flammability.js",
@@ -160,7 +183,7 @@
   {
     "featureId": "okw:chainsaw",
     "id": "okw:chainsaw/use",
-    "text": "Hold use to run it; it burns fuel from its durability bar the whole time, even when it hits nothing, and slows you down. Aim at a block within about two blocks that an axe breaks quickly, such as wood, planks, doors, fences or chests, and keep it there for under half a second: the block breaks and drops what it normally drops. It cuts one block at a time and does not fell whole trees. Creatures in front of you take 8 damage twice a second, up to four at once, and other players too while player damage is on. It cuts nothing in Adventure mode and works under water. Left-click is a plain punch that never wears it down.",
+    "text": "Hold use to run it; it burns fuel from its durability bar the whole time, even when it hits nothing, and slows you down. Aim at a block within about two blocks that an axe breaks quickly, such as wood, planks, doors, fences or chests, and keep it there for about a third of a second: the block breaks and drops what it normally drops. It cuts one block at a time and does not fell whole trees. Creatures in front of you take 8 damage twice a second, up to four at once, and other players too while player damage is on. It cuts nothing in Adventure mode and does not work under water: you cannot start it there, and if you dive while holding it, it stops until you release and press again. Left-click is a plain punch that never wears it down.",
     "evidence": [
       {
         "path": "overkill_weapons_bp/items/chainsaw.json",
@@ -168,18 +191,18 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/saw_rules.js",
-        "sha256": "542c71c96b4219f4d3cfbd39ac116db4a6c181d6d7da0acf36983d308529638a"
+        "sha256": "ad0c4b5bcf35309bd8b16a3587ebb029eb175c3c423669cc6892b2d9712c0fb0"
       },
       {
         "path": "overkill_weapons_bp/scripts/saw_weapon.js",
-        "sha256": "c887a89b87690bdfd9e2d1510227270889b3d9b4af9e8611a1f1a300d99fb6ef"
+        "sha256": "352197940f026c24c21031d0ae48925997e7ede7932896f49581375c8f1ce7d7"
       }
     ]
   },
   {
     "featureId": "okw:fuel_can",
     "id": "okw:fuel_can/refill",
-    "text": "Hold use for two seconds to refill the emptiest weapon in your hotbar, a Flamethrower or Chainsaw, to a full tank; the Fuel Can is used up. With nothing to refill it only clicks. You can also hold use on an empty weapon with a Fuel Can in your inventory to reload it.",
+    "text": "Hold use for two seconds to refill the emptiest weapon in your hotbar, a Flamethrower or Chainsaw, to a full tank; the Fuel Can is used up. One press fills one weapon: keep holding after it finishes and nothing more happens, release and press again to fill the next one. With nothing to refill it only clicks. You can also hold use on an empty weapon with a Fuel Can in your inventory to reload it.",
     "evidence": [
       {
         "path": "overkill_weapons_bp/items/fuel_can.json",
@@ -187,11 +210,11 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/fuel_rules.js",
-        "sha256": "1e32d591be31bdf604b20ecacf8ee3d8632f99ebdcd9eea9e21595ed8a87edb5"
+        "sha256": "338374b0215ed48c5e561e126a01b960121b9dec54419ee7426ee9fcfbdce99f"
       },
       {
         "path": "overkill_weapons_bp/scripts/fuel_weapons.js",
-        "sha256": "e805622b8c577052e0f4abe0702524e71dc44e008d4cfae1e422be4bf3727d16"
+        "sha256": "530ac68c79327867d523cc503294da55d9bb1632b07d01d14f9728e7d20f6696"
       }
     ]
   }
