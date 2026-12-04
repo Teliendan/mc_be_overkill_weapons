@@ -57,6 +57,33 @@
           "like": "items/iron_axe"
         }
       ]
+    },
+    "particle/okw_flame": {
+      "regions": [
+        {
+          "select": "rest",
+          "like": "flame_atlas"
+        }
+      ]
+    },
+    "particle/okw_sawdust": {
+      "regions": [
+        {
+          "select": {
+            "colors": [
+              "#ffffff",
+              "#fff3b0",
+              "#ffd24a",
+              "#ff9a2a"
+            ]
+          },
+          "like": "flame_atlas"
+        },
+        {
+          "select": "rest",
+          "like": "items/stick"
+        }
+      ]
     }
   }
 }

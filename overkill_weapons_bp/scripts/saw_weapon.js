@@ -1,28 +1,50 @@
 // Chainsaw effect (milestone 4): plugs into the fuel session loop of fuel_weapons.js as an effect module
 // ({ period, onPulse(session) }). One pulse every 2 ticks per user while the weapon is in use with fuel.
-// Per pulse: 1 view ray; on a cut +1 command; on every 5th pulse 1 capped entity query (closest 4) + <= 4 line-of-sight
-// rays. Nothing grows with the world; no per-block memory beyond the one block in the sights.
+// Per pulse: 1 view ray; on a cut +1 command; while cutting +1 particle; on every 5th pulse 1 capped entity query
+// (closest 4) + <= 4 line-of-sight rays. Nothing grows with the world; no per-block memory beyond the one block in the
+// sights. The aim and the cut come first and never depend on the cosmetics (a failed particle or sound cannot block a cut).
 import {
   PULSE_TICKS, REACH, QUERY_AHEAD, QUERY_DROP, QUERY_RADIUS, QUERY_CAP, EXCLUDED_TYPES, DAMAGE, cuttable, newAim, clearAim, aimAt,
   mobPulse, canHurt, bodyInCone,
 } from "./saw_rules.js";
-import { world } from "@minecraft/server";
+import * as server from "@minecraft/server";
+import { playDef, runDue } from "./weapon_sounds.js";
 
-// Placeholder feedback, all vanilla ids (sound ids from the vanilla sound_definitions: mob.bee.loop sits in the versioned
-// vanilla_1.14 pack, dig.wood in the base pack; particle basic_crit_particle from the vanilla particles).
-const SOUND_ENGINE = "mob.bee.loop";
-const SOUND_CUT = "dig.wood";
-const PARTICLE_DUST = "minecraft:basic_crit_particle";
-const ENGINE_SOUND_EVERY = 3; // pulses between engine segments (0.3 s), always while the saw runs
-const CUT_SOUND_EVERY = 2; // pulses between cutting sounds while sawing
-const ENGINE_OPTIONS = { pitch: 0.5, volume: 0.6 };
-const CUT_OPTIONS = { pitch: 1.4, volume: 0.6 };
+const { world } = server;
+
+// Sounds (placeholders, vanilla ids): see weapon_sounds.js. The engine is a short note (cannot linger or overlap into a
+// loop) repeated every `everyPulses` pulses (a pulse is 2 ticks) while the saw runs; start / stop are silent until the
+// real audio arrives. `cut` plays at the cut point while sawing a block.
+export const SOUNDS = {
+  start: undefined,
+  run: { id: "note.bassattack", options: { pitch: 0.5, volume: 0.5 }, everyPulses: 3 },
+  stop: undefined,
+  cut: { id: "dig.wood", options: { pitch: 1.4, volume: 0.6 }, everyPulses: 2 },
+};
+// Sawdust: custom particle (RP particles/sawdust.json), a short spray of wood bits and a few sparks from the cut point.
+// Molang variable.normal = the outward normal of the face being cut (the spray leaves along it).
+const PARTICLE_DUST = "okw:sawdust";
+const FACE_NORMAL = {
+  Up: [0, 1, 0], Down: [0, -1, 0], East: [1, 0, 0], West: [-1, 0, 0], North: [0, 0, -1], South: [0, 0, 1],
+};
 const RAY_OPTIONS = { maxDistance: REACH, includePassableBlocks: false };
 const QUERY = { location: { x: 0, y: 0, z: 0 }, maxDistance: QUERY_RADIUS, closest: QUERY_CAP, excludeTypes: EXCLUDED_TYPES };
 const DUST = { x: 0, y: 0, z: 0 };
 
+// Tests replace the Molang map factory (the mock server has no MolangVariableMap).
+export const hooks = { newMolangMap: () => new server.MolangVariableMap() };
+
 function stateOf(session) {
-  return session.fx ?? (session.fx = { pulses: 0, aim: newAim() });
+  return session.fx ?? (session.fx = { pulses: 0, aim: newAim(), started: false });
+}
+
+function onStart(session) {
+  stateOf(session).started = true;
+  playDef(session.player.dimension, session.player.getHeadLocation(), SOUNDS.start);
+}
+
+function onEnd(session) {
+  if (session.fx?.started) playDef(session.player.dimension, session.player.getHeadLocation(), SOUNDS.stop);
 }
 
 function onPulse(session) {
@@ -30,9 +52,9 @@ function onPulse(session) {
   const fx = stateOf(session);
   const n = fx.pulses++;
   const dimension = player.dimension;
-  if (n % ENGINE_SOUND_EVERY === 0) dimension.playSound(SOUND_ENGINE, player.getHeadLocation(), ENGINE_OPTIONS);
   cutBlock(player, dimension, fx, n);
   if (mobPulse(n)) hurtMobs(player, dimension);
+  if (runDue(SOUNDS.run, n)) playDef(dimension, player.getHeadLocation(), SOUNDS.run);
 }
 
 // ---- blocks ----
@@ -44,12 +66,20 @@ function cutBlock(player, dimension, fx, n) {
     return;
   }
   const { x, y, z } = block;
-  DUST.x = x + 0.5; DUST.y = y + 0.5; DUST.z = z + 0.5;
-  const at = hit.faceLocation;
-  if (at) { DUST.x = at.x; DUST.y = at.y; DUST.z = at.z; }
-  dimension.spawnParticle(PARTICLE_DUST, DUST);
-  if (n % CUT_SOUND_EVERY === 0) dimension.playSound(SOUND_CUT, DUST, CUT_OPTIONS);
   if (aimAt(fx.aim, x, y, z)) dimension.runCommand(`setblock ${x} ${y} ${z} air destroy`);
+  // cosmetics last and guarded: a failure here must never block a cut
+  try {
+    // faceLocation is relative to the block's corner, not a world position
+    const at = hit.faceLocation;
+    DUST.x = x + (at ? at.x : 0.5);
+    DUST.y = y + (at ? at.y : 0.5);
+    DUST.z = z + (at ? at.z : 0.5);
+    const normal = FACE_NORMAL[hit.face] ?? FACE_NORMAL.Up;
+    const variables = hooks.newMolangMap();
+    variables.setVector3("variable.normal", { x: normal[0], y: normal[1], z: normal[2] });
+    dimension.spawnParticle(PARTICLE_DUST, DUST, variables);
+    if (runDue(SOUNDS.cut, n)) playDef(dimension, DUST, SOUNDS.cut);
+  } catch (error) { console.error(`okw saw cosmetics failed: ${error}`); }
 }
 
 // ---- mobs ----
@@ -74,4 +104,4 @@ function hurtMobs(player, dimension) {
   }
 }
 
-export const saw = { period: PULSE_TICKS, onPulse };
+export const saw = { period: PULSE_TICKS, onStart, onPulse, onEnd };

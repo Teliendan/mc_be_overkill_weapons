@@ -6,18 +6,21 @@ const AXE = "minecraft:is_axe_item_destructible";
 const saw = (options = {}) => scenario({ weapon: "okw:chainsaw", ...options });
 const planks = (world, x = 0, y = 65, z = 2) => world.set(x, y, z, "minecraft:oak_planks", { tags: [AXE, "wood"] });
 
-{ // a plank block in reach: gone after 8 ticks of steady aim (+ the acquiring pulse), via setblock destroy, one command
+{ // a plank block in reach: first pulse at tick 2 sees it, the cut comes 6 ticks later (tick 8), via setblock destroy
   const { world, player } = await saw();
   planks(world);
   startUse(player);
-  await mock.advance(9);
-  assert.equal(world.log.commands?.length ?? 0, 0, "not before 0.4 s of aim");
+  await mock.advance(7);
+  assert.equal(world.log.commands?.length ?? 0, 0, "not before 6 ticks of aim");
   await mock.advance(1);
   assert.deepEqual(world.log.commands, ["setblock 0 65 2 air destroy"]);
   assert.equal(world.cells.get("0,65,2").typeId, "minecraft:air");
-  assert.ok(world.log.particles.includes("minecraft:basic_crit_particle"), "sawdust while cutting");
-  assert.ok(world.log.sounds.includes("dig.wood") && world.log.sounds.includes("mob.bee.loop"));
-  assert.ok(world.log.soundOptions.find((s) => s.id === "mob.bee.loop").options.pitch < 1, "engine sound at low pitch");
+  assert.ok(world.log.particles.includes("okw:sawdust"), "sawdust while cutting");
+  assert.ok(!world.log.particles.some((id) => id.startsWith("minecraft:")), "no vanilla stand-in particles any more");
+  assert.deepEqual(world.log.particleVars[0]["variable.normal"], { x: 0, y: 0, z: -1 }, "the spray leaves along the normal of the cut face");
+  assert.ok(world.log.sounds.includes("dig.wood") && world.log.sounds.includes("note.bassattack"));
+  assert.ok(!world.log.sounds.includes("mob.bee.loop"), "the lingering bee loop is gone");
+  assert.ok(world.log.soundOptions.find((s) => s.id === "note.bassattack").options.pitch < 1, "engine note at low pitch");
   await mock.advance(20);
   assert.equal(world.log.commands.length, 1, "nothing more to cut");
   assert.deepEqual(errors, []);
@@ -26,7 +29,7 @@ const planks = (world, x = 0, y = 65, z = 2) => world.set(x, y, z, "minecraft:oa
   const calls = world.counts.getBlockFromRay;
   await mock.advance(10);
   assert.equal(world.counts.getBlockFromRay, calls, "no pulses after release");
-  console.log("ok cut after 8 ticks, sounds, particles");
+  console.log("ok cut after 6 ticks of aim, sounds, particles");
 }
 { // not cuttable: dirt, stone, leaves without the tag, liquid; unreachable (3 blocks away); Adventure
   const { world, player } = await saw();
@@ -34,7 +37,7 @@ const planks = (world, x = 0, y = 65, z = 2) => world.set(x, y, z, "minecraft:oa
   startUse(player);
   await mock.advance(30);
   assert.equal(world.log.commands?.length ?? 0, 0);
-  assert.ok(!world.log.particles.includes("minecraft:basic_crit_particle"), "no sawdust on dirt");
+  assert.ok(!world.log.particles.includes("okw:sawdust"), "no sawdust on dirt");
   assert.equal(world.counts.getBlockFromRay, 15, "still one ray per pulse");
   world.set(0, 65, 2, "minecraft:water", { tags: [AXE], liquid: true });
   await mock.advance(20);
@@ -57,7 +60,7 @@ const planks = (world, x = 0, y = 65, z = 2) => world.set(x, y, z, "minecraft:oa
   const { world, player } = await saw();
   planks(world);
   startUse(player);
-  await mock.advance(7); // 3 pulses of counting
+  await mock.advance(7); // first sight at tick 2, 4 ticks counted by tick 6
   world.set(0, 65, 2, "minecraft:chest", { tags: [AXE] }); // the target block changed under the aim (new identity is the same cell)
   await mock.advance(3);
   assert.deepEqual(world.log.commands, ["setblock 0 65 2 air destroy"], "same cell keeps counting");
@@ -68,19 +71,21 @@ const planks = (world, x = 0, y = 65, z = 2) => world.set(x, y, z, "minecraft:oa
   look.player.view = { x: 0, y: 1, z: 0 }; // look at the sky for one pulse
   await mock.advance(2);
   look.player.view = { x: 0, y: 0, z: 1 };
-  await mock.advance(7);
+  await mock.advance(5);
   assert.equal(look.world.log.commands?.length ?? 0, 0, "looking away reset the timer");
-  await mock.advance(4);
+  await mock.advance(2);
   assert.equal(look.world.log.commands.length, 1);
   const two = await saw();
   planks(two.world, 0, 65, 2);
   planks(two.world, 0, 64, 2);
   two.player.view = { x: 0, y: -0.35, z: 0.94 };
   startUse(two.player);
-  await mock.advance(8);
+  await mock.advance(5);
   two.player.view = { x: 0, y: 0, z: 1 };
-  await mock.advance(8); // the new target needs its own full time
+  await mock.advance(5); // the new target needs its own full time
   assert.equal(two.world.log.commands?.length ?? 0, 0, "a new target restarted the timer");
+  await mock.advance(2);
+  assert.deepEqual(two.world.log.commands, ["setblock 0 65 2 air destroy"], "the new target is cut 6 ticks after first sight");
   assert.deepEqual(errors, []);
   console.log("ok timer reset, same cell, new target");
 }
@@ -142,28 +147,83 @@ const planks = (world, x = 0, y = 65, z = 2) => world.set(x, y, z, "minecraft:oa
   assert.deepEqual(errors, []);
   console.log("ok cone, wall, user, pvp");
 }
-{ // underwater: still works; a dry tank does nothing; staggered users; an effect that throws is logged
+{ // far from the world origin: the particle sits on the cut face (corner + faceLocation); a throwing cosmetic never blocks the cut
+  const far = await saw();
+  far.world.unloaded.value = true; // sounds and particles near 0,0,0 throw, like an unloaded chunk
+  far.player.location = { x: 100000.5, y: 64, z: 100000.5 };
+  planks(far.world, 100000, 65, 100002);
+  startUse(far.player);
+  await mock.advance(8);
+  assert.deepEqual(far.world.log.commands, ["setblock 100000 65 100002 air destroy"], "cutting works far from spawn");
+  assert.ok(far.world.log.particleAt.length > 0);
+  for (const at of far.world.log.particleAt) {
+    assert.deepEqual(at, { x: 100000.25, y: 65.75, z: 100002.5 }, "block corner + faceLocation");
+  }
+  assert.deepEqual(errors, []);
+  const broken = await saw();
+  planks(broken.world);
+  const bystander = broken.world.mob("z1", 0, 64, 1.5);
+  broken.world.dimension.spawnParticle = () => { throw new Error("no particle"); };
+  broken.world.dimension.playSound = () => { throw new Error("no sound"); };
+  startUse(broken.player);
+  await mock.advance(8);
+  assert.deepEqual(broken.world.log.commands, ["setblock 0 65 2 air destroy"], "a failing particle or sound cannot block the cut");
+  assert.ok(errors.some((e) => /no particle/.test(e)), "the cosmetic failure is logged");
+  assert.ok(bystander.damage.length >= 1, "the mob hit of the same pulse is not skipped either");
+  assert.equal(mock.errors.length, 0);
+  console.log("ok faceLocation is relative, cosmetics cannot block a cut");
+}
+{ // under water the saw does not work: a use is refused, a session stalls (no drain, no cut), one fizz; a dry tank does nothing
   const { world, player } = await saw();
   world.set(0, 65, 0, "minecraft:water", { liquid: true });
   planks(world);
-  startUse(player);
-  await mock.advance(10);
-  assert.equal(world.log.commands?.length, 1, "the saw works under water");
+  const refused = { source: player, itemStack: player.slots[0], cancel: false };
+  mock.fire("itemUse", refused, "before");
+  assert.equal(refused.cancel, true, "a use with the head under water is refused");
+  await mock.advance(1);
+  assert.deepEqual(player.sounds, ["random.fizz"], "a fizz, not the empty click");
+  startUse(player); // even if the engine started it anyway: the first loop check stalls it
+  await mock.advance(20);
+  assert.equal(world.log.commands?.length ?? 0, 0, "no cut under water");
+  assert.equal(world.counts.getBlockFromRay ?? 0, 0, "no pulses under water");
   stopUse(player);
+  assert.equal(player.slots[0].damage, 0, "no fuel drained");
+  const dive = await saw(); // the head goes under water during the use: stall at the next check
+  dive.world.set(0, 65, 2, "minecraft:oak_log", { tags: [AXE, "log"] });
+  dive.world.set(0, 66, 2, "minecraft:oak_log", { tags: [AXE, "log"] });
+  startUse(dive.player);
+  await mock.advance(11);
+  assert.equal(dive.world.log.commands.length, 1, "one block cut while dry");
+  dive.world.set(0, 65, 0, "minecraft:water", { liquid: true });
+  await mock.advance(5);
+  const rays = dive.world.counts.getBlockFromRay;
+  await mock.advance(30);
+  assert.equal(dive.world.counts.getBlockFromRay, rays, "no pulses after the stall");
+  assert.equal(dive.player.sounds.filter((x) => x === "random.fizz").length, 1, "one fizz");
+  dive.world.cells.delete("0,65,0"); // surfacing does not restart it
+  await mock.advance(20);
+  assert.equal(dive.world.counts.getBlockFromRay, rays, "stalled until released and pressed again");
+  stopUse(dive.player);
+  const drained = dive.player.slots[0].damage;
+  assert.ok(drained >= 11 && drained <= 20, `the tank was written at the stall (${drained})`);
+  startUse(dive.player);
+  await mock.advance(10);
+  assert.ok(dive.world.counts.getBlockFromRay > rays, "a new press works again");
+  stopUse(dive.player);
   const dry = await saw();
   planks(dry.world);
   dry.player.slots[0] = new dry.player.slots[0].constructor("okw:chainsaw", 1, 1190, 1200);
   startUse(dry.player);
   await mock.advance(40);
-  const rays = dry.world.counts.getBlockFromRay;
+  const rays2 = dry.world.counts.getBlockFromRay;
   await mock.advance(20);
-  assert.equal(dry.world.counts.getBlockFromRay, rays, "no pulses once the tank is empty");
+  assert.equal(dry.world.counts.getBlockFromRay, rays2, "no pulses once the tank is empty");
   const boom = await saw();
   boom.player.getBlockFromViewDirection = () => { throw new Error("boom"); };
   startUse(boom.player);
   await mock.advance(6);
   assert.ok(errors.length >= 2 && /boom/.test(errors[0]));
   assert.equal(mock.errors.length, 0, "the interval survives");
-  console.log("ok underwater, dry tank, throwing effect");
+  console.log("ok underwater stalls, dry tank, throwing effect");
 }
 console.log("ok saw glue");

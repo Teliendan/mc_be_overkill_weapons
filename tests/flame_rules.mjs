@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import {
   bodyInCone, CONE_COS, MAX_RANGE, EXCLUDED_TYPES, damagePulse, canHurt, inCone, flameRays, DAMAGE, BURN_SECONDS, PULSE_TICKS,
+  RAY_RANGE, isFireBlock, tooCloseToBody, MIN_FIRE_DISTANCE, jetReach, JET_REACH, needsRoll, QUERY_AHEAD, QUERY_DROP, QUERY_RADIUS,
 } from "../overkill_weapons_bp/scripts/flame_rules.js";
 
 const origin = { x: 0, y: 65.6, z: 0 };
@@ -11,7 +12,22 @@ const at = (angleDegrees, dist) => {
   return { x: Math.sin(a) * dist, y: origin.y, z: Math.cos(a) * dist };
 };
 
-{ // cone: 25 degrees and 3.2 blocks
+{ // reach: 4 blocks for mobs (cone) and blocks (rays)
+  assert.equal(MAX_RANGE, 4);
+  assert.equal(RAY_RANGE, 4);
+  assert.equal(JET_REACH, 4);
+}
+{ // the entity query covers the whole cone: every cone point's feet (up to 1.6 below it) are inside the query sphere
+  const centre = { x: 0, y: origin.y - QUERY_DROP, z: QUERY_AHEAD };
+  for (const dist of [0.3, 1, 2, 3, 3.9]) for (const angle of [0, 15, 24]) for (const drop of [0.2, 1, 1.6]) {
+    const p = at(angle, dist);
+    const feet = { x: p.x, y: p.y - drop, z: p.z };
+    if (!inCone(origin, dir, p)) continue;
+    const d = Math.hypot(feet.x - centre.x, feet.y - centre.y, feet.z - centre.z);
+    assert.ok(d <= QUERY_RADIUS, `feet ${drop} below a cone point at ${angle} deg, ${dist} blocks: ${d.toFixed(2)} > ${QUERY_RADIUS}`);
+  }
+}
+{ // cone: 25 degrees and 4 blocks
   assert.equal(inCone(origin, dir, at(0, 2)), true);
   assert.equal(inCone(origin, dir, at(24, 2)), true);
   assert.equal(inCone(origin, dir, at(26, 2)), false);
@@ -68,5 +84,40 @@ const at = (angleDegrees, dist) => {
     }
   }
   console.log("ok ray pattern");
+}
+{ // fire blocks do not end a ray; plants and everything else do
+  assert.equal(isFireBlock("minecraft:fire"), true);
+  assert.equal(isFireBlock("minecraft:soul_fire"), true);
+  assert.equal(isFireBlock("minecraft:campfire"), false);
+  assert.equal(isFireBlock("minecraft:short_grass"), false);
+  assert.equal(isFireBlock("minecraft:air"), false);
+}
+{ // extras react at once; everything else rolls
+  for (const kind of ["campfire", "candle", "tnt"]) assert.equal(needsRoll(kind), false, kind);
+  for (const kind of ["flammable", "plant", "infiniburn"]) assert.equal(needsRoll(kind), true, kind);
+}
+{ // no fire beside the user: cell centre vs the vertical segment feet..head, 1.5 blocks
+  assert.equal(MIN_FIRE_DISTANCE, 1.5);
+  const feet = { x: 0.5, y: 64, z: 0.5 };
+  const head = { x: 0.5, y: 65.62, z: 0.5 };
+  const cell = (x, y, z) => ({ x, y, z });
+  assert.equal(tooCloseToBody(cell(0, 64, 1), feet, head), true, "the cell in front, 1 block away");
+  assert.equal(tooCloseToBody(cell(0, 65, 1), feet, head), true, "at head height too");
+  assert.equal(tooCloseToBody(cell(0, 64, 2), feet, head), false, "2 blocks away");
+  assert.equal(tooCloseToBody(cell(0, 66, 0), feet, head), true, "the cell above the head (0.9 above the head point)");
+  assert.equal(tooCloseToBody(cell(0, 67, 0), feet, head), false, "2 blocks above the head");
+  assert.equal(tooCloseToBody(cell(0, 63, 0), feet, head), true, "the cell below the feet");
+  assert.equal(tooCloseToBody(cell(0, 62, 0), feet, head), false, "exactly 1.5 below the feet is allowed (strict limit)");
+  // measured to the segment, not to one point: a cell level with the chest is near although far from the feet point
+  assert.equal(tooCloseToBody(cell(1, 65, 0), feet, head), true, "diagonal beside the chest");
+  assert.equal(tooCloseToBody(cell(2, 64, 0), feet, head), false, "2 blocks to the side");
+  assert.equal(tooCloseToBody(cell(0, 64, 1), feet, head, 1.0), false, "the limit is a parameter");
+}
+{ // the visible jet's reach: 4 in the open, shortened to the first solid block, never below the minimum
+  assert.equal(jetReach(undefined), 4);
+  assert.equal(jetReach(4.0), 4);
+  assert.equal(jetReach(9), 4);
+  assert.equal(jetReach(2.5), 2.5);
+  assert.equal(jetReach(0.1), 0.5, "a floor so the lifetime never reaches zero");
 }
 console.log("ok flame rules");

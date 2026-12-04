@@ -1,6 +1,9 @@
 // Pure fuel rules: drain, Creative, write cadence, reload timer (never writes the bar), refusing an empty use, Fuel Can target.
 import assert from "node:assert/strict";
-import { openSession, refuseUse, tick, needsFinalWrite, pickRefuelTarget, refuelStillValid, RELOAD_TICKS, WRITE_EVERY } from "../overkill_weapons_bp/scripts/fuel_rules.js";
+import {
+  openSession, refuseUse, refuseReason, tick, needsFinalWrite, pickRefuelTarget, refuelStillValid, RELOAD_TICKS, WRITE_EVERY,
+  isWaterBlock, submerge, waterCheckDue, WATER_CHECK_EVERY, newLatch, latchOnComplete, latchBlocks, CAN_REPEAT_GAP_TICKS,
+} from "../overkill_weapons_bp/scripts/fuel_rules.js";
 
 const run = (session, ticks) => {
   const log = [];
@@ -89,4 +92,57 @@ const tank = (damage, over = {}) => ({ damage, max: 600, creative: false, hasCan
   assert.equal(refuelStillValid({ type: "okw:chainsaw" }, { typeId: "okw:flamethrower", damage: 9 }), false, "swapped type");
   assert.equal(refuelStillValid({ type: "okw:chainsaw" }, undefined), false, "gone");
   console.log("ok Fuel Can target");
+}
+{ // under water: the head block test, the refusal reason, the stall
+  assert.equal(isWaterBlock("minecraft:water", false), true);
+  assert.equal(isWaterBlock("minecraft:flowing_water", false), true);
+  assert.equal(isWaterBlock("minecraft:oak_slab", true), true, "waterlogged");
+  assert.equal(isWaterBlock("minecraft:air", false), false);
+  assert.equal(isWaterBlock("minecraft:lava", false), false);
+  assert.equal(isWaterBlock("minecraft:air", undefined), false);
+  assert.equal(refuseReason(tank(0, { submerged: true })), "water");
+  assert.equal(refuseReason(tank(0, { submerged: true, creative: true })), "water", "Creative too");
+  assert.equal(refuseReason(tank(600, { submerged: true })), "water", "water wins over the empty click");
+  assert.equal(refuseReason(tank(600)), "empty");
+  assert.equal(refuseReason(tank(0)), undefined);
+  assert.equal(refuseUse(tank(0, { submerged: true })), true);
+  assert.equal(WATER_CHECK_EVERY, 5);
+  assert.deepEqual([0, 1, 4, 5, 10].map(waterCheckDue), [true, false, false, true, true]);
+  // a running session stalls: unwritten drain is written, one fizz, then nothing (no drain)
+  const s = openSession(tank(0));
+  run(s, 7);
+  assert.deepEqual(submerge(s), ["fizz", "write"]);
+  assert.equal(s.mode, "idle");
+  assert.equal(s.damage, 7);
+  assert.ok(!needsFinalWrite(s), "the stall wrote the tank");
+  assert.deepEqual(run(s, 100), [], "no drain, no write after the stall");
+  assert.equal(s.damage, 7);
+  assert.deepEqual(submerge(s), [], "a stalled session stalls once");
+  const fresh = openSession(tank(0)); // nothing unwritten: only the fizz
+  assert.deepEqual(submerge(fresh), ["fizz"]);
+  const reload = openSession(tank(600, { hasCan: true })); // a reload stalls too and never writes the bar
+  run(reload, 10);
+  assert.deepEqual(submerge(reload), ["fizz", "clearSweep"]);
+  assert.deepEqual(run(reload, 100), [], "no reload completes after the stall");
+  assert.equal(reload.damage, 600);
+  assert.deepEqual(submerge(openSession(tank(600))), [], "a dry session has nothing to stall");
+  console.log("ok under water: refuse and stall");
+}
+{ // Fuel Can latch: one fill per press
+  assert.equal(CAN_REPEAT_GAP_TICKS, 8);
+  const latch = newLatch();
+  assert.equal(latchBlocks(latch, 100, 3), false, "nothing completed yet: a press proceeds");
+  latchOnComplete(latch, 140, 3);
+  assert.equal(latchBlocks(latch, 144, 3), true, "held button: the repeat is swallowed");
+  assert.equal(latchBlocks(latch, 148, 3), true);
+  assert.equal(latchBlocks(latch, 156, 3), true, "each swallowed attempt extends the window (exactly the gap)");
+  assert.equal(latchBlocks(latch, 400, 3), false, "a long gap is a genuine new press");
+  assert.equal(latchBlocks(latch, 404, 3), false, "the latch is cleared for the rest of that press");
+  latchOnComplete(latch, 500, 3);
+  assert.equal(latchBlocks(latch, 504, 5), false, "another slot clears it at once");
+  assert.equal(latchBlocks(latch, 506, 5), false);
+  latchOnComplete(latch, 600, 3);
+  assert.equal(latchBlocks(latch, 600 + CAN_REPEAT_GAP_TICKS, 3), true, "the gap itself still belongs to the press");
+  assert.equal(latchBlocks(latch, 600 + CAN_REPEAT_GAP_TICKS + CAN_REPEAT_GAP_TICKS + 1, 3), false, "one tick past the gap is a new press");
+  console.log("ok Fuel Can latch");
 }

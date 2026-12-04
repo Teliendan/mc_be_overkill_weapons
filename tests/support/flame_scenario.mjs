@@ -5,7 +5,17 @@ register(new URL("../../../../.claude/skills/bedrock-scripting/scripts/mock_load
 const server = await import("@minecraft/server");
 export const mock = server.__mock;
 const flame = await import("../../overkill_weapons_bp/scripts/flame_weapon.js");
+const sawModule = await import("../../overkill_weapons_bp/scripts/saw_weapon.js");
 export { Stack };
+
+// The mock server has no MolangVariableMap: record what the weapons pass (world.log.particleVars).
+class FakeMolangMap {
+  v = {};
+  setVector3(name, value) { this.v[name] = { x: value.x, y: value.y, z: value.z }; }
+  setFloat(name, value) { this.v[name] = value; }
+}
+flame.hooks.newMolangMap = () => new FakeMolangMap();
+sawModule.hooks.newMolangMap = () => new FakeMolangMap();
 
 let runNo = 0;
 export const errors = [];

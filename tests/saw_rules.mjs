@@ -21,24 +21,25 @@ const block = (typeId, tags = [], extra = {}) => ({ typeId, isLiquid: false, gam
   assert.equal(cuttable(block("minecraft:oak_planks", [CUT_TAG], { gameMode: "Adventure" })), false, "Adventure cannot cut");
   console.log("ok cuttable rule");
 }
-{ // timer: acquire, then 8 ticks of steady aim; another block restarts; a lost target resets; one cut at a time
-  assert.equal(CUT_TICKS, 8);
+{ // timer: the first pulse that sees the block is tick 0; the cut comes CUT_TICKS (6 ticks = 0.3 s) later; another block
+  // restarts; a lost target resets; one cut at a time
+  assert.equal(CUT_TICKS, 6);
   assert.equal(PULSE_TICKS, 2);
   const aim = newAim();
   const results = [];
-  for (let i = 0; i < 5; i++) results.push(aimAt(aim, 1, 64, 2));
-  assert.deepEqual(results, [false, false, false, false, true], "acquire + 4 pulses (8 ticks) then cut");
+  for (let i = 0; i < 4; i++) results.push(aimAt(aim, 1, 64, 2));
+  assert.deepEqual(results, [false, false, false, true], "first sight + 3 pulses (6 ticks) then cut");
   assert.equal(aimAt(aim, 1, 64, 2), false, "after a cut the count starts over");
   const other = newAim();
-  for (let i = 0; i < 4; i++) aimAt(other, 1, 64, 2); // 6 ticks in
+  for (let i = 0; i < 3; i++) aimAt(other, 1, 64, 2); // 4 ticks in
   assert.equal(aimAt(other, 2, 64, 2), false, "a new target resets the timer");
-  for (let i = 0; i < 3; i++) assert.equal(aimAt(other, 2, 64, 2), false);
+  for (let i = 0; i < 2; i++) assert.equal(aimAt(other, 2, 64, 2), false);
   assert.equal(aimAt(other, 2, 64, 2), true);
   const lost = newAim();
-  for (let i = 0; i < 4; i++) aimAt(lost, 1, 64, 2);
+  for (let i = 0; i < 3; i++) aimAt(lost, 1, 64, 2);
   clearAim(lost);
   assert.equal(aimAt(lost, 1, 64, 2), false, "looking away resets");
-  for (let i = 0; i < 3; i++) assert.equal(aimAt(lost, 1, 64, 2), false);
+  for (let i = 0; i < 2; i++) assert.equal(aimAt(lost, 1, 64, 2), false);
   assert.equal(aimAt(lost, 1, 64, 2), true);
   console.log("ok cut timer");
 }
@@ -67,5 +68,18 @@ const block = (typeId, tags = [], extra = {}) => ({ typeId, isLiquid: false, gam
   assert.ok(bodyInCone(origin, dir, { x: 0, y: 64, z: 1.5 }, { x: 0, y: 65.6, z: 1.5 }), "melee-range zombie below the aim line");
   assert.equal(bodyInCone(origin, dir, { x: 2.5, y: 64, z: 1 }, { x: 2.5, y: 65.6, z: 1 }), undefined);
   console.log("ok mob rules");
+}
+{ // sound plumbing shared by both weapons: a run segment every N pulses, silent when missing, never throws
+  const { runDue, playDef } = await import("../overkill_weapons_bp/scripts/weapon_sounds.js");
+  const def = { id: "x", everyPulses: 3 };
+  assert.deepEqual([0, 1, 2, 3, 4, 6].map((n) => runDue(def, n)), [true, false, false, true, false, true]);
+  assert.equal(runDue(undefined, 0), false, "no entry = silent");
+  assert.equal(runDue({ id: "y" }, 7), true, "default: every pulse");
+  const played = [];
+  playDef({ playSound: (id, at, options) => played.push([id, at, options]) }, { x: 1, y: 2, z: 3 }, { id: "z", options: { volume: 0.5 } });
+  assert.deepEqual(played, [["z", { x: 1, y: 2, z: 3 }, { volume: 0.5 }]]);
+  playDef({ playSound: () => { throw new Error("unloaded"); } }, { x: 0, y: 0, z: 0 }, { id: "z" }); // swallowed
+  playDef({ playSound: () => { throw new Error("never called"); } }, { x: 0, y: 0, z: 0 }, undefined);
+  console.log("ok sound plumbing");
 }
 console.log("ok saw rules");

@@ -1,6 +1,6 @@
 // Fake voxel world, player and mobs for the flame glue tests (the engine rules are NOT simulated: rays march a voxel
 // grid, queries filter by distance). Every native call is counted by name in `counts`.
-const PASSABLE = new Set(["minecraft:short_grass", "minecraft:poppy", "minecraft:fire", "minecraft:vine", "minecraft:tallgrass"]);
+const PASSABLE = new Set(["minecraft:short_grass", "minecraft:poppy", "minecraft:fire", "minecraft:soul_fire", "minecraft:vine", "minecraft:tallgrass"]);
 const STEP = { x: ["East", "West"], y: ["Up", "Down"], z: ["South", "North"] };
 
 export class Stack {
@@ -17,7 +17,13 @@ export function makeWorld() {
   const key = (x, y, z) => `${x},${y},${z}`;
   const log = { sounds: [], particles: [], spawned: [], queries: [], placed: [] };
   const mobs = [];
-  const world = { counts, log, cells, mobs, set(x, y, z, typeId, extra = {}) { cells.set(key(x, y, z), { typeId, tags: new Set(extra.tags ?? []), states: { ...extra.states }, liquid: !!extra.liquid, waterlogged: !!extra.waterlogged }); } };
+  // Positions within 16 blocks of the world origin throw for sounds and particles (an unloaded chunk when the player is
+  // far away: the real engine's LocationInUnloadedChunkError at 0,0,0). Off unless a test turns it on.
+  const unloaded = { value: false };
+  const checkLoaded = (at) => {
+    if (unloaded.value && Math.abs(at.x) < 16 && Math.abs(at.z) < 16) throw new Error(`LocationInUnloadedChunkError: Trying to access location (${at.x}, ${at.y}, ${at.z})`);
+  };
+  const world = { counts, log, cells, mobs, unloaded, set(x, y, z, typeId, extra = {}) { cells.set(key(x, y, z), { typeId, tags: new Set(extra.tags ?? []), states: { ...extra.states }, liquid: !!extra.liquid, waterlogged: !!extra.waterlogged }); } };
   const topY = { value: -64 }; // getTopmostBlock answer (roof height); tests change it
   world.topY = topY;
 
@@ -52,7 +58,7 @@ export function makeWorld() {
         if (cell && cell.typeId !== "minecraft:air" && (!PASSABLE.has(cell.typeId) || options.includePassableBlocks) && (!cell.liquid || options.includeLiquidBlocks)) {
           const axis = x !== px ? "x" : y !== py ? "y" : "z";
           const delta = axis === "x" ? x - px : axis === "y" ? y - py : z - pz;
-          return { block: blockAt(x, y, z), face: STEP[axis][delta > 0 ? 1 : 0], faceLocation: { x: 0, y: 0, z: 0 } };
+          return { block: blockAt(x, y, z), face: STEP[axis][delta > 0 ? 1 : 0], faceLocation: { x: 0.25, y: 0.75, z: 0.5 } }; // relative to the block corner, like the engine
         }
         px = x; py = y; pz = z;
       }
@@ -68,7 +74,7 @@ export function makeWorld() {
       return query.closest ? list.slice(0, query.closest) : list;
     },
     getTopmostBlock(l) { count("getTopmostBlock"); return { y: topY.value, x: l.x, z: l.z }; },
-    playSound(id, at, options) { count("playSound"); log.sounds.push(id); (log.soundOptions ??= []).push({ id, options }); },
+    playSound(id, at, options) { count("playSound"); checkLoaded(at); log.sounds.push(id); (log.soundOptions ??= []).push({ id, options }); },
     runCommand(command) {
       count("runCommand");
       (log.commands ??= []).push(command);
@@ -76,7 +82,7 @@ export function makeWorld() {
       if (m) world.set(Number(m[1]), Number(m[2]), Number(m[3]), "minecraft:air");
       return { successCount: m ? 1 : 0 };
     },
-    spawnParticle(id, at) { count("spawnParticle"); log.particles.push(id); (log.particleAt ??= []).push(at); },
+    spawnParticle(id, at, variables) { count("spawnParticle"); checkLoaded(at); log.particles.push(id); (log.particleAt ??= []).push(at); (log.particleVars ??= []).push(variables?.v); },
     spawnEntity(id, at) { count("spawnEntity"); log.spawned.push({ id, at }); },
   };
 

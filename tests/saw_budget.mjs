@@ -19,14 +19,16 @@ for (let t = 0; t < 40; t++) {
 }
 stopUse(player);
 
-const pulses = byName.filter((d) => Object.keys(d).length);
+// ticks with only the session loop's head-block check (getBlock every 5 ticks) are not pulses
+const pulses = byName.filter((d) => Object.keys(d).some((k) => k !== "getBlock"));
+assert.ok(byName.every((d) => (d.getBlock ?? 0) <= 1), "the water check is one block read per 5 ticks");
 assert.equal(pulses.length, 20, "a pulse every 2 ticks, nothing in between");
 let maxMob = 0;
 let maxPlain = 0;
 for (const d of pulses) {
   const sum = Object.values(d).reduce((a, b) => a + b, 0);
   assert.ok((d.runCommand ?? 0) <= 1, "<= 1 cut per pulse");
-  assert.ok((d.spawnParticle ?? 0) <= 1 && (d.playSound ?? 0) <= 2);
+  assert.ok((d.spawnParticle ?? 0) <= 1 && (d.playSound ?? 0) <= 2, "<= 1 particle, <= 2 sounds per pulse");
   if (d.getEntities) {
     assert.equal(d.getEntities, 1, "one entity query");
     assert.ok((d.applyDamage ?? 0) <= 4, "<= 4 targets");

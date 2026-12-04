@@ -6,15 +6,45 @@ export const DAMAGE_EVERY = 2; // pulses: damage every 10 ticks (the vanilla hur
 export const DAMAGE = 7;
 export const BURN_SECONDS = 4;
 export const ORIGIN_OFFSET = 0.4; // flame origin: eye + 0.4 x view direction
-export const QUERY_AHEAD = 1.5; // entity query centre: origin + dir x 1.5
-export const QUERY_RADIUS = 1.9;
+// Entity query: getEntities measures to an entity's FEET, a standing mob's feet are up to ~1.6 below the aim line, so the
+// centre is lowered like the chainsaw's. Worst case in the cone (4 blocks at 25 degrees) is 2.4 from the centre, plus the
+// feet-to-body drop the lowering absorbs: radius 3.4 keeps a zombie anywhere in the cone, point blank to 4 blocks.
+export const QUERY_AHEAD = 2.0; // entity query centre: origin + dir x 2.0 ...
+export const QUERY_DROP = 0.8; // ... lowered by this much
+export const QUERY_RADIUS = 3.4;
 export const QUERY_CAP = 8; // `closest`
 export const CONE_DEGREES = 25;
 export const CONE_COS = Math.cos((CONE_DEGREES * Math.PI) / 180);
-export const MAX_RANGE = 3.2; // blocks from the origin
+export const MAX_RANGE = 4; // blocks from the origin: reach of the flame for mobs and blocks (owner D1)
 export const POINT_BLANK = 0.8; // closer than this the angle is ignored (a big mob right at the muzzle)
 export const RAY_DEGREES = 8;
-export const RAY_RANGE = 3;
+export const RAY_RANGE = 4;
+// A ray that hits fire continues to the block behind it: one extra solid-only ray from the same origin and direction
+// (plants behind a fire are skipped by it; a plant in FRONT of the fire still stops the first ray and rolls as usual).
+export const FIRE_BLOCKS = ["minecraft:fire", "minecraft:soul_fire"];
+export const isFireBlock = (typeId) => FIRE_BLOCKS.includes(typeId);
+// Never place fire (or light/prime an extra) in a cell whose centre is closer than this to the user's body, measured to
+// the nearest point of the vertical segment feet..head (the cell centre against a body line, not a point), so the user does
+// not set the block next to themselves on fire.
+export const MIN_FIRE_DISTANCE = 1.5;
+export function tooCloseToBody(cell, feet, head, min = MIN_FIRE_DISTANCE) {
+  const cx = cell.x + 0.5;
+  const cy = cell.y + 0.5;
+  const cz = cell.z + 0.5;
+  const top = Math.max(feet.y, head.y);
+  const py = Math.min(Math.max(cy, Math.min(feet.y, head.y)), top);
+  const dx = cx - feet.x;
+  const dy = cy - py;
+  const dz = cz - feet.z;
+  return dx * dx + dy * dy + dz * dz < min * min;
+}
+// Visible jet (particle): its reach in blocks, shortened to the first solid block the centre ray meets.
+export const JET_REACH = MAX_RANGE;
+export const JET_MIN_REACH = 0.5;
+export function jetReach(hitDistance) {
+  if (hitDistance === undefined || !(hitDistance < JET_REACH)) return JET_REACH;
+  return Math.max(JET_MIN_REACH, hitDistance);
+}
 export const RAY_SPIN = Math.PI / 3; // the two side rays rotate 60 degrees per pulse
 // Entities the flame never touches (items, orbs, projectiles, our grenade).
 export const EXCLUDED_TYPES = [
@@ -97,6 +127,9 @@ export function pulseChance(odds, difficulty = 2, speed = SPEED) {
 export function rollIgnite(odds, difficulty, rng) {
   return rng() < pulseChance(odds, difficulty);
 }
+// Extras (unlit campfire, unlit candle, TNT) react on the first pulse a ray touches them: no roll (owner, 2026-12-04).
+export const INSTANT_KINDS = ["campfire", "candle", "tnt"];
+export const needsRoll = (kind) => !INSTANT_KINDS.includes(kind);
 
 // Gating that needs no roll (owner D1 and the setting): the setting on, not Adventure, doFireTick on.
 export function fireAllowed({ setting, gameMode, doFireTick }) {

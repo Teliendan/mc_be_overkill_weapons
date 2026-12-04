@@ -14,6 +14,15 @@ export const HOTBAR_SLOTS = 9;
 // that is being filled shows the vanilla sweep.
 export const RELOAD_CATEGORY = { "okw:flamethrower": "okw_reload_flamethrower", "okw:chainsaw": "okw_reload_chainsaw" };
 export const CAN_CATEGORY = "okw_refuel_can";
+// Under water neither weapon works (design weapons.md, underwater): the head block is checked on the session loop this
+// often (ticks), and a use cannot start with the head under water.
+export const WATER_CHECK_EVERY = 5;
+// Fuel Can, one fill per press: after a completed refill the engine keeps re-firing the use while the button is held, and
+// there is no release event for a completed native use. Use attempts that keep arriving within this many ticks of the
+// previous attempt belong to the same press and are cancelled; a longer gap is a new press. UNMEASURED: the engine's
+// repeat cadence must be checked in game (owner test list 2); too small a value lets a held button refill again, too
+// large a value swallows a quick genuine second press.
+export const CAN_REPEAT_GAP_TICKS = 8;
 
 // What a hold does:
 //   fire   - the weapon is in use and drains (Creative: in use, never drains)
@@ -28,9 +37,60 @@ export function openSession({ damage, max, creative, hasCan }) {
   return { damage, max, creative, mode, held: 0, sinceWrite: 0, dirty: false };
 }
 
-// A use of an empty tank without a can is refused up front (no slowdown, no pose); everything else may start.
-export function refuseUse({ damage, max, creative, hasCan }) {
-  return damage >= max && !creative && !hasCan;
+// Is this block water for the head test? The block at head height is water, flowing water, or waterlogged.
+export function isWaterBlock(typeId, waterlogged) {
+  return waterlogged === true || typeId === "minecraft:water" || typeId === "minecraft:flowing_water";
+}
+
+// Why a use is refused up front (no slowdown, no pose): "water" (head under water, every weapon, Creative too), "empty"
+// (empty tank without a can, outside Creative), or undefined when it may start.
+export function refuseReason({ damage, max, creative, hasCan, submerged }) {
+  if (submerged) return "water";
+  return damage >= max && !creative && !hasCan ? "empty" : undefined;
+}
+export const refuseUse = (state) => refuseReason(state) !== undefined;
+
+// The head went under water during a use: the session stalls like a tank that ran dry (mode "idle": no drain, no effect,
+// until the player releases and presses again). Returns "fizz" always and "write" when unwritten drain is pending (a
+// reload never wrote the bar, so it only clears its sweep: "clearSweep"). Nothing happens for a session that is not running.
+export function submerge(session) {
+  if (session.mode !== "fire" && session.mode !== "reload") return [];
+  const reload = session.mode === "reload";
+  session.mode = "idle";
+  if (reload) {
+    session.dirty = false;
+    return ["fizz", "clearSweep"];
+  }
+  const actions = ["fizz"];
+  if (session.dirty) {
+    session.dirty = false;
+    session.sinceWrite = 0;
+    actions.push("write");
+  }
+  return actions;
+}
+
+// Is it time for the water check on this tick of the session? `held` counts ticks since the use started.
+export const waterCheckDue = (held) => held % WATER_CHECK_EVERY === 0;
+
+// ---- Fuel Can latch (one fill per press) ----
+export const newLatch = () => ({ on: false, last: 0, slot: -1 });
+// A refill (use) completed at tick `now` with the can in `slot`: later attempts of the same press are swallowed.
+export function latchOnComplete(latch, now, slot) {
+  latch.on = true;
+  latch.last = now;
+  latch.slot = slot;
+}
+// A Fuel Can use attempt at tick `now` in `slot`: true = cancel it silently. An attempt after a longer gap (a new press)
+// or from another slot clears the latch and proceeds. Each swallowed attempt extends the window.
+export function latchBlocks(latch, now, slot) {
+  if (!latch.on) return false;
+  if (slot !== latch.slot || now - latch.last > CAN_REPEAT_GAP_TICKS) {
+    latch.on = false;
+    return false;
+  }
+  latch.last = now;
+  return true;
 }
 
 // One tick of a session. Returns the actions for the glue: "write" (store the tank on the item), "sputter" (ran dry

@@ -4,14 +4,16 @@
 import { world, system } from "@minecraft/server";
 import {
   WEAPON_IDS, FUEL_CAN, RELOAD_TICKS, REFUEL_TICKS, HOTBAR_SLOTS, RELOAD_CATEGORY, CAN_CATEGORY,
-  openSession, refuseUse, tick as stepSession, needsFinalWrite, pickRefuelTarget, refuelStillValid,
+  openSession, refuseReason, tick as stepSession, needsFinalWrite, pickRefuelTarget, refuelStillValid,
+  isWaterBlock, submerge, waterCheckDue, newLatch, latchOnComplete, latchBlocks,
 } from "./fuel_rules.js";
 import { flamethrower } from "./flame_weapon.js";
 import { saw } from "./saw_weapon.js";
 
-// Per-weapon effect hook: weapon id -> { period, onPulse(session), init?(), onEnd?(session) } (init runs once at load). While a session is in mode "fire"
-// (in use, with fuel) onPulse runs every `period` ticks, staggered per player by session.phase; `session.fx` is the
-// effect's own scratch state. The Chainsaw is the second module.
+// Per-weapon effect hook: weapon id -> { period, onPulse(session), init?(), onStart?(session), onEnd?(session) } (init runs
+// once at load). onStart runs when a session opens in mode "fire", onEnd when it closes. While a session is in mode "fire"
+// (in use, with fuel, head not under water) onPulse runs every `period` ticks, staggered per player by session.phase;
+// `session.fx` is the effect's own scratch state. Sounds: see weapon_sounds.js.
 const EFFECTS = { "okw:flamethrower": flamethrower, "okw:chainsaw": saw };
 let nextPhase = 0;
 for (const effect of Object.values(EFFECTS)) effect.init?.();
@@ -20,7 +22,7 @@ for (const effect of Object.values(EFFECTS)) effect.init?.();
 const SOUND_RELOAD_START = "bucket.fill_lava";
 const SOUND_RELOAD_DONE = "fire.ignite";
 const SOUND_EMPTY_CLICK = "random.click";
-const SOUND_SPUTTER = "random.fizz";
+const SOUND_SPUTTER = "random.fizz"; // ran dry mid-hold; also the fizz of a use refused or stalled under water
 // Done signal: a short vanilla puff at hand height.
 const PARTICLE_DONE = "minecraft:basic_smoke_particle";
 // A refused press repeats while the button is held: click at most this often per player.
@@ -29,6 +31,7 @@ const CLICK_GAP_TICKS = 10;
 const sessions = new Map(); // player id -> session (at most one per player)
 const refuels = new Map(); // player id -> { slot, type } the Fuel Can is filling (set at use start, no tick work)
 const lastClick = new Map(); // player id -> tick
+const latches = new Map(); // player id -> Fuel Can latch, one fill per press (fuel_rules.js)
 let interval;
 
 system.beforeEvents.startup.subscribe(({ itemComponentRegistry }) => {
@@ -48,6 +51,14 @@ const isCreative = (player) => player.getGameMode() === "Creative";
 
 function play(player, sound) {
   try { player.playSound(sound); } catch { /* player gone */ }
+}
+
+// Head under water: the block at head height is water or waterlogged.
+function headUnderwater(player) {
+  try {
+    const block = player.dimension.getBlock(player.getHeadLocation());
+    return !!block && isWaterBlock(block.typeId, block.isWaterlogged);
+  } catch { return false; }
 }
 
 function findCan(container) {
@@ -131,6 +142,9 @@ function refuelTargetOf(container) {
 // onCompleteUse: re-check the remembered target (same weapon type, still not full) and the can in the main hand;
 // otherwise do nothing and keep the can. The engine cancels the use on release, slot switch, item loss and death.
 function completeRefuel(player) {
+  let latch = latches.get(player.id);
+  if (!latch) latches.set(player.id, (latch = newLatch()));
+  latchOnComplete(latch, system.currentTick, player.selectedSlotIndex); // a held button must not start the next fill
   const target = refuels.get(player.id);
   const container = containerOf(player);
   if (!target || !container) return;
@@ -160,6 +174,15 @@ function onTick() {
     if (!player.isValid) { endSession(session, false); continue; }
     if (player.selectedSlotIndex !== session.slot) { endSession(session, true); continue; }
     if (containerOf(player)?.getItem(session.slot)?.typeId !== session.type) { endSession(session, false); continue; }
+    if (session.mode !== "idle" && waterCheckDue(session.held) && headUnderwater(player)) {
+      // head under water: stall like a dry tank (no drain, no effect) until the player releases and presses again
+      for (const action of submerge(session)) {
+        if (action === "fizz") play(player, SOUND_SPUTTER);
+        else if (action === "write") writeTank(session);
+        else if (action === "clearSweep") setSweep(player, RELOAD_CATEGORY[session.type], 0);
+      }
+      continue;
+    }
     for (const action of stepSession(session)) {
       if (action === "write") writeTank(session);
       else if (action === "sputter") play(player, SOUND_SPUTTER);
@@ -197,17 +220,25 @@ world.afterEvents.itemStartUse.subscribe(({ source: player, itemStack }) => {
   sessions.set(player.id, session);
   if (session.mode === "reload") { play(player, SOUND_RELOAD_START); setSweep(player, RELOAD_CATEGORY[session.type], RELOAD_TICKS); }
   else if (session.mode === "dry") play(player, SOUND_EMPTY_CLICK);
+  if (session.mode === "fire") runEffect(session, "onStart");
   if (interval === undefined) interval = system.runInterval(onTick, 1);
 });
 
-// An empty weapon without a can does nothing: refuse the use (read-only callback), click one tick later.
+// A weapon that cannot work does nothing: refuse the use (read-only callback), click (empty tank) or fizz (head under
+// water) one tick later.
 world.beforeEvents.itemUse.subscribe((event) => {
   const player = event.source;
-  if (event.itemStack?.typeId === FUEL_CAN) { // nothing in the hotbar needs fuel: refuse, same rate-limited click
+  if (event.itemStack?.typeId === FUEL_CAN) {
+    const latch = latches.get(player.id);
+    if (latch && latchBlocks(latch, system.currentTick, player.selectedSlotIndex)) { // same press as a completed fill
+      event.cancel = true;
+      return;
+    }
+    // nothing in the hotbar needs fuel: refuse, same rate-limited click
     const container = containerOf(player);
     if (!container || refuelTargetOf(container)) return;
     event.cancel = true;
-    clickLater(player);
+    clickLater(player, SOUND_EMPTY_CLICK);
     return;
   }
   if (!isWeapon(event.itemStack)) return;
@@ -215,16 +246,17 @@ world.beforeEvents.itemUse.subscribe((event) => {
   const container = containerOf(player);
   if (!tank || !container) return;
   const creative = isCreative(player);
-  if (!refuseUse({ ...tank, creative, hasCan: tank.damage >= tank.max && findCan(container) >= 0 })) return;
+  const reason = refuseReason({ ...tank, creative, hasCan: tank.damage >= tank.max && findCan(container) >= 0, submerged: headUnderwater(player) });
+  if (!reason) return;
   event.cancel = true;
-  clickLater(player);
+  clickLater(player, reason === "water" ? SOUND_SPUTTER : SOUND_EMPTY_CLICK);
 });
 
-function clickLater(player) {
+function clickLater(player, sound) {
   const now = system.currentTick;
   if (now - (lastClick.get(player.id) ?? -CLICK_GAP_TICKS) < CLICK_GAP_TICKS) return;
   lastClick.set(player.id, now);
-  system.run(() => play(player, SOUND_EMPTY_CLICK));
+  system.run(() => play(player, sound));
 }
 
 const closeFor = (player) => {
@@ -234,6 +266,11 @@ const closeFor = (player) => {
 };
 world.afterEvents.itemStopUse.subscribe(({ source }) => closeFor(source));
 world.afterEvents.itemReleaseUse.subscribe(({ source }) => closeFor(source));
+// A slot change ends the press that a Fuel Can latch belongs to.
+world.afterEvents.playerHotbarSelectedSlotChange.subscribe(({ player }) => {
+  const latch = latches.get(player.id);
+  if (latch) latch.on = false;
+});
 world.afterEvents.entityDie.subscribe(({ deadEntity }) => {
   const session = sessions.get(deadEntity.id);
   if (session) endSession(session, false);
@@ -243,4 +280,5 @@ world.afterEvents.playerLeave.subscribe(({ playerId }) => {
   if (session) endSession(session, false);
   lastClick.delete(playerId);
   refuels.delete(playerId);
+  latches.delete(playerId);
 });

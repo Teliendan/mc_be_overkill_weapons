@@ -19,3 +19,11 @@ texture.
 painted body like `items/turtle_helmet`; regions chosen by palette colour).
 Rebuild after any change to `grenade.png`: `python -I .claude/skills/bedrock-art/scripts/pbr_mers.py build mods/overkill_weapons/tools/pbr_spec.json`
 (from the workspace root); check with the same command plus `--check`.
+
+## Particle textures (Flamethrower jet, Chainsaw sawdust)
+
+`tools/make_particles.py` writes `overkill_weapons_rp/textures/particle/okw_flame.png` (16 x 64, 4 flipbook frames of
+16 x 16: white-yellow core, orange tongue, deep-orange wisp, sparse ember) and `okw_sawdust.png` (16 x 8: four wood chips over
+four sparks, 4 x 4 each); original pixel art, deterministic. The particles are `particles/flame_jet.json` and
+`particles/sawdust.json` (design/weapons.md section 15). PBR sets come from `tools/pbr_spec.json` (same build command as
+above, which also rebuilds the weapon sets). Look and density: not seen in game yet (owner test list 2).

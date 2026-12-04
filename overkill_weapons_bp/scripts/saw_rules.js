@@ -5,7 +5,9 @@ export { EXCLUDED_TYPES, canHurt };
 
 // ---- cadence and geometry (owner D9) ----
 export const PULSE_TICKS = 2; // one block ray every 2 ticks
-export const CUT_TICKS = 8; // the same block in the sights for 8 ticks (0.4 s) is cut; one time for every block
+// One cut time for every cuttable block, no per-block list: 6 ticks (0.3 s) of steady aim in total, counted from the
+// pulse that first sees the block (that pulse is tick 0, so with a pulse every 2 ticks the cut lands on the 4th pulse).
+export const CUT_TICKS = 6;
 export const REACH = 2.5; // block ray length from the eye (about 2 blocks in front of the body)
 export const MOB_EVERY = 5; // pulses: mobs every 10 ticks
 export const DAMAGE = 8;
@@ -33,7 +35,8 @@ export function clearAim(aim) {
   aim.ticks = 0;
 }
 // One pulse on a cuttable block at (x, y, z): returns true when the block is to be cut now. Aiming at another block
-// restarts the count; the pulse that acquires a block counts nothing, so a cut takes CUT_TICKS ticks of steady aim.
+// restarts the count; the pulse that first sees a block is tick 0 and each later pulse on it adds PULSE_TICKS, so the
+// cut comes CUT_TICKS ticks after that first pulse.
 export function aimAt(aim, x, y, z) {
   if (aim.x !== x || aim.y !== y || aim.z !== z) {
     aim.x = x; aim.y = y; aim.z = z; aim.ticks = 0;

@@ -10,6 +10,8 @@ const pulses = [];
 const ends = [];
 flamethrower.onPulse = (session) => pulses.push([mock.tick, session.player.id, session.mode]);
 flamethrower.onEnd = (session) => ends.push(session.player.id);
+const { saw } = await import("../overkill_weapons_bp/scripts/saw_weapon.js");
+saw.onPulse = () => {}; // the chainsaw's effect is the saw suite's business
 
 let runNo = 0;
 class Stack {
@@ -35,7 +37,12 @@ function makePlayer(id = "p1", creative = false) {
     cooldowns: [],
     startItemCooldown: (category, ticks) => player.cooldowns.push([category, ticks]),
     location: { x: 0, y: 64, z: 0 },
-    dimension: { spawnParticle: (id) => player.particles.push(id) },
+    water: false, // the block at the head: set true to put the head under water
+    getHeadLocation: () => ({ x: 0, y: 65.62, z: 0 }),
+    dimension: {
+      spawnParticle: (id) => player.particles.push(id),
+      getBlock: () => ({ typeId: player.water ? "minecraft:water" : "minecraft:air", isWaterlogged: false }),
+    },
     particles: [],
   };
   return player;
@@ -385,5 +392,143 @@ const canUse = (player) => { // what the engine does for a full hold: start, the
   assert.equal(player.slots[0].damage, 300);
   assert.equal(mock.errors.length, 0);
   console.log("ok Fuel Can cancel and completion re-check");
+}
+
+// ---- under water ----
+{ // a use with the head under water is refused with a fizz (rate-limited), for both weapons; the Fuel Can still works
+  const { player } = await scenario();
+  player.slots[0] = new Stack("okw:flamethrower");
+  player.slots[1] = new Stack("okw:chainsaw", 1, 0, 1200);
+  player.slots[8] = new Stack("okw:fuel_can", 1);
+  player.water = true;
+  assert.equal(use(player).cancel, true, "flamethrower refused under water");
+  await mock.advance(1);
+  assert.deepEqual(player.sounds, ["random.fizz"], "a fizz, not the click");
+  assert.equal(use(player).cancel, true);
+  await mock.advance(1);
+  assert.equal(player.sounds.length, 1, "the fizz is rate limited like the click");
+  player.selectedSlotIndex = 1;
+  assert.equal(use(player).cancel, true, "chainsaw refused under water");
+  player.creative = true;
+  assert.equal(use(player).cancel, true, "Creative too");
+  player.water = false;
+  assert.equal(use(player).cancel, false, "out of the water it starts");
+  player.water = true;
+  player.slots[1] = new Stack("okw:chainsaw", 1, 5, 1200);
+  player.selectedSlotIndex = 8;
+  assert.equal(use(player).cancel, false, "the Fuel Can is not a weapon: it works under water");
+  assert.equal(mock.errors.length, 0);
+}
+{ // the head goes under water mid-use: the session stalls at the next check (<= 5 ticks), writes the tank, one fizz, no more drain or pulses
+  const { player } = await scenario();
+  player.slots[0] = new Stack("okw:flamethrower");
+  start(player);
+  await mock.advance(12);
+  player.water = true;
+  await mock.advance(5);
+  const used = player.slots[0].damage;
+  assert.ok(used >= 12 && used <= 17, `drained up to the stall (${used})`);
+  assert.equal(player.slots[0].damage, used, "written at the stall");
+  const pulseCount = pulses.length;
+  const sets = player.stats.sets;
+  await mock.advance(60);
+  assert.equal(player.slots[0].damage, used, "no drain after the stall");
+  assert.equal(pulses.length, pulseCount, "no effect pulses after the stall");
+  assert.equal(player.sounds.filter((x) => x === "random.fizz").length, 1, "one fizz");
+  player.water = false;
+  await mock.advance(30);
+  assert.equal(player.slots[0].damage, used, "surfacing does not restart it");
+  assert.equal(pulses.length, pulseCount);
+  stop(player);
+  assert.equal(player.slots[0].damage, used);
+  assert.equal(player.stats.sets, sets, "nothing left to write at release");
+  start(player);
+  await mock.advance(10);
+  stop(player);
+  assert.ok(player.slots[0].damage > used, "a new press drains again");
+  assert.ok(pulses.length > pulseCount, "and pulses again");
+  assert.equal(mock.errors.length, 0);
+}
+{ // a reload stalls under water too: the sweep is cleared, nothing is consumed or written
+  const { player } = await scenario();
+  player.slots[0] = new Stack("okw:flamethrower", 1, 600);
+  player.slots[7] = new Stack("okw:fuel_can", 2);
+  start(player);
+  await mock.advance(10);
+  player.water = true;
+  await mock.advance(5);
+  assert.deepEqual(player.cooldowns.at(-1), ["okw_reload_flamethrower", 0], "sweep cleared");
+  await mock.advance(60);
+  assert.equal(player.slots[0].damage, 600, "no reload completes under water");
+  assert.equal(player.slots[7].amount, 2, "no can consumed");
+  assert.ok(player.sounds.includes("random.fizz"));
+}
+
+// ---- Fuel Can: one fill per press ----
+const canPress = (player) => use(player).cancel; // a use attempt of the can; true = cancelled
+{ // after a completed fill the repeats of the same press are swallowed silently; a later press works; a slot change clears it
+  const { player, components } = await scenario();
+  player.slots[0] = new Stack("okw:flamethrower", 1, 600);
+  player.slots[1] = new Stack("okw:chainsaw", 1, 900, 1200);
+  player.slots[8] = new Stack("okw:fuel_can", 5);
+  player.selectedSlotIndex = 8;
+  assert.equal(canPress(player), false, "first press starts");
+  canUse(player);
+  await mock.advance(40);
+  components["okw:fuel_can"].onCompleteUse({ source: player });
+  assert.equal(player.slots[0].damage, 0, "first weapon filled");
+  assert.equal(player.slots[8].amount, 4);
+  const sounds = player.sounds.length;
+  for (let i = 0; i < 6; i++) { // the button is still held: the engine re-fires the use every few ticks
+    await mock.advance(4);
+    assert.equal(canPress(player), true, `repeat ${i} is cancelled`);
+  }
+  await mock.advance(1);
+  assert.equal(player.sounds.length, sounds, "silently: no click");
+  assert.equal(player.slots[1].damage, 900, "the second weapon is not refilled");
+  assert.equal(player.slots[8].amount, 4, "no second can used");
+  // released, then a genuine second press well after the last attempt
+  await mock.advance(20);
+  assert.equal(canPress(player), false, "a new press after a longer gap proceeds");
+  canUse(player);
+  await mock.advance(40);
+  components["okw:fuel_can"].onCompleteUse({ source: player });
+  assert.equal(player.slots[1].damage, 0, "second weapon filled by the second press");
+  assert.equal(player.slots[8].amount, 3);
+  // slot change: select another slot and come back right away: the first attempt proceeds
+  player.slots[2] = new Stack("okw:flamethrower", 1, 300);
+  player.slots[8].amount = 3;
+  components["okw:fuel_can"].onCompleteUse({ source: player }); // latch on again (slot 8)
+  await mock.advance(2);
+  assert.equal(canPress(player), true, "swallowed right after a completion");
+  player.selectedSlotIndex = 3;
+  mock.fire("playerHotbarSelectedSlotChange", { player, newSlotSelected: 3, previousSlotSelected: 8 });
+  player.selectedSlotIndex = 8;
+  mock.fire("playerHotbarSelectedSlotChange", { player, newSlotSelected: 8, previousSlotSelected: 3 });
+  assert.equal(canPress(player), false, "attempt right after a slot change is not swallowed");
+  assert.equal(mock.errors.length, 0);
+  console.log("ok Fuel Can: one fill per press, a genuine second press and a slot change work");
+}
+{ // the latch is per player and also swallows the "nothing needs fuel" click
+  const { player, components } = await scenario();
+  const other = makePlayer("p2");
+  player.slots[0] = new Stack("okw:flamethrower", 1, 600);
+  player.slots[8] = new Stack("okw:fuel_can", 3);
+  other.slots[0] = new Stack("okw:flamethrower", 1, 600);
+  other.slots[8] = new Stack("okw:fuel_can", 3);
+  player.selectedSlotIndex = 8;
+  other.selectedSlotIndex = 8;
+  canUse(player);
+  components["okw:fuel_can"].onCompleteUse({ source: player });
+  await mock.advance(3);
+  assert.equal(canPress(player), true, "held: swallowed even though nothing needs fuel any more (no click)");
+  await mock.advance(1);
+  assert.equal(player.sounds.filter((x) => x === "random.click").length, 0, "no click while latched");
+  assert.equal(canPress(other), false, "another player is not affected");
+  await mock.advance(30);
+  assert.equal(canPress(player), true, "a new press with nothing to fill gets the normal refusal");
+  await mock.advance(1);
+  assert.equal(player.sounds.filter((x) => x === "random.click").length, 1, "the click is back for a genuine press");
+  assert.equal(mock.errors.length, 0);
 }
 console.log("ok fuel glue");

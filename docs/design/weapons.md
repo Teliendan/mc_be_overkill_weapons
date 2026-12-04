@@ -360,23 +360,22 @@ Log) and the loop goes on. A chainsaw with `period: 2` keeps its own 10-tick mob
 **Combat.** Pulse every 5 ticks; damage on the 1st, 3rd, ... pulse (a tap hurts at once). 7 fire damage with the user as
 `damagingEntity`, then `setOnFire(4, true)`; players only while `pvp` is not false; query `closest: 8`, radius 1.9 at
 origin + 1.5 x view, `excludeTypes` = items, orbs, our grenade and common projectiles; the user is skipped. Cone: a mob
-counts when its feet (+0.2), middle or head is within 25 degrees and 3.2 blocks (a zombie in melee range stands below
+counts when its feet (+0.2), middle or head is within 25 degrees and 4 blocks (3.2 before section 15) (a zombie in melee range stands below
 the aim line, the middle alone missed it); closer than 0.8 blocks the angle is ignored; one `getBlockFromRay` (solid
-blocks only) to that point decides line of sight. Head in water or waterlogged: no flame, no damage, no ignition, fizz
-(every 4th pulse) plus `minecraft:basic_bubble_particle`, fuel still drains. Placeholder feedback, all vanilla:
-3 x `minecraft:basic_flame_particle` along the view ray per pulse (design said 1; cheap), sound `fire.fire` at the origin
-every 2nd pulse (volume 0.7), `random.fizz`; ids checked in the vanilla `sound_definitions.json` and particle files.
+blocks only) to that point decides line of sight. (Superseded by section 15: under water the weapon stalls, no bubbles, no drain; the vanilla flame stream became the
+custom `okw:flame_jet`.) Sound `fire.fire` at the origin every 2nd pulse (volume 0.7), id checked in the vanilla
+`sound_definitions.json`.
 Fire-immune mobs and Fire Resistance rely on native immunity: **untested**.
 
 **Ignition.** Gating once per pulse: setting `okw:flamethrower_fire` (manifest toggle, default on, treated as on when
 unreadable; read every pulse), game mode not Adventure, `doFireTick` not false; then per ray a roll, per cell the water
 and rain gate. Rays: centre + two opposite at 8 degrees rotating 60 degrees per pulse, `maxDistance 3`, passable and
-liquid included; the ray's hit ends it (a liquid or any non-flammable block gives no roll; a fire block in the way
-also ends it). Two rays on one block roll once. At most one placement per pulse. Placement: the air cell on the hit
+liquid included; the ray's hit ends it (a liquid or any non-flammable block gives no roll; a fire block no longer
+does, section 15). Two rays on one block roll once. At most one placement per pulse. Placement: the air cell on the hit
 face; passable flammable plants (grass, flowers, vines...) are replaced by fire in their own cell; an occupied cell takes
 none; a waterlogged hit block never burns. Infiniburn blocks (netherrack, magma; soul sand/soil -> `minecraft:soul_fire`)
 light on their top face only; they and the extras use odds 60 (`EXTRA_ODDS`, about 1 s of aim), my choice. Extras
-(D8, same setting and gates, also rolled): campfire / soul campfire `extinguished` true -> false, candles and candle
+(D8, same setting and gates; rolled in M3, instant since section 15): campfire / soul campfire `extinguished` true -> false, candles and candle
 cakes `lit` false -> true (state names [A], untested), TNT -> air + `spawnEntity("minecraft:tnt")` (default fuse [A]).
 Custom blocks by tags: `wood`/`log` -> 5, `leaves` -> 30. Rain: **2.8.0 has no weather read** (`Dimension.getWeather`
 arrives in the 2.12 beta); the script tracks `weatherChange` per dimension and reads sky access with `getTopmostBlock`
@@ -410,11 +409,11 @@ sight, attacker, damage, `destroy` mode, period, passable rays, the hook itself)
 
 **Pulse (every 2 ticks, staggered per user).** One `player.getBlockFromViewDirection({ maxDistance: 2.5,
 includePassableBlocks: false })`. Cuttable = Adventure not the mode, not a liquid, not air, and the block's runtime tag
-`minecraft:is_axe_item_destructible` (no deny list, no id list). The first pulse on a block only acquires it; each
-further pulse on the same cell adds 2 ticks; at 8 ticks the block is broken with
+`minecraft:is_axe_item_destructible` (no deny list, no id list). The first pulse on a block is tick 0; each
+further pulse on the same cell adds 2 ticks; at 6 ticks (8 before section 15) the block is broken with
 `dimension.runCommand("setblock x y z air destroy")` (native drops, particles, sound, custom `onBreak`), the timer
 restarts. Another cell or no cuttable block resets it (the state is the one block in the sights, three numbers). So a cut
-takes 10 ticks from the first aim (2 to acquire + 8). **Limit:** one 8-tick time for every block (no hardness API in
+comes 6 ticks after the first pulse that sees the block. **Limit:** one time for every block (no hardness API in
 2.8.0); obsidian-like blocks are not axe-tagged anyway, but a chest takes as long as a log.
 
 **Mobs (every 5th pulse = 10 ticks, the first pulse hurts at once).** `getEntities` with `closest: 4`, radius 1.7, centre
@@ -425,11 +424,7 @@ Flamethrower), one solid-block `getBlockFromRay` per candidate, user skipped, `e
 players only while `pvp` is not false. `applyDamage(8, { cause: "entityAttack", damagingEntity: user })`; kills credit the
 user and XP follows (engine). Fire-immune and armoured mobs: untested.
 
-**Feedback (placeholders, all vanilla ids).** Engine sound `mob.bee.loop` (pitch 0.5, volume 0.6) at the head every 3rd pulse
-whenever the saw runs, `dig.wood` (pitch 1.4) at the cut point every 2nd pulse while sawing, `minecraft:basic_crit_particle`
-(small sparks, a stand-in for sawdust) at the hit face every pulse while cutting. `mob.bee.loop` is defined in the versioned
-`vanilla_1.14` sound pack, not the base `vanilla` one [D]; whether it is audible and loops cleanly is for the owner to hear.
-Underwater: the saw works (no special case).
+**Feedback.** Superseded by section 15 (bee loop removed, custom `okw:sawdust`, the saw stalls under water).
 
 **Budget.** Plain pulse: 1 view ray (+ at most 1 particle, 2 sounds, 1 command on a cut). Mob pulse: + 1 query + at most 4
 rays + 4 damage calls. Nothing grows with the world or the crowd.
@@ -437,3 +432,80 @@ rays + 4 damage calls. Nothing grows with the world or the crowd.
 **Known limits.** Lothlorien hooks on `playerBreakBlock` (gate refresh, support, grass overlay) do not see a script break;
 only `onBreak` does (design section 4, owner checks 8 to 10 in the checklist). Cutting a door's one half breaks both halves
 with one door drop per vanilla [A, owner check].
+
+## 15. Fixes after the first owner test (2026-12-04, Bedrock 1.26.65, Script API 2.8.0; owner check pending)
+
+Owner results that drove it: the chainsaw had no particles and flooded the Content Log with `LocationInUnloadedChunkError ...
+(0.0, 0.0, 0.0)` far from spawn while cutting failed there; the flamethrower planks timing was bimodal (a fire block or plant
+in front stopped the ray); campfire/candle/TNT took long; holding the Fuel Can refilled the next weapon at once; the flame was
+slow and spread. Decisions are the owner's; the constants below are mine unless marked.
+
+**Chainsaw faceLocation (the bug).** `BlockRaycastHit.faceLocation` is relative to the block corner (`bedrock-scripting`
+api-traps.md). The old code used it as a world position, so every particle and sound went to 0,0,0; far from spawn that chunk
+is unloaded and the throw aborted the pulse before the cut. Now: point = block x/y/z + faceLocation; the aim and the cut run
+first; the particle, cut sound and engine sound are cosmetics in a `try` (a failure is logged, never blocks the cut or the mob
+hit of the same pulse). The Flamethrower's jet and sound follow the same rule (logic first, cosmetics guarded).
+
+**Chainsaw speed (D4).** `CUT_TICKS = 6`: one time for every cuttable block, counted from the first pulse that sees the block
+(tick 0; pulses are every 2 ticks, so the cut lands on the 4th pulse, 0.3 s after first sight; the measured ~0.5 s was 8 ticks
++ the stagger). No per-block list.
+
+**Flame rays pass through fire (task 3).** A ray whose hit is `minecraft:fire` or `minecraft:soul_fire` is cast again from the
+same origin and direction with `includePassableBlocks: false` (solid blocks only; liquids still end it): at most one extra ray
+per ray, so <= 6 block rays per pulse (+ 1 jet ray). A plant in front of the target still stops the first ray and rolls as
+before; a plant behind a fire is skipped by the second ray (accepted). A solid block whose front cell holds the old fire gets
+its roll but no placement (occupied cell), as before.
+
+**Extras instant (task 4).** Unlit campfire / soul campfire, unlit candles and candle cakes, and TNT react on the first pulse a
+ray touches them (`needsRoll(kind)` is false for `campfire`, `candle`, `tnt`). Rain, waterlogged and the world-setting gates
+still apply. Flammable blocks, plants and infiniburn tops still roll.
+
+**Reach 4 and the minimum distance (task 5).** `MAX_RANGE = 4` (mob cone, measured from the origin = eye + 0.4 x view) and
+`RAY_RANGE = 4`. Mobs are hit from point blank to 4. Entity query: centre origin + 2.0 x view lowered by 0.8, radius 3.4,
+`closest 8` (the engine measures to the FEET; the rules test checks that the feet of a mob up to 1.6 below any cone point stay
+inside the sphere). Block rule (`tooCloseToBody`, `MIN_FIRE_DISTANCE = 1.5`, strict `<`): no fire is placed and no extra is lit
+or primed in a cell whose centre is closer than 1.5 to the nearest point of the user's vertical body segment (feet =
+`player.location`, top = `getHeadLocation()`). For a user standing at a block centre that blocks the cells 1 block in front
+and just above the head, and allows cells 2 blocks away. For plants the cell is the plant's own cell; for extras the block
+itself.
+
+**Under water, both weapons (task 6).** Head under water = the block at `getHeadLocation()` is `minecraft:water`,
+`minecraft:flowing_water` or waterlogged (`isWaterBlock` in `fuel_rules.js`; the Flamethrower's old bubble branch is gone).
+Starting a use there is refused in `beforeEvents.itemUse` (Creative too) with `random.fizz` one tick later, rate-limited with
+the same 10-tick gap as the empty click. During a use the session loop checks every `WATER_CHECK_EVERY = 5` ticks (starting
+with the first loop tick): the session stalls (`submerge`: mode "idle", like a tank that ran dry): no drain, no pulses, one
+fizz, unwritten drain is written; a stalled reload clears its sweep and consumes nothing. The player must release and press
+again after surfacing. Up to 4 ticks of flame can still run before the check notices. The Fuel Can is not a weapon and works
+under water.
+
+**Fuel Can: one fill per press (task 7).** The engine re-fires the use while the button is held and a completed native use has
+no release event. After `onCompleteUse` a per-player latch (`newLatch`, `latchOnComplete`, `latchBlocks`) swallows every Fuel
+Can `itemUse` attempt (cancelled, silent, no click) while attempts keep arriving within `CAN_REPEAT_GAP_TICKS = 8` of the
+previous one (each swallowed attempt extends the window); an attempt after a longer gap (a new press), from another slot, or
+after any `playerHotbarSelectedSlotChange` clears it and proceeds. **The engine's repeat cadence is unmeasured**: if it is
+slower than 8 ticks a held button refills again; a genuine re-press within 8 ticks of the previous attempt is swallowed once.
+Owner test list 2 checks both.
+
+**Particles (task 8).** RP `particles/flame_jet.json` (`okw:flame_jet`, `particles_blend`, `textures/particle/okw_flame`, a
+16 x 64 flipbook of 4 frames of 16 x 16): spawned once per 5-tick pulse at the muzzle (eye + 0.4 x view, 0.2 below the eye)
+with `variable.direction` (unit view vector) and `variable.reach` (4, or the distance to the first solid block on a separate
+centre ray when closer, minimum 0.5). Emitter once, active 0.25 s (= the pulse), 160 particles per second, `max_particles 48`,
+speed 16 blocks/s, lifetime `reach / 16` (+ up to 0.04), spread +-0.07 per direction component plus a 0.05 emitter jitter,
+size 0.14 growing to 0.6 over the life, a slight upward drift (0.8), tint cooling to orange-red, the last 30 % fading out;
+about 80 particles alive at the worst. `okw:sawdust` (`particles_alpha`, `okw_sawdust`, 16 x 8: 4 wood chips + 4 sparks picked
+by `particle_random_1/2`): an instant burst of 7 per pulse at corner + faceLocation, sprayed along the normal of the cut face
+(`variable.normal`) with gravity -7, lifetime 0.25 to 0.5 s, one in five a bright spark. Textures: `tools/make_particles.py`
+(original pixel art, deterministic), PBR sets from `tools/pbr_spec.json` (flame like `flame_atlas`; chips like `items/stick`,
+sparks like `flame_atlas`). The vanilla `basic_flame_particle`, `basic_bubble_particle` and `basic_crit_particle` stand-ins
+are gone. Look, density and speed are NOT seen in game yet; the `uv` Molang expressions of sawdust are [A].
+
+**Sounds (task 9).** `mob.bee.loop` is gone (overlapping long loop copies kept playing after release). `weapon_sounds.js` holds
+`playDef` / `runDue`; each weapon module exports a `SOUNDS` table `{ start, run, stop, (cut) }` of `{ id, options, everyPulses }`
+and the effect hook has `onStart` (session opens in "fire") and `onEnd` (session closes) next to `onPulse`. Now: Flamethrower
+`run` = `fire.fire` every 2 pulses (10 ticks); Chainsaw `run` = `note.bassattack` pitch 0.5 every 3 pulses (6 ticks, a short
+note that cannot linger) and `cut` = `dig.wood` every 2 pulses; `start` / `stop` are empty. Wiring the real audio is a table
+edit.
+
+**Budget.** Flamethrower pulse: <= 3 + 3 block rays, 1 jet ray, 1 particle, <= 1 sound, <= 2 cell reads, <= 1 placement; every
+2nd pulse also 1 query (<= 8) + <= 8 line-of-sight rays. Session loop: 1 `getBlock` every 5 ticks per user. Chainsaw pulse: 1
+view ray, <= 1 command, <= 1 particle, <= 2 sounds.

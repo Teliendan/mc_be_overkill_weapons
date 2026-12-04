@@ -52,13 +52,15 @@ async function pulses(player, n = 1) { startUse(player); await mock.advance(5 * 
 }
 { // infiniburn: netherrack lights on its top face only, soul sand gives soul fire
   const top = await scenario();
-  top.player.view = { x: 0, y: -0.8, z: 0.6 }; // looking down at a floor at y = 64
+  top.player.location.y = 66; // standing 2 blocks above the floor (the cell above it must be 1.5 from the body)
+  top.player.view = { x: 0, y: -0.8, z: 0.6 }; // looking down at a floor whose top is at y = 65
   top.world.set(0, 64, 1, "minecraft:netherrack");
   for (let z = 0; z <= 3; z++) for (let x = -1; x <= 1; x++) top.world.set(x, 64, z, "minecraft:netherrack");
   await pulses(top.player);
   assert.equal(top.world.log.placed[0].typeId, "minecraft:fire");
   assert.equal(top.world.log.placed[0].y, 65, "above the block");
   const soul = await scenario();
+  soul.player.location.y = 66;
   soul.player.view = { x: 0, y: -0.8, z: 0.6 };
   for (let z = 0; z <= 3; z++) for (let x = -1; x <= 1; x++) soul.world.set(x, 64, z, "minecraft:soul_sand");
   await pulses(soul.player);
@@ -134,7 +136,7 @@ async function pulses(player, n = 1) { startUse(player); await mock.advance(5 * 
   assert.equal(world.counts.setType ?? 0, 0);
 }
 { // extras: campfire and candles light, TNT is primed; lit ones are left alone; waterlogged candles stay out
-  const camp = await scenario();
+  const camp = await scenario({ random: () => 0.99 }); // a failing roll: the extras never roll, they react at once
   wall(camp.world, "minecraft:campfire", { states: { extinguished: true } });
   await pulses(camp.player);
   assert.equal(camp.world.log.placed[0].states.extinguished, false);
@@ -143,7 +145,7 @@ async function pulses(player, n = 1) { startUse(player); await mock.advance(5 * 
   await pulses(lit.player, 2);
   assert.equal(lit.world.counts.setPermutation ?? 0, 0, "already lit");
   assert.equal(lit.world.counts.setType ?? 0, 0, "no fire placed next to a campfire");
-  const candle = await scenario();
+  const candle = await scenario({ random: () => 0.99 });
   wall(candle.world, "minecraft:red_candle", { states: { lit: false } });
   await pulses(candle.player);
   assert.equal(candle.world.log.placed[0].states.lit, true);
@@ -151,7 +153,15 @@ async function pulses(player, n = 1) { startUse(player); await mock.advance(5 * 
   wall(wet.world, "minecraft:candle", { states: { lit: false }, waterlogged: true });
   await pulses(wet.player, 2);
   assert.equal(wet.world.counts.setPermutation ?? 0, 0);
-  const tnt = await scenario();
+  const cake = await scenario({ random: () => 0.99 });
+  wall(cake.world, "minecraft:candle_cake", { states: { lit: false } });
+  await pulses(cake.player);
+  assert.equal(cake.world.log.placed[0].states.lit, true, "candle cakes too, no roll");
+  const soulCamp = await scenario({ random: () => 0.99 });
+  wall(soulCamp.world, "minecraft:soul_campfire", { states: { extinguished: true } });
+  await pulses(soulCamp.player);
+  assert.equal(soulCamp.world.log.placed[0].states.extinguished, false, "soul campfire too");
+  const tnt = await scenario({ random: () => 0.99 });
   wall(tnt.world, "minecraft:tnt");
   await pulses(tnt.player);
   assert.equal(tnt.world.counts.setType, 1);
@@ -161,7 +171,19 @@ async function pulses(player, n = 1) { startUse(player); await mock.advance(5 * 
   wall(off.world, "minecraft:tnt");
   await pulses(off.player);
   assert.equal(off.world.counts.setType ?? 0, 0, "the setting covers the extras");
-  console.log("ok campfire, candle, TNT extras");
+  // the rain gate still holds for the extras (an instant reaction does not skip the gates)
+  const wetTnt = await scenario({ random: () => 0.99 });
+  wall(wetTnt.world, "minecraft:tnt");
+  rain(true);
+  wetTnt.world.topY.value = 60;
+  await pulses(wetTnt.player);
+  assert.equal(wetTnt.world.counts.setType ?? 0, 0, "no TNT primed in the rain");
+  // an ordinary flammable block still rolls: a failing roll lights nothing
+  const planks = await scenario({ random: () => 0.99 });
+  wall(planks.world, "minecraft:oak_planks");
+  await pulses(planks.player, 2);
+  assert.equal(planks.world.counts.setType ?? 0, 0, "planks still go through the roll");
+  console.log("ok campfire, candle, TNT extras react at once");
 }
 { // custom blocks by tag; untagged custom blocks never catch
   const wood = await scenario();
@@ -184,5 +206,68 @@ async function pulses(player, n = 1) { startUse(player); await mock.advance(5 * 
   wall(miss.world, "minecraft:oak_planks");
   await pulses(miss.player);
   assert.equal(miss.world.counts.setType ?? 0, 0);
+}
+{ // reach 4: a wall 4 blocks away lights, a wall at 5 is out of reach
+  const near = await scenario();
+  for (let x = -1; x <= 1; x++) for (let y = 64; y <= 66; y++) near.world.set(x, y, 4, "minecraft:oak_planks");
+  await pulses(near.player);
+  assert.equal(near.world.counts.setType, 1, "planks 4 blocks away light (the ray range is 4 from the muzzle)");
+  assert.equal(near.world.log.placed[0].z, 3);
+  const out = await scenario();
+  for (let x = -1; x <= 1; x++) for (let y = 64; y <= 66; y++) out.world.set(x, y, 5, "minecraft:oak_planks");
+  await pulses(out.player, 3);
+  assert.equal(out.world.counts.setType ?? 0, 0, "planks 5 blocks away do not");
+  console.log("ok block reach is 4");
+}
+{ // rays pass through fire: a fire block in front of the target no longer stops the ray; plants still do
+  const burning = await scenario();
+  for (let x = -1; x <= 1; x++) for (let y = 64; y <= 66; y++) burning.world.set(x, y, 1, "minecraft:fire");
+  for (let x = -1; x <= 1; x++) for (let y = 64; y <= 66; y++) burning.world.set(x, y, 3, "minecraft:oak_planks");
+  await pulses(burning.player);
+  assert.equal(burning.world.counts.setType, 1, "the planks behind the fire get their roll");
+  assert.equal(burning.world.log.placed[0].z, 2, "fire goes into the air cell in front of the planks, behind the old fire");
+  assert.ok(burning.world.log.placed.every((p) => p.typeId === "minecraft:fire"));
+  assert.ok(burning.world.counts.getBlockFromRay <= 3 + 3 + 1, "bounded: at most one behind-fire ray per ray, plus the jet ray");
+  const soul = await scenario();
+  for (let x = -1; x <= 1; x++) for (let y = 64; y <= 66; y++) soul.world.set(x, y, 1, "minecraft:soul_fire");
+  for (let x = -1; x <= 1; x++) for (let y = 64; y <= 66; y++) soul.world.set(x, y, 3, "minecraft:oak_planks");
+  await pulses(soul.player);
+  assert.equal(soul.world.counts.setType, 1, "soul fire is passed too");
+  const grass = await scenario(); // a plant in front of the target stops the ray and rolls as before
+  for (let x = -1; x <= 1; x++) for (let y = 64; y <= 66; y++) grass.world.set(x, y, 2, "minecraft:short_grass");
+  for (let x = -1; x <= 1; x++) for (let y = 64; y <= 66; y++) grass.world.set(x, y, 3, "minecraft:oak_planks");
+  await pulses(grass.player);
+  assert.equal(grass.world.log.placed[0].z, 2, "the grass cell itself burns");
+  assert.equal(grass.world.log.placed[0].typeId, "minecraft:fire");
+  const nothing = await scenario(); // fire with nothing behind it
+  wall(nothing.world, "minecraft:fire");
+  await pulses(nothing.player, 2);
+  assert.equal(nothing.world.counts.setType ?? 0, 0);
+  console.log("ok rays pass through fire");
+}
+{ // never fire right next to the user: the cell centre must be 1.5 blocks from the body segment feet..head
+  const stand = async (typeId, extra, z) => {
+    const s = await scenario({ random: () => 0 });
+    s.player.location = { x: 0.5, y: 64, z: 0.5 }; // block centre, as a real player stands
+    for (let x = -1; x <= 1; x++) for (let y = 64; y <= 66; y++) s.world.set(x, y, z, typeId, extra);
+    await pulses(s.player, 2);
+    return s;
+  };
+  const close = await stand("minecraft:oak_planks", {}, 2); // the cell in front (z = 1) is 1 block from the body
+  assert.equal(close.world.counts.setType ?? 0, 0, "no fire in the cell beside the user");
+  const apart = await stand("minecraft:oak_planks", {}, 3); // the cell (z = 2) is 2 blocks away
+  assert.equal(apart.world.counts.setType, 1, "2 blocks away is fine");
+  const nearCamp = await stand("minecraft:campfire", { states: { extinguished: true } }, 1);
+  assert.equal(nearCamp.world.counts.setPermutation ?? 0, 0, "a campfire right at the user stays out");
+  const farCamp = await stand("minecraft:campfire", { states: { extinguished: true } }, 3);
+  assert.equal(farCamp.world.counts.setPermutation, 1, "a campfire 3 blocks away lights");
+  const nearTnt = await stand("minecraft:tnt", {}, 1);
+  assert.equal(nearTnt.world.counts.setType ?? 0, 0, "TNT beside the user is not primed");
+  const nearGrass = await scenario({ random: () => 0 }); // a plant is its own cell: the same rule
+  nearGrass.player.location = { x: 0.5, y: 64, z: 0.5 };
+  nearGrass.world.set(0, 65, 1, "minecraft:short_grass");
+  await pulses(nearGrass.player, 2);
+  assert.equal(nearGrass.world.counts.setType ?? 0, 0, "grass beside the user does not burn");
+  console.log("ok no fire beside the user");
 }
 console.log("ok ignite glue");

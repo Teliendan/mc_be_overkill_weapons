@@ -23,7 +23,10 @@ const noFire = { "okw:flamethrower_fire": false }; // keep these tests about cre
   assert.equal(zombie.damage.length, 2, "damage every 10 ticks");
   assert.equal(player.slots[0].damage, 0, "written lazily, drain is the fuel suite's business");
   assert.ok(world.log.sounds.includes("fire.fire"));
-  assert.ok(world.log.particles.includes("minecraft:basic_flame_particle"));
+  assert.ok(world.log.particles.includes("okw:flame_jet"), "the custom jet");
+  assert.ok(!world.log.particles.some((id) => id.startsWith("minecraft:")), "the old vanilla flame stream is gone");
+  assert.deepEqual(world.log.particleVars[0], { "variable.direction": { x: 0, y: 0, z: 1 }, "variable.reach": 4 }, "view direction and full reach");
+  assert.equal(world.log.particleAt.length, 3, "one emitter per pulse");
   const query = world.log.queries[0];
   assert.equal(query.closest, 8);
   assert.ok(query.excludeTypes.includes("minecraft:item") && query.excludeTypes.includes("okw:grenade_projectile"));
@@ -35,11 +38,13 @@ const noFire = { "okw:flamethrower_fire": false }; // keep these tests about cre
   assert.equal(world.counts.getEntities, calls, "no pulses after release");
   console.log("ok damage cadence, attacker, burning, query caps");
 }
-{ // cone, range, line of sight, the user, pvp, non-living filters
+{ // cone, range 4, line of sight, the user, pvp, non-living filters
   const { world, player, rules } = await scenario({ settings: noFire });
   const inFront = world.mob("a", 0, 64, 2);
   const aside = world.mob("b", 2.6, 64, 1.5);      // ~60 degrees off
-  const far = world.mob("c", 0, 64, 3.9);          // beyond 3.2 blocks
+  const far = world.mob("c", 0, 64, 4.6);          // beyond 4 blocks (its body is 4.6 away)
+  const reach = world.mob("r", 0, 64, 3.8);        // inside 4 blocks (was out of the old 3.2 reach)
+  const pointBlank = world.mob("q", 0, 64, 0.3);   // right at the muzzle
   const behind = world.mob("d", 0, 64, -1.5);
   const self = world.mob("p1", 0, 64.2, 1.0, "minecraft:player"); // the user's own entry in the query
   const walled = world.mob("e", 0.1, 64, 2.5);
@@ -52,6 +57,8 @@ const noFire = { "okw:flamethrower_fire": false }; // keep these tests about cre
   await mock.advance(10);
   assert.equal(inFront.damage.length, 1, "wall gone: hurt");
   assert.equal(walled.damage.length, 1);
+  assert.equal(reach.damage.length, 1, "a mob 3.8 blocks away is hit (reach 4)");
+  assert.ok(pointBlank.damage.length >= 1, "point blank is hit (in front of the wall, so from the first pulse)");
   for (const m of [aside, far, behind, self]) assert.equal(m.damage.length, 0, `${m.id} is not hit`);
   // pvp off spares players, mobs still burn; pvp on hits them
   const other = world.mob("pl2", 0, 64, 2, "minecraft:player");
@@ -73,22 +80,59 @@ const noFire = { "okw:flamethrower_fire": false }; // keep these tests about cre
   await mock.advance(5);
   assert.equal(mob.damage.length, 1, "grass does not block the flame");
 }
-{ // head under water: no query, no damage, fizz and bubbles, the tank still drains
+{ // the jet stops at walls: the reach shrinks to the distance of the first solid block, plants and the open do not shorten it
+  const { world, player } = await scenario({ settings: noFire });
+  world.set(0, 65, 2, "minecraft:stone");
+  startUse(player);
+  await mock.advance(5);
+  const reach = world.log.particleVars[0]["variable.reach"];
+  assert.ok(reach > 2.0 && reach < 2.8, `reach ${reach} ends at the stone 2 blocks away (the hit point uses corner + faceLocation)`);
+  const grass = await scenario({ settings: noFire });
+  grass.world.set(0, 65, 2, "minecraft:short_grass");
+  startUse(grass.player);
+  await mock.advance(5);
+  assert.equal(grass.world.log.particleVars[0]["variable.reach"], 4, "a plant does not stop the jet");
+  const jetAt = world.log.particleAt[0];
+  assert.ok(Math.abs(jetAt.z - 0.4) < 0.01 && Math.abs(jetAt.y - (65.62 - 0.2)) < 0.01, "the jet leaves the muzzle, a little below the eye");
+  console.log("ok jet reach follows the first solid block");
+}
+{ // head under water: the session stalls (refused start, then no pulses at all), one fizz, no fuel drains
   const { world, player } = await scenario();
   world.mob("m", 0, 64, 2);
   world.set(0, 65, 0, "minecraft:water", { liquid: true });
+  const refused = { source: player, itemStack: player.slots[0], cancel: false };
+  mock.fire("itemUse", refused, "before");
+  assert.equal(refused.cancel, true, "a use under water is refused");
   startUse(player);
   await mock.advance(20);
   assert.equal(world.counts.getEntities ?? 0, 0);
-  assert.ok(world.log.sounds.includes("random.fizz"));
+  assert.equal(world.counts.getBlockFromRay ?? 0, 0, "no rays, no jet");
+  assert.ok(player.sounds.includes("random.fizz"), "a fizz for the player");
   assert.ok(!world.log.sounds.includes("fire.fire"));
-  assert.ok(world.log.particles.includes("minecraft:basic_bubble_particle"));
-  assert.ok(!world.log.particles.includes("minecraft:basic_flame_particle"));
+  assert.equal(world.log.particles.length, 0, "no jet and no bubbles under water");
   assert.equal(world.counts.setType ?? 0, 0);
   stopUse(player);
-  assert.equal(player.slots[0].damage, 20, "fuel drained while submerged");
+  assert.equal(player.slots[0].damage, 0, "no fuel drains while submerged");
   assert.equal(world.mobs[0].damage.length, 0);
-  console.log("ok water fizzles, fuel drains");
+  // surfacing: still stalled until released and pressed again
+  const dive = await scenario();
+  dive.world.mob("m", 0, 64, 2);
+  startUse(dive.player);
+  await mock.advance(10);
+  dive.world.set(0, 65, 0, "minecraft:water", { liquid: true });
+  await mock.advance(5);
+  const queries = dive.world.counts.getEntities;
+  dive.world.cells.delete("0,65,0");
+  await mock.advance(20);
+  assert.equal(dive.world.counts.getEntities, queries, "stays stalled after surfacing");
+  assert.equal(dive.player.sounds.filter((x) => x === "random.fizz").length, 1, "one fizz");
+  stopUse(dive.player);
+  const used = dive.player.slots[0].damage;
+  assert.ok(used >= 10 && used <= 15, `the tank was written at the stall (${used})`);
+  startUse(dive.player);
+  await mock.advance(10);
+  assert.ok(dive.world.counts.getEntities > queries, "a new press fires again");
+  console.log("ok under water the flamethrower stalls without drain");
 }
 { // no pulses without fuel in use: dry tank, reload, Creative empty tank still fires
   const { world, player } = await scenario();
@@ -139,7 +183,7 @@ const noFire = { "okw:flamethrower_fire": false }; // keep these tests about cre
 }
 { // an effect that throws is logged and does not stop the loop
   const { world, player } = await scenario();
-  world.dimension.getBlock = () => { throw new Error("boom"); };
+  player.getHeadLocation = () => { throw new Error("boom"); };
   startUse(player);
   await mock.advance(10);
   assert.ok(errors.length >= 2 && /boom/.test(errors[0]), "errors reach the Content Log");
