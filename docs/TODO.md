@@ -5,7 +5,8 @@ Grenade: no open items (flight and blast accepted, [flight](FLIGHT.md), [blast](
 
 - [x] M0 spike (owner checks, 2026-12-03; results in design section 12)
 - [x] M1 fuel, items, recipes, session loop, reload (suite `fuel`; placeholder icons and sounds); done when committed
-- [ ] M1b owner check: reload sweep/bar/puff, refuel recipes removed (temp/overkill_weapons/m1b-checklist.md); a Fuel Can refuel route may be added later
+- [x] M1b owner check (2026-12-04): refuel recipes removed, reload sweep/puff accepted; sweep per weapon and no bar fill requested
+- [ ] M1c owner check: per-weapon sweep, empty bar during reload, Fuel Can refill, crafting-grid repair of two damaged weapons (temp/overkill_weapons/m1c-checklist.md)
 - [ ] M2 flamethrower combat (cone, damage, burning, water)
 - [ ] M3 ignition (vanilla roll, setting `okw:flamethrower_fire`)
 - [ ] M4 chainsaw (cutting, mob hits)

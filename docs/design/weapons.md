@@ -66,15 +66,24 @@ loop runs only while at least one player is using a weapon. Slowness while in us
 ### Refuelling
 
 - **Crafting**: none. The two refuel recipes (weapon + can -> weapon) were removed by the owner 2026-12-04: the
-  recipe book shows one entry per result item, so the build recipe and the refuel recipe hid each other. A further
-  route using the Fuel Can itself may come later (not built).
-- **Reload action** (D3, recommended: hold use on an empty tank). With a can anywhere in the inventory, holding use
-  for 2.0 s (40 ticks) on an empty weapon consumes one can (Survival/Adventure) and fills the tank; release, slot
-  switch or death cancels with nothing consumed. Feedback (M1b, 2026-12-04): pour sound at start; the durability bar
-  rises from empty to full, written every 4 ticks (cancel writes empty back); a `minecraft:cooldown` sweep on the
-  hotbar icon (category `okw_reload`, `duration` 0, `type` `attack`; script `startItemCooldown(category, 40)` at
-  start, `(category, 0)` on cancel; untested whether it interrupts the hold or clears); ignite sound plus a
-  `minecraft:basic_smoke_particle` puff at the end. No action-bar text (no new strings).
+  recipe book shows one entry per result item, so the build recipe and the refuel recipe hid each other.
+- **Reload action** (D3: hold use on an empty tank). With a can anywhere in the inventory, holding use for 2.0 s
+  (40 ticks) on an empty weapon consumes one can (Survival/Adventure) and fills the tank; release, slot switch or
+  death cancels with nothing consumed. Feedback (owner-checked 2026-12-04, then revised): pour sound at start; a
+  `minecraft:cooldown` sweep on the weapon's own icon (categories `okw_reload_flamethrower` / `okw_reload_chainsaw`,
+  `duration` 0, `type` `attack`; script `startItemCooldown(category, 40)` at start, `(category, 0)` on cancel; it does
+  not interrupt the hold); ignite sound plus a `minecraft:basic_smoke_particle` puff at the end. The bar is NOT
+  filled during the reload (owner: confusing next to the sweep, and a Q-dropped weapon kept the partial fill): it is
+  written once, full, at completion. No action-bar text (no new strings).
+- **Fuel Can refill** (owner-approved 2026-12-04, built M1c). Holding use with a Fuel Can in the main hand for 2.0 s
+  fills the emptiest hotbar weapon (slots 0-8; lowest fuel fraction, not full; tie -> lowest slot) and uses one can
+  (none in Creative). Mechanism: native `use_duration` 2.0 + custom component `okw:fuel_can` `onCompleteUse`, like the
+  Miruvor drink: the engine already ends the use on release, slot switch, item loss and death, so there is no session,
+  no interval and no per-tick work; the target slot is remembered at `itemStartUse` and re-checked at completion (same
+  weapon type, still not full; otherwise nothing happens and the can is kept). Sweep on the can (category
+  `okw_refuel_can`, started at use start, cleared on release). `movement_modifier` 0.5, no `use_animation`. When no
+  hotbar weapon needs fuel, `beforeEvents.itemUse` cancels the use and plays the same rate-limited dry click.
+  Feedback at completion as for the reload (ignite sound + smoke puff).
 
 ## 3. Flamethrower
 
@@ -231,7 +240,11 @@ a counting-mock budget test still pins the caps.
 - D1 `doFireTick` false: no block ignition (mobs still burn).
 - D2 Non-flammable surfaces: vanilla-based roll (section 3); only infiniburn blocks catch, as with flint and steel.
 - D3 Reload: hold use 2 s on an empty tank with a can in the inventory. Refuel crafting removed by the owner
-  2026-12-04 (the recipe book hid the build recipe behind the refuel one). Grindstone merging stays an accepted known limit.
+  2026-12-04 (the recipe book hid the build recipe behind the refuel one). Owner 2026-12-04 (M1b check): the sweep
+  shows only on the reloading weapon (own category per weapon), the bar does not fill during a reload, and holding use
+  with a Fuel Can refills the emptiest hotbar weapon (new route, built M1c). Grindstone merging stays an accepted
+  known limit; the owner reports crafting-grid repair of two damaged copies works for vanilla bows, so check it for
+  these weapons too (M1c checklist).
 - D4 Enchantments: deferred by the owner (2026-12-03, "I'll think about it"). Wanted: Looting, Sharpness, Fire Aspect;
   unwanted: Unbreaking, Knockback, Mending. Only slot `sword` has all three wanted ones. Open proposal: on
   `playerInventoryItemChange` (includeItems = the weapons) move the unwanted ones onto enchanted books given to the

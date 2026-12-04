@@ -159,19 +159,17 @@ const use = (player) => {
   player.slots[5] = undefined;
   assert.equal(use(player).cancel, false, "Creative can always use");
 }
-{ // reload: 40 ticks of hold: the bar rises every 4 ticks, one can is consumed only at the end, sweep + puff + sound
+{ // reload: 40 ticks of hold: the bar is NEVER written (stays empty), one can is consumed only at the end, own-category sweep + puff + sound
   const { player } = await scenario();
   player.slots[0] = new Stack("okw:flamethrower", 1, 600);
   player.slots[7] = new Stack("okw:fuel_can", 2);
   start(player);
   assert.deepEqual(player.sounds, ["bucket.fill_lava"]);
-  assert.deepEqual(player.cooldowns, [["okw_reload", 40]]);
-  await mock.advance(4);
-  assert.equal(player.slots[0].damage, 540, "bar rises after 4 ticks");
-  await mock.advance(16);
-  assert.equal(player.slots[0].damage, 300, "half full at 20 ticks");
-  await mock.advance(19);
-  assert.equal(player.slots[0].damage, 60);
+  assert.deepEqual(player.cooldowns, [["okw_reload_flamethrower", 40]]);
+  const sets = player.stats.sets;
+  await mock.advance(39);
+  assert.equal(player.slots[0].damage, 600, "the bar stays empty during the reload");
+  assert.equal(player.stats.sets, sets, "nothing is written mid-reload");
   assert.equal(player.slots[7].amount, 2, "can untouched before the end");
   await mock.advance(1);
   assert.equal(player.slots[0].damage, 0);
@@ -182,40 +180,50 @@ const use = (player) => {
   stop(player);
   assert.equal(player.slots[0].damage, 0, "the hold after the reload does not drain");
   assert.equal(player.cooldowns.length, 1, "no cooldown clear after a finished reload");
-  // the last can is used up and its stack is emptied
-  player.slots[0] = new Stack("okw:flamethrower", 1, 600);
+  // the last can is used up and its stack is emptied; the chainsaw sweeps in its own category
+  player.slots[0] = new Stack("okw:chainsaw", 1, 1200, 1200);
   start(player);
+  assert.deepEqual(player.cooldowns.at(-1), ["okw_reload_chainsaw", 40]);
   await mock.advance(40);
   assert.equal(player.slots[0].damage, 0);
   assert.equal(player.slots[7], undefined);
   stop(player);
   assert.equal(mock.errors.length, 0);
-  console.log("ok reload consumes one can per full tank");
+  console.log("ok reload consumes one can per full tank, never writes the bar");
 }
-{ // releasing before 2 s: the tank is back to empty, nothing consumed, the sweep is cleared
+{ // releasing before 2 s: the tank is still empty, never written, nothing consumed, the sweep is cleared
   const { player } = await scenario();
   player.slots[0] = new Stack("okw:flamethrower", 1, 600);
   player.slots[7] = new Stack("okw:fuel_can", 1);
   start(player);
-  await mock.advance(20);
-  assert.ok(player.slots[0].damage < 600, "bar is partway up");
-  await mock.advance(19);
+  await mock.advance(39);
+  const sets = player.stats.sets;
   stop(player);
-  assert.equal(player.slots[0].damage, 600, "cancel restores empty");
+  assert.equal(player.slots[0].damage, 600);
+  assert.equal(player.stats.sets, sets, "cancel writes nothing");
   assert.equal(player.slots[7].amount, 1);
-  assert.deepEqual(player.cooldowns.at(-1), ["okw_reload", 0]);
-  // slot switch and death mid-reload restore empty too
+  assert.deepEqual(player.cooldowns.at(-1), ["okw_reload_flamethrower", 0]);
+  // Q-drop mid-reload: the dropped copy is the item as it was in the slot (empty), nothing leaked
+  start(player);
+  await mock.advance(20);
+  const dropped = player.slots[0];
+  player.slots[0] = undefined;
+  await mock.advance(2);
+  assert.equal(dropped.damage, 600, "a weapon dropped mid-reload is still empty");
+  // slot switch and death mid-reload leave it empty too
+  player.slots[0] = new Stack("okw:flamethrower", 1, 600);
   start(player);
   await mock.advance(20);
   player.selectedSlotIndex = 1;
   await mock.advance(2);
-  assert.equal(player.slots[0].damage, 600, "slot switch restores empty");
+  assert.equal(player.slots[0].damage, 600, "slot switch leaves it empty");
+  assert.deepEqual(player.cooldowns.at(-1), ["okw_reload_flamethrower", 0]);
   player.selectedSlotIndex = 0;
   start(player);
   await mock.advance(20);
   mock.fire("entityDie", { deadEntity: player });
-  assert.equal(player.slots[0].damage, 600, "death restores empty");
-  // a can that vanished gives no fuel and the bar goes back to empty
+  assert.equal(player.slots[0].damage, 600, "death leaves it empty");
+  // a can that vanished gives no fuel
   start(player);
   player.slots[7] = undefined;
   await mock.advance(40);
@@ -231,5 +239,106 @@ const use = (player) => {
   await mock.advance(40);
   assert.equal(player.slots[0].damage, 0);
   assert.equal(player.slots[7].amount, 1);
+}
+
+// ---- Fuel Can ----
+const canUse = (player) => { // what the engine does for a full hold: start, then completion after 40 ticks
+  const itemStack = player.slots[player.selectedSlotIndex];
+  mock.fire("itemStartUse", { source: player, itemStack, useDuration: 40 });
+};
+{ // registration + target choice: emptiest hotbar weapon, sweep on the can, one can used at completion
+  const { player, components } = await scenario();
+  assert.ok(components["okw:fuel_can"], "okw:fuel_can registered");
+  player.slots[0] = new Stack("okw:flamethrower", 1, 0);          // full
+  player.slots[2] = new Stack("okw:chainsaw", 1, 600, 1200);       // 50%
+  player.slots[4] = new Stack("okw:flamethrower", 1, 450);         // 25%
+  player.slots[20] = new Stack("okw:flamethrower", 1, 600);        // empty but not in the hotbar
+  player.slots[8] = new Stack("okw:fuel_can", 3);
+  player.selectedSlotIndex = 8;
+  assert.equal(use(player).cancel, false);
+  canUse(player);
+  assert.deepEqual(player.cooldowns, [["okw_refuel_can", 40]]);
+  assert.deepEqual(player.sounds, ["bucket.fill_lava"]);
+  const sets = player.stats.sets;
+  await mock.advance(40);
+  assert.equal(player.stats.sets, sets, "no work and no writes while pouring");
+  components["okw:fuel_can"].onCompleteUse({ source: player });
+  assert.equal(player.slots[4].damage, 0, "the 25% weapon is filled");
+  assert.equal(player.slots[2].damage, 600, "others untouched");
+  assert.equal(player.slots[20].damage, 600, "off-hotbar weapon untouched");
+  assert.equal(player.slots[8].amount, 2, "one can used");
+  assert.ok(player.sounds.includes("fire.ignite"));
+  assert.deepEqual(player.particles, ["minecraft:basic_smoke_particle"]);
+  assert.equal(mock.errors.length, 0);
+  console.log("ok Fuel Can refills the emptiest hotbar weapon");
+}
+{ // tie -> lowest slot; the last can empties the stack; Creative consumes nothing
+  const { player, components } = await scenario();
+  player.slots[6] = new Stack("okw:flamethrower", 1, 600);
+  player.slots[3] = new Stack("okw:flamethrower", 1, 600);
+  player.slots[8] = new Stack("okw:fuel_can", 1);
+  player.selectedSlotIndex = 8;
+  canUse(player);
+  components["okw:fuel_can"].onCompleteUse({ source: player });
+  assert.equal(player.slots[3].damage, 0);
+  assert.equal(player.slots[6].damage, 600);
+  assert.equal(player.slots[8], undefined);
+  const { player: c, components: cc } = await scenario();
+  c.creative = true;
+  c.slots[1] = new Stack("okw:chainsaw", 1, 900, 1200);
+  c.slots[8] = new Stack("okw:fuel_can", 1);
+  c.selectedSlotIndex = 8;
+  canUse(c);
+  cc["okw:fuel_can"].onCompleteUse({ source: c });
+  assert.equal(c.slots[1].damage, 0);
+  assert.equal(c.slots[8].amount, 1, "Creative keeps the can");
+}
+{ // nothing needs fuel: refused up front with one rate-limited click; Creative too (nothing to fill)
+  const { player } = await scenario();
+  player.slots[0] = new Stack("okw:flamethrower", 1, 0);
+  player.slots[8] = new Stack("okw:fuel_can", 1);
+  player.selectedSlotIndex = 8;
+  assert.equal(use(player).cancel, true);
+  await mock.advance(1);
+  assert.deepEqual(player.sounds, ["random.click"]);
+  assert.equal(use(player).cancel, true);
+  await mock.advance(1);
+  assert.equal(player.sounds.length, 1, "no click spam");
+  player.slots[1] = new Stack("okw:chainsaw", 1, 5, 1200);
+  assert.equal(use(player).cancel, false, "a weapon in the hotbar needing fuel lets the use start");
+  assert.equal(mock.errors.length, 0);
+}
+{ // cancel keeps the can and clears the sweep; completion re-checks the target
+  const { player, components } = await scenario();
+  player.slots[0] = new Stack("okw:flamethrower", 1, 300);
+  player.slots[8] = new Stack("okw:fuel_can", 2);
+  player.selectedSlotIndex = 8;
+  canUse(player);
+  await mock.advance(20);
+  stop(player);
+  assert.deepEqual(player.cooldowns.at(-1), ["okw_refuel_can", 0]);
+  assert.equal(player.slots[0].damage, 300);
+  assert.equal(player.slots[8].amount, 2);
+  // weapon filled by other means (full) before completion: nothing happens, can kept
+  canUse(player);
+  player.slots[0].damage = 0;
+  components["okw:fuel_can"].onCompleteUse({ source: player });
+  assert.equal(player.slots[8].amount, 2);
+  // weapon swapped for another type / removed
+  player.slots[0] = new Stack("okw:chainsaw", 1, 300, 1200);
+  canUse(player);
+  player.slots[0] = new Stack("okw:flamethrower", 1, 300);
+  components["okw:fuel_can"].onCompleteUse({ source: player });
+  assert.equal(player.slots[0].damage, 300);
+  player.slots[0] = undefined;
+  components["okw:fuel_can"].onCompleteUse({ source: player });
+  // can gone from the hand
+  player.slots[0] = new Stack("okw:flamethrower", 1, 300);
+  canUse(player);
+  player.slots[8] = undefined;
+  components["okw:fuel_can"].onCompleteUse({ source: player });
+  assert.equal(player.slots[0].damage, 300);
+  assert.equal(mock.errors.length, 0);
+  console.log("ok Fuel Can cancel and completion re-check");
 }
 console.log("ok fuel glue");

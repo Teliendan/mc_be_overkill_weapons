@@ -22,7 +22,7 @@
                 "movement_modifier": 0.7
             },
             "minecraft:cooldown": {
-                "category": "okw_reload",
+                "category": "okw_reload_flamethrower",
                 "duration": 0,
                 "type": "attack"
             },

@@ -2,7 +2,10 @@
 // Rules are pure (fuel_rules.js); this file is the engine glue. Verified in game (M0 probe, 1.26.65): a write-back
 // through the remembered slot every 20 ticks does not interrupt the use; a slot switch or Q ends it (itemStopUse).
 import { world, system } from "@minecraft/server";
-import { WEAPON_IDS, FUEL_CAN, RELOAD_TICKS, openSession, refuseUse, tick as stepSession, cancelReload, needsFinalWrite } from "./fuel_rules.js";
+import {
+  WEAPON_IDS, FUEL_CAN, RELOAD_TICKS, REFUEL_TICKS, HOTBAR_SLOTS, RELOAD_CATEGORY, CAN_CATEGORY,
+  openSession, refuseUse, tick as stepSession, needsFinalWrite, pickRefuelTarget, refuelStillValid,
+} from "./fuel_rules.js";
 
 // Placeholder sounds, all vanilla ids (final audio comes with the art).
 const SOUND_RELOAD_START = "bucket.fill_lava";
@@ -11,12 +14,11 @@ const SOUND_EMPTY_CLICK = "random.click";
 const SOUND_SPUTTER = "random.fizz";
 // Done signal: a short vanilla puff at hand height.
 const PARTICLE_DONE = "minecraft:basic_smoke_particle";
-// Reload sweep on the hotbar icon (items declare minecraft:cooldown with this category and duration 0).
-const RELOAD_COOLDOWN = "okw_reload";
 // A refused press repeats while the button is held: click at most this often per player.
 const CLICK_GAP_TICKS = 10;
 
 const sessions = new Map(); // player id -> session (at most one per player)
+const refuels = new Map(); // player id -> { slot, type } the Fuel Can is filling (set at use start, no tick work)
 const lastClick = new Map(); // player id -> tick
 let interval;
 
@@ -24,6 +26,10 @@ system.beforeEvents.startup.subscribe(({ itemComponentRegistry }) => {
   itemComponentRegistry.registerCustomComponent("okw:fuel_weapon", {
     // Punching must never wear or break the weapon (the engine would take 2 durability per hit).
     onBeforeDurabilityDamage(event) { event.durabilityDamage = 0; },
+  });
+  // Fuel Can: native use_duration 2.0; the engine cancels on release, slot switch and item loss, completion arrives here.
+  itemComponentRegistry.registerCustomComponent("okw:fuel_can", {
+    onCompleteUse(event) { completeRefuel(event.source); },
   });
 });
 
@@ -56,10 +62,10 @@ function writeTank(session) {
   container.setItem(session.slot, stack);
 }
 
-// UNTESTED in game (M1b): may interrupt the hold. To drop the sweep, delete this function, its two callers and the
-// "minecraft:cooldown" component of both items.
-function setReloadSweep(player, ticks) {
-  try { player.startItemCooldown(RELOAD_COOLDOWN, ticks); } catch { /* player gone */ }
+// Vanilla sweep on the item icon: one cooldown category per item (owner-verified M1b: it does not interrupt the hold;
+// ticks 0 clears it at once).
+function setSweep(player, category, ticks) {
+  try { player.startItemCooldown(category, ticks); } catch { /* player gone */ }
 }
 
 function puff(player) {
@@ -69,14 +75,12 @@ function puff(player) {
   } catch { /* player gone */ }
 }
 
-// A cancelled reload puts the empty tank back (also on death, leave and slot switch: nothing is ever half-filled).
+// A cancelled reload only clears the sweep: the bar was never written, so the tank is still empty (nothing leaks if the
+// weapon is dropped mid-reload).
 function endSession(session, write) {
   sessions.delete(session.player.id);
-  if (session.mode === "reload") {
-    cancelReload(session);
-    setReloadSweep(session.player, 0);
-    if (needsFinalWrite(session)) { try { writeTank(session); } catch { /* player gone */ } }
-  } else if (write && needsFinalWrite(session)) writeTank(session);
+  if (session.mode === "reload") setSweep(session.player, RELOAD_CATEGORY[session.type], 0);
+  else if (write && needsFinalWrite(session)) writeTank(session);
   if (!sessions.size && interval !== undefined) {
     system.clearRun(interval);
     interval = undefined;
@@ -87,9 +91,7 @@ function finishReload(session) {
   const container = containerOf(session.player);
   const canSlot = session.creative ? -1 : findCan(container);
   if (!session.creative && canSlot < 0) { // the can left the inventory during the hold
-    session.damage = session.max;
-    writeTank(session); // the bar was filling: put it back to empty
-    setReloadSweep(session.player, 0);
+    setSweep(session.player, RELOAD_CATEGORY[session.type], 0);
     play(session.player, SOUND_EMPTY_CLICK);
     return;
   }
@@ -101,6 +103,38 @@ function finishReload(session) {
   }
   play(session.player, SOUND_RELOAD_DONE);
   puff(session.player);
+}
+
+// ---- Fuel Can: hold use 2 s (native use_duration), fills the emptiest hotbar weapon ----
+
+function refuelTargetOf(container) {
+  const weapons = [];
+  for (let slot = 0; slot < HOTBAR_SLOTS; slot++) {
+    const stack = container.getItem(slot);
+    const tank = isWeapon(stack) ? tankOf(stack) : undefined;
+    if (tank) weapons.push({ slot, ...tank });
+  }
+  const slot = pickRefuelTarget(weapons);
+  return slot < 0 ? undefined : { slot, type: container.getItem(slot).typeId };
+}
+
+// onCompleteUse: re-check the remembered target (same weapon type, still not full) and the can in the main hand;
+// otherwise do nothing and keep the can. The engine cancels the use on release, slot switch, item loss and death.
+function completeRefuel(player) {
+  const target = refuels.get(player.id);
+  const container = containerOf(player);
+  if (!target || !container) return;
+  const canSlot = player.selectedSlotIndex;
+  const cans = container.getItem(canSlot);
+  const weapon = container.getItem(target.slot);
+  if (cans?.typeId !== FUEL_CAN || !isWeapon(weapon) || !refuelStillValid(target, { typeId: weapon.typeId, damage: tankOf(weapon)?.damage ?? 0 })) return;
+  weapon.getComponent("minecraft:durability").damage = 0;
+  container.setItem(target.slot, weapon);
+  if (!isCreative(player)) {
+    if (cans.amount > 1) { cans.amount--; container.setItem(canSlot, cans); } else container.setItem(canSlot, undefined);
+  }
+  play(player, SOUND_RELOAD_DONE);
+  puff(player);
 }
 
 function onTick() {
@@ -118,6 +152,16 @@ function onTick() {
 }
 
 world.afterEvents.itemStartUse.subscribe(({ source: player, itemStack }) => {
+  if (itemStack?.typeId === FUEL_CAN) {
+    const container = containerOf(player);
+    const target = container && refuelTargetOf(container);
+    if (!target) return;
+    // Kept after a cancel on purpose: a completion only follows a full hold, which always starts by overwriting this.
+    refuels.set(player.id, target);
+    play(player, SOUND_RELOAD_START);
+    setSweep(player, CAN_CATEGORY, REFUEL_TICKS);
+    return;
+  }
   if (!isWeapon(itemStack)) return;
   const tank = tankOf(itemStack);
   const container = containerOf(player);
@@ -130,30 +174,42 @@ world.afterEvents.itemStartUse.subscribe(({ source: player, itemStack }) => {
   session.slot = player.selectedSlotIndex;
   session.type = itemStack.typeId;
   sessions.set(player.id, session);
-  if (session.mode === "reload") { play(player, SOUND_RELOAD_START); setReloadSweep(player, RELOAD_TICKS); }
+  if (session.mode === "reload") { play(player, SOUND_RELOAD_START); setSweep(player, RELOAD_CATEGORY[session.type], RELOAD_TICKS); }
   else if (session.mode === "dry") play(player, SOUND_EMPTY_CLICK);
   if (interval === undefined) interval = system.runInterval(onTick, 1);
 });
 
 // An empty weapon without a can does nothing: refuse the use (read-only callback), click one tick later.
 world.beforeEvents.itemUse.subscribe((event) => {
-  if (!isWeapon(event.itemStack)) return;
   const player = event.source;
+  if (event.itemStack?.typeId === FUEL_CAN) { // nothing in the hotbar needs fuel: refuse, same rate-limited click
+    const container = containerOf(player);
+    if (!container || refuelTargetOf(container)) return;
+    event.cancel = true;
+    clickLater(player);
+    return;
+  }
+  if (!isWeapon(event.itemStack)) return;
   const tank = tankOf(event.itemStack);
   const container = containerOf(player);
   if (!tank || !container) return;
   const creative = isCreative(player);
   if (!refuseUse({ ...tank, creative, hasCan: tank.damage >= tank.max && findCan(container) >= 0 })) return;
   event.cancel = true;
+  clickLater(player);
+});
+
+function clickLater(player) {
   const now = system.currentTick;
   if (now - (lastClick.get(player.id) ?? -CLICK_GAP_TICKS) < CLICK_GAP_TICKS) return;
   lastClick.set(player.id, now);
   system.run(() => play(player, SOUND_EMPTY_CLICK));
-});
+}
 
 const closeFor = (player) => {
   const session = sessions.get(player.id);
   if (session) endSession(session, true);
+  else if (refuels.has(player.id)) setSweep(player, CAN_CATEGORY, 0); // can released early: clear its sweep
 };
 world.afterEvents.itemStopUse.subscribe(({ source }) => closeFor(source));
 world.afterEvents.itemReleaseUse.subscribe(({ source }) => closeFor(source));
@@ -165,4 +221,5 @@ world.afterEvents.playerLeave.subscribe(({ playerId }) => {
   const session = sessions.get(playerId);
   if (session) endSession(session, false);
   lastClick.delete(playerId);
+  refuels.delete(playerId);
 });
