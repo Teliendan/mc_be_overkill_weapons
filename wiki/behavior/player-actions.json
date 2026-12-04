@@ -129,7 +129,7 @@
   {
     "featureId": "okw:flamethrower",
     "id": "okw:flamethrower/use",
-    "text": "Hold use to breathe fire; it burns fuel from its durability bar the whole time, even when it hits nothing, and slows you down. The flame reaches 4 blocks and stops at walls. Creatures in front of you, up to eight at a time, take 7 fire damage twice a second and catch fire, and so do other players while player damage is on. It does not work under water: you cannot start it there, and if you dive while holding it, it stops until you release and press again after surfacing. It never lights the block right next to you, only blocks a little further away. Left-click is a plain punch that never wears it down.",
+    "text": "Hold use to breathe fire; it burns fuel from its durability bar the whole time, even when it hits nothing, and slows you down. The flame reaches 4 blocks and stops at walls, but passes through water: it melts ice below the surface yet lights nothing under water. Creatures in front of you, up to eight at a time, take 7 fire damage twice a second and catch fire, and so do other players while player damage is on. It does not work under water: you cannot start it there, and if you dive while holding it, it stops until you release and press again after surfacing. It never lights the block right next to you, only blocks a little further away. Left-click is a plain punch that never wears it down.",
     "evidence": [
       {
         "path": "overkill_weapons_bp/items/flamethrower.json",
@@ -137,11 +137,11 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/flame_rules.js",
-        "sha256": "5a85a396e39c13115f5ab014afaa108ac1fff0b7ea4162ae56da8a570d7fec99"
+        "sha256": "f3a4aa73177ccba1f785f1077503c784ecad946208d9aea82455c5f813847354"
       },
       {
         "path": "overkill_weapons_bp/scripts/flame_weapon.js",
-        "sha256": "a29b28e13e8a99ed3fd277b3d545cb22df86880fc8c6377c919db347afd53607"
+        "sha256": "4f9fc695b0ed983d47edee8468f1f839330adddda9624de38b717e7d8cb42d01"
       },
       {
         "path": "overkill_weapons_bp/scripts/fuel_rules.js",
@@ -168,11 +168,11 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/flame_rules.js",
-        "sha256": "5a85a396e39c13115f5ab014afaa108ac1fff0b7ea4162ae56da8a570d7fec99"
+        "sha256": "f3a4aa73177ccba1f785f1077503c784ecad946208d9aea82455c5f813847354"
       },
       {
         "path": "overkill_weapons_bp/scripts/flame_weapon.js",
-        "sha256": "a29b28e13e8a99ed3fd277b3d545cb22df86880fc8c6377c919db347afd53607"
+        "sha256": "4f9fc695b0ed983d47edee8468f1f839330adddda9624de38b717e7d8cb42d01"
       },
       {
         "path": "overkill_weapons_bp/scripts/flammability.js",
@@ -183,7 +183,7 @@
   {
     "featureId": "okw:chainsaw",
     "id": "okw:chainsaw/use",
-    "text": "Hold use to run it; it burns fuel from its durability bar the whole time, even when it hits nothing, and slows you down. Aim at a block within about two blocks that an axe breaks quickly, such as wood, planks, doors, fences or chests, and keep it there for about a third of a second: the block breaks and drops what it normally drops. It cuts one block at a time and does not fell whole trees. Creatures in front of you take 8 damage twice a second, up to four at once, and other players too while player damage is on. It cuts nothing in Adventure mode and does not work under water: you cannot start it there, and if you dive while holding it, it stops until you release and press again. Left-click is a plain punch that never wears it down.",
+    "text": "Hold use to run it; it burns fuel from its durability bar the whole time, even when it hits nothing, and slows you down. Aim at a block within an axe's reach (about five blocks) that an axe breaks quickly, such as wood, planks, doors, fences or chests, and keep it there for about a third of a second: the block breaks and drops what it normally drops. It cuts one block at a time and does not fell whole trees. Creatures right in front of you take 8 damage twice a second, up to four at once, and so does the one in your crosshair up to about five blocks away (only the first one in line, as with a sword); other players too while player damage is on. It cuts nothing in Adventure mode and does not work under water: you cannot start it there, and if you dive while holding it, it stops until you release and press again. Left-click is a plain punch that never wears it down.",
     "evidence": [
       {
         "path": "overkill_weapons_bp/items/chainsaw.json",
@@ -191,11 +191,11 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/saw_rules.js",
-        "sha256": "2ba47e3a1294a1e71de4a8ee24bc5ea7089664c5649c4b187668b6f679396a5b"
+        "sha256": "f5d743336cd8e90cdc543428ad18d898184d7e5d09424ae1f79edd5ee6beb3d5"
       },
       {
         "path": "overkill_weapons_bp/scripts/saw_weapon.js",
-        "sha256": "e8063f5995e5ae64465c8fd68da7ef1535e26792cb0469267457e3bf6857e3f6"
+        "sha256": "fc4ad3ddbc7a1a37cf31b7079ba4be5f7502ec7f85de04d4d576dbef954a8509"
       }
     ]
   },

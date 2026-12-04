@@ -1,7 +1,7 @@
 // Flamethrower effect (milestones 2 and 3): plugs into the fuel session loop of fuel_weapons.js as an effect module
 // ({ period, onPulse(session) }). One pulse every 5 ticks per user while the weapon is in use with fuel.
-// Per pulse: <= 3 block rays (+ <= 3 solid-only continuation rays when a ray hits fire) + 1 jet-reach ray + <= 1 cell read
-// + <= 1 placement + <= 1 melt (the centre ray's hit is reused: no extra ray; one setType, one fizz sound, only when a block
+// Per pulse: <= 3 block rays (+ <= 3 solid-only continuation rays when a ray hits fire) + 1 jet-reach ray + <= 1 face-cell
+// read per ray whose roll succeeds + <= 1 placement + <= 1 melt (the centre ray's hit is reused: no extra ray; one setType, one fizz sound, only when a block
 // melts) + 1 particle, and on every second pulse 1 capped entity query + <= 8 line-of-sight rays. Nothing grows
 // with the world; no per-block memory. Under water the session loop stalls the weapon, so no pulse runs there.
 import * as server from "@minecraft/server";
@@ -36,9 +36,13 @@ const FACE_STEP = {
   Up: [0, 1, 0], Down: [0, -1, 0], East: [1, 0, 0], West: [-1, 0, 0], North: [0, 0, -1], South: [0, 0, 1],
 };
 const QUERY = { location: { x: 0, y: 0, z: 0 }, maxDistance: QUERY_RADIUS, closest: QUERY_CAP, excludeTypes: EXCLUDED_TYPES };
-const RAY_OPTIONS = { maxDistance: RAY_RANGE, includePassableBlocks: true, includeLiquidBlocks: true };
+// Liquids are see-through for the flame (owner 2026-12-04): a water surface does not end a ray, so the flame reaches the
+// block beyond or below it, like the visible jet (JET_RAY_OPTIONS) and the crosshair. No fire is ever placed in a liquid
+// (cellAllowsFire); ice under a water surface melts. With liquids included, the water from the previous melt caught the
+// ray aimed at the next ice block and nothing melted (owner's ice row, 1.26.65).
+const RAY_OPTIONS = { maxDistance: RAY_RANGE, includePassableBlocks: true, includeLiquidBlocks: false };
 // Behind a fire block: the same ray again, solid blocks only (fire is passable, plants behind it are skipped).
-const SOLID_RAY_OPTIONS = { maxDistance: RAY_RANGE, includePassableBlocks: false, includeLiquidBlocks: true };
+const SOLID_RAY_OPTIONS = { maxDistance: RAY_RANGE, includePassableBlocks: false, includeLiquidBlocks: false };
 const JET_RAY_OPTIONS = { maxDistance: JET_REACH, includePassableBlocks: false, includeLiquidBlocks: false };
 
 // Rain per dimension, from the weather event: 2.8.0 has no weather read. Unknown at world load = clear (a limit).
@@ -168,7 +172,6 @@ function igniteBlocks(dimension, origin, dir, pulse, feet, head, centre) {
     const hit = ray === dir ? centre : castRay(dimension, origin, ray); // rays[0] is the centre ray, already cast
     if (!hit) continue;
     const block = hit.block;
-    // includeLiquidBlocks makes a liquid the ray's hit, and no liquid is flammable: the ray ends there without a roll.
     if (block.x === lastX && block.y === lastY && block.z === lastZ) continue; // two rays on one block roll once
     lastX = block.x; lastY = block.y; lastZ = block.z;
     const info = describeBlock(block.typeId, (tag) => block.hasTag(tag));
@@ -187,6 +190,7 @@ function skyOpen(dimension, cell) {
 function apply(dimension, block, face, info, feet, head) {
   if (info.kind === "tnt" || info.kind === "campfire" || info.kind === "candle") {
     if (tooCloseToBody(block, feet, head)) return false; // the extra itself is the cell: not right next to the user
+    if (behindLiquid(dimension, block, face)) return false; // reached through water: heat passes, fire does not
     return info.kind === "tnt" ? primeTnt(dimension, block) : lightBlock(dimension, block, info.kind);
   }
   if (info.kind === "infiniburn" && face !== "Up") return false;
@@ -204,6 +208,13 @@ function apply(dimension, block, face, info, feet, head) {
   if (!cellAllowsFire({ liquid: cell.isLiquid, waterlogged: cell.isWaterlogged, raining: rain, skyAccess: rain && skyOpen(dimension, cell) })) return false;
   cell.setType(info.kind === "infiniburn" ? info.fire : FIRE);
   return true;
+}
+
+// The rays see through liquids, so an extra under water can be hit: the cell its hit face looks into must not be a liquid.
+function behindLiquid(dimension, block, face) {
+  const step = FACE_STEP[face];
+  if (!step) return false;
+  return dimension.getBlock({ x: block.x + step[0], y: block.y + step[1], z: block.z + step[2] })?.isLiquid === true;
 }
 
 // Rain gate for the extras: the block's own cell.

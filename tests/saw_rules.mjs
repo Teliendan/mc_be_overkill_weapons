@@ -1,8 +1,8 @@
 // Pure chainsaw rules: cuttable rule (tag cases), cut timer and reset, mob cone, pvp, Adventure, cadence.
 import assert from "node:assert/strict";
 import {
-  cuttable, newAim, aimAt, clearAim, mobPulse, bodyInCone, inCone, canHurt, EXCLUDED_TYPES,
-  CUT_TAG, CUT_TICKS, PULSE_TICKS, DAMAGE, MOB_EVERY, QUERY_CAP, CONE_COS, MAX_RANGE,
+  cuttable, newAim, aimAt, clearAim, mobPulse, bodyInCone, inCone, canHurt, aimedTarget, EXCLUDED_TYPES,
+  CUT_TAG, CUT_TICKS, PULSE_TICKS, DAMAGE, MOB_EVERY, QUERY_CAP, CONE_COS, MAX_RANGE, REACH,
 } from "../overkill_weapons_bp/scripts/saw_rules.js";
 
 const block = (typeId, tags = [], extra = {}) => ({ typeId, isLiquid: false, gameMode: "Survival", hasTag: (t) => tags.includes(t), ...extra });
@@ -68,6 +68,18 @@ const block = (typeId, tags = [], extra = {}) => ({ typeId, isLiquid: false, gam
   assert.ok(bodyInCone(origin, dir, { x: 0, y: 64, z: 1.5 }, { x: 0, y: 65.6, z: 1.5 }), "melee-range zombie below the aim line");
   assert.equal(bodyInCone(origin, dir, { x: 2.5, y: 64, z: 1 }, { x: 2.5, y: 65.6, z: 1 }), undefined);
   console.log("ok mob rules");
+}
+{ // one reach for blocks and mobs: vanilla Bedrock block reach (survival, keyboard/mouse/controller), from the eye
+  assert.equal(REACH, 5.2);
+  assert.ok(MAX_RANGE < REACH, "the close cone stays a melee helper inside the reach");
+  const mob = (id, typeId = "minecraft:zombie", isValid = true) => ({ entity: { id, typeId, isValid } });
+  assert.equal(aimedTarget([], "u", [], true), undefined);
+  assert.equal(aimedTarget([mob("a"), mob("b")], "u", [], true).id, "a", "the first on the line");
+  assert.equal(aimedTarget([mob("u", "minecraft:player"), mob("b")], "u", [], true).id, "b", "the user is skipped");
+  assert.equal(aimedTarget([mob("x", "minecraft:zombie", false), mob("b")], "u", [], true).id, "b", "a dead one is skipped");
+  assert.equal(aimedTarget([mob("p", "minecraft:player"), mob("b")], "u", [], false).id, "b", "pvp off: players are looked past");
+  assert.equal(aimedTarget([mob("a"), mob("b")], "u", ["a"], true), undefined, "the first was hurt by the cone: nobody behind it");
+  console.log("ok one reach, aimed target");
 }
 { // sound plumbing shared by both weapons: a run segment every N pulses, silent when missing, never throws
   const { runDue, playDef, okwDef, SOUND_REACH } = await import("../overkill_weapons_bp/scripts/weapon_sounds.js");

@@ -15,7 +15,7 @@ loop runs only while at least one player is using a weapon. Slowness while in us
 
 - **Flamethrower**: 3-block flame cone; burns and damages mobs (fire cause, attacker = user); ignites blocks through
   the vanilla fire-spread roll per tick of exposure, governed by a new world setting (default on).
-- **Chainsaw**: 2-block reach; damages mobs (melee cause) and cuts wood-type blocks (axe-destructible blocks with the
+- **Chainsaw**: vanilla axe reach (5.2 from the eye, section 16); damages mobs (melee cause) and cuts wood-type blocks (axe-destructible blocks with the
   `wood`/`log` tag, containers excluded) one at a time with vanilla drops; no dirt/stone.
 - The biggest unknowns (touch long-press, writing durability during use, crafting with a damaged weapon) get a
   throw-away spike (M0) before any real build.
@@ -93,7 +93,7 @@ loop runs only while at least one player is using a weapon. Slowness while in us
   sound and bubbles; fuel still drains (owner: drain while in use).
 - **Blocks**: 3 rays per pulse (`dimension.getBlockFromRay`, maxDistance 3, `includePassableBlocks`,
   `includeLiquidBlocks`): centre ray plus two at +-8 degrees on a rotating pattern, so a steady aim sweeps a ~2-block
-  patch. A liquid hit stops the ray (no roll).
+  patch. A liquid hit stops the ray (no roll). (Superseded by section 16: liquids are see-through.)
 - **Entities**: `dimension.getEntities({location: origin + dir*1.5, maxDistance: 1.9, closest: 8, excludeTypes:
   item, xp_orb, okw:grenade_projectile, arrows/other projectiles})`; keep those within 25 degrees of the view and 3.2
   blocks of the origin, skip the user, then one line-of-sight `getBlockFromRay` each (solid blocks stop flames).
@@ -129,7 +129,7 @@ a pulse every 5 ticks rolls 5 checks (`1 - (1-p)^5`, same odds, a fifth of the c
 ## 4. Chainsaw
 
 - Every 2 ticks per user: one ray (`player.getBlockFromViewDirection`, maxDistance 2.5 from the eye ≈ 2 blocks in
-  front of the body, passable blocks excluded) finds the target.
+  front of the body, passable blocks excluded) finds the target. (Reach 5.2 since section 16.)
 - **Cuttable rule** (owner 2026-12-03, superseded the same day: "it should work like an axe, chests too"): every block
   tagged `minecraft:is_axe_item_destructible`, nothing else; vanilla blocks rely on the same runtime tag (owner: "let's
   hope it is not hardcoded"; M0 dumps the tags). Earlier note: the whole wood family, also Lothlorien wood: logs, wood, planks, slabs,
@@ -520,3 +520,56 @@ edit.
 **Budget.** Flamethrower pulse: <= 3 + 3 block rays, 1 jet ray, 1 particle, <= 1 sound, <= 2 cell reads, <= 1 placement; every
 2nd pulse also 1 query (<= 8) + <= 8 line-of-sight rays. Session loop: 1 `getBlock` every 5 ticks per user. Chainsaw pulse: 1
 view ray, <= 1 command, <= 1 particle, <= 2 sounds.
+
+## 16. Reach after the second owner test (2026-12-04, Bedrock 1.26.65, Script API 2.8.0; owner check pending)
+
+Owner report: the chainsaw cut a log 2 blocks away only from right under it; the flamethrower "looks like it reaches but
+does not": crouched at the edge of the floor, aiming along a row of ice in the floor, 2 blocks melted, the 3rd only when
+aimed "safely above the water" (owner confirmed), the 4th never.
+
+**Vanilla reach** (Bedrock survival; minecraft.wiki "Interaction range", read 2026-12-04, [D] community wiki, not measured):
+blocks 5.2 with keyboard, mouse or controller (touch 6.2; Creative touch 11.5), entities 2.9 (Creative 5.6, touch 7);
+Java for comparison 4.5 / 3. `minecraft:piercing_weapon` defaults `reach {min 0, max 3}` (Microsoft Learn) and the vanilla
+spear sets `{2, 4.5}`, creative 7.5 (vanilla 1.26.0 item files). Measured from the eye along the view, to the hit point of
+a block and to an entity's hitbox [A for Bedrock: the docs say "along the user's view vector"].
+
+**Chainsaw: one reach (owner: the larger of axe mining and sword attack, for both).** `REACH = 5.2` (was 2.5): the block ray
+`getBlockFromViewDirection` and a new aimed-mob route: on each mob pulse one `player.getEntitiesFromViewDirection({ maxDistance:
+5.2, excludeTypes })` (engine ray against hitboxes, stops at solid blocks, so no extra line-of-sight ray); the first eligible
+mob on the line is hurt (the user skipped, players only with pvp), and nobody behind it, like a sword. The close cone stays
+for melee (30 degrees, 2.2 from the eye, query unchanged: eye + 1.2 x view lowered by 0.8, radius 1.7, `closest: 4`) so a
+mob below the aim line still gets hit; a mob found by both is hurt once; at most 4 per mob pulse (the entity ray is skipped
+when the cone already hurt 4). Rejected: one big query sphere (radius ~4.6) for 5.2 blocks: `closest: 4` sorts by distance
+to the sphere centre, so a crowd beside the user could crowd out the aimed mob, and a 30-degree cone is 2.6 blocks wide at 5
+blocks (it would hit mobs well off the crosshair). Budget: mob pulse + 1 native call.
+
+**Flamethrower cause 1, water (fixed).** The block rays had `includeLiquidBlocks: true`: the water source left by the
+previous melt became the hit of the ray aimed at the next ice block (`meltResult(water)` is nothing, so the aim reset).
+Test `melt_glue.mjs` ("the owner's ice row") reproduces the owner's pattern only when the script's eye sits about 0.35 below
+the camera (eye 1.27 vs. camera 1.62): block 2 fails only at its near edge, block 3 melts only when aimed at its far half,
+block 4 only at its very far edge. With the eye on the camera the old code melted all four, so the eye offset is the likely
+second factor (see "Open").
+Rule now: **liquids are see-through for every flame block ray** (`includeLiquidBlocks: false` on the centre, side and
+behind-fire rays, as the jet ray already had): one ray, no special case, the effect follows the crosshair and the visible jet
+through a water surface. A liquid itself is never a target (no melt, no fire: `cellAllowsFire` refuses a liquid face cell);
+ice under a water surface melts (heat passes); an extra (TNT, campfire, candle) reached through water is left alone: its hit
+face must not look into a liquid (one `getBlock`, extras only). Rejected: keep liquids and cast a second liquid-free ray on a
+liquid hit (same result, one more ray).
+
+**Flamethrower, the 4th block.** In range: crouched at the edge (eye 1.27), the 4th floor block's top face is 2.9-3.4 from
+the flame origin (eye + 0.4 x view), within 4. It failed because the ray hit the water of block 3 (above). The 5th block's
+near edge is in reach (3.9), its middle is not (4.3). With liquids see-through, the test melts blocks 1-4 from any aim point,
+with or without the eye offset.
+
+**Visible jet longer than the effect (fixed).** The jet particle flew `variable.reach` and then up to 0.64 further (lifetime
+`reach / 16 + 0.04` at 16 blocks/s), ending as a 0.6 sprite: its tip lay 0.3-0.9 past the end of the effect. `JET_TIP = 0.5`
+shortens the flight so the average tip lands on the centre ray's end point (`jetShot`).
+
+**Ignition at range.** No range bug: the side rays and the 4-block reach are as designed; the vanilla odds make it slow on
+purpose (planks: 2 % per check, 9.6 % per pulse per ray, a mean of about 2.6 s of steady aim; leaves/wool 14 % per pulse).
+Crouched, the eye offset also moves the fire short of the crosshair at grazing angles.
+
+**Open (owner check).** Is `getHeadLocation()` (and so the engine's view-ray origin) below the camera while sneaking? Probe:
+crouch with the Chainsaw and aim along the floor at the far edge of a log 4-5 blocks away; if the saw cuts a nearer block than
+the outlined one, the offset is real (Bedrock sneak-camera reports: MCPE-173338 "camera height does not match sneaking", Won't
+Fix 2025; MCPE-167559 crouch aim, fixed 1.19.73). A fix would lift the flame origin by the measured offset while `isSneaking`.

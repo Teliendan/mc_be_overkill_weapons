@@ -49,11 +49,17 @@ const planks = (world, x = 0, y = 65, z = 2) => world.set(x, y, z, "minecraft:oa
   await mock.advance(20);
   assert.equal(world.log.commands?.length ?? 0, 0, "liquid");
   stopUse(player);
+  // reach 5.2 from the eye, like a vanilla axe: the face 5 blocks ahead is cut, the face 6 blocks ahead is not
+  const near = await saw();
+  planks(near.world, 0, 65, 5);
+  startUse(near.player);
+  await mock.advance(8);
+  assert.deepEqual(near.world.log.commands, ["setblock 0 65 5 air destroy"], "a block 5 blocks from the eye is in reach");
   const far = await saw();
-  planks(far.world, 0, 65, 3);
+  planks(far.world, 0, 65, 6);
   startUse(far.player);
   await mock.advance(30);
-  assert.equal(far.world.log.commands?.length ?? 0, 0, "3 blocks away is out of reach");
+  assert.equal(far.world.log.commands?.length ?? 0, 0, "6 blocks away is out of reach");
   const adv = await saw({ gameMode: "Adventure" });
   planks(adv.world);
   startUse(adv.player);
@@ -152,6 +158,52 @@ const planks = (world, x = 0, y = 65, z = 2) => world.set(x, y, z, "minecraft:oa
   assert.equal(other.damage.length, 1, "pvp on: hit");
   assert.deepEqual(errors, []);
   console.log("ok cone, wall, user, pvp");
+}
+{ // the aimed mob: the entity ray along the view reaches 5.2 blocks to the hitbox (vanilla attack targeting); walls stop it;
+  // only the first mob on the line; a mob the close cone already hurt is not hurt twice; the cap of 4 holds
+  const { world, player } = await saw();
+  const aimed = world.mob("far", 0, 64, 5.4); // hitbox face at 5.1
+  const beyond = world.mob("beyond", 0, 64, 5.9); // hitbox face at 5.6: out of reach
+  startUse(player);
+  await mock.advance(2);
+  assert.equal(aimed.damage.length, 1, "a mob in the crosshair 5 blocks away is hit");
+  assert.equal(aimed.damage[0].options.cause, "entityAttack");
+  assert.equal(beyond.damage.length, 0, "behind it and beyond reach: not hit");
+  aimed.isValid = false;
+  await mock.advance(10);
+  assert.equal(beyond.damage.length, 0, "5.6 to the hitbox is out of reach");
+  stopUse(player);
+  const queue = await saw();
+  const first = queue.world.mob("first", 0, 64, 3.5);
+  const second = queue.world.mob("second", 0, 64, 4.5);
+  startUse(queue.player);
+  await mock.advance(2);
+  assert.equal(first.damage.length, 1);
+  assert.equal(second.damage.length, 0, "only the first mob on the line, like a sword");
+  stopUse(queue.player);
+  const wall = await saw();
+  const hidden = wall.world.mob("hidden", 0, 64, 4.5);
+  wall.world.set(0, 65, 3, "minecraft:stone");
+  startUse(wall.player);
+  await mock.advance(2);
+  assert.equal(hidden.damage.length, 0, "a solid block stops the entity ray");
+  stopUse(wall.player);
+  const both = await saw();
+  const close = both.world.mob("close", 0, 64, 1.5); // in the cone and in the crosshair
+  startUse(both.player);
+  await mock.advance(2);
+  assert.equal(close.damage.length, 1, "hurt once, not by both routes");
+  stopUse(both.player);
+  const crowd = await saw();
+  const ring = [0, 1, 2, 3].map((i) => crowd.world.mob(`r${i}`, -0.3 + i * 0.2, 64, 1.2));
+  const target = crowd.world.mob("t", 0, 64, 4.0);
+  startUse(crowd.player);
+  await mock.advance(2);
+  assert.equal(ring.filter((m) => m.damage.length).length, 4);
+  assert.equal(target.damage.length, 0, "four hurt already: the cap of 4 holds");
+  assert.equal(crowd.world.counts.getEntitiesFromViewDirection ?? 0, 0, "no entity ray once the cap is full");
+  assert.deepEqual(errors, []);
+  console.log("ok aimed mob up to the reach, first on the line, walls, no double hit, cap");
 }
 { // far from the world origin: the particle sits on the cut face (corner + faceLocation); a throwing cosmetic never blocks the cut
   const far = await saw();

@@ -24,7 +24,7 @@ async function pulses(player, n = 1) { startUse(player); await mock.advance(5 * 
   assert.equal(world.counts.setType ?? 0, 0);
   assert.ok(world.counts.getBlockFromRay >= 9, "the rays still run");
 }
-{ // never-catching surfaces; liquids stop the ray; passable plants are replaced in their own cell
+{ // never-catching surfaces; rays see through liquids but no fire lands in one; passable plants are replaced in their own cell
   for (const id of ["minecraft:stone", "minecraft:dirt", "minecraft:crimson_planks", "minecraft:oak_door"]) {
     const { world, player } = await scenario();
     wall(world, id);
@@ -37,7 +37,19 @@ async function pulses(player, n = 1) { startUse(player); await mock.advance(5 * 
   water.world.set(0, 64, 1, "minecraft:water", { liquid: true });
   water.world.set(0, 66, 1, "minecraft:water", { liquid: true });
   await pulses(water.player);
-  assert.ok(!water.world.log.placed.some((p) => p.x === 0 && p.y === 65), "a liquid hit stops the centre ray");
+  assert.ok(!water.world.log.placed.some((p) => p.x === 0 && p.y === 65), "the wall behind water is reached, but its face cell is water: no fire");
+  // TNT under water: reached through the water, its face looks into water, so it is not primed (heat passes, fire does not)
+  const sunk = await scenario();
+  sunk.world.set(0, 65, 3, "minecraft:tnt");
+  sunk.world.set(0, 65, 2, "minecraft:water");
+  sunk.world.set(0, 65, 1, "minecraft:water");
+  await pulses(sunk.player);
+  assert.equal(sunk.world.log.spawned.length, 0, "no TNT primed through water");
+  assert.equal(sunk.world.counts.setType ?? 0, 0);
+  const dry = await scenario(); // the same TNT behind a gap of air is primed
+  dry.world.set(0, 65, 3, "minecraft:tnt");
+  await pulses(dry.player);
+  assert.deepEqual(dry.world.log.spawned.map((x) => x.id), ["minecraft:tnt"]);
   const grass = await scenario();
   grass.world.set(0, 65, 1, "minecraft:short_grass");
   await pulses(grass.player);

@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import {
   bodyInCone, CONE_COS, MAX_RANGE, EXCLUDED_TYPES, damagePulse, canHurt, inCone, flameRays, DAMAGE, BURN_SECONDS, PULSE_TICKS,
-  RAY_RANGE, isFireBlock, tooCloseToBody, MIN_FIRE_DISTANCE, jetReach, JET_REACH, jetShot, needsRoll, QUERY_AHEAD, QUERY_DROP, QUERY_RADIUS,
+  RAY_RANGE, isFireBlock, tooCloseToBody, MIN_FIRE_DISTANCE, jetReach, JET_REACH, JET_TIP, jetShot, needsRoll, QUERY_AHEAD, QUERY_DROP, QUERY_RADIUS,
   meltResult, meltAllowed, MELT_TICKS, fireAllowed,
 } from "../overkill_weapons_bp/scripts/flame_rules.js";
 import { newAim, aimAt } from "../overkill_weapons_bp/scripts/saw_rules.js";
@@ -140,7 +140,9 @@ console.log("ok flame rules");
       const len = Math.hypot(to.x, to.y, to.z);
       assert.ok(Math.abs(Math.hypot(out.dx, out.dy, out.dz) - 1) < 1e-9, "unit direction");
       assert.ok(Math.abs(out.dx - to.x / len) + Math.abs(out.dy - to.y / len) + Math.abs(out.dz - to.z / len) < 1e-9, "points from the nozzle to the aim point");
-      assert.equal(out.reach, jetReach(len));
+      assert.equal(out.reach, Math.max(0.5, jetReach(len) - JET_TIP), "the flight stops JET_TIP short: the sprite's tip ends at the aim point");
+      const meanTip = out.reach + 0.02 * 16 + 0.3; // the average extra lifetime (0.02 s at 16 blocks/s) and half the final sprite
+      if (len > 1) assert.ok(Math.abs(meanTip - len) < 0.35, `the visible tip (${meanTip.toFixed(2)}) ends near the effect's end (${len.toFixed(2)})`);
       assert.ok(out.reach <= JET_REACH);
       const offset = Math.hypot(out.x - head.x, out.y - head.y, out.z - head.z);
       assert.ok(Math.abs(offset - Math.hypot(0.35, 0.3, 0.5)) < 1e-9, `nozzle ${offset.toFixed(3)} from the eye (also looking up/down)`);

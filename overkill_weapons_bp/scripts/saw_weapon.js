@@ -1,11 +1,11 @@
 // Chainsaw effect (milestone 4): plugs into the fuel session loop of fuel_weapons.js as an effect module
 // ({ period, onPulse(session) }). One pulse every 2 ticks per user while the weapon is in use with fuel.
 // Per pulse: 1 view ray; on a cut +1 command; while cutting +1 particle; on every 5th pulse 1 capped entity query
-// (closest 4) + <= 4 line-of-sight rays. Nothing grows with the world; no per-block memory beyond the one block in the
+// (closest 4) + <= 4 line-of-sight rays + 1 entity ray along the view. Nothing grows with the world; no per-block memory beyond the one block in the
 // sights. The aim and the cut come first and never depend on the cosmetics (a failed particle or sound cannot block a cut).
 import {
   PULSE_TICKS, REACH, QUERY_AHEAD, QUERY_DROP, QUERY_RADIUS, QUERY_CAP, EXCLUDED_TYPES, DAMAGE, cuttable, newAim, clearAim, aimAt,
-  mobPulse, canHurt, bodyInCone,
+  mobPulse, canHurt, bodyInCone, aimedTarget,
 } from "./saw_rules.js";
 import * as server from "@minecraft/server";
 import { playDef, runDue, okwDef } from "./weapon_sounds.js";
@@ -29,6 +29,7 @@ const FACE_NORMAL = {
 };
 const RAY_OPTIONS = { maxDistance: REACH, includePassableBlocks: false };
 const QUERY = { location: { x: 0, y: 0, z: 0 }, maxDistance: QUERY_RADIUS, closest: QUERY_CAP, excludeTypes: EXCLUDED_TYPES };
+const AIM_RAY = { maxDistance: REACH, excludeTypes: EXCLUDED_TYPES }; // solid blocks stop it, passable and liquid do not
 const DUST = { x: 0, y: 0, z: 0 };
 
 // Tests replace the Molang map factory (the mock server has no MolangVariableMap).
@@ -93,6 +94,7 @@ function hurtMobs(player, dimension) {
   center.y = eye.y + dir.y * QUERY_AHEAD - QUERY_DROP;
   center.z = eye.z + dir.z * QUERY_AHEAD;
   const pvp = world.gameRules.pvp;
+  const hurt = [];
   for (const entity of dimension.getEntities(QUERY)) {
     if (entity.id === player.id || !entity.isValid || !canHurt(entity.typeId, pvp)) continue;
     const body = bodyInCone(eye, dir, entity.location, entity.getHeadLocation());
@@ -102,8 +104,16 @@ function hurtMobs(player, dimension) {
     const dz = body.z - eye.z;
     const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
     if (dist > 0.3 && dimension.getBlockFromRay(eye, { x: dx / dist, y: dy / dist, z: dz / dist }, { maxDistance: dist })) continue; // a solid block is in the way
-    entity.applyDamage(DAMAGE, { cause: "entityAttack", damagingEntity: player });
+    hit(player, entity, hurt);
   }
+  if (hurt.length >= QUERY_CAP) return;
+  const aimed = aimedTarget(player.getEntitiesFromViewDirection(AIM_RAY), player.id, hurt, pvp);
+  if (aimed) hit(player, aimed, hurt);
+}
+
+function hit(player, entity, hurt) {
+  hurt.push(entity.id);
+  entity.applyDamage(DAMAGE, { cause: "entityAttack", damagingEntity: player });
 }
 
 export const saw = { period: PULSE_TICKS, onStart, onPulse, onEnd };

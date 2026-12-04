@@ -71,11 +71,11 @@
         },
         {
           "path": "overkill_weapons_bp/scripts/flame_rules.js",
-          "sha256": "5a85a396e39c13115f5ab014afaa108ac1fff0b7ea4162ae56da8a570d7fec99"
+          "sha256": "f3a4aa73177ccba1f785f1077503c784ecad946208d9aea82455c5f813847354"
         },
         {
           "path": "overkill_weapons_bp/scripts/flame_weapon.js",
-          "sha256": "a29b28e13e8a99ed3fd277b3d545cb22df86880fc8c6377c919db347afd53607"
+          "sha256": "4f9fc695b0ed983d47edee8468f1f839330adddda9624de38b717e7d8cb42d01"
         },
         {
           "path": "overkill_weapons_bp/scripts/flammability.js",
@@ -149,11 +149,11 @@
         },
         {
           "path": "overkill_weapons_bp/scripts/saw_rules.js",
-          "sha256": "2ba47e3a1294a1e71de4a8ee24bc5ea7089664c5649c4b187668b6f679396a5b"
+          "sha256": "f5d743336cd8e90cdc543428ad18d898184d7e5d09424ae1f79edd5ee6beb3d5"
         },
         {
           "path": "overkill_weapons_bp/scripts/saw_weapon.js",
-          "sha256": "e8063f5995e5ae64465c8fd68da7ef1535e26792cb0469267457e3bf6857e3f6"
+          "sha256": "fc4ad3ddbc7a1a37cf31b7079ba4be5f7502ec7f85de04d4d576dbef954a8509"
         }
       ]
     }

@@ -2,6 +2,7 @@
 // pvp rule, water, cadence of users.
 import assert from "node:assert/strict";
 import { scenario, startUse, stopUse, mock, errors } from "./support/flame_scenario.mjs";
+import { JET_TIP } from "../overkill_weapons_bp/scripts/flame_rules.js";
 
 const noFire = { "okw:flamethrower_fire": false }; // keep these tests about creatures only
 
@@ -28,11 +29,12 @@ const noFire = { "okw:flamethrower_fire": false }; // keep these tests about cre
   { // the jet leaves the nozzle (right, down, forward of the eye) and aims at the centre ray's end point (origin + dir x 4)
     const v = world.log.particleVars[0];
     const nozzle = world.log.particleAt[0];
-    const end = { x: 0, y: nozzle.y + (v["variable.direction"].y * v["variable.reach"]), z: 0.4 + 4 };
+    const end = { x: 0, y: 65.62, z: 0.4 + 4 };
+    const toEnd = Math.hypot(0 - nozzle.x, end.y - nozzle.y, end.z - nozzle.z);
     assert.ok(nozzle.x < -0.3 && nozzle.y < 65.62 - 0.25 && nozzle.z > 0.4, `nozzle right/down/forward of the eye, got ${JSON.stringify(nozzle)}`);
-    assert.ok(Math.abs(v["variable.reach"] - Math.hypot(0 - nozzle.x, end.y - nozzle.y, end.z - nozzle.z)) < 1e-9);
+    assert.ok(Math.abs(v["variable.reach"] + JET_TIP - toEnd) < 1e-9, "the flight ends JET_TIP before the end point, the sprite's tip on it");
     assert.ok(v["variable.direction"].x > 0 && v["variable.direction"].y > 0, "aimed back toward the centre line, up and left");
-    assert.ok(v["variable.reach"] > 3.8 && v["variable.reach"] <= 4, `reach ${v["variable.reach"]}`);
+    assert.ok(v["variable.reach"] > 3.3 && v["variable.reach"] <= 3.5, `reach ${v["variable.reach"]}`);
   }
   assert.equal(world.log.particleAt.length, 3, "one emitter per pulse");
   const query = world.log.queries[0];
@@ -94,12 +96,12 @@ const noFire = { "okw:flamethrower_fire": false }; // keep these tests about cre
   startUse(player);
   await mock.advance(5);
   const reach = world.log.particleVars[0]["variable.reach"];
-  assert.ok(reach > 2.0 && reach < 2.8, `reach ${reach} ends at the stone 2 blocks away (the hit point uses corner + faceLocation)`);
+  assert.ok(reach > 1.5 && reach < 2.3, `reach ${reach} + JET_TIP ends at the stone 2 blocks away (the hit point uses corner + faceLocation)`);
   const grass = await scenario({ settings: noFire });
   grass.world.set(0, 65, 2, "minecraft:short_grass");
   startUse(grass.player);
   await mock.advance(5);
-  assert.ok(grass.world.log.particleVars[0]["variable.reach"] > 3.9, "a plant does not stop the jet (full reach, minus the nozzle offset)");
+  assert.ok(grass.world.log.particleVars[0]["variable.reach"] > 3.4, "a plant does not stop the jet (full reach, minus the nozzle offset and JET_TIP)");
   const jetAt = world.log.particleAt[0];
   assert.ok(Math.abs(jetAt.z - 0.5) < 0.01 && Math.abs(jetAt.y - (65.62 - 0.3)) < 0.01 && Math.abs(jetAt.x + 0.35) < 0.01, "the jet leaves the nozzle: 0.35 right, 0.3 down, 0.5 forward of the eye");
   console.log("ok jet reach follows the first solid block");

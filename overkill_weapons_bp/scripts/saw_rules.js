@@ -8,16 +8,23 @@ export const PULSE_TICKS = 2; // one block ray every 2 ticks
 // One cut time for every cuttable block, no per-block list: 6 ticks (0.3 s) of steady aim in total, counted from the
 // pulse that first sees the block (that pulse is tick 0, so with a pulse every 2 ticks the cut lands on the 4th pulse).
 export const CUT_TICKS = 6;
-export const REACH = 2.5; // block ray length from the eye (about 2 blocks in front of the body)
+// One reach for blocks and mobs (owner 2026-12-04): the larger of vanilla's axe-mining and sword-attack reach. Bedrock
+// survival with keyboard, mouse or controller: blocks 5.2, entities about 3 (minecraft.wiki "Interaction range"; touch:
+// blocks 6.2). Measured like vanilla, from the eye along the view: to the hit point of the block, to the mob's hitbox.
+export const REACH = 5.2;
 export const MOB_EVERY = 5; // pulses: mobs every 10 ticks
 export const DAMAGE = 8;
-export const QUERY_AHEAD = 1.2; // entity query centre: eye + dir x 1.2, lowered by QUERY_DROP
+// Mobs, two ways per mob pulse (a mob found by both is hurt once, at most QUERY_CAP in all):
+// 1. aimed: the engine's entity ray along the view up to REACH (vanilla targeting: crosshair to hitbox, stops at solid
+//    blocks), one native call however far;
+// 2. close: a small cone around the user, for a mob in melee range that stands below the aim line.
+export const QUERY_AHEAD = 1.2; // close query centre: eye + dir x 1.2, lowered by QUERY_DROP
 export const QUERY_DROP = 0.8; // the engine measures to an entity's feet, a standing mob's feet are 1.6 below the eye
 export const QUERY_RADIUS = 1.7;
-export const QUERY_CAP = 4; // `closest`: at most 4 targets
+export const QUERY_CAP = 4; // `closest`, and the most mobs hurt per mob pulse
 export const CONE_DEGREES = 30;
 export const CONE_COS = Math.cos((CONE_DEGREES * Math.PI) / 180);
-export const MAX_RANGE = 2.2; // blocks from the eye
+export const MAX_RANGE = 2.2; // close cone: blocks from the eye
 export const POINT_BLANK = 0.8; // closer than this the angle is ignored
 export const CUT_TAG = "minecraft:is_axe_item_destructible"; // the runtime tag vanilla axes read; no deny list
 
@@ -71,4 +78,14 @@ export function bodyInCone(origin, dir, feet, head) {
   if (inCone(origin, dir, head)) return head;
   const low = { x: feet.x, y: feet.y + 0.2, z: feet.z };
   return inCone(origin, dir, low) ? low : undefined;
+}
+
+// The aimed mob: the first hit of the entity ray that may be hurt and is not already hurt this pulse (`hurt`: ids).
+// `hits` are the engine's EntityRaycastHit list ({ entity, distance }), nearest first.
+export function aimedTarget(hits, userId, hurt, pvp) {
+  for (const { entity } of hits) {
+    if (entity.id === userId || !entity.isValid || !canHurt(entity.typeId, pvp)) continue;
+    return hurt.includes(entity.id) ? undefined : entity; // the crosshair's mob was hit by the cone already
+  }
+  return undefined;
 }

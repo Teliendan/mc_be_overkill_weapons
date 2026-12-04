@@ -39,9 +39,18 @@ the script).
   Candidates: **`a` (default)** tank under the barrel middle, grip hanging below the receiver; `b` tank further
   forward under the nozzle, shorter grip at the rear. A long cylindrical tank parallel to the barrel read as two
   sticks; a band round the tank split it into two lumps; a wooden stock at the rear read as feet.
-- **Chainsaw**: red-orange painted housing with a cooling slot, iron rear D-handle and front handle arching over the
-  top (both with open holes), iron clutch cover, guide bar whose edges are the chain (the sawtooth of run
-  frame 0, so the hotbar icon equals the still saw in hand). Candidates: **`a` red housing (default)**: stands apart from the two copper items; `b` copper housing.
+- **Chainsaw** (redrawn 2026-12-04 after the owner's in-game note: bar wider, may be long, reach about 2 blocks):
+  red-orange painted housing with two cooling slots and a painted clutch cover with an iron bolt (an iron cover merged
+  with the iron bar), iron rear D-handle and front handle tube (open holes), a long guide bar with two rivets and a nose
+  sprocket whose edge is the chain. Built from one parametric description (`CHAINSAW_VARIANTS`) twice: the 16x16 icon
+  and the 32x32 held run frames (vanilla spear precedent: 32x32 held texture, 16x16 icon, same texel size in hand).
+  Held frames have protruding cutters on the straight edges (dark texels riding with the chain); the icon has none
+  (noise at 1x). Icon and frame 0 share parts, ramps and the chain's tooth phase, not pixels.
+  Candidates: **`a` (default)** bar 5 texels wide, grip to tip 2.2 blocks, icon bar 5 rows; `b` bar 4 texels, same
+  length, icon bar 4 rows; `c` bar 5 texels, compact body, 2.5 blocks. Replaced design (thin 2.8-texel bar, 1 block,
+  16x16 held = icon) kept only as PNGs in `temp/overkill_weapons/chainsaw_art/current/` for the comparison sheet.
+  Review: `python -B tools/make_weapon_icons.py --chain-sheet` -> `temp/overkill_weapons/chainsaw_art/`
+  (`chainsaw_review.png`, `chain_anim_<variant>.gif`, `chain_anim_all.gif`).
 - Commands (from the mod folder): `python -B tools/make_weapon_icons.py` writes the defaults into the RP;
   `--use chainsaw=b` (repeatable) writes another candidate; `--sheet` writes every candidate and
   `temp/overkill_weapons/icons/weapon_icons_sheet.png` (1x slot and hotbar, 4x light and dark, 8x, vanilla references,

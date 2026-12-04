@@ -3,8 +3,8 @@
 Both weapons are flat extruded sprites in hand (attachables `okw:flamethrower`, `okw:chainsaw`, one `texture_meshes`
 extrusion each). While the use button is held they tilt forward so the nozzle / guide bar points along the view;
 released, they return to a normal held look. The chainsaw also swaps its running-chain frames while in use. Hotbar
-icons stay the static `textures/<weapon>.png`. Status: rebuilt 2026-12-04 after the owner's probes (below), not
-deployed, not seen in game.
+icons stay the static `textures/<weapon>.png`. Status: rebuilt 2026-12-04 after the owner's probes (below); the
+chainsaw redrawn longer with a wider bar the same day (32x32 held frames, variant `a`), not yet seen in game.
 
 ## Files
 
@@ -14,7 +14,7 @@ deployed, not seen in game.
 | Grip point and sprite orientation | `models/entity/okw_chainsaw.geo.json`, `models/entity/okw_flamethrower.geo.json` |
 | All pose numbers (both views) | `animations/chainsaw.animation.json`, `animations/flamethrower.animation.json` |
 | Chain frame array | `render_controllers/chainsaw.render_controllers.json`; the flamethrower uses vanilla `controller.render.item_default` |
-| Chain frames | `tools/make_weapon_icons.py` (`chainsaw_frame`, `CHAIN_TEETH`, `CHAIN_PATH`) writes `textures/attachables/chainsaw_run_0..3.png`; PBR sets via `pbr_spec.json`; review sheet/GIF: `python -B tools/make_weapon_icons.py --chain-sheet` -> `temp/overkill_weapons/chain_anim/` |
+| Chain frames (32x32) | `tools/make_weapon_icons.py` (`CHAINSAW_VARIANTS`, `chainsaw_frame`, `bar_cells`, `CHAIN_TEETH`) writes `textures/attachables/chainsaw_run_0..3.png`; PBR sets via `pbr_spec.json`; review sheet, in-hand mock and GIFs of every variant: `python -B tools/make_weapon_icons.py --chain-sheet` -> `temp/overkill_weapons/chainsaw_art/` |
 
 ## How it is built
 
@@ -22,9 +22,15 @@ deployed, not seen in game.
   the animation. Its x rotation is applied first, so changing only x turns the sprite inside its own plane (the tilt).
 - In game (owner, 1.26.65, 2026-12-04): a `texture_meshes` entry in a CHILD bone (`okw_aim`, parent `rightitem`)
   is not drawn at all in an attachable, in any view, no Content Log message; the same mesh in `rightitem` is.
-- Geometry: `local_pivot` is the grip texel (chainsaw rear handle `[3, 0.5, 13]`, flamethrower rear grip
-  `[3.5, 0.5, 13.5]`), `position` `[0, 0, 0]` puts that texel in the hand; `rotation [0, 45, 90]` turns the sprite's
-  top-right (nozzle / bar) to the hand's forward axis, the sprite's top-left (top of the weapon) up, the flat side out.
+- Geometry: `local_pivot` is the grip texel [x, 0.5, y] in the held texture (chainsaw rear handle `[2, 0.5, 29]` in
+  its 32x32 frames, flamethrower rear grip `[3.5, 0.5, 13.5]` in its 16x16 icon), `position` `[0, 0, 0]` puts that
+  texel in the hand; `rotation [0, 45, 90]` turns the sprite's top-right (nozzle / bar) to the hand's forward axis, the
+  sprite's top-left (top of the weapon) up, the flat side out. `texture_width/height` must equal the held texture's size.
+- Chainsaw size (owner, 2026-12-04: wider bar, may be long, reach about 2 blocks): the held frames are 32x32 at the
+  same 1/16-block texel (vanilla precedent: the spear's held texture is 32x32, its icon 16x16). Grip to tip is 35 texels
+  (2.2 blocks, was 16), bar 7 side-view rows (5 texels wide, was 2.8). The grip moved from texel (3, 13) of the old
+  16x16 frame to (2, 29) of the 32x32 frame, the same rear-handle cell relative to the saw and the same tip-top-right
+  direction, so the rotation and every animation number stayed as they were.
 - Blend: `variable.aim` goes 0 -> 1 over 4 ticks after the use starts and back over 0.2 s after release
   (`pre_animation` in the attachable; smoothstep). If attachable variables do not persist between frames, the
   release snaps back instead of easing; nothing else changes.

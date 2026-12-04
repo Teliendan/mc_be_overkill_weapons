@@ -51,6 +51,11 @@ export function jetReach(hitDistance) {
 export const NOZZLE_RIGHT = 0.35;
 export const NOZZLE_DOWN = 0.3;
 export const NOZZLE_FORWARD = 0.5;
+// The particle (RP particles/flame_jet.json) flies `variable.reach` and then up to 0.64 further (lifetime reach / 16 + up to
+// 0.04 s at 16 blocks/s), ending as a 0.6 sprite: its visible tip lay 0.3-0.9 past the point where damage, ignition and
+// melting stop, so the flame looked longer than it reaches (owner, 1.26.65). The flight is shortened by JET_TIP so the
+// average tip lands on the centre ray's end point.
+export const JET_TIP = 0.5;
 // jetShot(head, dir, origin, hitDistance, out): out = { x, y, z (nozzle), dx, dy, dz (unit direction), reach }. `origin` and
 // `dir` are the centre ray; hitDistance is its first-solid-block distance (undefined = none). Writes into `out`, no allocation.
 export function jetShot(head, dir, origin, hitDistance, out) {
@@ -72,7 +77,7 @@ export function jetShot(head, dir, origin, hitDistance, out) {
   const ez = origin.z + dir.z * range - out.z;
   const length = Math.hypot(ex, ey, ez);
   if (length < 1e-6) { out.dx = dir.x; out.dy = dir.y; out.dz = dir.z; } else { out.dx = ex / length; out.dy = ey / length; out.dz = ez / length; }
-  out.reach = jetReach(length);
+  out.reach = Math.max(JET_MIN_REACH, jetReach(length) - JET_TIP);
   return out;
 }
 export const RAY_SPIN = Math.PI / 3; // the two side rays rotate 60 degrees per pulse

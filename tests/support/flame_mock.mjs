@@ -1,6 +1,7 @@
 // Fake voxel world, player and mobs for the flame glue tests (the engine rules are NOT simulated: rays march a voxel
 // grid, queries filter by distance). Every native call is counted by name in `counts`.
 const PASSABLE = new Set(["minecraft:short_grass", "minecraft:poppy", "minecraft:fire", "minecraft:soul_fire", "minecraft:vine", "minecraft:tallgrass", "minecraft:snow_layer", "minecraft:powder_snow"]);
+const LIQUIDS = new Set(["minecraft:water", "minecraft:flowing_water", "minecraft:lava", "minecraft:flowing_lava"]); // a melt's setType("minecraft:water") is a liquid
 const STEP = { x: ["East", "West"], y: ["Up", "Down"], z: ["South", "North"] };
 
 export class Stack {
@@ -24,7 +25,7 @@ export function makeWorld() {
   const checkLoaded = (at) => {
     if (unloaded.value && Math.abs(at.x) < 16 && Math.abs(at.z) < 16) throw new Error(`LocationInUnloadedChunkError: Trying to access location (${at.x}, ${at.y}, ${at.z})`);
   };
-  const world = { counts, log, cells, mobs, players, unloaded, set(x, y, z, typeId, extra = {}) { cells.set(key(x, y, z), { typeId, tags: new Set(extra.tags ?? []), states: { ...extra.states }, liquid: !!extra.liquid, waterlogged: !!extra.waterlogged }); } };
+  const world = { counts, log, cells, mobs, players, unloaded, set(x, y, z, typeId, extra = {}) { cells.set(key(x, y, z), { typeId, tags: new Set(extra.tags ?? []), states: { ...extra.states }, liquid: extra.liquid ?? LIQUIDS.has(typeId), waterlogged: !!extra.waterlogged }); } };
   const topY = { value: -64 }; // getTopmostBlock answer (roof height); tests change it
   world.topY = topY;
 
@@ -120,6 +121,24 @@ export function makePlayer(world, id = "p1", options = {}) {
     getHeadLocation: () => ({ x: player.location.x, y: player.location.y + 1.62, z: player.location.z }),
     getViewDirection: () => player.view,
     getBlockFromViewDirection: (options) => world.dimension.getBlockFromRay(player.getHeadLocation(), player.view, options),
+    // Entity ray along the view: mob hitboxes 0.6 wide and 1.9 tall around `location` (feet); solid blocks end it.
+    getEntitiesFromViewDirection: (options = {}) => {
+      world.counts.getEntitiesFromViewDirection = (world.counts.getEntitiesFromViewDirection ?? 0) + 1;
+      const o = player.getHeadLocation();
+      const v = player.view;
+      const wall = options.ignoreBlockCollision ? undefined : world.dimension.getBlockFromRay(o, v, { maxDistance: options.maxDistance, includePassableBlocks: options.includePassableBlocks, includeLiquidBlocks: options.includeLiquidBlocks });
+      world.counts.getBlockFromRay--; // the engine's own ray, not a script call
+      const stop = wall ? Math.hypot(wall.block.x + 0.5 - o.x, wall.block.y + 0.5 - o.y, wall.block.z + 0.5 - o.z) - 0.5 : options.maxDistance;
+      const hits = [];
+      for (const m of world.mobs) {
+        if (!m.isValid || (options.excludeTypes ?? []).includes(m.typeId)) continue;
+        for (let d = 0; d <= Math.min(stop, options.maxDistance); d += 0.02) {
+          const x = o.x + v.x * d, y = o.y + v.y * d, z = o.z + v.z * d;
+          if (Math.abs(x - m.location.x) <= 0.3 && Math.abs(z - m.location.z) <= 0.3 && y >= m.location.y && y <= m.location.y + 1.9) { hits.push({ entity: m, distance: d }); break; }
+        }
+      }
+      return hits.sort((a, b) => a.distance - b.distance);
+    },
     getComponent: (name) => (name === "minecraft:inventory" ? { container } : undefined),
     // log.sounds keeps the ids every player heard; log.soundCalls the (listener, options) pairs: no `location` = non-positional
     playSound: (s, options) => {
