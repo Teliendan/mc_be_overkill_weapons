@@ -54,3 +54,23 @@ plays its plain id) to the user with no location, and sends every other player w
 `other.playSound(id, { ...options, location: head })`. A `.self` id is never sent to others (it would play at full level
 everywhere). The water fizz for the user (`fuel_weapons.js` SOUND_WATER) is `okw.weapon.water_fizz.self`; vanilla clicks and
 reload sounds are unchanged. `tests/saw_rules.mjs` checks that every `.self` id has an `is3D: false` entry set and a base id.
+
+## Grenade pin (owner accepted in game 2026-12-05, Bedrock 1.26.65)
+
+Owner tried it "to see if it is fun" and kept it ("Good, I like it"). `okw.grenade.pin` = `sounds/okw/grenade_pin.ogg` (0.39 s, a click then
+a ping 0.13 s later), category `player`, distance 2-12. Played natively by the client entity, no script: `sound_effects`
+`pin` in `grenade_projectile.entity.json`, fired on entry of the trail controller's only state, so it sounds once where the
+grenade leaves the hand (a 3D sound at a fixed point; it is short, so the fixed point does not matter). No `.self` twin
+(it never goes through `playDef`; `tests/saw_rules.mjs` exempts it). A player who comes within render range of a grenade
+already in flight hears it there (rare, harmless).
+Take: `pin_spoon_s302` (picked by measurement: two clean transients, short; accepted by ear in game). MOSS-SoundEffect v2.0, 50 steps, 3 s,
+`--seed 300 --count 4`, prompts:
+- pin: "A hand grenade safety pin pulled out of its ring, one short close metallic click and a thin steel pin sliding free,
+  small and crisp, no explosion"
+- spoon: "A hand grenade safety lever springing off, one short bright metallic ping of a light steel spoon flipping away,
+  no explosion"
+- pin_spoon: "A hand grenade pin pulled with a crisp metallic click, then the safety lever springs off with a bright
+  metallic ping, close and small, no explosion"
+Processing: 50 Hz high-pass, onset-trimmed 20 ms before the first frame above peak-30 dB, cut where it stays below
+peak-45 dB (cap 1 s), 20 ms fade-out, peak -6 dBFS (active RMS -33, quieter than everyday action sounds at about -24:
+level accepted as is). The other 11 takes were deleted on acceptance; regenerate them with the same seeds and prompts.

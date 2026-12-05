@@ -120,7 +120,12 @@ const block = (typeId, tags = [], extra = {}) => ({ typeId, isLiquid: false, gam
       assert.ok(defs[sid].sounds.every((e) => typeof e === "object" && e.is3D === false), sid + ": every entry is3D false");
       assert.equal(defs[sid].category, defs[sid.slice(0, -5)].category, sid + ": same category");
     }
-    for (const id of Object.keys(defs)) if (!id.endsWith(".self")) assert.ok(defs[id + ".self"], id + " has a .self twin");
+    // Client-entity sounds play at the entity (grenade_projectile sound_effects), never through playDef: no twin.
+    const CLIENT_ENTITY_SOUNDS = new Set(["okw.grenade.pin"]);
+    for (const id of Object.keys(defs)) {
+      if (id.endsWith(".self") || CLIENT_ENTITY_SOUNDS.has(id)) continue;
+      assert.ok(defs[id + ".self"], id + " has a .self twin");
+    }
   }
   heard.length = 0;
   playDef(user, okwDef("z", { options: { volume: 0.5 } }));

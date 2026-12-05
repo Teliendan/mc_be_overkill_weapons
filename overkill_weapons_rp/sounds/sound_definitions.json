@@ -152,6 +152,14 @@
           "is3D": false
         }
       ]
+    },
+    "okw.grenade.pin": {
+      "category": "player",
+      "min_distance": 2.0,
+      "max_distance": 12.0,
+      "sounds": [
+        "sounds/okw/grenade_pin"
+      ]
     }
   }
 }

@@ -1,9 +1,12 @@
-"""Generate the 16x16 grenade sprite (item icon and projectile texture). Run from any directory.
+"""Generate the 16x16 grenade sprites: the item icon (grenade.png) and the thrown projectile (grenade_thrown.png).
+Run from any directory.
 
 Design (owner pick "olive-frag", 2026-12-03): a round olive body shaded by rule with no black outline (rim = the ramp's
 darkest step on the shadow side, one step lighter on the lit side, as vanilla egg and slimeball), frag relief in the
 body's own ramp (two latitude grooves that dip in the middle, staggered short notches), a steel fuse cap on a brass
 collar, the spoon arching over the right shoulder and down the side (the grenade cue), a pull ring joined by a pin.
+Thrown (owner, 2026-12-05): the flying grenade has pulled its pin and dropped its spoon, so its sprite keeps only the
+cap and collar (THROWN_PARTS); the item in hand and in the inventory keeps both.
 Pack icons: tools/make_pack_icon.py. After a change here rebuild the PBR map (docs/GRAPHICS_TASKS.md).
 """
 import math
@@ -62,6 +65,16 @@ PARTS = [
     '................',
 ]
 
+# The thrown grenade: PARTS without the ring, the pin and the spoon (cap and collar only).
+THROWN_PARTS = [
+    '................',
+    '................',
+    '......3443......',
+    '......2332......',
+    '......1221......',
+    '......bdcb......',
+] + ['................'] * 10
+
 # Frag relief: two latitude grooves dipping in the middle, short vertical notches staggered band to band.
 GROOVES = [(3, 8), (12, 8)] + [(x, 9) for x in range(4, 12)] + [(3, 11), (12, 11)] + [(x, 12) for x in range(4, 12)]
 NOTCHES = [(8, 7), (8, 8), (6, 10), (6, 11), (10, 10), (8, 13)]
@@ -106,15 +119,15 @@ def body():
     return {p: rgb(OLIVE[i]) for p, i in step.items()}
 
 
-def parts():
+def parts(rows=PARTS):
     key = {str(i): c for i, c in enumerate(STEEL)}
     key.update({ch: c for ch, c in zip('abcde', BRASS)})
-    return {(x, y): rgb(key[ch]) for y, row in enumerate(PARTS) for x, ch in enumerate(row) if ch != '.'}
+    return {(x, y): rgb(key[ch]) for y, row in enumerate(rows) for x, ch in enumerate(row) if ch != '.'}
 
 
-def sprite():
+def sprite(rows=PARTS):
     img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
-    for layer in (body(), parts()):
+    for layer in (body(), parts(rows)):
         for (x, y), c in layer.items():
             img.putpixel((x, y), c + (255,))
     assert set(img.getchannel('A').tobytes()) == {0, 255}
@@ -123,4 +136,5 @@ def sprite():
 
 if __name__ == '__main__':
     sprite().save(ROOT / 'overkill_weapons_rp/textures/grenade.png')
-    print('Generated the 16x16 item/projectile texture. Pack icons: tools/make_pack_icon.py')
+    sprite(THROWN_PARTS).save(ROOT / 'overkill_weapons_rp/textures/grenade_thrown.png')
+    print('Generated the 16x16 item and thrown-projectile textures. Pack icons: tools/make_pack_icon.py')

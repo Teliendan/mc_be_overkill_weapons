@@ -4,7 +4,8 @@
         "controller.animation.okw.grenade_projectile.trail": {
             "states": {
                 "default": {
-                    "particle_effects": [ { "effect": "trail" } ]
+                    "particle_effects": [ { "effect": "trail" } ],
+                    "sound_effects": [ { "effect": "pin" } ]
                 }
             }
         }

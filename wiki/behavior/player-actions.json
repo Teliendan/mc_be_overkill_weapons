@@ -2,7 +2,7 @@
   {
     "featureId": "okw:grenade",
     "id": "okw:grenade/throw",
-    "text": "Throw it like a snowball (right-click on PC). It flies in a slow, visible arc trailing sparks and smoke, so you can see where it will land, and explodes a moment after landing, with a green puff. Each throw in Survival uses up one grenade.",
+    "text": "Throw it like a snowball (right-click on PC). As it leaves your hand you hear the pin pulled and the spoon spring off, and the grenade in the air has neither. It flies in a slow, visible arc trailing sparks and smoke, so you can see where it will land, and explodes a moment after landing, with a green puff. Each throw in Survival uses up one grenade.",
     "evidence": [
       {
         "path": "docs/VANILLA_PARITY.md",
@@ -22,7 +22,7 @@
       },
       {
         "path": "overkill_weapons_rp/entity/grenade_projectile.entity.json",
-        "sha256": "7785c4dd4caa361e4f40a1702258ef8d897ed9e7b3bc85055d75871c05931de7"
+        "sha256": "4b7e2ea660cf414225e5d023bea76993d0b3b7ddbde9464c34517f65893c95b2"
       },
       {
         "path": "overkill_weapons_rp/particles/grenade_trail.json",

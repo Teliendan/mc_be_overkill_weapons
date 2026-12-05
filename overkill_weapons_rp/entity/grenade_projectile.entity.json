@@ -4,10 +4,11 @@
         "description": {
             "identifier": "okw:grenade_projectile",
             "materials": { "default": "entity_alphatest" },
-            "textures": { "default": "textures/grenade" },
+            "textures": { "default": "textures/grenade_thrown" },
             "geometry": { "default": "geometry.item_sprite" },
             "render_controllers": [ "controller.render.item_sprite" ],
             "particle_effects": { "trail": "okw:grenade_trail" },
+            "sound_effects": { "pin": "okw.grenade.pin" },
             "animations": {
                 "flying": "animation.okw.grenade_projectile.billboard",
                 "trail": "controller.animation.okw.grenade_projectile.trail"
