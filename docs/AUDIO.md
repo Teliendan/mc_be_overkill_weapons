@@ -55,7 +55,7 @@ plays its plain id) to the user with no location, and sends every other player w
 everywhere). The water fizz for the user (`fuel_weapons.js` SOUND_WATER) is `okw.weapon.water_fizz.self`; vanilla clicks and
 reload sounds are unchanged. `tests/saw_rules.mjs` checks that every `.self` id has an `is3D: false` entry set and a base id.
 
-## Grenade pin (owner accepted in game 2026-12-05, Bedrock 1.26.65)
+## Grenade pin (owner accepted in game 2026-12-05, Bedrock 1.26.65, commit `cbcee9c`)
 
 Owner tried it "to see if it is fun" and kept it ("Good, I like it"). `okw.grenade.pin` = `sounds/okw/grenade_pin.ogg` (0.39 s, a click then
 a ping 0.13 s later), category `player`, distance 2-12. Played natively by the client entity, no script: `sound_effects`
