@@ -32,7 +32,7 @@
   {
     "featureId": "okw:fuel_can",
     "id": "okw:fuel_can/recipe_ignores_fuel",
-    "text": "A Flamethrower or Chainsaw always comes out of the crafting table with a full tank, however much fuel the Fuel Can in the recipe had left. Craft with your emptiest can and keep the fuller ones for refuelling.",
+    "text": "A Flamethrower or Chainsaw always comes out of the crafting table with a full tank, however much fuel the Fuel Can in the recipe had left.",
     "evidence": [
       {
         "path": "overkill_weapons_bp/recipes/flamethrower.json",

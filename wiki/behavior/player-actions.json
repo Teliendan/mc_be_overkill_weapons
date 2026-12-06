@@ -601,7 +601,7 @@
   {
     "featureId": "okw:chainsaw",
     "id": "okw:chainsaw/reach",
-    "text": "It cuts blocks as far as an axe reaches, 5.2 blocks (6.2 on a touch screen, 11.5 on a touch screen in Creative), and hits creatures as far as a sword reaches, 2.9 blocks (5.6 in Creative, 7 on a touch screen in Creative).",
+    "text": "It cuts blocks as far as an axe reaches and hits creatures as far as a sword reaches, so its reach depends on your game mode and screen.",
     "evidence": [
       {
         "path": "overkill_weapons_bp/items/chainsaw.json",
