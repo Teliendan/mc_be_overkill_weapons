@@ -32,7 +32,7 @@
   {
     "featureId": "okw:fuel_can",
     "id": "okw:fuel_can/recipe_ignores_fuel",
-    "text": "Crafting a Flamethrower or a Chainsaw does not look at how much fuel the Fuel Can in the recipe has left: even a nearly empty can gives a weapon with a full tank.",
+    "text": "Any Fuel Can works in the Flamethrower and Chainsaw recipes: even a nearly empty can gives a weapon with a full tank.",
     "evidence": [
       {
         "path": "overkill_weapons_bp/recipes/flamethrower.json",
