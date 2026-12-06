@@ -1,10 +1,10 @@
 # Overkill Weapon Pack for Minecraft Bedrock
 
-Over-the-top weapons for Minecraft Bedrock: a grenade that hurts every creature around the blast, a flamethrower whose burning fuel sets fire like Flint and Steel, and a chainsaw that cuts a log in a third of a second. They follow the game's own rules, so fire spreads, cut blocks drop and kills count the way vanilla does.
+A grenade, a flamethrower and a chainsaw, with the Fuel Can that keeps them running. The grenade hurts every creature around the blast, the flamethrower's burning fuel sets fire like Flint and Steel, and the chainsaw cuts a log in a third of a second. They follow the game's own rules, so fire spreads, cut blocks drop and kills count the way vanilla does.
 
 > **Status: Test version.** Things may still change before the public release, so back up any world you care about. Download: [Releases page](https://github.com/Teliendan/mc_be_overkill_weapons/releases).
 
-**Project page:** [teliendan.com](https://teliendan.com/mods/grenade/?utm_source=github&utm_medium=referral&utm_campaign=profile&utm_content=readme) · **Wiki:** [the weapons in detail](https://teliendan.com/wiki/grenade/?utm_source=github&utm_medium=referral&utm_campaign=profile&utm_content=readme)
+**Project page:** [teliendan.com](https://teliendan.com/mods/overkill-weapons/?utm_source=github&utm_medium=referral&utm_campaign=profile&utm_content=readme) · **Wiki:** [the weapons in detail](https://teliendan.com/wiki/overkill-weapons/?utm_source=github&utm_medium=referral&utm_campaign=profile&utm_content=readme)
 
 ## Features
 
@@ -41,7 +41,7 @@ Coming from the Grenade add-on: grenades from those builds do not carry over int
 
 ## Feedback
 
-Found a bug or have an idea? Tell me through the [report form](https://teliendan.com/contact/?project=grenade&utm_source=github&utm_medium=referral&utm_campaign=profile&utm_content=readme#report).
+Found a bug or have an idea? Tell me through the [report form](https://teliendan.com/contact/?project=overkill-weapons&utm_source=github&utm_medium=referral&utm_campaign=profile&utm_content=readme#report).
 
 ## Credits
 
