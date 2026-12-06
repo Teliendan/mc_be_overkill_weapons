@@ -2,7 +2,7 @@
   {
     "featureId": "okw:flamethrower",
     "id": "okw:flamethrower/dive_flicker",
-    "text": "When you dive while the Flamethrower runs, your hotbar selection jumps to another slot and back for a moment: that is how the weapon is switched off under water.",
+    "text": "When you dive while the Flamethrower runs, your hotbar selection jumps to another slot and back for a moment as it switches off. It comes back by itself; surface and hold use again.",
     "evidence": [
       {
         "path": "overkill_weapons_bp/scripts/fuel_rules.js",
@@ -17,7 +17,7 @@
   {
     "featureId": "okw:chainsaw",
     "id": "okw:chainsaw/dive_flicker",
-    "text": "When you dive while the Chainsaw runs, your hotbar selection jumps to another slot and back for a moment: that is how the weapon is switched off under water.",
+    "text": "When you dive while the Chainsaw runs, your hotbar selection jumps to another slot and back for a moment as it switches off. It comes back by itself; surface and hold use again.",
     "evidence": [
       {
         "path": "overkill_weapons_bp/scripts/fuel_rules.js",
