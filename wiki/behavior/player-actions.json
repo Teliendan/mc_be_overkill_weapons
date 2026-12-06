@@ -79,7 +79,7 @@
   {
     "featureId": "okw:grenade",
     "id": "okw:grenade/setting",
-    "text": "Setting \"Grenade explosions break blocks\": find it under edit world, then the add-on's settings; it applies to everyone in that world. Off (the default), grenades leave every block intact.",
+    "text": "Setting \"Grenade explosions break blocks\": find it under edit world, then the add-on's settings; it applies to everyone in that world. Off (the default), grenades leave every block intact. On, the blast also breaks blocks near where it lands.",
     "evidence": [
       {
         "path": "docs/VANILLA_PARITY.md",
@@ -106,7 +106,7 @@
   {
     "featureId": "okw:grenade",
     "id": "okw:grenade/breaking",
-    "text": "On, the blast also breaks blocks near where it lands, but it is weaker and smaller than TNT: it breaks soft blocks such as dirt, sand, glass and wood close to the blast and hardly scratches stone. Like TNT, it breaks no blocks underwater, and only some of the broken blocks drop as items. The damage to creatures and how far the blast pushes them stay the same.",
+    "text": "With the setting on, the blast is weaker and smaller than TNT's: it breaks soft blocks such as dirt, sand, glass and wood close to the blast and hardly scratches stone. Like TNT, it breaks no blocks underwater, and only some of the broken blocks drop as items. The damage to creatures and how far the blast pushes them stay the same.",
     "evidence": [
       {
         "path": "docs/VANILLA_PARITY.md",
@@ -460,7 +460,7 @@
   {
     "featureId": "okw:flamethrower",
     "id": "okw:flamethrower/slowdown",
-    "text": "Trade-off: while it runs you move at 70% of your normal speed.",
+    "text": "While it runs you move at 70% of your normal speed.",
     "evidence": [
       {
         "path": "overkill_weapons_bp/items/flamethrower.json",
@@ -544,7 +544,7 @@
   {
     "featureId": "okw:chainsaw",
     "id": "okw:chainsaw/creatures",
-    "text": "Creatures take 8 damage twice a second, up to four at once: those right in front of you and the one in your crosshair. Of a line of creatures, only the first in the crosshair is hit, as with a sword. Tall grass and flowers do not shield them; walls do.",
+    "text": "Creatures take 8 damage twice a second, up to four at once. Every creature close in front of you, within about two blocks, is hit. Further away, up to the saw's reach, only the creature in your crosshair is hit: the first one in line, as with a sword. Tall grass and flowers do not shield them; walls do.",
     "evidence": [
       {
         "path": "overkill_weapons_bp/items/chainsaw.json",
@@ -632,7 +632,7 @@
   {
     "featureId": "okw:chainsaw",
     "id": "okw:chainsaw/slowdown",
-    "text": "Trade-off: while it runs you move at 60% of your normal speed, slower than with the Flamethrower.",
+    "text": "While it runs you move at 60% of your normal speed, slower than with the Flamethrower.",
     "evidence": [
       {
         "path": "overkill_weapons_bp/items/chainsaw.json",
