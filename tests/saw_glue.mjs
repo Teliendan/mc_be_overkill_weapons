@@ -156,7 +156,7 @@ const planks = (world, x = 0, y = 65, z = 2) => world.set(x, y, z, "minecraft:oa
   await mock.advance(2);
   assert.equal(zombie.damage.length, 2, "every 10 ticks");
   const query = world.log.queries[0];
-  assert.equal(query.closest, 4);
+  assert.equal(query.closest, 8);
   assert.ok(query.excludeTypes.includes("minecraft:item"));
   assert.deepEqual(errors, []);
   console.log("ok mob hit cadence");
@@ -190,9 +190,9 @@ const planks = (world, x = 0, y = 65, z = 2) => world.set(x, y, z, "minecraft:oa
   console.log("ok cone, wall, user, pvp");
 }
 { // the aimed mob: the entity ray along the view reaches vanilla's attack reach to the hitbox (Survival 2.9, keyboard/mouse);
-  // walls stop it; only the first mob on the line; a mob the close cone already hurt is not hurt twice; the cap of 4 holds
+  // walls stop it; past the cone only the first mob on the line; a mob the cone already hurt is not hurt twice; the cap of 4 holds
   const { world, player } = await saw();
-  const aimed = world.mob("far", 0, 64, 3.1); // hitbox face at 2.8: beyond the close cone (2.2), inside the sword's 2.9
+  const aimed = world.mob("far", 0, 64, 3.1); // hitbox face at 2.8: inside the sword's 2.9
   const beyond = world.mob("beyond", 0, 64, 3.4); // hitbox face at 3.1: out of reach
   startUse(player);
   await mock.advance(2);
@@ -209,7 +209,7 @@ const planks = (world, x = 0, y = 65, z = 2) => world.set(x, y, z, "minecraft:oa
   startUse(queue.player);
   await mock.advance(2);
   assert.equal(first.damage.length, 1);
-  assert.equal(second.damage.length, 0, "only the first mob on the line, like a sword");
+  assert.equal(second.damage.length, 1, "a line of mobs within the sword's reach is hit together (owner 2026-12-06)");
   stopUse(queue.player);
   const wall = await saw();
   const hidden = wall.world.mob("hidden", 0, 64, 3.15);

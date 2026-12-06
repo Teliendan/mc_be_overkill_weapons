@@ -544,7 +544,7 @@
   {
     "featureId": "okw:chainsaw",
     "id": "okw:chainsaw/creatures",
-    "text": "Creatures take 8 damage twice a second, up to four at once. Every creature close in front of you, within about two blocks, is hit. Further away, up to the saw's reach, only the creature in your crosshair is hit: the first one in line, as with a sword. Tall grass and flowers do not shield them; walls do.",
+    "text": "Creatures take 8 damage twice a second: every creature in front of you within the saw's reach, up to four at once, a whole line of them included. Tall grass and flowers do not shield them; walls do.",
     "evidence": [
       {
         "path": "overkill_weapons_bp/items/chainsaw.json",

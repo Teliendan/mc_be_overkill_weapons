@@ -32,7 +32,7 @@ for (const d of pulses) {
   if (d.getEntities) {
     assert.equal(d.getEntities, 1, "one entity query");
     assert.ok((d.applyDamage ?? 0) <= 4, "<= 4 targets");
-    assert.ok((d.getBlockFromRay ?? 0) <= 4 + 2 + 1, "<= 4 cone line-of-sight rays + 2 view rays + 1 for the aimed mob");
+    assert.ok((d.getBlockFromRay ?? 0) <= 8 + 2 + 1, "<= 8 cone line-of-sight rays + 2 view rays + 1 for the aimed mob");
     assert.ok((d.getEntitiesFromRay ?? 0) <= 1, "<= 1 entity ray along the view");
     maxMob = Math.max(maxMob, sum);
   } else {
@@ -42,10 +42,10 @@ for (const d of pulses) {
   }
 }
 assert.equal(pulses.filter((d) => d.getEntities).length, 4, "mobs every 10 ticks");
-assert.ok(world.log.queries.every((q) => q.closest === 4 && q.maxDistance <= 1.8), "the query is capped by closest and radius");
+assert.ok(world.log.queries.every((q) => q.closest === 8 && q.maxDistance <= 6), "the query is capped by closest and radius (touch Creative reach 7: 5.95)");
 const hurt = world.mobs.filter((m) => m.damage.length).length;
 assert.ok(hurt >= 1 && hurt <= 4, `only the capped 4 are ever hurt (${hurt})`);
 assert.equal(world.log.commands.length, 1, "one block in the sights, one cut");
-assert.ok(maxMob <= 16, `a mob pulse makes ${maxMob} counted native calls`);
+assert.ok(maxMob <= 20, `a mob pulse makes ${maxMob} counted native calls`);
 assert.ok(maxPlain <= 8, `a plain pulse makes ${maxPlain} counted native calls`);
 console.log(`ok budget: mob pulse <= ${maxMob} native calls, plain pulse <= ${maxPlain}, ${hurt} of 200 mobs hurt`);

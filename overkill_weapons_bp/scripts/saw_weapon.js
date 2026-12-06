@@ -1,10 +1,10 @@
 // Chainsaw effect (milestone 4): plugs into the fuel session loop of fuel_weapons.js as an effect module
 // ({ period, onPulse(session) }). One pulse every 2 ticks per user while the weapon is in use with fuel.
 // Per pulse: 1 view ray (from the aim origin, see aimOrigin), +1 solid-only view ray when the first hit is not cuttable; on a cut +1 command; while cutting +1 particle; on every 5th pulse 1 capped entity query
-// (closest 4) + <= 4 line-of-sight rays + 1 entity ray along the view (through blocks) + <= 1 line-of-sight ray for the aimed mob. The reach is vanilla's for the game mode and input (reachFor), read once per pulse. Nothing grows with the world; no per-block memory beyond the one block in the
+// (closest 8, a sphere over the reach cone) + <= 8 line-of-sight rays (hits stop at 4) + 1 entity ray along the view (through blocks) + <= 1 line-of-sight ray for the aimed mob. The reach is vanilla's for the game mode and input (reachFor), read once per pulse. Nothing grows with the world; no per-block memory beyond the one block in the
 // sights. The aim and the cut come first and never depend on the cosmetics (a failed particle or sound cannot block a cut).
 import {
-  PULSE_TICKS, reachFor, QUERY_AHEAD, QUERY_DROP, QUERY_RADIUS, QUERY_CAP, EXCLUDED_TYPES, DAMAGE, cuttable, newAim, clearAim, aimAt,
+  PULSE_TICKS, reachFor, QUERY_CAP, QUERY_SCAN, coneRange, coneQuery, EXCLUDED_TYPES, DAMAGE, cuttable, newAim, clearAim, aimAt,
   mobPulse, canHurt, bodyInCone, aimedTarget, aimOrigin,
 } from "./saw_rules.js";
 import { blockInReach, blockBefore, reachBudget } from "./ray_reach.js";
@@ -35,7 +35,7 @@ const RAY_OPTIONS = { maxDistance: 0, includePassableBlocks: true, includeLiquid
 const SOLID_RAY_OPTIONS = { maxDistance: 0, includePassableBlocks: false, includeLiquidBlocks: false };
 // Line of sight to a mob (cone and aimed): solid blocks only, said explicitly (tall grass, flowers and water do not block).
 const LOS_OPTIONS = { maxDistance: 0, includePassableBlocks: false, includeLiquidBlocks: false };
-const QUERY = { location: { x: 0, y: 0, z: 0 }, maxDistance: QUERY_RADIUS, closest: QUERY_CAP, excludeTypes: EXCLUDED_TYPES };
+const QUERY = { location: { x: 0, y: 0, z: 0 }, maxDistance: 0, closest: QUERY_SCAN, excludeTypes: EXCLUDED_TYPES };
 // Through blocks: passable blocks (tall grass) stop an entity ray even with includePassableBlocks false (MCPE-191405, owner
 // 2026-12-05, 1.26.65), so blocks are ignored and LOS_OPTIONS decides walls. maxDistance = a generous budget, the hits are cut to the reach.
 const AIM_RAY = { maxDistance: 0, excludeTypes: EXCLUDED_TYPES, ignoreBlockCollision: true };
@@ -118,15 +118,14 @@ function cutBlock(player, dimension, fx, gameMode, reach) {
 function hurtMobs(player, dimension, reach) {
   const eye = aimOrigin(player, AIM);
   const dir = player.getViewDirection();
-  const center = QUERY.location;
-  center.x = eye.x + dir.x * QUERY_AHEAD;
-  center.y = eye.y + dir.y * QUERY_AHEAD - QUERY_DROP;
-  center.z = eye.z + dir.z * QUERY_AHEAD;
+  const range = coneRange(reach);
+  coneQuery(eye, dir, range, QUERY);
   const pvp = world.gameRules.pvp;
   const hurt = [];
   for (const entity of dimension.getEntities(QUERY)) {
+    if (hurt.length >= QUERY_CAP) break;
     if (entity.id === player.id || !entity.isValid || !canHurt(entity.typeId, pvp)) continue;
-    const body = bodyInCone(eye, dir, entity.location, entity.getHeadLocation());
+    const body = bodyInCone(eye, dir, entity.location, entity.getHeadLocation(), range);
     if (!body) continue;
     const dx = body.x - eye.x;
     const dy = body.y - eye.y;

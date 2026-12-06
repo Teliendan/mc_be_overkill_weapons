@@ -151,8 +151,10 @@ Fiction: a stream of burning fuel splashes and keeps burning where it lands.
   1. aimed: `dimension.getEntitiesFromRay` along the view up to the entity reach, cast with `ignoreBlockCollision: true`
      because passable blocks such as tall grass stop entity rays (Mojira MCPE-191405, owner-confirmed 2026-12-05); the
      first eligible hit gets one solid-only block ray up to its distance, which decides the wall for the whole line;
-  2. close cone for a mob below the aim line: query at eye + 1.2 x view lowered 0.8, radius 1.7, `closest: 4`, 30
-     degrees, 2.2 blocks, line of sight as the Flamethrower.
+  2. cone over the whole sword reach (owner 2026-12-06, 0.10.1: a line or group of mobs within reach is hit together, not
+     only the first in the crosshair): 30 degrees, `coneRange(reach)` = the entity reach + 0.3 (body centre vs hitbox),
+     one query sphere halfway along it (`coneQuery`, lowered 0.8, radius 0.65 x range + 1.2, `closest: 8`), line of sight
+     as the Flamethrower, at most 4 hurt. Until 0.10.0 it was a 2.2-block melee helper for a mob below the aim line.
 - **Reach = vanilla per game mode and input** (owner 2026-12-05: blocks like an axe, mobs like a sword), `reachFor(gameMode,
   player.inputInfo.lastInputModeUsed)`, from minecraft.wiki "Interaction range", Bedrock table [D, not measured]:
 

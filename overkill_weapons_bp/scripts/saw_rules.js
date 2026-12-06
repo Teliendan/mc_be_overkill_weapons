@@ -44,15 +44,29 @@ export const DAMAGE = 8;
 //    passable blocks such as tall grass stop it otherwise, MCPE-191405, owner 2026-12-05) and the first eligible hit
 //    gets one solid-only block ray up to its distance: a solid block before it blocks the hit (all later hits lie on the
 //    same line, behind it, so one check decides the whole list);
-// 2. close: a small cone around the user, for a mob in melee range that stands below the aim line.
-export const QUERY_AHEAD = 1.2; // close query centre: eye + dir x 1.2, lowered by QUERY_DROP
+// 2. cone: every mob in front of the user up to the sword's reach (owner 2026-12-06: "kill 4 at once" worked only
+//    within the old 2.2-block melee cone; now the whole reach hits up to four, crosshair or not). Its body points
+//    (feet, middle, head) are measured from the eye; vanilla reach ends at the hitbox, half a mob's width (CONE_PAD)
+//    nearer than its centre line, so the cone reaches CONE_PAD further.
 export const QUERY_DROP = 0.8; // the engine measures to an entity's feet, a standing mob's feet are 1.6 below the eye
-export const QUERY_RADIUS = 1.7;
-export const QUERY_CAP = 4; // `closest`, and the most mobs hurt per mob pulse
+export const QUERY_CAP = 4; // the most mobs hurt per mob pulse
+export const QUERY_SCAN = 8; // `closest`: room for mobs beside the cone without crowding out those inside it
 export const CONE_DEGREES = 30;
 export const CONE_COS = Math.cos((CONE_DEGREES * Math.PI) / 180);
-export const MAX_RANGE = 2.2; // close cone: blocks from the eye
+export const CONE_PAD = 0.3; // a zombie's half width
 export const POINT_BLANK = 0.8; // closer than this the angle is ignored
+// The cone's length for an entity reach (reachFor(...).entity).
+export const coneRange = (reach) => reach + CONE_PAD;
+// One entity query covering the cone: a sphere centred halfway along it and lowered by QUERY_DROP. A cone point lies at
+// most 0.62 x range from that centre (30 degrees, at full range); feet sit up to 1.6 below a body point. Writes `query`.
+export function coneQuery(eye, dir, range, query) {
+  const half = range / 2;
+  query.location.x = eye.x + dir.x * half;
+  query.location.y = eye.y + dir.y * half - QUERY_DROP;
+  query.location.z = eye.z + dir.z * half;
+  query.maxDistance = 0.65 * range + 1.2;
+  return query;
+}
 export const CUT_TAG = "minecraft:is_axe_item_destructible"; // the runtime tag vanilla axes read; no deny list
 // Leaves (owner 2026-12-05: cut like a hand or an axe breaks them). `minecraft:leaves` is vanilla's leaves tag: the
 // 1.26.50+ vanilla tree features replace `query.any_tag('minecraft:leaves')` where the old ones listed every leaf id
@@ -107,24 +121,24 @@ export const mobPulse = (pulseNumber) => pulseNumber % MOB_EVERY === 0; // the f
 
 // ---- mob cone ----
 // Is `point` inside the saw's cone from the eye? `dir` must be unit length.
-export function inCone(origin, dir, point) {
+export function inCone(origin, dir, point, range) {
   const dx = point.x - origin.x;
   const dy = point.y - origin.y;
   const dz = point.z - origin.z;
   const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
-  if (dist > MAX_RANGE) return false;
+  if (dist > range) return false;
   if (dist < POINT_BLANK) return true;
   return (dx * dir.x + dy * dir.y + dz * dir.z) / dist >= CONE_COS;
 }
 
 // A creature counts when its feet (+0.2), middle or head is inside the cone (a zombie in melee range stands below the
-// aim line). Returns that point (for the line-of-sight ray) or undefined.
-export function bodyInCone(origin, dir, feet, head) {
+// aim line). `range`: coneRange(reach). Returns that point (for the line-of-sight ray) or undefined.
+export function bodyInCone(origin, dir, feet, head, range) {
   const mid = { x: feet.x, y: (feet.y + head.y) / 2, z: feet.z };
-  if (inCone(origin, dir, mid)) return mid;
-  if (inCone(origin, dir, head)) return head;
+  if (inCone(origin, dir, mid, range)) return mid;
+  if (inCone(origin, dir, head, range)) return head;
   const low = { x: feet.x, y: feet.y + 0.2, z: feet.z };
-  return inCone(origin, dir, low) ? low : undefined;
+  return inCone(origin, dir, low, range) ? low : undefined;
 }
 
 // The aimed mob: the first hit of the entity ray that may be hurt and is not already hurt this pulse (`hurt`: ids).

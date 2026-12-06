@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import {
   cuttable, newAim, aimAt, clearAim, mobPulse, bodyInCone, inCone, canHurt, aimedTarget, EXCLUDED_TYPES,
-  CUT_TAG, LEAVES_TAG, SWORD_TAG, CUT_TAGS, EXTRA_CUT_IDS, CUT_TICKS, PULSE_TICKS, DAMAGE, MOB_EVERY, QUERY_CAP, CONE_COS, MAX_RANGE, VANILLA_REACH, reachFor,
+  CUT_TAG, LEAVES_TAG, SWORD_TAG, CUT_TAGS, EXTRA_CUT_IDS, CUT_TICKS, PULSE_TICKS, DAMAGE, MOB_EVERY, QUERY_CAP, QUERY_SCAN, CONE_COS, CONE_PAD, coneRange, coneQuery, VANILLA_REACH, reachFor,
 } from "../overkill_weapons_bp/scripts/saw_rules.js";
 
 const block = (typeId, tags = [], extra = {}) => ({ typeId, isLiquid: false, gameMode: "Survival", hasTag: (t) => tags.includes(t), ...extra });
@@ -80,19 +80,37 @@ const block = (typeId, tags = [], extra = {}) => ({ typeId, isLiquid: false, gam
   assert.equal(canHurt("minecraft:player", undefined), true);
   assert.equal(canHurt("minecraft:zombie", false), true);
 }
-{ // cone: 30 degrees, 2.2 blocks, feet/middle/head points
+{ // cone: 30 degrees, as long as the sword's reach (owner 2026-12-06), feet/middle/head points
   const origin = { x: 0, y: 65.6, z: 0 };
   const dir = { x: 0, y: 0, z: 1 };
+  const range = coneRange(2.9);
   const at = (angle, dist) => ({ x: Math.sin((angle * Math.PI) / 180) * dist, y: origin.y, z: Math.cos((angle * Math.PI) / 180) * dist });
   assert.ok(Math.abs(CONE_COS - Math.cos(Math.PI / 6)) < 1e-12);
-  assert.equal(inCone(origin, dir, at(29, 1.5)), true);
-  assert.equal(inCone(origin, dir, at(31, 1.5)), false);
-  assert.equal(inCone(origin, dir, at(0, MAX_RANGE - 0.01)), true);
-  assert.equal(inCone(origin, dir, at(0, MAX_RANGE + 0.01)), false);
-  assert.equal(inCone(origin, dir, at(180, 1.5)), false);
-  assert.equal(inCone(origin, dir, at(90, 0.5)), true, "point blank");
-  assert.ok(bodyInCone(origin, dir, { x: 0, y: 64, z: 1.5 }, { x: 0, y: 65.6, z: 1.5 }), "melee-range zombie below the aim line");
-  assert.equal(bodyInCone(origin, dir, { x: 2.5, y: 64, z: 1 }, { x: 2.5, y: 65.6, z: 1 }), undefined);
+  assert.equal(range, 2.9 + CONE_PAD, "to the hitbox, as vanilla measures reach");
+  assert.equal(inCone(origin, dir, at(29, 1.5), range), true);
+  assert.equal(inCone(origin, dir, at(31, 1.5), range), false);
+  assert.equal(inCone(origin, dir, at(0, range - 0.01), range), true);
+  assert.equal(inCone(origin, dir, at(0, range + 0.01), range), false);
+  assert.equal(inCone(origin, dir, at(180, 1.5), range), false);
+  assert.equal(inCone(origin, dir, at(90, 0.5), range), true, "point blank");
+  assert.ok(bodyInCone(origin, dir, { x: 0, y: 64, z: 1.5 }, { x: 0, y: 65.6, z: 1.5 }, range), "melee-range zombie below the aim line");
+  assert.equal(bodyInCone(origin, dir, { x: 2.5, y: 64, z: 1 }, { x: 2.5, y: 65.6, z: 1 }, range), undefined);
+  // A line of zombies straight ahead: all within the sword's reach are in the cone (the owner's four-at-once kill).
+  for (const z of [1, 1.8, 2.6, 3.1]) assert.ok(bodyInCone(origin, dir, { x: 0, y: 64, z }, { x: 0, y: 65.6, z }, range), `zombie at ${z}`);
+  assert.equal(bodyInCone(origin, dir, { x: 0, y: 64, z: 3.6 }, { x: 0, y: 65.6, z: 3.6 }, range), undefined, "past the reach");
+  assert.ok(bodyInCone(origin, dir, { x: 0, y: 64, z: 5.5 }, { x: 0, y: 65.6, z: 5.5 }, coneRange(5.6)), "Creative reach");
+  // The query sphere holds the feet of every mob whose body point is in the cone, for every reach.
+  for (const reach of [2.9, 5.6, 7]) {
+    const r = coneRange(reach);
+    const q = coneQuery(origin, dir, r, { location: { x: 0, y: 0, z: 0 } });
+    for (let angle = -30; angle <= 30; angle += 5) for (let d = 0; d <= r; d += 0.1) for (const lift of [0, 0.8, 1.6]) {
+      const p = at(angle, d);
+      const feet = { x: p.x, y: p.y - lift, z: p.z };
+      const dist = Math.hypot(feet.x - q.location.x, feet.y - q.location.y, feet.z - q.location.z);
+      assert.ok(dist <= q.maxDistance, `reach ${reach}: feet at ${angle} deg, ${d.toFixed(1)} blocks, ${lift} below`);
+    }
+  }
+  assert.ok(QUERY_SCAN >= QUERY_CAP);
   console.log("ok mob rules");
 }
 { // vanilla Bedrock reach per game mode and input (minecraft.wiki "Interaction range", read 2026-12-05, game 1.26.65)
@@ -108,7 +126,7 @@ const block = (typeId, tags = [], extra = {}) => ({ typeId, isLiquid: false, gam
   assert.deepEqual(r("Creative", "Touch"), [11.5, 7]);
   assert.equal(reachFor("Survival", "Touch"), reachFor("Survival", "Touch"), "a shared row: nothing allocated per pulse");
   assert.ok(Object.isFrozen(VANILLA_REACH.touch.other), "the table cannot be edited by a caller");
-  assert.ok(MAX_RANGE < VANILLA_REACH.pointer.other.entity, "the close cone stays a melee helper inside the sword's reach");
+  assert.ok(coneRange(VANILLA_REACH.pointer.other.entity) > VANILLA_REACH.pointer.other.entity, "the cone covers the whole sword reach");
   const mob = (id, typeId = "minecraft:zombie", isValid = true) => ({ entity: { id, typeId, isValid } });
   assert.equal(aimedTarget([], "u", [], true), undefined);
   assert.equal(aimedTarget([mob("a"), mob("b")], "u", [], true).entity.id, "a", "the first on the line");
