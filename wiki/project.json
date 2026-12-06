@@ -44,6 +44,48 @@
       "label": "Damage range",
       "unit": "blocks",
       "featureId": "okw:grenade"
+    },
+    {
+      "id": "okw:flamethrower/damage",
+      "file": "overkill_weapons_bp/scripts/flame_rules.js",
+      "constant": "DAMAGE",
+      "label": "Damage per hit",
+      "unit": "damage",
+      "featureId": "okw:flamethrower"
+    },
+    {
+      "id": "okw:flamethrower/reach",
+      "file": "overkill_weapons_bp/scripts/flame_rules.js",
+      "constant": "MAX_RANGE",
+      "label": "Reach",
+      "unit": "blocks",
+      "featureId": "okw:flamethrower"
+    },
+    {
+      "id": "okw:flamethrower/tank",
+      "file": "overkill_weapons_bp/items/flamethrower.json",
+      "pointer": "/minecraft:item/components/minecraft:durability/max_durability",
+      "scale": 0.05,
+      "label": "Full tank",
+      "unit": "seconds",
+      "featureId": "okw:flamethrower"
+    },
+    {
+      "id": "okw:chainsaw/damage",
+      "file": "overkill_weapons_bp/scripts/saw_rules.js",
+      "constant": "DAMAGE",
+      "label": "Damage per hit",
+      "unit": "damage",
+      "featureId": "okw:chainsaw"
+    },
+    {
+      "id": "okw:chainsaw/tank",
+      "file": "overkill_weapons_bp/items/chainsaw.json",
+      "pointer": "/minecraft:item/components/minecraft:durability/max_durability",
+      "scale": 0.05,
+      "label": "Full tank",
+      "unit": "seconds",
+      "featureId": "okw:chainsaw"
     }
   ],
   "settingBindings": [

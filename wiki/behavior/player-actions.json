@@ -33,7 +33,30 @@
   {
     "featureId": "okw:grenade",
     "id": "okw:grenade/blast",
-    "text": "Friendly fire: the blast hurts everything alive within {{okw:grenade/damage-range}} blocks, not only hostile mobs. That includes you, other players, pets and villagers. Damage is highest at the centre, up to 43 (more than a full health bar), and less with distance and behind cover, so throw it well away from yourself and your friends. It works underwater and does not start fires or destroy items lying on the ground. It breaks no blocks unless the world setting \"Grenade explosions break blocks\" is on.",
+    "text": "The blast hurts everything alive within {{okw:grenade/damage-range}} blocks. Damage is highest at the centre, up to 43 (more than a full health bar), and less with distance and behind cover. It works underwater and does not start fires or destroy items lying on the ground. It breaks no blocks unless the world setting \"Grenade explosions break blocks\" is on.",
+    "evidence": [
+      {
+        "path": "docs/VANILLA_PARITY.md",
+        "sha256": "6b25bf4655482446ed206eb7f94401b5a0b367a66276be6519141279834834a3"
+      },
+      {
+        "path": "overkill_weapons_bp/entities/grenade_projectile.json",
+        "sha256": "033f2ae55de711f243c1690cd4281559f921124fb0465944475af2a8fdcfbb1d"
+      },
+      {
+        "path": "overkill_weapons_bp/items/grenade.json",
+        "sha256": "646b9f97cb45cd8d5cf9d1eade76c78d5c7d2f750f719209b8694873dddef804"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/main.js",
+        "sha256": "8728e112e2719b97f391420145b5efd98adfe95b4e4465e058c99b770d1182b9"
+      }
+    ]
+  },
+  {
+    "featureId": "okw:grenade",
+    "id": "okw:grenade/friendly-fire",
+    "text": "Friendly fire: the blast does not pick targets. It hurts you, other players, pets and villagers as well as hostile mobs, so throw it well away from yourself and your friends.",
     "evidence": [
       {
         "path": "docs/VANILLA_PARITY.md",
@@ -56,7 +79,34 @@
   {
     "featureId": "okw:grenade",
     "id": "okw:grenade/setting",
-    "text": "Setting \"Grenade explosions break blocks\": find it under edit world, then the add-on's settings; it applies to everyone in that world. Off (the default), grenades leave every block intact. On, the blast also breaks blocks near where it lands, but it is weaker and smaller than TNT: it breaks soft blocks such as dirt, sand, glass and wood close to the blast and hardly scratches stone. Like TNT, it breaks no blocks underwater. Only some of the broken blocks drop as items. The damage to creatures stays the same, but the blast pushes them back only within about 4 blocks instead of 6.",
+    "text": "Setting \"Grenade explosions break blocks\": find it under edit world, then the add-on's settings; it applies to everyone in that world. Off (the default), grenades leave every block intact.",
+    "evidence": [
+      {
+        "path": "docs/VANILLA_PARITY.md",
+        "sha256": "6b25bf4655482446ed206eb7f94401b5a0b367a66276be6519141279834834a3"
+      },
+      {
+        "path": "overkill_weapons_bp/entities/grenade_projectile.json",
+        "sha256": "033f2ae55de711f243c1690cd4281559f921124fb0465944475af2a8fdcfbb1d"
+      },
+      {
+        "path": "overkill_weapons_bp/items/grenade.json",
+        "sha256": "646b9f97cb45cd8d5cf9d1eade76c78d5c7d2f750f719209b8694873dddef804"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/main.js",
+        "sha256": "8728e112e2719b97f391420145b5efd98adfe95b4e4465e058c99b770d1182b9"
+      },
+      {
+        "path": "overkill_weapons_bp/manifest.json",
+        "sha256": "9d36f5f404faa41a9be28c69cc0dd68aeeb10c45e7d862b843c7219e5e35170f"
+      }
+    ]
+  },
+  {
+    "featureId": "okw:grenade",
+    "id": "okw:grenade/breaking",
+    "text": "On, the blast also breaks blocks near where it lands, but it is weaker and smaller than TNT: it breaks soft blocks such as dirt, sand, glass and wood close to the blast and hardly scratches stone. Like TNT, it breaks no blocks underwater, and only some of the broken blocks drop as items. The damage to creatures stays the same, but the blast pushes them back only within about 4 blocks instead of 6.",
     "evidence": [
       {
         "path": "docs/VANILLA_PARITY.md",
@@ -129,7 +179,176 @@
   {
     "featureId": "okw:flamethrower",
     "id": "okw:flamethrower/use",
-    "text": "Hold use for a 4-block jet of burning fuel. Creatures in front of you, up to eight at a time, take 7 fire damage twice a second and catch fire; mobs that cannot burn, such as blazes and striders, and anyone with Fire Resistance are unharmed. Friendly fire: that includes pets and villagers, and other players while Friendly fire is on in the world settings. Your kills count as yours, with the XP and the drops only a player kill gives. A Creeper it hits is lit like with Flint and Steel: it hisses, swells and explodes after its usual fuse unless it dies first, so step back. The burning fuel also sets fire where it lands, on stone as well as on wood, like Flint and Steel, and that fire spreads to flammable blocks nearby; the world setting \"Flamethrower sets blocks on fire\" turns this off. It never starts a fire right next to you, only a little further away. The flame stops at walls but passes through water: it melts ice below the surface yet lights nothing under water. While it runs it burns fuel from its durability bar, even when it hits nothing, and slows you down. A full tank lasts one minute; refuel it with Fuel Cans. In Creative it uses no fuel. It does not work under water: you cannot start it there, and diving while it runs switches it off with a fizz; press again after surfacing. Left-click is a plain punch that never wears it down. It cannot be enchanted or repaired on an anvil.",
+    "text": "Hold use for a 4-block jet of burning fuel. Creatures in front of you, up to eight at a time, take 7 fire damage twice a second and catch fire. Mobs that cannot burn, such as blazes and striders, and anyone with Fire Resistance are unharmed.",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/items/flamethrower.json",
+        "sha256": "2034a8e7314a200d28425cf89455b239300902be3aa4c47b9df433239f359602"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/flame_rules.js",
+        "sha256": "4b51347ca65f120fd17de7dc036d69da6f18400db1b34f24948f47fbabda8ac3"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/flame_weapon.js",
+        "sha256": "b2e8976615eb2780c65b2ff731b46fab0ef3ddc27c1c5ecbedc83c23f205770d"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/fuel_rules.js",
+        "sha256": "0cb4d81bdccb716a68d42774f55d1705730d7ab1ddfe65c0b7c52c4b3bbec9a7"
+      }
+    ]
+  },
+  {
+    "featureId": "okw:flamethrower",
+    "id": "okw:flamethrower/friendly-fire",
+    "text": "Friendly fire: the flame also hurts pets and villagers, and other players while Friendly fire is on in the world settings. Your kills count as yours, with the XP and the drops only a player kill gives.",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/items/flamethrower.json",
+        "sha256": "2034a8e7314a200d28425cf89455b239300902be3aa4c47b9df433239f359602"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/flame_rules.js",
+        "sha256": "4b51347ca65f120fd17de7dc036d69da6f18400db1b34f24948f47fbabda8ac3"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/flame_weapon.js",
+        "sha256": "b2e8976615eb2780c65b2ff731b46fab0ef3ddc27c1c5ecbedc83c23f205770d"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/fuel_rules.js",
+        "sha256": "0cb4d81bdccb716a68d42774f55d1705730d7ab1ddfe65c0b7c52c4b3bbec9a7"
+      }
+    ]
+  },
+  {
+    "featureId": "okw:flamethrower",
+    "id": "okw:flamethrower/creepers",
+    "text": "A Creeper it hits is lit like with Flint and Steel: it hisses, swells and explodes after its usual fuse unless it dies first, so step back.",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/items/flamethrower.json",
+        "sha256": "2034a8e7314a200d28425cf89455b239300902be3aa4c47b9df433239f359602"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/flame_rules.js",
+        "sha256": "4b51347ca65f120fd17de7dc036d69da6f18400db1b34f24948f47fbabda8ac3"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/flame_weapon.js",
+        "sha256": "b2e8976615eb2780c65b2ff731b46fab0ef3ddc27c1c5ecbedc83c23f205770d"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/fuel_rules.js",
+        "sha256": "0cb4d81bdccb716a68d42774f55d1705730d7ab1ddfe65c0b7c52c4b3bbec9a7"
+      }
+    ]
+  },
+  {
+    "featureId": "okw:flamethrower",
+    "id": "okw:flamethrower/fire",
+    "text": "The burning fuel sets fire where it lands, on stone as well as on wood, like Flint and Steel, and that fire spreads to flammable blocks nearby. It never lights the space within about one and a half blocks of you, even when you aim at something just beyond it. The world setting \"Flamethrower sets blocks on fire\" turns all of this off.",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/items/flamethrower.json",
+        "sha256": "2034a8e7314a200d28425cf89455b239300902be3aa4c47b9df433239f359602"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/flame_rules.js",
+        "sha256": "4b51347ca65f120fd17de7dc036d69da6f18400db1b34f24948f47fbabda8ac3"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/flame_weapon.js",
+        "sha256": "b2e8976615eb2780c65b2ff731b46fab0ef3ddc27c1c5ecbedc83c23f205770d"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/fuel_rules.js",
+        "sha256": "0cb4d81bdccb716a68d42774f55d1705730d7ab1ddfe65c0b7c52c4b3bbec9a7"
+      }
+    ]
+  },
+  {
+    "featureId": "okw:flamethrower",
+    "id": "okw:flamethrower/water",
+    "text": "The flame stops at walls but passes through water: it melts ice below the surface yet lights nothing under water. With your head under water it does not run at all: you cannot start it there, and diving while it runs switches it off with a fizz. Press again after surfacing.",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/items/flamethrower.json",
+        "sha256": "2034a8e7314a200d28425cf89455b239300902be3aa4c47b9df433239f359602"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/flame_rules.js",
+        "sha256": "4b51347ca65f120fd17de7dc036d69da6f18400db1b34f24948f47fbabda8ac3"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/flame_weapon.js",
+        "sha256": "b2e8976615eb2780c65b2ff731b46fab0ef3ddc27c1c5ecbedc83c23f205770d"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/fuel_rules.js",
+        "sha256": "0cb4d81bdccb716a68d42774f55d1705730d7ab1ddfe65c0b7c52c4b3bbec9a7"
+      }
+    ]
+  },
+  {
+    "featureId": "okw:flamethrower",
+    "id": "okw:flamethrower/fuel",
+    "text": "Fuel: it burns fuel from its durability bar while it runs, even when it hits nothing, and a full tank lasts one minute. To refuel, hold use on the empty Flamethrower with Fuel Cans in your inventory; a full tank takes two seconds. In Creative it uses no fuel.",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/items/flamethrower.json",
+        "sha256": "2034a8e7314a200d28425cf89455b239300902be3aa4c47b9df433239f359602"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/flame_rules.js",
+        "sha256": "4b51347ca65f120fd17de7dc036d69da6f18400db1b34f24948f47fbabda8ac3"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/flame_weapon.js",
+        "sha256": "b2e8976615eb2780c65b2ff731b46fab0ef3ddc27c1c5ecbedc83c23f205770d"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/fuel_rules.js",
+        "sha256": "0cb4d81bdccb716a68d42774f55d1705730d7ab1ddfe65c0b7c52c4b3bbec9a7"
+      },
+      {
+        "path": "overkill_weapons_bp/items/fuel_can.json",
+        "sha256": "0b1e54647db4e1c69de2459cda4465f64e9bada576e1c0a21ea1d99b08837bda"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/fuel_weapons.js",
+        "sha256": "7258f6348f086e8fd63071bba8338d2d3f6544cbcc3c7c88244417ca773680de"
+      }
+    ]
+  },
+  {
+    "featureId": "okw:flamethrower",
+    "id": "okw:flamethrower/slowdown",
+    "text": "Trade-off: while it runs you move at 70% of your normal speed.",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/items/flamethrower.json",
+        "sha256": "2034a8e7314a200d28425cf89455b239300902be3aa4c47b9df433239f359602"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/flame_rules.js",
+        "sha256": "4b51347ca65f120fd17de7dc036d69da6f18400db1b34f24948f47fbabda8ac3"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/flame_weapon.js",
+        "sha256": "b2e8976615eb2780c65b2ff731b46fab0ef3ddc27c1c5ecbedc83c23f205770d"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/fuel_rules.js",
+        "sha256": "0cb4d81bdccb716a68d42774f55d1705730d7ab1ddfe65c0b7c52c4b3bbec9a7"
+      }
+    ]
+  },
+  {
+    "featureId": "okw:flamethrower",
+    "id": "okw:flamethrower/tool",
+    "text": "Left-click is a plain punch that never wears it down. It cannot be enchanted or repaired on an anvil.",
     "evidence": [
       {
         "path": "overkill_weapons_bp/items/flamethrower.json",
@@ -152,7 +371,115 @@
   {
     "featureId": "okw:flamethrower",
     "id": "okw:flamethrower/setting",
-    "text": "Setting \"Flamethrower sets blocks on fire\": find it under edit world, then the add-on's settings; it applies to everyone in that world. On (the default), the flame sets fire to any block it hits, like Flint and Steel: steady aim on one spot starts a fire within a second or two, a short burst now and then. From then on it is ordinary fire: it spreads to wood, leaves, wool and other flammable blocks nearby, and on stone and other blocks that do not burn it goes out by itself. On Netherrack and Magma Blocks it keeps burning, and on top of Soul Sand and Soul Soil it is soul fire. Grass, flowers and other flammable plants catch from the fire beside them and burn away. It also lights campfires and candles, sets off TNT, and lights a Nether Portal when you aim into a finished Obsidian frame. The block the flame hits also melts after a quarter of a second of steady aim: Ice and Frosted Ice turn into water (into nothing in the Nether), and snow layers, Snow Blocks and Powder Snow vanish; Packed Ice and Blue Ice never melt. A Wet Sponge dries into a Sponge the same way, with a puff of steam. It changes no blocks in Adventure mode; it starts no fires underwater, in rain that falls on the spot, or while the fire spread game rule is off (melting does not need fire spread). Off, the flame still hurts and burns creatures and lights Creepers, but leaves every block alone.",
+    "text": "Setting \"Flamethrower sets blocks on fire\": find it under edit world, then the add-on's settings; it applies to everyone in that world. On (the default), the flame sets fire to any block it hits, like Flint and Steel. Off, the flame still hurts and burns creatures and lights Creepers, but leaves every block alone.",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/items/flamethrower.json",
+        "sha256": "2034a8e7314a200d28425cf89455b239300902be3aa4c47b9df433239f359602"
+      },
+      {
+        "path": "overkill_weapons_bp/manifest.json",
+        "sha256": "9d36f5f404faa41a9be28c69cc0dd68aeeb10c45e7d862b843c7219e5e35170f"
+      },
+      {
+        "path": "overkill_weapons_bp/recipes/flamethrower.json",
+        "sha256": "f6818a72053905d23fca01e0ab3304166d6e99a58826f7a20fff4d2ef38dd340"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/flame_rules.js",
+        "sha256": "4b51347ca65f120fd17de7dc036d69da6f18400db1b34f24948f47fbabda8ac3"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/flame_weapon.js",
+        "sha256": "b2e8976615eb2780c65b2ff731b46fab0ef3ddc27c1c5ecbedc83c23f205770d"
+      }
+    ]
+  },
+  {
+    "featureId": "okw:flamethrower",
+    "id": "okw:flamethrower/burning",
+    "text": "With the setting on, steady aim on one spot starts a fire within a second or two, a short burst now and then. From then on it is ordinary fire: it spreads to wood, leaves, wool and other flammable blocks nearby, and on stone and other blocks that do not burn it goes out by itself. On Netherrack and Magma Blocks it keeps burning, and on top of Soul Sand and Soul Soil it is soul fire.",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/items/flamethrower.json",
+        "sha256": "2034a8e7314a200d28425cf89455b239300902be3aa4c47b9df433239f359602"
+      },
+      {
+        "path": "overkill_weapons_bp/manifest.json",
+        "sha256": "9d36f5f404faa41a9be28c69cc0dd68aeeb10c45e7d862b843c7219e5e35170f"
+      },
+      {
+        "path": "overkill_weapons_bp/recipes/flamethrower.json",
+        "sha256": "f6818a72053905d23fca01e0ab3304166d6e99a58826f7a20fff4d2ef38dd340"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/flame_rules.js",
+        "sha256": "4b51347ca65f120fd17de7dc036d69da6f18400db1b34f24948f47fbabda8ac3"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/flame_weapon.js",
+        "sha256": "b2e8976615eb2780c65b2ff731b46fab0ef3ddc27c1c5ecbedc83c23f205770d"
+      }
+    ]
+  },
+  {
+    "featureId": "okw:flamethrower",
+    "id": "okw:flamethrower/lighting",
+    "text": "Grass, flowers and other flammable plants catch from the fire beside them and burn away. The flame also lights campfires and candles, sets off TNT, and lights a Nether Portal when you aim into a finished Obsidian frame.",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/items/flamethrower.json",
+        "sha256": "2034a8e7314a200d28425cf89455b239300902be3aa4c47b9df433239f359602"
+      },
+      {
+        "path": "overkill_weapons_bp/manifest.json",
+        "sha256": "9d36f5f404faa41a9be28c69cc0dd68aeeb10c45e7d862b843c7219e5e35170f"
+      },
+      {
+        "path": "overkill_weapons_bp/recipes/flamethrower.json",
+        "sha256": "f6818a72053905d23fca01e0ab3304166d6e99a58826f7a20fff4d2ef38dd340"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/flame_rules.js",
+        "sha256": "4b51347ca65f120fd17de7dc036d69da6f18400db1b34f24948f47fbabda8ac3"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/flame_weapon.js",
+        "sha256": "b2e8976615eb2780c65b2ff731b46fab0ef3ddc27c1c5ecbedc83c23f205770d"
+      }
+    ]
+  },
+  {
+    "featureId": "okw:flamethrower",
+    "id": "okw:flamethrower/melting",
+    "text": "The block the flame hits melts after a quarter of a second of steady aim: Ice, and the ice that Frost Walker boots make, turns into water (into nothing in the Nether), and snow layers, Snow Blocks and Powder Snow vanish. Packed Ice and Blue Ice never melt. A Wet Sponge dries into a Sponge the same way, with a puff of steam.",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/items/flamethrower.json",
+        "sha256": "2034a8e7314a200d28425cf89455b239300902be3aa4c47b9df433239f359602"
+      },
+      {
+        "path": "overkill_weapons_bp/manifest.json",
+        "sha256": "9d36f5f404faa41a9be28c69cc0dd68aeeb10c45e7d862b843c7219e5e35170f"
+      },
+      {
+        "path": "overkill_weapons_bp/recipes/flamethrower.json",
+        "sha256": "f6818a72053905d23fca01e0ab3304166d6e99a58826f7a20fff4d2ef38dd340"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/flame_rules.js",
+        "sha256": "4b51347ca65f120fd17de7dc036d69da6f18400db1b34f24948f47fbabda8ac3"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/flame_weapon.js",
+        "sha256": "b2e8976615eb2780c65b2ff731b46fab0ef3ddc27c1c5ecbedc83c23f205770d"
+      }
+    ]
+  },
+  {
+    "featureId": "okw:flamethrower",
+    "id": "okw:flamethrower/no-fire",
+    "text": "It changes no blocks in Adventure mode. It starts no fires underwater, in rain that falls on the spot, or while the fire spread game rule is off; melting still works without fire spread.",
     "evidence": [
       {
         "path": "overkill_weapons_bp/items/flamethrower.json",
@@ -179,7 +506,171 @@
   {
     "featureId": "okw:chainsaw",
     "id": "okw:chainsaw/use",
-    "text": "Hold use and aim at a block an axe breaks quickly, such as wood, planks, doors, fences, chests, vines or glow lichen, or at leaves, weeping, twisting or cave vines, or a cobweb. Keep it there for about a third of a second: the block breaks and drops what it would with the right tool (leaves sometimes give a sapling, sticks or an apple, never the leaves themselves; a cobweb gives string, as with a sword). It cuts one block at a time and does not fell whole trees, and it aims past tall grass, flowers and torches at the block behind them. Creatures right in front of you take 8 damage twice a second, up to four at once, counting the one in your crosshair (only the first one in line, as with a sword; tall grass and flowers do not shield it, walls do). Friendly fire: that includes pets and villagers, and other players while Friendly fire is on in the world settings. Your kills count as yours, with the XP and the drops only a player kill gives. While it runs it burns fuel from its durability bar, even when it hits nothing, and slows you down. A full tank lasts one minute; refuel it with Fuel Cans. In Creative it uses no fuel. It cuts nothing in Adventure mode. It does not work under water: you cannot start it there, and diving while it runs switches it off with a fizz; press again after surfacing. Left-click is a plain punch that never wears it down. It cannot be enchanted or repaired on an anvil. Reach: it cuts blocks as far as an axe reaches (about five blocks; on a touch screen six, or eleven in Creative) and hits the creature in your crosshair as far as a sword reaches (about three blocks; in Creative five and a half, or seven on a touch screen).",
+    "text": "Hold use and aim at a block an axe breaks quickly, such as wood, planks, doors, fences, chests, vines or glow lichen, or at leaves, weeping, twisting or cave vines, or a cobweb. Keep it there for about a third of a second and the block breaks, dropping what it would with the right tool: leaves sometimes give a sapling, sticks or an apple but never themselves, and a cobweb gives string, as with a sword.",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/items/chainsaw.json",
+        "sha256": "5622fa7211db99d2eb63c3ece982ff9ff82cdb51fea13864a4976f3e8f334bb7"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/saw_rules.js",
+        "sha256": "cb2caf0cfe6c1d49bc96734a50406197eb31159f6cc2c4ef0934d6fcb78a2ab6"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/saw_weapon.js",
+        "sha256": "b6991a14304dc45b1b53e0c438ebdf044247dbf80575de1ec57789df3ebc66d1"
+      }
+    ]
+  },
+  {
+    "featureId": "okw:chainsaw",
+    "id": "okw:chainsaw/aim",
+    "text": "It cuts one block at a time and does not fell whole trees. It aims past tall grass, flowers and torches at the block behind them. It cuts your house as readily as a tree, so mind where you aim. It cuts nothing in Adventure mode.",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/items/chainsaw.json",
+        "sha256": "5622fa7211db99d2eb63c3ece982ff9ff82cdb51fea13864a4976f3e8f334bb7"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/saw_rules.js",
+        "sha256": "cb2caf0cfe6c1d49bc96734a50406197eb31159f6cc2c4ef0934d6fcb78a2ab6"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/saw_weapon.js",
+        "sha256": "b6991a14304dc45b1b53e0c438ebdf044247dbf80575de1ec57789df3ebc66d1"
+      }
+    ]
+  },
+  {
+    "featureId": "okw:chainsaw",
+    "id": "okw:chainsaw/creatures",
+    "text": "Creatures take 8 damage twice a second, up to four at once: those right in front of you and the one in your crosshair. Of a line of creatures, only the first in the crosshair is hit, as with a sword. Tall grass and flowers do not shield them; walls do.",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/items/chainsaw.json",
+        "sha256": "5622fa7211db99d2eb63c3ece982ff9ff82cdb51fea13864a4976f3e8f334bb7"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/saw_rules.js",
+        "sha256": "cb2caf0cfe6c1d49bc96734a50406197eb31159f6cc2c4ef0934d6fcb78a2ab6"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/saw_weapon.js",
+        "sha256": "b6991a14304dc45b1b53e0c438ebdf044247dbf80575de1ec57789df3ebc66d1"
+      }
+    ]
+  },
+  {
+    "featureId": "okw:chainsaw",
+    "id": "okw:chainsaw/friendly-fire",
+    "text": "Friendly fire: the saw also hurts pets and villagers, and other players while Friendly fire is on in the world settings. Your kills count as yours, with the XP and the drops only a player kill gives.",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/items/chainsaw.json",
+        "sha256": "5622fa7211db99d2eb63c3ece982ff9ff82cdb51fea13864a4976f3e8f334bb7"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/saw_rules.js",
+        "sha256": "cb2caf0cfe6c1d49bc96734a50406197eb31159f6cc2c4ef0934d6fcb78a2ab6"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/saw_weapon.js",
+        "sha256": "b6991a14304dc45b1b53e0c438ebdf044247dbf80575de1ec57789df3ebc66d1"
+      }
+    ]
+  },
+  {
+    "featureId": "okw:chainsaw",
+    "id": "okw:chainsaw/reach",
+    "text": "Reach: it cuts blocks as far as an axe reaches, 5.2 blocks (6.2 on a touch screen, 11.5 on a touch screen in Creative), and hits creatures as far as a sword reaches, 2.9 blocks (5.6 in Creative, 7 on a touch screen in Creative).",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/items/chainsaw.json",
+        "sha256": "5622fa7211db99d2eb63c3ece982ff9ff82cdb51fea13864a4976f3e8f334bb7"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/saw_rules.js",
+        "sha256": "cb2caf0cfe6c1d49bc96734a50406197eb31159f6cc2c4ef0934d6fcb78a2ab6"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/saw_weapon.js",
+        "sha256": "b6991a14304dc45b1b53e0c438ebdf044247dbf80575de1ec57789df3ebc66d1"
+      }
+    ]
+  },
+  {
+    "featureId": "okw:chainsaw",
+    "id": "okw:chainsaw/fuel",
+    "text": "Fuel: it burns fuel from its durability bar while it runs, even when it hits nothing, and a full tank lasts one minute. To refuel, hold use on the empty Chainsaw with Fuel Cans in your inventory; a full tank takes two seconds. In Creative it uses no fuel.",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/items/chainsaw.json",
+        "sha256": "5622fa7211db99d2eb63c3ece982ff9ff82cdb51fea13864a4976f3e8f334bb7"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/saw_rules.js",
+        "sha256": "cb2caf0cfe6c1d49bc96734a50406197eb31159f6cc2c4ef0934d6fcb78a2ab6"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/saw_weapon.js",
+        "sha256": "b6991a14304dc45b1b53e0c438ebdf044247dbf80575de1ec57789df3ebc66d1"
+      },
+      {
+        "path": "overkill_weapons_bp/items/fuel_can.json",
+        "sha256": "0b1e54647db4e1c69de2459cda4465f64e9bada576e1c0a21ea1d99b08837bda"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/fuel_rules.js",
+        "sha256": "0cb4d81bdccb716a68d42774f55d1705730d7ab1ddfe65c0b7c52c4b3bbec9a7"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/fuel_weapons.js",
+        "sha256": "7258f6348f086e8fd63071bba8338d2d3f6544cbcc3c7c88244417ca773680de"
+      }
+    ]
+  },
+  {
+    "featureId": "okw:chainsaw",
+    "id": "okw:chainsaw/slowdown",
+    "text": "Trade-off: while it runs you move at 60% of your normal speed, slower than with the Flamethrower.",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/items/chainsaw.json",
+        "sha256": "5622fa7211db99d2eb63c3ece982ff9ff82cdb51fea13864a4976f3e8f334bb7"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/saw_rules.js",
+        "sha256": "cb2caf0cfe6c1d49bc96734a50406197eb31159f6cc2c4ef0934d6fcb78a2ab6"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/saw_weapon.js",
+        "sha256": "b6991a14304dc45b1b53e0c438ebdf044247dbf80575de1ec57789df3ebc66d1"
+      }
+    ]
+  },
+  {
+    "featureId": "okw:chainsaw",
+    "id": "okw:chainsaw/water",
+    "text": "With your head under water it does not run at all: you cannot start it there, and diving while it runs switches it off with a fizz. Press again after surfacing.",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/items/chainsaw.json",
+        "sha256": "5622fa7211db99d2eb63c3ece982ff9ff82cdb51fea13864a4976f3e8f334bb7"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/saw_rules.js",
+        "sha256": "cb2caf0cfe6c1d49bc96734a50406197eb31159f6cc2c4ef0934d6fcb78a2ab6"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/saw_weapon.js",
+        "sha256": "b6991a14304dc45b1b53e0c438ebdf044247dbf80575de1ec57789df3ebc66d1"
+      }
+    ]
+  },
+  {
+    "featureId": "okw:chainsaw",
+    "id": "okw:chainsaw/tool",
+    "text": "Left-click is a plain punch that never wears it down. It cannot be enchanted or repaired on an anvil.",
     "evidence": [
       {
         "path": "overkill_weapons_bp/items/chainsaw.json",
@@ -198,7 +689,64 @@
   {
     "featureId": "okw:fuel_can",
     "id": "okw:fuel_can/refill",
-    "text": "A Fuel Can holds one full tank for a Flamethrower or a Chainsaw; its durability bar shows the fuel left. The easiest way to refuel is to hold use on an empty weapon with Fuel Cans in your inventory: fuel flows from your emptiest can first, on to the next one if that runs out, and the weapon's bar fills; a full tank takes two seconds. You can also hold use with a Fuel Can in your hand to pour it into the emptiest weapon in your hotbar: both bars move as the fuel flows. A pour stops when the weapon is full, when the can is empty or when you let go, and the weapon keeps what it got. One press is one pour: release and press again for the next weapon. With nothing to refuel it only clicks. A can poured dry breaks and is gone; Fuel Cans do not stack and are never refilled.",
+    "text": "A Fuel Can holds one full tank for a Flamethrower or a Chainsaw; its durability bar shows the fuel left.",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/items/fuel_can.json",
+        "sha256": "0b1e54647db4e1c69de2459cda4465f64e9bada576e1c0a21ea1d99b08837bda"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/fuel_rules.js",
+        "sha256": "0cb4d81bdccb716a68d42774f55d1705730d7ab1ddfe65c0b7c52c4b3bbec9a7"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/fuel_weapons.js",
+        "sha256": "7258f6348f086e8fd63071bba8338d2d3f6544cbcc3c7c88244417ca773680de"
+      }
+    ]
+  },
+  {
+    "featureId": "okw:fuel_can",
+    "id": "okw:fuel_can/from-inventory",
+    "text": "The easiest way to refuel: hold use on an empty weapon with Fuel Cans in your inventory. Fuel flows from your emptiest can first, on to the next one if that runs out, and the weapon's bar fills; a full tank takes two seconds.",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/items/fuel_can.json",
+        "sha256": "0b1e54647db4e1c69de2459cda4465f64e9bada576e1c0a21ea1d99b08837bda"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/fuel_rules.js",
+        "sha256": "0cb4d81bdccb716a68d42774f55d1705730d7ab1ddfe65c0b7c52c4b3bbec9a7"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/fuel_weapons.js",
+        "sha256": "7258f6348f086e8fd63071bba8338d2d3f6544cbcc3c7c88244417ca773680de"
+      }
+    ]
+  },
+  {
+    "featureId": "okw:fuel_can",
+    "id": "okw:fuel_can/pour",
+    "text": "You can also hold use with a Fuel Can in your hand to pour it into the emptiest weapon in your hotbar: both bars move as the fuel flows. A pour stops when the weapon is full, when the can is empty or when you let go, and the weapon keeps what it got. One press is one pour: release and press again for the next weapon. With nothing to refuel it only clicks.",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/items/fuel_can.json",
+        "sha256": "0b1e54647db4e1c69de2459cda4465f64e9bada576e1c0a21ea1d99b08837bda"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/fuel_rules.js",
+        "sha256": "0cb4d81bdccb716a68d42774f55d1705730d7ab1ddfe65c0b7c52c4b3bbec9a7"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/fuel_weapons.js",
+        "sha256": "7258f6348f086e8fd63071bba8338d2d3f6544cbcc3c7c88244417ca773680de"
+      }
+    ]
+  },
+  {
+    "featureId": "okw:fuel_can",
+    "id": "okw:fuel_can/empty",
+    "text": "A can poured dry breaks and is gone. Fuel Cans do not stack and are never refilled. While you pour, you move at half your normal speed.",
     "evidence": [
       {
         "path": "overkill_weapons_bp/items/fuel_can.json",
