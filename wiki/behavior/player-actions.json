@@ -10,7 +10,7 @@
       },
       {
         "path": "overkill_weapons_bp/entities/grenade_projectile.json",
-        "sha256": "033f2ae55de711f243c1690cd4281559f921124fb0465944475af2a8fdcfbb1d"
+        "sha256": "c513587e77aa404205d571be8de6af2cf81248a4d2dc688404c940805feea919"
       },
       {
         "path": "overkill_weapons_bp/items/grenade.json",
@@ -18,7 +18,7 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/main.js",
-        "sha256": "8728e112e2719b97f391420145b5efd98adfe95b4e4465e058c99b770d1182b9"
+        "sha256": "a9861c56ac0e7eec1145be39129f069fcb5e51b964e743bee1afd49bb1951c4b"
       },
       {
         "path": "overkill_weapons_rp/entity/grenade_projectile.entity.json",
@@ -33,7 +33,7 @@
   {
     "featureId": "okw:grenade",
     "id": "okw:grenade/blast",
-    "text": "The blast hurts everything alive within {{okw:grenade/damage-range}} blocks. Damage is highest at the centre, up to 43 (more than a full health bar), and less with distance and behind cover. It works underwater and does not start fires or destroy items lying on the ground. It breaks no blocks unless the world setting \"Grenade explosions break blocks\" is on.",
+    "text": "The blast hurts everything alive within {{okw:grenade/damage-range}} blocks. Damage is highest at the centre, up to 43 (more than a full health bar), and less with distance and behind cover. Creatures within about 4 blocks are also pushed back. It works underwater and does not start fires or destroy items lying on the ground. It breaks no blocks unless the world setting \"Grenade explosions break blocks\" is on.",
     "evidence": [
       {
         "path": "docs/VANILLA_PARITY.md",
@@ -41,7 +41,7 @@
       },
       {
         "path": "overkill_weapons_bp/entities/grenade_projectile.json",
-        "sha256": "033f2ae55de711f243c1690cd4281559f921124fb0465944475af2a8fdcfbb1d"
+        "sha256": "c513587e77aa404205d571be8de6af2cf81248a4d2dc688404c940805feea919"
       },
       {
         "path": "overkill_weapons_bp/items/grenade.json",
@@ -49,7 +49,7 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/main.js",
-        "sha256": "8728e112e2719b97f391420145b5efd98adfe95b4e4465e058c99b770d1182b9"
+        "sha256": "a9861c56ac0e7eec1145be39129f069fcb5e51b964e743bee1afd49bb1951c4b"
       }
     ]
   },
@@ -64,7 +64,7 @@
       },
       {
         "path": "overkill_weapons_bp/entities/grenade_projectile.json",
-        "sha256": "033f2ae55de711f243c1690cd4281559f921124fb0465944475af2a8fdcfbb1d"
+        "sha256": "c513587e77aa404205d571be8de6af2cf81248a4d2dc688404c940805feea919"
       },
       {
         "path": "overkill_weapons_bp/items/grenade.json",
@@ -72,7 +72,7 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/main.js",
-        "sha256": "8728e112e2719b97f391420145b5efd98adfe95b4e4465e058c99b770d1182b9"
+        "sha256": "a9861c56ac0e7eec1145be39129f069fcb5e51b964e743bee1afd49bb1951c4b"
       }
     ]
   },
@@ -87,7 +87,7 @@
       },
       {
         "path": "overkill_weapons_bp/entities/grenade_projectile.json",
-        "sha256": "033f2ae55de711f243c1690cd4281559f921124fb0465944475af2a8fdcfbb1d"
+        "sha256": "c513587e77aa404205d571be8de6af2cf81248a4d2dc688404c940805feea919"
       },
       {
         "path": "overkill_weapons_bp/items/grenade.json",
@@ -95,7 +95,7 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/main.js",
-        "sha256": "8728e112e2719b97f391420145b5efd98adfe95b4e4465e058c99b770d1182b9"
+        "sha256": "a9861c56ac0e7eec1145be39129f069fcb5e51b964e743bee1afd49bb1951c4b"
       },
       {
         "path": "overkill_weapons_bp/manifest.json",
@@ -106,7 +106,7 @@
   {
     "featureId": "okw:grenade",
     "id": "okw:grenade/breaking",
-    "text": "On, the blast also breaks blocks near where it lands, but it is weaker and smaller than TNT: it breaks soft blocks such as dirt, sand, glass and wood close to the blast and hardly scratches stone. Like TNT, it breaks no blocks underwater, and only some of the broken blocks drop as items. The damage to creatures stays the same, but the blast pushes them back only within about 4 blocks instead of 6.",
+    "text": "On, the blast also breaks blocks near where it lands, but it is weaker and smaller than TNT: it breaks soft blocks such as dirt, sand, glass and wood close to the blast and hardly scratches stone. Like TNT, it breaks no blocks underwater, and only some of the broken blocks drop as items. The damage to creatures and how far the blast pushes them stay the same.",
     "evidence": [
       {
         "path": "docs/VANILLA_PARITY.md",
@@ -114,7 +114,7 @@
       },
       {
         "path": "overkill_weapons_bp/entities/grenade_projectile.json",
-        "sha256": "033f2ae55de711f243c1690cd4281559f921124fb0465944475af2a8fdcfbb1d"
+        "sha256": "c513587e77aa404205d571be8de6af2cf81248a4d2dc688404c940805feea919"
       },
       {
         "path": "overkill_weapons_bp/items/grenade.json",
@@ -122,7 +122,7 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/main.js",
-        "sha256": "8728e112e2719b97f391420145b5efd98adfe95b4e4465e058c99b770d1182b9"
+        "sha256": "a9861c56ac0e7eec1145be39129f069fcb5e51b964e743bee1afd49bb1951c4b"
       },
       {
         "path": "overkill_weapons_bp/manifest.json",
@@ -141,7 +141,7 @@
       },
       {
         "path": "overkill_weapons_bp/entities/grenade_projectile.json",
-        "sha256": "033f2ae55de711f243c1690cd4281559f921124fb0465944475af2a8fdcfbb1d"
+        "sha256": "c513587e77aa404205d571be8de6af2cf81248a4d2dc688404c940805feea919"
       },
       {
         "path": "overkill_weapons_bp/items/grenade.json",
@@ -149,7 +149,7 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/main.js",
-        "sha256": "8728e112e2719b97f391420145b5efd98adfe95b4e4465e058c99b770d1182b9"
+        "sha256": "a9861c56ac0e7eec1145be39129f069fcb5e51b964e743bee1afd49bb1951c4b"
       }
     ]
   },
@@ -164,7 +164,7 @@
       },
       {
         "path": "overkill_weapons_bp/entities/grenade_projectile.json",
-        "sha256": "033f2ae55de711f243c1690cd4281559f921124fb0465944475af2a8fdcfbb1d"
+        "sha256": "c513587e77aa404205d571be8de6af2cf81248a4d2dc688404c940805feea919"
       },
       {
         "path": "overkill_weapons_bp/items/grenade.json",
@@ -172,7 +172,7 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/main.js",
-        "sha256": "8728e112e2719b97f391420145b5efd98adfe95b4e4465e058c99b770d1182b9"
+        "sha256": "a9861c56ac0e7eec1145be39129f069fcb5e51b964e743bee1afd49bb1951c4b"
       }
     ]
   },

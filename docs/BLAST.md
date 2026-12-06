@@ -26,7 +26,7 @@ consumer pack is not enough.
    - Each hit is `applyDamage(amount, { cause: entityExplosion, damagingEntity })` naming the
      thrower; the thrower's own damage carries no attacker. A dispenser grenade, or one whose
      thrower has left, names the grenade; with both gone there is no attacker.
-   - `triggerEvent("okw:detonate")` adds `minecraft:explode` (power 3, `damage_scaling` 0, no
+   - `triggerEvent("okw:detonate")` adds `minecraft:explode` (power 2 since 0.10.1, was 3; `damage_scaling` 0, no
      block breaking or fire, underwater-proof, fuse 0): sound, particles and knockback. The
      engine then removes the grenade.
 
@@ -45,7 +45,7 @@ Owner decisions 2026-11-30; accepted in game by the owner the same day (Bedrock 
 - World pack setting `okw:block_damage` (toggle "Grenade explosions break blocks", default off). The BP
   manifest moved to format 3 for it (`bedrock-modding` reference 24). Read through `world.getPackSettings()`
   at each detonation; anything but `true` keeps the default.
-- Off: unchanged, `okw:detonate` (power 3, no blocks).
+- Off: `okw:detonate` (power 2 since 0.10.1, no blocks).
 - On: `okw:detonate_blocks` adds `okw:exploding_blocks`: power 2, `breaks_blocks`, `damage_scaling` 0, no fire;
   `allow_underwater` and `destroy_affected_by_griefing` left at their defaults (false), as vanilla TNT.
   The scripted damage is unchanged (still 6 blocks).
@@ -54,8 +54,10 @@ Owner decisions 2026-11-30; accepted in game by the owner the same day (Bedrock 
   1-2 deep, one layer of planks near the impact, at most the 1-3 stone blocks touching it, nothing from
   obsidian. The game check matched this. Power 1.5 (no stone at all, barely a dent) and power 3 capped by `max_resistance` (creeper-size
   craters) were rejected.
-- One explosion, not a second block-only blast (owner: keep it simple): native knockback then reaches
-  4 blocks instead of 6 while damage still reaches 6.
+- One explosion, not a second block-only blast (owner: keep it simple). Until 0.10.1 the harmless blast was
+  power 3, so knockback reached 6 blocks with the setting off and 4 with it on. Owner 2026-12-06: the push must
+  not change with the setting, and 4 blocks is enough: both blasts are now power 2 (knockback 4), while the
+  scripted damage still reaches 6.
 - Water (owner: match TNT): if the blast centre's block is liquid or waterlogged, the script triggers the
   harmless underwater-proof `okw:detonate` instead, so underwater fights behave exactly as with the setting off.
 - Mob griefing ignored, like TNT (`destroy_affected_by_griefing` false).

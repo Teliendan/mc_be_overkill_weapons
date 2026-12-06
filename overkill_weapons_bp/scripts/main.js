@@ -6,10 +6,10 @@ const PROJECTILE_ID = "okw:grenade_projectile";
 // Adds the entity's harmless minecraft:explode group (vanilla fireball pattern): sound,
 // particles and knockback; damageAround() deals the damage.
 const DETONATE_EVENT = "okw:detonate";
-// World setting (owner, 2026-11-30), off by default. On: the native blast is power 2 and breaks
-// blocks (weaker and shorter than TNT's 4), still harmless; knockback then reaches 4 blocks
-// instead of 6 (owner chose one explosion over a second block-only blast). In water it breaks
-// nothing, like TNT, so the harmless underwater-proof blast stays there.
+// World setting (owner, 2026-11-30), off by default. On: the native blast breaks blocks (power 2,
+// weaker and shorter than TNT's 4), still harmless. Both blasts are power 2, so knockback reaches
+// 4 blocks with the setting on or off (owner 2026-12-06: the push must not change with the setting).
+// In water it breaks nothing, like TNT, so the harmless underwater-proof blast stays there.
 const BLOCK_DAMAGE_SETTING = "okw:block_damage";
 const BLOCK_DETONATE_EVENT = "okw:detonate_blocks";
 
@@ -23,8 +23,8 @@ function detonateEvent(dimension, location) {
     return DETONATE_EVENT; // setting unreadable or chunk unloaded: the default, harmless blast
   }
 }
-// Vanilla explosion damage reaches twice the explosion power (3, the entity's
-// minecraft:explode) and falls off linearly.
+// Scripted damage keeps the reach of vanilla explosion damage at power 3 (twice the power) and falls off
+// linearly; the entity's minecraft:explode (power 2) only adds sound, particles and knockback (4 blocks).
 const DAMAGE_RANGE = 6;
 // Owner: items (and XP orbs) on the ground survive the blast.
 const UNHARMED_TYPES = ["minecraft:item", "minecraft:xp_orb", PROJECTILE_ID];

@@ -9,7 +9,7 @@
         "component_groups": {
             "okw:exploding": {
                 "minecraft:explode": {
-                    "power": 3,
+                    "power": 2,
                     "damage_scaling": 0,
                     "breaks_blocks": false,
                     "causes_fire": false,
