@@ -2,7 +2,7 @@
 ## Explicit compatibility alias for en_US; not independently localized.
 item.okw:grenade=Grenade
 pack.name=Overkill Weapon Pack — Resource Pack
-pack.description=v0.10.0 · Overkill Weapon Pack resource pack: textures, models and text for the weapons.
+pack.description=v0.10.1 · Overkill Weapon Pack resource pack: textures, models and text for the weapons.
 item.okw:fuel_can=Fuel Can
 item.okw:flamethrower=Flamethrower
 item.okw:chainsaw=Chainsaw
