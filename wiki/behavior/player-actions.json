@@ -270,33 +270,6 @@
   },
   {
     "featureId": "okw:flamethrower",
-    "id": "okw:flamethrower/setting",
-    "text": "Setting \"Flamethrower sets blocks on fire\": find it under edit world, then the add-on's settings; it applies to everyone in that world. On (the default), the flame sets fire to any block it hits, like Flint and Steel. Off, the flame still hurts and burns creatures and lights Creepers, but leaves every block alone.",
-    "evidence": [
-      {
-        "path": "overkill_weapons_bp/items/flamethrower.json",
-        "sha256": "2034a8e7314a200d28425cf89455b239300902be3aa4c47b9df433239f359602"
-      },
-      {
-        "path": "overkill_weapons_bp/manifest.json",
-        "sha256": "6e94a09b90909b80f3c5bf1c34ad230cd3b152ead9707597dc1ca7e4bea9d139"
-      },
-      {
-        "path": "overkill_weapons_bp/recipes/flamethrower.json",
-        "sha256": "f6818a72053905d23fca01e0ab3304166d6e99a58826f7a20fff4d2ef38dd340"
-      },
-      {
-        "path": "overkill_weapons_bp/scripts/flame_rules.js",
-        "sha256": "4b51347ca65f120fd17de7dc036d69da6f18400db1b34f24948f47fbabda8ac3"
-      },
-      {
-        "path": "overkill_weapons_bp/scripts/flame_weapon.js",
-        "sha256": "b2e8976615eb2780c65b2ff731b46fab0ef3ddc27c1c5ecbedc83c23f205770d"
-      }
-    ]
-  },
-  {
-    "featureId": "okw:flamethrower",
     "id": "okw:flamethrower/burning",
     "text": "With the setting on, steady aim on one spot starts a fire within a second or two, a short burst now and then. From then on it is ordinary fire: it spreads to wood, leaves, wool and other flammable blocks nearby, and on stone and other blocks that do not burn it goes out by itself. On Netherrack and Magma Blocks it keeps burning, and on top of Soul Sand and Soul Soil it is soul fire.",
     "evidence": [
@@ -351,8 +324,8 @@
   },
   {
     "featureId": "okw:flamethrower",
-    "id": "okw:flamethrower/melting",
-    "text": "The block the flame hits melts after a quarter of a second of steady aim: Ice, and the ice that Frost Walker boots make, turns into water (into nothing in the Nether), and snow layers, Snow Blocks and Powder Snow vanish. Packed Ice and Blue Ice never melt. A Wet Sponge dries into a Sponge the same way, with a puff of steam.",
+    "id": "okw:flamethrower/no-fire",
+    "text": "It changes no blocks in Adventure mode. It starts no fires underwater, in rain that falls on the spot, or while the fire spread game rule is off.",
     "evidence": [
       {
         "path": "overkill_weapons_bp/items/flamethrower.json",
@@ -378,8 +351,35 @@
   },
   {
     "featureId": "okw:flamethrower",
-    "id": "okw:flamethrower/no-fire",
-    "text": "It changes no blocks in Adventure mode. It starts no fires underwater, in rain that falls on the spot, or while the fire spread game rule is off; melting still works without fire spread.",
+    "id": "okw:flamethrower/setting",
+    "text": "Setting \"Flamethrower sets blocks on fire\": find it under edit world, then the add-on's settings; it applies to everyone in that world. On (the default), the flame sets fire to any block it hits, like Flint and Steel. Off, the flame still hurts and burns creatures and lights Creepers, but leaves every block alone.",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/items/flamethrower.json",
+        "sha256": "2034a8e7314a200d28425cf89455b239300902be3aa4c47b9df433239f359602"
+      },
+      {
+        "path": "overkill_weapons_bp/manifest.json",
+        "sha256": "6e94a09b90909b80f3c5bf1c34ad230cd3b152ead9707597dc1ca7e4bea9d139"
+      },
+      {
+        "path": "overkill_weapons_bp/recipes/flamethrower.json",
+        "sha256": "f6818a72053905d23fca01e0ab3304166d6e99a58826f7a20fff4d2ef38dd340"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/flame_rules.js",
+        "sha256": "4b51347ca65f120fd17de7dc036d69da6f18400db1b34f24948f47fbabda8ac3"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/flame_weapon.js",
+        "sha256": "b2e8976615eb2780c65b2ff731b46fab0ef3ddc27c1c5ecbedc83c23f205770d"
+      }
+    ]
+  },
+  {
+    "featureId": "okw:flamethrower",
+    "id": "okw:flamethrower/melting",
+    "text": "The block the flame hits melts after a quarter of a second of steady aim: Ice, and the ice that Frost Walker boots make, turns into water (into nothing in the Nether), and snow layers, Snow Blocks and Powder Snow vanish. Packed Ice and Blue Ice never melt. A Wet Sponge dries into a Sponge the same way, with a puff of steam. Melting still works while the fire spread game rule is off.",
     "evidence": [
       {
         "path": "overkill_weapons_bp/items/flamethrower.json",
@@ -429,7 +429,7 @@
   {
     "featureId": "okw:flamethrower",
     "id": "okw:flamethrower/fuel",
-    "text": "Fuel: it burns fuel from its durability bar while it runs, even when it hits nothing, and a full tank lasts one minute. To refuel, hold use on the empty Flamethrower with Fuel Cans in your inventory; a full tank takes two seconds. In Creative it uses no fuel.",
+    "text": "It burns fuel from its durability bar while it runs, even when it hits nothing, and a full tank lasts one minute. To refuel, hold use on the empty Flamethrower with Fuel Cans in your inventory; a full tank takes two seconds. In Creative it uses no fuel.",
     "evidence": [
       {
         "path": "overkill_weapons_bp/items/flamethrower.json",
@@ -582,7 +582,7 @@
   {
     "featureId": "okw:chainsaw",
     "id": "okw:chainsaw/reach",
-    "text": "Reach: it cuts blocks as far as an axe reaches, 5.2 blocks (6.2 on a touch screen, 11.5 on a touch screen in Creative), and hits creatures as far as a sword reaches, 2.9 blocks (5.6 in Creative, 7 on a touch screen in Creative).",
+    "text": "It cuts blocks as far as an axe reaches, 5.2 blocks (6.2 on a touch screen, 11.5 on a touch screen in Creative), and hits creatures as far as a sword reaches, 2.9 blocks (5.6 in Creative, 7 on a touch screen in Creative).",
     "evidence": [
       {
         "path": "overkill_weapons_bp/items/chainsaw.json",
@@ -601,7 +601,7 @@
   {
     "featureId": "okw:chainsaw",
     "id": "okw:chainsaw/fuel",
-    "text": "Fuel: it burns fuel from its durability bar while it runs, even when it hits nothing, and a full tank lasts one minute. To refuel, hold use on the empty Chainsaw with Fuel Cans in your inventory; a full tank takes two seconds. In Creative it uses no fuel.",
+    "text": "It burns fuel from its durability bar while it runs, even when it hits nothing, and a full tank lasts one minute. To refuel, hold use on the empty Chainsaw with Fuel Cans in your inventory; a full tank takes two seconds. In Creative it uses no fuel.",
     "evidence": [
       {
         "path": "overkill_weapons_bp/items/chainsaw.json",
