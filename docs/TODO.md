@@ -14,6 +14,5 @@ Flamethrower, Chainsaw and Fuel Can: accepted by the owner 2026-12-06 (commit `0
 - [ ] M6 release texts: README (`player-readme` skill) and the full wiki texts for the Flamethrower, Chainsaw and Fuel
   Can (`player-wiki` skill; today the features carry the obtaining, behaviour and limitation records only).
 - [ ] Owner decision: enchantments (D4, design section 8). Until decided the weapons are not enchantable.
-- [ ] Owner question (low): two partial Fuel Cans combine in the crafting grid or grindstone with the vanilla 5 % repair
-  bonus [D, not tried in game]; keep as a known limitation or block it.
+- [x] Two partial Fuel Cans combine in the grid or grindstone with the vanilla 5 % bonus: owner tried it (2026-12-06), kept
 - [ ] Brand repo: refresh the Overkill Weapon Pack wiki pages after commit `0e3798f` (and this cleanup).

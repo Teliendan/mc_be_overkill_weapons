@@ -268,7 +268,7 @@ no `enchantable`.
 - Wiki records: under water the hotbar selection flickers (`dive_flicker`, both weapons); a weapon recipe ignores the
   can's fuel (`okw:fuel_can/recipe_ignores_fuel`).
 - Two damaged weapons merge in the grindstone or crafting grid (refuel without a can; costs a weapon) [V M0]. Two partial
-  Fuel Cans should combine the same way with the vanilla 5 % repair bonus [D]; open owner question (TODO.md).
+  Fuel Cans combine the same way with the vanilla 5 % repair bonus [V, owner 2026-12-06]; the bonus is kept (owner).
 - The chain spins and the weapon tilts whenever use is held, also on an empty tank (the client cannot know).
 - One cut time for every block (no hardness API); a script break fires no `playerBreakBlock`, so other packs' break hooks
   (Lothlorien gate refresh, support, grass overlay) do not see it; custom `onBreak` does.
