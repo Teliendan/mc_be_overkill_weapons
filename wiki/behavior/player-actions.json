@@ -79,7 +79,7 @@
   {
     "featureId": "okw:grenade",
     "id": "okw:grenade/setting",
-    "text": "Setting \"Grenade explosions break blocks\": find it under edit world, then the add-on's settings; it applies to everyone in that world. Off (the default), grenades leave every block intact. On, the blast also breaks blocks near where it lands.",
+    "text": "Setting \"Grenade explosions break blocks\": find it under edit world, then the add-on's settings. Off (the default), grenades leave every block intact. On, the blast also breaks blocks near where it lands.",
     "evidence": [
       {
         "path": "docs/VANILLA_PARITY.md",
@@ -352,7 +352,7 @@
   {
     "featureId": "okw:flamethrower",
     "id": "okw:flamethrower/setting",
-    "text": "Setting \"Flamethrower sets blocks on fire\": find it under edit world, then the add-on's settings; it applies to everyone in that world. On (the default), the flame sets fire to any block it hits, like Flint and Steel. Off, the flame still hurts and burns creatures and lights Creepers, but leaves every block alone.",
+    "text": "Setting \"Flamethrower sets blocks on fire\": find it under edit world, then the add-on's settings. On (the default), the flame sets fire to any block it hits, like Flint and Steel. Off, the flame still hurts and burns creatures and lights Creepers, but leaves every block alone.",
     "evidence": [
       {
         "path": "overkill_weapons_bp/items/flamethrower.json",
