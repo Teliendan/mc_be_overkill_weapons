@@ -270,106 +270,6 @@
   },
   {
     "featureId": "okw:flamethrower",
-    "id": "okw:flamethrower/water",
-    "text": "The flame stops at walls but passes through water: it melts ice below the surface yet lights nothing under water. With your head under water it does not run at all: you cannot start it there, and diving while it runs switches it off with a fizz. Press again after surfacing.",
-    "evidence": [
-      {
-        "path": "overkill_weapons_bp/items/flamethrower.json",
-        "sha256": "2034a8e7314a200d28425cf89455b239300902be3aa4c47b9df433239f359602"
-      },
-      {
-        "path": "overkill_weapons_bp/scripts/flame_rules.js",
-        "sha256": "4b51347ca65f120fd17de7dc036d69da6f18400db1b34f24948f47fbabda8ac3"
-      },
-      {
-        "path": "overkill_weapons_bp/scripts/flame_weapon.js",
-        "sha256": "b2e8976615eb2780c65b2ff731b46fab0ef3ddc27c1c5ecbedc83c23f205770d"
-      },
-      {
-        "path": "overkill_weapons_bp/scripts/fuel_rules.js",
-        "sha256": "0cb4d81bdccb716a68d42774f55d1705730d7ab1ddfe65c0b7c52c4b3bbec9a7"
-      }
-    ]
-  },
-  {
-    "featureId": "okw:flamethrower",
-    "id": "okw:flamethrower/fuel",
-    "text": "Fuel: it burns fuel from its durability bar while it runs, even when it hits nothing, and a full tank lasts one minute. To refuel, hold use on the empty Flamethrower with Fuel Cans in your inventory; a full tank takes two seconds. In Creative it uses no fuel.",
-    "evidence": [
-      {
-        "path": "overkill_weapons_bp/items/flamethrower.json",
-        "sha256": "2034a8e7314a200d28425cf89455b239300902be3aa4c47b9df433239f359602"
-      },
-      {
-        "path": "overkill_weapons_bp/scripts/flame_rules.js",
-        "sha256": "4b51347ca65f120fd17de7dc036d69da6f18400db1b34f24948f47fbabda8ac3"
-      },
-      {
-        "path": "overkill_weapons_bp/scripts/flame_weapon.js",
-        "sha256": "b2e8976615eb2780c65b2ff731b46fab0ef3ddc27c1c5ecbedc83c23f205770d"
-      },
-      {
-        "path": "overkill_weapons_bp/scripts/fuel_rules.js",
-        "sha256": "0cb4d81bdccb716a68d42774f55d1705730d7ab1ddfe65c0b7c52c4b3bbec9a7"
-      },
-      {
-        "path": "overkill_weapons_bp/items/fuel_can.json",
-        "sha256": "0b1e54647db4e1c69de2459cda4465f64e9bada576e1c0a21ea1d99b08837bda"
-      },
-      {
-        "path": "overkill_weapons_bp/scripts/fuel_weapons.js",
-        "sha256": "7258f6348f086e8fd63071bba8338d2d3f6544cbcc3c7c88244417ca773680de"
-      }
-    ]
-  },
-  {
-    "featureId": "okw:flamethrower",
-    "id": "okw:flamethrower/slowdown",
-    "text": "Trade-off: while it runs you move at 70% of your normal speed.",
-    "evidence": [
-      {
-        "path": "overkill_weapons_bp/items/flamethrower.json",
-        "sha256": "2034a8e7314a200d28425cf89455b239300902be3aa4c47b9df433239f359602"
-      },
-      {
-        "path": "overkill_weapons_bp/scripts/flame_rules.js",
-        "sha256": "4b51347ca65f120fd17de7dc036d69da6f18400db1b34f24948f47fbabda8ac3"
-      },
-      {
-        "path": "overkill_weapons_bp/scripts/flame_weapon.js",
-        "sha256": "b2e8976615eb2780c65b2ff731b46fab0ef3ddc27c1c5ecbedc83c23f205770d"
-      },
-      {
-        "path": "overkill_weapons_bp/scripts/fuel_rules.js",
-        "sha256": "0cb4d81bdccb716a68d42774f55d1705730d7ab1ddfe65c0b7c52c4b3bbec9a7"
-      }
-    ]
-  },
-  {
-    "featureId": "okw:flamethrower",
-    "id": "okw:flamethrower/tool",
-    "text": "Left-click is a plain punch that never wears it down. It cannot be enchanted or repaired on an anvil.",
-    "evidence": [
-      {
-        "path": "overkill_weapons_bp/items/flamethrower.json",
-        "sha256": "2034a8e7314a200d28425cf89455b239300902be3aa4c47b9df433239f359602"
-      },
-      {
-        "path": "overkill_weapons_bp/scripts/flame_rules.js",
-        "sha256": "4b51347ca65f120fd17de7dc036d69da6f18400db1b34f24948f47fbabda8ac3"
-      },
-      {
-        "path": "overkill_weapons_bp/scripts/flame_weapon.js",
-        "sha256": "b2e8976615eb2780c65b2ff731b46fab0ef3ddc27c1c5ecbedc83c23f205770d"
-      },
-      {
-        "path": "overkill_weapons_bp/scripts/fuel_rules.js",
-        "sha256": "0cb4d81bdccb716a68d42774f55d1705730d7ab1ddfe65c0b7c52c4b3bbec9a7"
-      }
-    ]
-  },
-  {
-    "featureId": "okw:flamethrower",
     "id": "okw:flamethrower/setting",
     "text": "Setting \"Flamethrower sets blocks on fire\": find it under edit world, then the add-on's settings; it applies to everyone in that world. On (the default), the flame sets fire to any block it hits, like Flint and Steel. Off, the flame still hurts and burns creatures and lights Creepers, but leaves every block alone.",
     "evidence": [
@@ -500,6 +400,106 @@
       {
         "path": "overkill_weapons_bp/scripts/flame_weapon.js",
         "sha256": "b2e8976615eb2780c65b2ff731b46fab0ef3ddc27c1c5ecbedc83c23f205770d"
+      }
+    ]
+  },
+  {
+    "featureId": "okw:flamethrower",
+    "id": "okw:flamethrower/water",
+    "text": "The flame stops at walls but passes through water: it melts ice below the surface yet lights nothing under water. With your head under water it does not run at all: you cannot start it there, and diving while it runs switches it off with a fizz. Press again after surfacing.",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/items/flamethrower.json",
+        "sha256": "2034a8e7314a200d28425cf89455b239300902be3aa4c47b9df433239f359602"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/flame_rules.js",
+        "sha256": "4b51347ca65f120fd17de7dc036d69da6f18400db1b34f24948f47fbabda8ac3"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/flame_weapon.js",
+        "sha256": "b2e8976615eb2780c65b2ff731b46fab0ef3ddc27c1c5ecbedc83c23f205770d"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/fuel_rules.js",
+        "sha256": "0cb4d81bdccb716a68d42774f55d1705730d7ab1ddfe65c0b7c52c4b3bbec9a7"
+      }
+    ]
+  },
+  {
+    "featureId": "okw:flamethrower",
+    "id": "okw:flamethrower/fuel",
+    "text": "Fuel: it burns fuel from its durability bar while it runs, even when it hits nothing, and a full tank lasts one minute. To refuel, hold use on the empty Flamethrower with Fuel Cans in your inventory; a full tank takes two seconds. In Creative it uses no fuel.",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/items/flamethrower.json",
+        "sha256": "2034a8e7314a200d28425cf89455b239300902be3aa4c47b9df433239f359602"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/flame_rules.js",
+        "sha256": "4b51347ca65f120fd17de7dc036d69da6f18400db1b34f24948f47fbabda8ac3"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/flame_weapon.js",
+        "sha256": "b2e8976615eb2780c65b2ff731b46fab0ef3ddc27c1c5ecbedc83c23f205770d"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/fuel_rules.js",
+        "sha256": "0cb4d81bdccb716a68d42774f55d1705730d7ab1ddfe65c0b7c52c4b3bbec9a7"
+      },
+      {
+        "path": "overkill_weapons_bp/items/fuel_can.json",
+        "sha256": "0b1e54647db4e1c69de2459cda4465f64e9bada576e1c0a21ea1d99b08837bda"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/fuel_weapons.js",
+        "sha256": "7258f6348f086e8fd63071bba8338d2d3f6544cbcc3c7c88244417ca773680de"
+      }
+    ]
+  },
+  {
+    "featureId": "okw:flamethrower",
+    "id": "okw:flamethrower/slowdown",
+    "text": "Trade-off: while it runs you move at 70% of your normal speed.",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/items/flamethrower.json",
+        "sha256": "2034a8e7314a200d28425cf89455b239300902be3aa4c47b9df433239f359602"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/flame_rules.js",
+        "sha256": "4b51347ca65f120fd17de7dc036d69da6f18400db1b34f24948f47fbabda8ac3"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/flame_weapon.js",
+        "sha256": "b2e8976615eb2780c65b2ff731b46fab0ef3ddc27c1c5ecbedc83c23f205770d"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/fuel_rules.js",
+        "sha256": "0cb4d81bdccb716a68d42774f55d1705730d7ab1ddfe65c0b7c52c4b3bbec9a7"
+      }
+    ]
+  },
+  {
+    "featureId": "okw:flamethrower",
+    "id": "okw:flamethrower/tool",
+    "text": "Left-click is a plain punch that never wears it down. It cannot be enchanted or repaired on an anvil.",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/items/flamethrower.json",
+        "sha256": "2034a8e7314a200d28425cf89455b239300902be3aa4c47b9df433239f359602"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/flame_rules.js",
+        "sha256": "4b51347ca65f120fd17de7dc036d69da6f18400db1b34f24948f47fbabda8ac3"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/flame_weapon.js",
+        "sha256": "b2e8976615eb2780c65b2ff731b46fab0ef3ddc27c1c5ecbedc83c23f205770d"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/fuel_rules.js",
+        "sha256": "0cb4d81bdccb716a68d42774f55d1705730d7ab1ddfe65c0b7c52c4b3bbec9a7"
       }
     ]
   },
