@@ -1,0 +1,22 @@
+[
+  {
+    "featureId": "okw:flamethrower",
+    "details": {
+      "summary": "A fuel-powered weapon: hold use for a 4-block jet of burning fuel that burns creatures and sets fire where it lands, like Flint and Steel, unless a world setting keeps blocks safe."
+    },
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/items/flamethrower.json",
+        "sha256": "2034a8e7314a200d28425cf89455b239300902be3aa4c47b9df433239f359602"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/flame_rules.js",
+        "sha256": "4b51347ca65f120fd17de7dc036d69da6f18400db1b34f24948f47fbabda8ac3"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/flame_weapon.js",
+        "sha256": "b2e8976615eb2780c65b2ff731b46fab0ef3ddc27c1c5ecbedc83c23f205770d"
+      }
+    ]
+  }
+]

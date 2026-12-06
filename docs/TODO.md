@@ -6,13 +6,13 @@ Flamethrower, Chainsaw and Fuel Can: accepted by the owner 2026-12-06 (commit `0
 
 ## Open
 
-- [ ] M5 tablet performance check: DIAG build on the weakest device (a friend's tablet), two users holding the weapons,
+- [ ] M5 tablet performance check (owner 2026-12-06: after the 0.10.0 release): DIAG build on the weakest device (a friend's tablet), two users holding the weapons,
   Flamethrower jet next to a Chainsaw cutting; expect no hitch and no frame drop from the particles. The mod needs a `diag`
   entry in `mods.json` first. Also try touch use vs mining there (design section 10).
 - [ ] Multiplayer sound check with the owner's friend: the second player hears the weapon sounds at the user's head
   (3D ids), never the user's in-ear `.self` twins (docs/AUDIO.md).
-- [ ] M6 release texts: README (`player-readme` skill) and the full wiki texts for the Flamethrower, Chainsaw and Fuel
-  Can (`player-wiki` skill; today the features carry the obtaining, behaviour and limitation records only).
+- [x] M6 release texts: README and wiki summaries for the Flamethrower, Chainsaw and Fuel Can (2026-12-06, for 0.10.0)
 - [ ] Owner decision: enchantments (D4, design section 8). Until decided the weapons are not enchantable.
+  Owner 2026-12-06: skipped for now ("they look already quite powerful").
 - [x] Two partial Fuel Cans combine in the grid or grindstone with the vanilla 5 % bonus: owner tried it (2026-12-06), kept
 - [ ] Brand repo: refresh the Overkill Weapon Pack wiki pages after commit `0e3798f` (and this cleanup).

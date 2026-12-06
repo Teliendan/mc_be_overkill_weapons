@@ -1,0 +1,22 @@
+[
+  {
+    "featureId": "okw:chainsaw",
+    "details": {
+      "summary": "A fuel-powered saw: hold use to cut wood, leaves, vines and cobwebs one block at a time, as far as an axe reaches, and to hurt creatures in front of you."
+    },
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/items/chainsaw.json",
+        "sha256": "5622fa7211db99d2eb63c3ece982ff9ff82cdb51fea13864a4976f3e8f334bb7"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/saw_rules.js",
+        "sha256": "cb2caf0cfe6c1d49bc96734a50406197eb31159f6cc2c4ef0934d6fcb78a2ab6"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/saw_weapon.js",
+        "sha256": "b6991a14304dc45b1b53e0c438ebdf044247dbf80575de1ec57789df3ebc66d1"
+      }
+    ]
+  }
+]

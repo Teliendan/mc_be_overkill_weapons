@@ -71,7 +71,7 @@
           }
         },
         "pack.description": {
-          "source": "Overkill Weapon Pack behavior pack: a weapon pack, currently with throwable grenades.",
+          "source": "Overkill Weapon Pack behavior pack: grenades, a flamethrower, a chainsaw and fuel cans.",
           "context": {
             "meaning": "Pack title or description for overkill_weapons_bp. BP means behavior pack; RP means resource pack. Keep mod brands unchanged.",
             "location": "overkill_weapons_bp: pack selection screen",
@@ -83,43 +83,43 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Balíček chování Overkill Weapon Pack: balíček zbraní, zatím s ručními granáty.",
-              "based_on": "2733af7ef2297adb9a500e1cfb2297f2c31dec5127ddc4664e106e972c109b1e",
+              "text": "Balíček chování Overkill Weapon Pack: granáty, plamenomet, motorová pila a kanystry s palivem.",
+              "based_on": "cb084d7b1575ed809189f69d214f8053407c9e412865d0e300f6805f567a546a",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Pack de comportamientos de Overkill Weapon Pack: un pack de armas, por ahora con granadas arrojadizas.",
-              "based_on": "2733af7ef2297adb9a500e1cfb2297f2c31dec5127ddc4664e106e972c109b1e",
+              "text": "Pack de comportamientos de Overkill Weapon Pack: granadas, un lanzallamas, una motosierra y bidones de combustible.",
+              "based_on": "cb084d7b1575ed809189f69d214f8053407c9e412865d0e300f6805f567a546a",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Pack de comportamiento de Overkill Weapon Pack: un pack de armas, por ahora con granadas arrojadizas.",
-              "based_on": "2733af7ef2297adb9a500e1cfb2297f2c31dec5127ddc4664e106e972c109b1e",
+              "text": "Pack de comportamiento de Overkill Weapon Pack: granadas, un lanzallamas, una motosierra y bidones de combustible.",
+              "based_on": "cb084d7b1575ed809189f69d214f8053407c9e412865d0e300f6805f567a546a",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Pack de comportamento do Overkill Weapon Pack: um pack de armas, por agora com granadas para atirar.",
-              "based_on": "2733af7ef2297adb9a500e1cfb2297f2c31dec5127ddc4664e106e972c109b1e",
+              "text": "Pack de comportamento do Overkill Weapon Pack: granadas, um lança-chamas, uma motosserra e jerricãs de combustível.",
+              "based_on": "cb084d7b1575ed809189f69d214f8053407c9e412865d0e300f6805f567a546a",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Pacote de comportamento do Overkill Weapon Pack: um pacote de armas, por enquanto com granadas de arremesso.",
-              "based_on": "2733af7ef2297adb9a500e1cfb2297f2c31dec5127ddc4664e106e972c109b1e",
+              "text": "Pacote de comportamento do Overkill Weapon Pack: granadas, um lança-chamas, uma motosserra e galões de combustível.",
+              "based_on": "cb084d7b1575ed809189f69d214f8053407c9e412865d0e300f6805f567a546a",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Verhaltenspaket für Overkill Weapon Pack: ein Waffenpaket, derzeit mit Wurfgranaten.",
-              "based_on": "2733af7ef2297adb9a500e1cfb2297f2c31dec5127ddc4664e106e972c109b1e",
+              "text": "Verhaltenspaket für Overkill Weapon Pack: Granaten, ein Flammenwerfer, eine Kettensäge und Kraftstoffkanister.",
+              "based_on": "cb084d7b1575ed809189f69d214f8053407c9e412865d0e300f6805f567a546a",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Pack de comportement d'Overkill Weapon Pack : un pack d'armes, pour l'instant avec des grenades à lancer.",
-              "based_on": "2733af7ef2297adb9a500e1cfb2297f2c31dec5127ddc4664e106e972c109b1e",
+              "text": "Pack de comportement d'Overkill Weapon Pack : des grenades, un lance-flammes, une tronçonneuse et des jerricans de carburant.",
+              "based_on": "cb084d7b1575ed809189f69d214f8053407c9e412865d0e300f6805f567a546a",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Paczka zachowań Overkill Weapon Pack: paczka z bronią, na razie z granatami do rzucania.",
-              "based_on": "2733af7ef2297adb9a500e1cfb2297f2c31dec5127ddc4664e106e972c109b1e",
+              "text": "Paczka zachowań Overkill Weapon Pack: granaty, miotacz ognia, piła łańcuchowa i kanistry z paliwem.",
+              "based_on": "cb084d7b1575ed809189f69d214f8053407c9e412865d0e300f6805f567a546a",
               "status": "ai-draft"
             }
           }

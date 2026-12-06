@@ -1,32 +1,43 @@
 # Overkill Weapon Pack for Minecraft Bedrock
 
-A throwable grenade that hurts creatures and leaves your blocks alone, unless a world setting lets it break them. One throw hits every creature within about 6 blocks, you and your friends included. The Overkill Weapon Pack is a weapon pack; the grenade is what it holds so far.
+Over-the-top weapons for Minecraft Bedrock: a grenade that hurts every creature around the blast, a flamethrower whose burning fuel sets fire like Flint and Steel, and a chainsaw that cuts a log in a third of a second. They follow the game's own rules, so fire spreads, cut blocks drop and kills count the way vanilla does.
 
-> **Status: Test version.** Things may still change before the public release, so back up any world you care about. Download: [Releases page](https://github.com/Teliendan/mc_be_grenade/releases).
+> **Status: Test version.** Things may still change before the public release, so back up any world you care about. Download: [Releases page](https://github.com/Teliendan/mc_be_overkill_weapons/releases).
 
-**Project page:** [teliendan.com](https://teliendan.com/mods/grenade/?utm_source=github&utm_medium=referral&utm_campaign=profile&utm_content=readme) · **Wiki:** [the grenade in detail](https://teliendan.com/wiki/grenade/?utm_source=github&utm_medium=referral&utm_campaign=profile&utm_content=readme)
+**Project page:** [teliendan.com](https://teliendan.com/mods/grenade/?utm_source=github&utm_medium=referral&utm_campaign=profile&utm_content=readme) · **Wiki:** [the weapons in detail](https://teliendan.com/wiki/grenade/?utm_source=github&utm_medium=referral&utm_campaign=profile&utm_content=readme)
 
 ## Features
 
-- **Throw:** right-click to throw. The grenade explodes a moment after it lands, with a green puff, and works underwater too.
-- **Blast:** hurts creatures within about 6 blocks, less with distance and behind cover. It does not start fires or destroy items on the ground.
-- **Block damage setting:** off by default. Turn on "Grenade explosions break blocks" (edit world, then the add-on's settings) and the blast also breaks blocks near where it lands, weaker and smaller than TNT: soft blocks such as dirt, sand, glass and wood break, stone hardly at all, and nothing underwater. Creatures are then pushed back only within about 4 blocks.
-- **Friendly fire:** the blast hurts you, other players, pets and villagers as well, up to more than a full health bar at the centre. Throw it well away from yourself and your friends.
-- **Your kills:** a grenade kill counts as yours, so you get the XP and the drops that only a player kill gives.
+- **Grenade:** right-click to throw. You hear the pin pulled and the spoon spring off, and the grenade explodes a moment after it lands, with a green puff, underwater too. It hurts every creature within about 6 blocks, less with distance and behind cover, and does not start fires or destroy items on the ground.
+- **Friendly fire:** the grenade hurts you, other players, pets and villagers as well, up to more than a full health bar at the centre. Throw it well away from yourself and your friends.
+- **Grenade block damage setting:** off by default. Turn on "Grenade explosions break blocks" (edit world, then the add-on's settings) and the blast also breaks blocks near where it lands, weaker and smaller than TNT: soft blocks such as dirt, sand, glass and wood break, stone hardly at all, and nothing underwater.
+- **Flamethrower:** hold use for a jet of fire that reaches 4 blocks. Creatures in front of you, up to eight at a time, take fire damage twice a second and catch fire; Creepers it hits are lit like with Flint and Steel, so step back.
+- **Real fire:** the burning fuel sets fire where it lands, on stone as well as on wood. From there it is ordinary fire: it spreads to flammable blocks and goes out on stone. It also lights campfires, candles, TNT and a finished Nether Portal frame, melts ice and snow and dries Wet Sponges. The world setting "Flamethrower sets blocks on fire" (on by default) turns all block changes off.
+- **Chainsaw:** hold use and aim at wood, planks, chests, leaves, vines or cobwebs within an axe's reach: each block breaks in about a third of a second and drops what it drops by hand. Creatures in front of you take 8 damage twice a second. Blocks from other add-ons that an axe breaks are cut too.
+- **Fuel:** the Flamethrower and the Chainsaw run on a tank shown as the durability bar; a full tank lasts one minute of use. Hold use on an empty weapon with Fuel Cans in your inventory to refuel it in two seconds, or pour a can into the emptiest weapon in your hotbar. A can poured dry breaks.
+- **Under water:** the Flamethrower and the Chainsaw do not run under water; diving switches them off with a fizz.
+- **Your kills:** a creature killed by your grenade blast, flame or chainsaw counts as yours, so you get the XP and the drops that only a player kill gives. Players are hit only while player damage is on in the world.
+- **Crafting:** at a crafting table. Grenade: four Copper Nuggets in a plus shape around one Gunpowder (stacks to 16). Fuel Can: five Copper Ingots and a Blaze Powder. Flamethrower: two Iron Ingots, a Flint and Steel, a Copper Ingot and a Fuel Can. Chainsaw: two Iron Ingots, two Iron Chains and a Fuel Can. The fuel recipes unlock once you pick up Blaze Powder.
 - **Dispensers:** dispensers fire grenades too. Their kills give no player-kill rewards.
-- **Crafting:** in a crafting table, place four copper nuggets in a plus shape with one gunpowder in the middle. Grenades stack to 16, with a short cooldown between throws.
 - **Vibrant Visuals:** with Vibrant Visuals on, the grenade has a painted-metal look, with a shiny steel pin and lever.
 - **Languages:** English, Czech, German, French, Polish, Spanish (Spain and Mexico) and Portuguese (Portugal and Brazil). The translations are AI drafts; corrections are welcome.
 
 ## Install
 
-1. Download the `.mcaddon` from the [Releases page](https://github.com/Teliendan/mc_be_grenade/releases).
+1. Download the `.mcaddon` from the [Releases page](https://github.com/Teliendan/mc_be_overkill_weapons/releases).
 2. Open the file with Minecraft on Windows, Android or iPhone/iPad; it imports both packs.
 3. In the world settings, turn on the Overkill Weapon Pack **behavior pack** (its resource pack comes with it). New and existing worlds both work.
 
 Xbox, PlayStation and Switch can't import add-on files directly, but console players can join a world that already has it.
 
 Requirements: tested on Minecraft Bedrock 1.26.65. Newer updates usually work too. No experimental toggles are needed. It works on its own and needs none of my other add-ons.
+
+Coming from the Grenade add-on: grenades from those builds do not carry over into existing worlds, and the grenade block damage setting starts over, so switch it on again if you want it.
+
+## Known issues
+
+- When you dive while the Flamethrower or the Chainsaw runs, your hotbar selection jumps to another slot and back for a moment: that is how the weapon is switched off under water.
+- Crafting a Flamethrower or a Chainsaw ignores how much fuel the Fuel Can in the recipe has left: even a nearly empty can gives a full tank.
 
 ## Feedback
 
@@ -37,8 +48,9 @@ Found a bug or have an idea? Tell me through the [report form](https://teliendan
 Made by [Teliendan](https://teliendan.com/?utm_source=github&utm_medium=referral&utm_campaign=profile&utm_content=readme).
 
 - Code written with AI coding agents, directed and tested by Teliendan.
-- The grenade sprite is drawn by a script written for this mod.
-- The explosion sound and particles are Minecraft's own.
+- The item sprites are drawn by scripts written for this mod, using Minecraft's own iron and copper colours.
+- The chainsaw, flamethrower and grenade pin sounds were generated with the open MOSS-SoundEffect model (Apache-2.0) and picked by ear.
+- The explosion, fire, pouring and breaking sounds and the particles are Minecraft's own.
 
 ## Disclaimer
 
@@ -54,4 +66,4 @@ Item ids, pack layout, build, tests and design notes: [docs/DEVELOPMENT.md](docs
 
 ## What's new
 
-See [CHANGELOG.md](CHANGELOG.md) and the [Releases page](https://github.com/Teliendan/mc_be_grenade/releases).
+See [CHANGELOG.md](CHANGELOG.md) and the [Releases page](https://github.com/Teliendan/mc_be_overkill_weapons/releases).
