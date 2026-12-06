@@ -271,7 +271,7 @@
   {
     "featureId": "okw:flamethrower",
     "id": "okw:flamethrower/burning",
-    "text": "With the setting on, steady aim on one spot starts a fire within a second or two, a short burst now and then. From then on it is ordinary fire: it spreads to wood, leaves, wool and other flammable blocks nearby, and on stone and other blocks that do not burn it goes out by itself. On Netherrack and Magma Blocks it keeps burning, and on top of Soul Sand and Soul Soil it is soul fire.",
+    "text": "With the setting on, steady aim on one spot starts a fire within a second or two, a short burst now and then. On stone and other blocks that do not burn it goes out by itself. On Netherrack and Magma Blocks it keeps burning, and on top of Soul Sand and Soul Soil it is soul fire.",
     "evidence": [
       {
         "path": "overkill_weapons_bp/items/flamethrower.json",
@@ -506,7 +506,26 @@
   {
     "featureId": "okw:chainsaw",
     "id": "okw:chainsaw/use",
-    "text": "Hold use and aim at a block an axe breaks quickly, such as wood, planks, doors, fences, chests, vines or glow lichen, or at leaves, weeping, twisting or cave vines, or a cobweb. Keep it there for about a third of a second and the block breaks, dropping what it would with the right tool: leaves sometimes give a sapling, sticks or an apple but never themselves, and a cobweb gives string, as with a sword.",
+    "text": "Hold use and aim at a block an axe breaks quickly, such as wood, planks, doors, fences, chests, vines or glow lichen, or at leaves, weeping, twisting or cave vines, or a cobweb. Keep it there for about a third of a second and the block breaks.",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/items/chainsaw.json",
+        "sha256": "5622fa7211db99d2eb63c3ece982ff9ff82cdb51fea13864a4976f3e8f334bb7"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/saw_rules.js",
+        "sha256": "fecae2f6cc0f1145eb304e3d64c141af3199c1b12aa714b063d8e14fcba02f5b"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/saw_weapon.js",
+        "sha256": "b3efc51bc1f62ec86802aebc8759d421cbd8168d186637e2f87f5c8313cea10e"
+      }
+    ]
+  },
+  {
+    "featureId": "okw:chainsaw",
+    "id": "okw:chainsaw/drops",
+    "text": "It drops what the block drops with the right tool: leaves sometimes give a sapling, sticks or an apple but never themselves, and a cobweb gives string, as with a sword.",
     "evidence": [
       {
         "path": "overkill_weapons_bp/items/chainsaw.json",
