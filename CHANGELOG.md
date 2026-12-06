@@ -2,6 +2,13 @@
 
 Player-facing changes of each published release, newest first.
 
+## 0.10.1 (2026-12-06)
+
+### Changed
+
+- **Chainsaw**: It now hits every creature in front of you within a sword's reach, up to four at once, a whole line of them included; before, only creatures within about two blocks were hit together, and further away only the one in your crosshair.
+- **Grenade**: The blast now pushes creatures back within about 4 blocks whether or not "Grenade explosions break blocks" is on; before, it pushed them 6 blocks with the setting off. Damage is unchanged and still reaches 6 blocks.
+
 ## 0.10.0 (2026-12-06)
 
 > ⚠ Changes marked ⚠ change or remove content in existing worlds. Back up your worlds first.
