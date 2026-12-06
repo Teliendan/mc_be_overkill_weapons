@@ -19,7 +19,9 @@ consumer pack is not enough.
      grenades (owner: items on the ground survive). Vanilla falloff:
      `impact = (1 - distance / 6) * exposure`, `damage = (impact^2 + impact) / 2 * 7 * 6 + 1`
      (43 at the centre). Exposure is the share of three rays (feet, middle, head) that no
-     solid block stops; vanilla samples a grid over the collision box.
+     solid block stops; vanilla samples a grid over the collision box. Each ray is a step-limited
+     block ray judged by its exact distance (`ray_reach.js` `blockBefore`: a plain `maxDistance` stops short on
+     diagonals, Mojira MCPE-237014 and MCPE-183984; `faceLocation` is wrong at negative coordinates, MCPE-223452).
    - Each hit is `applyDamage(amount, { cause: entityExplosion, damagingEntity })` naming the
      thrower; the thrower's own damage carries no attacker. A dispenser grenade, or one whose
      thrower has left, names the grenade; with both gone there is no attacker.

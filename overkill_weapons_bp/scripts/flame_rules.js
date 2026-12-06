@@ -142,26 +142,41 @@ export function flameRays(dir, pulseNumber) {
   return [dir, sideA, sideB];
 }
 
-// ---- ignition: the vanilla "catch fire" roll (milestone 3) ----
-// Vanilla fire in an air cell next to a flammable block: spread factor k = floor((igniteOdds + 40 + 7 x difficulty) / (age + 30)),
-// the cell catches with chance (k + 1) / 100 per check. A flame acts as a fresh fire (age 0). Source: minecraft.wiki
-// "Fire" (ignite odds table, difficulty 0-3) and the Java FireBlock formula from memory; Bedrock's exact formula and
-// check rate are not documented (design weapons.md, "Ignition formula").
-export const SPEED = 1.0; // the one tuning constant: multiplies the per-check chance
-export const CHECKS_PER_PULSE = 5; // 5 ticks of exposure per pulse
-export const DIFFICULTY_VALUE = { Peaceful: 0, Easy: 1, Normal: 2, Hard: 3 };
-
-export function checkChance(odds, difficulty = 2, speed = SPEED) {
-  const k = Math.floor((odds + 40 + 7 * difficulty) / 30);
-  return Math.min(1, ((k + 1) / 100) * speed);
+// ---- ignition: real fire like flint and steel (owner 2026-12-06, design weapons.md section 21; D2 reversed) ----
+// A stream of burning fuel splashes and keeps burning where it lands: every ray hit (any block, vanilla or from any add-on,
+// any face) has the same chance per pulse to put a real `minecraft:fire` into the cell on the hit face. There is no
+// flammability table: the engine's own fire rules then burn, spread or put the fire out (custom blocks by their
+// `minecraft:flammable`), so the placed fire is the flammability oracle. Difficulty is not used: flint and steel ignores it,
+// and the engine's own spread already reads it.
+// IGNITE_CHANCE (owner 2026-12-06, 0.25 "catches a lot, probably because many blocks are hit"): one block in the sights
+// lights after 1 / 0.15 = 6.7 pulses = 1.7 s on average (48 % within 1 s, 73 % within 2 s); a wall where the spinning side
+// rays land on two or three blocks, each with its own chance, lights after 0.9 / 0.65 s (28 / 39 % per pulse); one tap (a
+// single pulse) lights a block about 1 time in 7.
+export const IGNITE_CHANCE = 0.15;
+export const rollIgnite = (rng) => rng() < IGNITE_CHANCE;
+export const FIRE = "minecraft:fire";
+export const SOUL_FIRE = "minecraft:soul_fire";
+// No block is ever replaced (owner 2026-12-06: no plant list): a hit on grass, a flower or another add-on's plant puts the
+// fire into the cell the ray came through, and the engine burns the plant from there (owner-verified on Lothlorien flowers
+// and elven rope, 1.26.65).
+// Soul fire: flint and steel on the top of soul sand or soul soil gives soul fire. By id: vanilla's
+// `minecraft:soul_fire_base_blocks` is an item tag in the recipe files (soul torch, soul campfire), not a known block tag.
+// Netherrack and magma get plain fire; the engine keeps fire burning on them.
+const SOUL_FIRE_BASES = ["minecraft:soul_sand", "minecraft:soul_soil"];
+export const fireFor = (typeId, face) => (face === "Up" && SOUL_FIRE_BASES.includes(typeId) ? SOUL_FIRE : FIRE);
+const CANDLE = /^minecraft:(?:[a-z_]+_)?candle(?:_cake)?$/;
+// What a hit does: "tnt" | "campfire" | "candle" (flint-and-steel extras: plain fire does not light or prime them) or
+// "surface" (any other block: fire in the cell on the hit face).
+export function hitKind(typeId) {
+  if (typeId === "minecraft:tnt") return "tnt";
+  if (typeId === "minecraft:campfire" || typeId === "minecraft:soul_campfire") return "campfire";
+  if (CANDLE.test(typeId)) return "candle";
+  return "surface";
 }
-// One pulse = 5 checks.
-export function pulseChance(odds, difficulty = 2, speed = SPEED) {
-  return 1 - Math.pow(1 - checkChance(odds, difficulty, speed), CHECKS_PER_PULSE);
-}
-export function rollIgnite(odds, difficulty, rng) {
-  return rng() < pulseChance(odds, difficulty);
-}
+// Which hit faces take fire: every face. The engine drops a side fire with nothing to burn at once (owner-verified
+// 2026-12-06, 1.26.65: no fire on a stone wall) and keeps one beside a flammable block, so no guard is needed; one would be
+// this line (e.g. `face === "Up"`).
+export const faceTakesFire = (face) => face !== undefined;
 // Extras (unlit campfire, unlit candle, TNT) react on the first pulse a ray touches them: no roll (owner, 2026-12-04).
 export const INSTANT_KINDS = ["campfire", "candle", "tnt"];
 export const needsRoll = (kind) => !INSTANT_KINDS.includes(kind);
@@ -180,24 +195,61 @@ export const meltAllowed = blocksAllowed;
 export function cellAllowsFire({ liquid, waterlogged, raining, skyAccess }) {
   return !liquid && !waterlogged && !(raining && skyAccess);
 }
-// The air-or-plant cell test for a flammable hit: where does the fire go?
-export function fireTargetKind(cellTypeId, isPlantCell) {
-  if (cellTypeId === "minecraft:air") return "place";
-  return isPlantCell ? "replace" : "none";
-}
+// The face cell must be air: fire never replaces a block.
+export const cellTakesFire = (cellTypeId) => cellTypeId === "minecraft:air";
 
 // ---- melting (owner 2026-12-04) ----
 // The block the centre ray hits (no minimum distance) melts after steady aim: the chainsaw's timer (saw_rules.js aimAt)
 // with this weapon's 5-tick pulse. The saw's 0.3 s (6 ticks) rounds to the pulse grid: first pulse sees the block (tick 0),
-// the second (tick 5, 0.25 s) melts it. Packed and blue ice never melt (vanilla heat does not melt them).
+// the second (tick 5, 0.25 s) melts it. Packed and blue ice never melt (vanilla heat does not melt them). A wet sponge
+// dries the same way (below).
 export const MELT_TICKS = 5;
 export const MELT_SOUND = { id: "random.fizz" };
 export const NETHER = "minecraft:nether";
 const MELT_TO_WATER = ["minecraft:ice", "minecraft:frosted_ice"]; // water source; air in the Nether (water evaporates there)
 const MELT_TO_AIR = ["minecraft:snow_layer", "minecraft:snow", "minecraft:powder_snow"];
+// A wet sponge dries into a sponge (owner 2026-12-05), in every dimension, on the same timer, gate and fizz. Vanilla Bedrock
+// dries a wet sponge in the Nether with a puff of steam and random.fizz (minecraft.wiki "Sponge", read 2026-12-05); the
+// steam particle's id is not documented, the puff below is vanilla's water-evaporation puff (the bucket in the Nether).
+export const WET_SPONGE = "minecraft:wet_sponge";
+export const SPONGE = "minecraft:sponge";
+export const DRY_PUFF = "minecraft:water_evaporation_bucket_emitter";
 // The type a melting block becomes, or undefined when it does not melt.
 export function meltResult(typeId, dimensionId) {
+  if (typeId === WET_SPONGE) return SPONGE;
   if (MELT_TO_AIR.includes(typeId)) return "minecraft:air";
   if (MELT_TO_WATER.includes(typeId)) return dimensionId === NETHER ? "minecraft:air" : "minecraft:water";
   return undefined;
 }
+// The particle a melt shows at the block, or undefined (ice and snow: the fizz only).
+export const meltPuff = (typeId) => (typeId === WET_SPONGE ? DRY_PUFF : undefined);
+
+// ---- creepers (owner 2026-12-05): the flame primes a creeper like flint and steel ----
+// Vanilla creeper.json (1.26.65): minecraft:interact with flint_and_steel in hand, filter "has_component minecraft:explode
+// != true", fires `minecraft:start_exploding_forced` on the creeper (adds minecraft:forced_exploding, or
+// forced_charged_exploding when charged: explode power 3/6, fuse_length 1.5 s, fuse_lit, and it removes the target sensor
+// and on_target_escape, so the fuse never stops). Script fires the same event (entity.triggerEvent) from the mob path.
+// Not gated by the fire setting, doFireTick or the game mode: like the damage it is an attack on a mob; the explosion's
+// block damage follows mobGriefing by itself (destroy_affected_by_griefing).
+// Creepers are recognised by the entity family `creeper` (vanilla creeper.json type_family creeper, monster, mob), not by
+// id, so another add-on's creeper counts too (owner rule 2026-12-05: tags and families). One native `entity.matches` per
+// hurt mob. A creeper-family mob without vanilla's event makes triggerEvent throw (2.8.0 typings: "If the event is not
+// defined in the definition of the entity, an error will be thrown"), so the glue catches it: such a mob is hurt and
+// burnt only.
+export const CREEPER_FAMILY = "creeper";
+export const CREEPER_QUERY = { families: [CREEPER_FAMILY] };
+export const CREEPER_PRIME_EVENT = "minecraft:start_exploding_forced";
+export const CREEPER_FUSE_TICKS = 30; // fuse_length 1.5 s
+// A primed creeper is remembered by entity id for its fuse plus a margin (after that it has exploded or died), so it is not
+// primed again on every pulse. The memory holds only creepers primed in the last 2 s: pruned on each new priming.
+export const PRIME_MEMORY_TICKS = CREEPER_FUSE_TICKS + 10;
+// primeOnce(primed, id, tick): true when the creeper should be primed now (and records it), false while it is remembered.
+// `primed` is a Map id -> tick the memory ends.
+export function primeOnce(primed, id, tick) {
+  const until = primed.get(id);
+  if (until !== undefined && tick < until) return false;
+  for (const [key, end] of primed) if (end <= tick) primed.delete(key);
+  primed.set(id, tick + PRIME_MEMORY_TICKS);
+  return true;
+}
+

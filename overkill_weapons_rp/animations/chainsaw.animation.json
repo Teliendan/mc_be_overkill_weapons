@@ -11,9 +11,9 @@
             "c.is_first_person ? 0.0 : 0.0"
           ],
           "rotation": [
-            "c.is_first_person ? math.lerp(-33.5, 16.5, variable.aim) : math.lerp(-20.0, 18.0 + math.clamp(c.owning_entity->query.target_x_rotation, -60.0, 60.0), variable.aim)",
-            "c.is_first_person ? 57.1 : variable.aim * math.clamp(c.owning_entity->query.target_y_rotation, -45.0, 45.0)",
-            "c.is_first_person ? -121.3 : 0.0"
+            "c.is_first_person ? math.lerp(-33.5, 3.7, variable.aim) : math.lerp(-20.0, 18.0 + math.clamp(c.owning_entity->query.target_x_rotation, -60.0, 60.0), variable.aim)",
+            "c.is_first_person ? math.lerp(57.1, 58.4, variable.aim) : variable.aim * math.clamp(c.owning_entity->query.target_y_rotation, -45.0, 45.0)",
+            "c.is_first_person ? math.lerp(-121.3, -120.9, variable.aim) : 0.0"
           ]
         }
       }

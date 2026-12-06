@@ -84,3 +84,29 @@ const damages = (h) => h.calls.filter((c) => c.kind === "damage");
   assert.equal(damages(h)[0].options.damagingEntity, grenade);
   console.log("ok scripted blast: dispenser damage names the grenade");
 }
+
+{
+  // Line of sight is a step-limited block ray judged by its exact distance (MCPE-237014, MCPE-183984, MCPE-223452): a wall that
+  // lies only diagonally between the blast and the mob still shields it, in positive and in negative coordinates.
+  const column = (cells, from = 62, to = 68) => new Set(cells.flatMap(([x, z]) => Array.from({ length: to - from + 1 }, (_, i) => `${x},${from + i},${z}`)));
+  const run = (centre, at, cells) => {
+    const h = harness();
+    h.dimension.nearby = [h.mob("zombie", at)];
+    h.dimension.solid = column(cells);
+    h.hit("block", h.projectile(), centre, player);
+    h.advance(4);
+    return damages(h).length;
+  };
+  // Positive: a wall 3 cells along both axes, the mob 4 along both (distance 5.7: a plain 5.7 step budget stops after 5 cells).
+  const east = { x: 10.5, y: 64.5, z: 20.5 };
+  assert.equal(run(east, { x: 14.5, y: 64, z: 24.5 }, [[13, 23], [13, 22], [12, 23]]), 0, "diagonal wall shields");
+  assert.equal(run(east, { x: 14.5, y: 64, z: 24.5 }, []), 1, "no wall: hit");
+  // A wall BEHIND the mob (beyond the ray's length) does not shield it, however generous the step budget.
+  assert.equal(run(east, { x: 14.5, y: 64, z: 24.5 }, [[16, 26], [16, 25], [15, 26]]), 1, "wall beyond the mob: hit");
+  // Negative coordinates: the same, mirrored across the origin.
+  const west = { x: -9.5, y: 64.5, z: -19.5 };
+  assert.equal(run(west, { x: -5.5, y: 64, z: -15.5 }, [[-8, -18], [-8, -17], [-7, -18], [-7, -17]]), 0, "diagonal wall at negative coordinates shields");
+  assert.equal(run(west, { x: -5.5, y: 64, z: -15.5 }, [[-4, -14], [-4, -13], [-3, -14]]), 1, "negative: wall beyond the mob, hit");
+  assert.equal(run(west, { x: -5.5, y: 64, z: -15.5 }, []), 1, "negative: no wall, hit");
+  console.log("ok scripted blast: diagonal and negative-coordinate walls shield, a wall behind the mob does not");
+}

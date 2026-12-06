@@ -65,6 +65,25 @@
         "sounds/okw/water_fizz"
       ]
     },
+    "okw.fuel.pour": {
+      "category": "player",
+      "min_distance": 4.0,
+      "max_distance": 24.0,
+      "sounds": [
+        {
+          "name": "sounds/bucket/fill_lava1",
+          "volume": 2.0
+        },
+        {
+          "name": "sounds/bucket/fill_lava2",
+          "volume": 2.0
+        },
+        {
+          "name": "sounds/bucket/fill_lava3",
+          "volume": 2.0
+        }
+      ]
+    },
     "okw.chainsaw.start.self": {
       "category": "player",
       "min_distance": 4.0,
@@ -149,6 +168,28 @@
       "sounds": [
         {
           "name": "sounds/okw/water_fizz",
+          "is3D": false
+        }
+      ]
+    },
+    "okw.fuel.pour.self": {
+      "category": "player",
+      "min_distance": 4.0,
+      "max_distance": 24.0,
+      "sounds": [
+        {
+          "name": "sounds/bucket/fill_lava1",
+          "volume": 2.0,
+          "is3D": false
+        },
+        {
+          "name": "sounds/bucket/fill_lava2",
+          "volume": 2.0,
+          "is3D": false
+        },
+        {
+          "name": "sounds/bucket/fill_lava3",
+          "volume": 2.0,
           "is3D": false
         }
       ]

@@ -34,7 +34,7 @@
         },
         {
           "path": "overkill_weapons_bp/scripts/main.js",
-          "sha256": "5cf8c0827c641ba9a50305ce860f8260aba3436ab6cfa15784e7f3a0b942b3e2"
+          "sha256": "8728e112e2719b97f391420145b5efd98adfe95b4e4465e058c99b770d1182b9"
         }
       ]
     },
@@ -59,7 +59,7 @@
       "evidence": [
         {
           "path": "overkill_weapons_bp/items/flamethrower.json",
-          "sha256": "a46814b750d58294a3f049353e82a9c47cd8ea61e6ae2c246b5589dcb5a190d2"
+          "sha256": "2034a8e7314a200d28425cf89455b239300902be3aa4c47b9df433239f359602"
         },
         {
           "path": "overkill_weapons_bp/manifest.json",
@@ -71,15 +71,11 @@
         },
         {
           "path": "overkill_weapons_bp/scripts/flame_rules.js",
-          "sha256": "f3a4aa73177ccba1f785f1077503c784ecad946208d9aea82455c5f813847354"
+          "sha256": "bd06a1781bead055ea21e7b55a5939d22eac1ff620ac792db52e5bc58bae9811"
         },
         {
           "path": "overkill_weapons_bp/scripts/flame_weapon.js",
-          "sha256": "4f9fc695b0ed983d47edee8468f1f839330adddda9624de38b717e7d8cb42d01"
-        },
-        {
-          "path": "overkill_weapons_bp/scripts/flammability.js",
-          "sha256": "323a6b17eb7c16fbc3f8c815d0cac4cb12f84d1f44459d50f573ec23fee02941"
+          "sha256": "532055ac9a070ea0b4dfedf25091f293f04465fda130dc166d486badc3869dde"
         }
       ]
     },
@@ -96,7 +92,7 @@
         {
           "id": "okw:fuel_can/obtain",
           "kind": "crafting",
-          "text": "Craft it at a crafting table from five Copper Ingots and a Blaze Powder. The recipe unlocks once you pick up Blaze Powder.",
+          "text": "Craft it at a crafting table from five Copper Ingots and a Blaze Powder; a new can is full. The recipe unlocks once you pick up Blaze Powder.",
           "related": []
         }
       ],
@@ -104,7 +100,7 @@
       "evidence": [
         {
           "path": "overkill_weapons_bp/items/fuel_can.json",
-          "sha256": "4c3f5e3250a3ba493e4fa705753e25b1525c9659c850f5559bf77df299605c77"
+          "sha256": "0b1e54647db4e1c69de2459cda4465f64e9bada576e1c0a21ea1d99b08837bda"
         },
         {
           "path": "overkill_weapons_bp/recipes/fuel_can.json",
@@ -112,11 +108,11 @@
         },
         {
           "path": "overkill_weapons_bp/scripts/fuel_rules.js",
-          "sha256": "338374b0215ed48c5e561e126a01b960121b9dec54419ee7426ee9fcfbdce99f"
+          "sha256": "7da69ae96b7cec10a06dd4bc5b143738ef6a90da22bd3af6736d415eeb4a491e"
         },
         {
           "path": "overkill_weapons_bp/scripts/fuel_weapons.js",
-          "sha256": "b48b02f05aa63062784954fa6f6cdf8d9e6bf6f25c00d76aae97803c78cde709"
+          "sha256": "448d8f6183fec6d11e5d16ea89cdac80049c31512e44943e95aa5bc30873b1a5"
         }
       ]
     },
@@ -141,7 +137,7 @@
       "evidence": [
         {
           "path": "overkill_weapons_bp/items/chainsaw.json",
-          "sha256": "a43700238740a77ccced4c96181f625ea03f7d104fffeb87001a18cd61241235"
+          "sha256": "5622fa7211db99d2eb63c3ece982ff9ff82cdb51fea13864a4976f3e8f334bb7"
         },
         {
           "path": "overkill_weapons_bp/recipes/chainsaw.json",
@@ -149,11 +145,11 @@
         },
         {
           "path": "overkill_weapons_bp/scripts/saw_rules.js",
-          "sha256": "f5d743336cd8e90cdc543428ad18d898184d7e5d09424ae1f79edd5ee6beb3d5"
+          "sha256": "306fc9319490c7e9127cc7b69da2576f12aecd312bcf316ae7443aae2d600ec9"
         },
         {
           "path": "overkill_weapons_bp/scripts/saw_weapon.js",
-          "sha256": "fc4ad3ddbc7a1a37cf31b7079ba4be5f7502ec7f85de04d4d576dbef954a8509"
+          "sha256": "b6991a14304dc45b1b53e0c438ebdf044247dbf80575de1ec57789df3ebc66d1"
         }
       ]
     }

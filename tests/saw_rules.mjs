@@ -2,19 +2,45 @@
 import assert from "node:assert/strict";
 import {
   cuttable, newAim, aimAt, clearAim, mobPulse, bodyInCone, inCone, canHurt, aimedTarget, EXCLUDED_TYPES,
-  CUT_TAG, CUT_TICKS, PULSE_TICKS, DAMAGE, MOB_EVERY, QUERY_CAP, CONE_COS, MAX_RANGE, REACH,
+  CUT_TAG, LEAVES_TAG, SWORD_TAG, CUT_TAGS, EXTRA_CUT_IDS, CUT_TICKS, PULSE_TICKS, DAMAGE, MOB_EVERY, QUERY_CAP, CONE_COS, MAX_RANGE, VANILLA_REACH, reachFor,
 } from "../overkill_weapons_bp/scripts/saw_rules.js";
 
 const block = (typeId, tags = [], extra = {}) => ({ typeId, isLiquid: false, gameMode: "Survival", hasTag: (t) => tags.includes(t), ...extra });
 
-{ // cuttable: the axe tag and nothing else
+{ // cuttable: the axe tag, the leaves tag, the (empty) extra id list, nothing else
   assert.equal(CUT_TAG, "minecraft:is_axe_item_destructible");
   assert.equal(cuttable(block("minecraft:oak_planks", [CUT_TAG, "wood"])), true);
   assert.equal(cuttable(block("minecraft:chest", [CUT_TAG, "not_feature_replaceable"])), true, "chests too");
   assert.equal(cuttable(block("lothlorien:mallorn_log", [CUT_TAG, "log", "wood"])), true, "custom wood by the same tag");
   assert.equal(cuttable(block("minecraft:dirt", ["dirt"])), false);
   assert.equal(cuttable(block("minecraft:stone", ["stone", "minecraft:is_pickaxe_item_destructible"])), false);
-  assert.equal(cuttable(block("minecraft:oak_leaves", ["minecraft:is_hoe_item_destructible"])), false, "leaves are not axe blocks");
+  assert.equal(cuttable(block("custom:hoe_block", ["minecraft:is_hoe_item_destructible"])), false, "the hoe tag (wider than leaves) is not the rule");
+  // leaves (owner 2026-12-05): vanilla's leaves tag, read from the 1.26.50+ tree features' may_replace
+  assert.equal(LEAVES_TAG, "minecraft:leaves");
+  assert.deepEqual([...CUT_TAGS], [CUT_TAG, LEAVES_TAG, SWORD_TAG]);
+  // cobwebs by the sword tag (its only vanilla member, minecraft.wiki); vines and glow lichen carry the axe tag
+  assert.equal(SWORD_TAG, "minecraft:is_sword_item_destructible");
+  assert.equal(cuttable(block("minecraft:web", [SWORD_TAG, "minecraft:is_shears_item_destructible"])), true, "cobweb");
+  assert.equal(cuttable(block("othermod:spider_silk", [SWORD_TAG])), true, "another add-on's cobweb by the same tag");
+  assert.equal(cuttable(block("custom:wool_like", ["minecraft:is_shears_item_destructible"])), false, "the shears tag alone is not the rule");
+  assert.equal(cuttable(block("minecraft:vine", [CUT_TAG])), true, "vine by the axe tag");
+  assert.equal(cuttable(block("minecraft:glow_lichen", [CUT_TAG])), true, "glow lichen by the axe tag");
+  for (const id of ["weeping_vines", "twisting_vines", "cave_vines", "cave_vines_body_with_berries", "cave_vines_head_with_berries"].map((v) => `minecraft:${v}`)) {
+    assert.equal(cuttable(block(id, [])), true, `${id}: untagged, cut by the owner's id exception`);
+  }
+  assert.equal(cuttable(block("othermod:hanging_vines", [])), false, "another add-on's untagged vines are not cut");
+  for (const id of ["minecraft:short_grass", "minecraft:fern", "minecraft:poppy", "minecraft:white_wool", "minecraft:torch"]) {
+    assert.equal(cuttable(block(id, [])), false, `${id} is not cut`);
+  }
+  for (const id of ["oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak", "azalea"].map((w) => `minecraft:${w}_leaves`).concat("minecraft:azalea_leaves_flowered", "lothlorien:mallorn_leaves")) {
+    assert.equal(cuttable(block(id, [LEAVES_TAG, "minecraft:is_hoe_item_destructible"])), true, `${id} is cut by its leaves tag`);
+  }
+  assert.equal(cuttable(block("minecraft:leaf_litter", ["minecraft:is_hoe_item_destructible"])), false, "leaf litter is not leaves");
+  assert.equal(cuttable(block("minecraft:oak_leaves", [LEAVES_TAG], { gameMode: "Adventure" })), false, "Adventure cannot cut leaves either");
+  assert.equal(cuttable(block("custom:leaves_lookalike", ["leaves"])), false, "the bare `leaves` tag is not vanilla's");
+  // extra ids: exactly the five untagged hanging vines; Adventure still wins
+  assert.equal(EXTRA_CUT_IDS.size, 5, "only the untagged hanging vines are listed");
+  assert.equal(cuttable(block("minecraft:weeping_vines", [], { gameMode: "Adventure" })), false, "Adventure still wins");
   assert.equal(cuttable(block("custom:wood_lookalike", ["wood", "log"])), false, "wood or log alone is not the rule");
   assert.equal(cuttable(block("minecraft:oak_planks", [CUT_TAG], { isLiquid: true })), false, "never a liquid");
   assert.equal(cuttable(block("minecraft:air", [CUT_TAG])), false);
@@ -69,17 +95,31 @@ const block = (typeId, tags = [], extra = {}) => ({ typeId, isLiquid: false, gam
   assert.equal(bodyInCone(origin, dir, { x: 2.5, y: 64, z: 1 }, { x: 2.5, y: 65.6, z: 1 }), undefined);
   console.log("ok mob rules");
 }
-{ // one reach for blocks and mobs: vanilla Bedrock block reach (survival, keyboard/mouse/controller), from the eye
-  assert.equal(REACH, 5.2);
-  assert.ok(MAX_RANGE < REACH, "the close cone stays a melee helper inside the reach");
+{ // vanilla Bedrock reach per game mode and input (minecraft.wiki "Interaction range", read 2026-12-05, game 1.26.65)
+  const r = (mode, input) => { const { block, entity } = reachFor(mode, input); return [block, entity]; };
+  assert.deepEqual(r("Survival", "KeyboardAndMouse"), [5.2, 2.9]);
+  assert.deepEqual(r("Survival", "Gamepad"), [5.2, 2.9]);
+  assert.deepEqual(r("Survival", "MotionController"), [5.2, 2.9], "VR uses the pointer row");
+  assert.deepEqual(r("Survival", undefined), [5.2, 2.9], "unreadable input: the pointer row");
+  assert.deepEqual(r("Adventure", "KeyboardAndMouse"), [5.2, 2.9], "Adventure = the other modes' row");
+  assert.deepEqual(r("Survival", "Touch"), [6.2, 2.9]);
+  assert.deepEqual(r("Creative", "KeyboardAndMouse"), [5.2, 5.6]);
+  assert.deepEqual(r("Creative", "Gamepad"), [5.2, 5.6]);
+  assert.deepEqual(r("Creative", "Touch"), [11.5, 7]);
+  assert.equal(reachFor("Survival", "Touch"), reachFor("Survival", "Touch"), "a shared row: nothing allocated per pulse");
+  assert.ok(Object.isFrozen(VANILLA_REACH.touch.other), "the table cannot be edited by a caller");
+  assert.ok(MAX_RANGE < VANILLA_REACH.pointer.other.entity, "the close cone stays a melee helper inside the sword's reach");
   const mob = (id, typeId = "minecraft:zombie", isValid = true) => ({ entity: { id, typeId, isValid } });
   assert.equal(aimedTarget([], "u", [], true), undefined);
-  assert.equal(aimedTarget([mob("a"), mob("b")], "u", [], true).id, "a", "the first on the line");
-  assert.equal(aimedTarget([mob("u", "minecraft:player"), mob("b")], "u", [], true).id, "b", "the user is skipped");
-  assert.equal(aimedTarget([mob("x", "minecraft:zombie", false), mob("b")], "u", [], true).id, "b", "a dead one is skipped");
-  assert.equal(aimedTarget([mob("p", "minecraft:player"), mob("b")], "u", [], false).id, "b", "pvp off: players are looked past");
+  assert.equal(aimedTarget([mob("a"), mob("b")], "u", [], true).entity.id, "a", "the first on the line");
+  assert.equal(aimedTarget([mob("u", "minecraft:player"), mob("b")], "u", [], true).entity.id, "b", "the user is skipped");
+  assert.equal(aimedTarget([mob("x", "minecraft:zombie", false), mob("b")], "u", [], true).entity.id, "b", "a dead one is skipped");
+  assert.equal(aimedTarget([mob("p", "minecraft:player"), mob("b")], "u", [], false).entity.id, "b", "pvp off: players are looked past");
+  const at = (id, distance) => ({ entity: { id, typeId: "minecraft:zombie", isValid: true }, distance });
+  assert.equal(aimedTarget([at("a", 2.4)], "u", [], true, 2.9).distance, 2.4, "the hit keeps its distance for the line-of-sight check");
+  assert.equal(aimedTarget([at("a", 3.0)], "u", [], true, 2.9), undefined, "beyond the reach");
   assert.equal(aimedTarget([mob("a"), mob("b")], "u", ["a"], true), undefined, "the first was hurt by the cone: nobody behind it");
-  console.log("ok one reach, aimed target");
+  console.log("ok vanilla reach table, aimed target");
 }
 { // sound plumbing shared by both weapons: a run segment every N pulses, silent when missing, never throws
   const { runDue, playDef, okwDef, SOUND_REACH } = await import("../overkill_weapons_bp/scripts/weapon_sounds.js");

@@ -14,8 +14,9 @@ const { saw } = await import("../overkill_weapons_bp/scripts/saw_weapon.js");
 saw.onPulse = () => {}; // the chainsaw's effect is the saw suite's business
 
 let runNo = 0;
+let cooldownCalls = 0; // pouring shows no cooldown sweeps any more: no player may get one
 class Stack {
-  constructor(typeId, amount = 1, damage = 0, max = 600) { Object.assign(this, { typeId, amount, damage, max }); }
+  constructor(typeId, amount = 1, damage = 0, max = 1200) { Object.assign(this, { typeId, amount, damage, max }); }
   getComponent(id) { return id === "minecraft:durability" ? this : undefined; }
   get maxDurability() { return this.max; }
   clone() { return new Stack(this.typeId, this.amount, this.damage, this.max); }
@@ -35,15 +36,17 @@ function makePlayer(id = "p1", creative = false) {
     getComponent: (name) => (name === "minecraft:inventory" ? { container } : undefined),
     playSound: (sound) => sounds.push(sound),
     cooldowns: [],
-    startItemCooldown: (category, ticks) => player.cooldowns.push([category, ticks]),
+    startItemCooldown: (category, ticks) => { cooldownCalls++; player.cooldowns.push([category, ticks]); },
     location: { x: 0, y: 64, z: 0 },
     water: false, // the block at the head: set true to put the head under water
     getHeadLocation: () => ({ x: 0, y: 65.62, z: 0 }),
     dimension: {
       spawnParticle: (id) => player.particles.push(id),
       getBlock: () => ({ typeId: player.water ? "minecraft:water" : "minecraft:air", isWaterlogged: false }),
+      getPlayers: () => [player, ...player.others], // playDef's listeners within reach: the user and `others`
     },
     particles: [],
+    others: [], // other players in sound reach (playDef): { id, playSound(id, options) }
   };
   return player;
 }
@@ -75,6 +78,10 @@ const use = (player) => {
   const hit = { durabilityDamage: 2 };
   components["okw:fuel_weapon"].onBeforeDurabilityDamage(hit);
   assert.equal(hit.durabilityDamage, 0);
+  const canHit = { durabilityDamage: 2 };
+  components["okw:fuel_can"].onBeforeDurabilityDamage(canHit);
+  assert.equal(canHit.durabilityDamage, 0, "a punch with a Fuel Can costs no fuel either");
+  assert.equal(components["okw:fuel_can"].onCompleteUse, undefined, "the can's use never completes natively");
   console.log("ok registration and zero durability damage on a hit");
 }
 { // hold: 25 ticks of use drain 25, written at tick 20 and at release; then no more work
@@ -143,10 +150,10 @@ const use = (player) => {
 }
 { // running dry mid-hold keeps the item at full damage
   const { player } = await scenario();
-  player.slots[0] = new Stack("okw:flamethrower", 1, 590);
+  player.slots[0] = new Stack("okw:flamethrower", 1, 1190);
   start(player);
   await mock.advance(30);
-  assert.equal(player.slots[0].damage, 600);
+  assert.equal(player.slots[0].damage, 1200);
   assert.equal(player.slots[0].typeId, "okw:flamethrower");
   assert.ok(player.sounds.includes("random.fizz"));
 }
@@ -162,99 +169,128 @@ const use = (player) => {
 }
 { // empty tank, no can: the use is cancelled and clicks; a can lets the use start
   const { player } = await scenario();
-  player.slots[0] = new Stack("okw:flamethrower", 1, 600);
+  player.slots[0] = new Stack("okw:flamethrower", 1, 1200);
   assert.equal(use(player).cancel, true);
   await mock.advance(1);
   assert.deepEqual(player.sounds, ["random.click"]);
   assert.equal(use(player).cancel, true);
   await mock.advance(1);
   assert.equal(player.sounds.length, 1, "repeated presses do not spam the click");
-  player.slots[5] = new Stack("okw:fuel_can", 3);
+  player.slots[5] = new Stack("okw:fuel_can");
   assert.equal(use(player).cancel, false);
   player.creative = true;
   player.slots[5] = undefined;
   assert.equal(use(player).cancel, false, "Creative can always use");
 }
-{ // reload: 40 ticks of hold: the bar is NEVER written (stays empty), one can is consumed only at the end, own-category sweep + puff + sound
+// ---- reload: hold an empty weapon, cans in the inventory pour into it ----
+const write = (player) => player.stats.sets; // setItem count
+{ // the emptiest can first, then the next emptiest; each can poured dry is removed with a break sound; the held weapon's bar
+  // rises at the write cadence (both bars, 2 setItem per write); full after 40 ticks however many cans it took
   const { player } = await scenario();
-  player.slots[0] = new Stack("okw:flamethrower", 1, 600);
-  player.slots[7] = new Stack("okw:fuel_can", 2);
+  player.slots[0] = new Stack("okw:flamethrower", 1, 1200);
+  player.slots[7] = new Stack("okw:fuel_can", 1, 600);   // half
+  player.slots[12] = new Stack("okw:fuel_can", 1, 1140); // 60 left: the emptiest
+  player.slots[20] = new Stack("okw:fuel_can", 1, 0);    // full
+  const near = { id: "p2", heard: [], playSound: (id, options) => near.heard.push([id, options]) };
+  player.others.push(near);
   start(player);
-  assert.deepEqual(player.sounds, ["bucket.fill_lava"]);
-  assert.deepEqual(player.cooldowns, [["okw_reload_flamethrower", 40]]);
-  const sets = player.stats.sets;
-  await mock.advance(39);
-  assert.equal(player.slots[0].damage, 600, "the bar stays empty during the reload");
-  assert.equal(player.stats.sets, sets, "nothing is written mid-reload");
-  assert.equal(player.slots[7].amount, 2, "can untouched before the end");
+  assert.deepEqual(player.sounds, ["okw.fuel.pour.self"], "the user hears the pour's is3D:false twin (owner 2026-12-06: louder)");
+  assert.deepEqual(near.heard, [["okw.fuel.pour", { location: { x: 0, y: 65.62, z: 0 } }]], "a player nearby hears the 3D pour at the head");
+  const sets = write(player);
   await mock.advance(1);
-  assert.equal(player.slots[0].damage, 0);
-  assert.equal(player.slots[7].amount, 1);
+  assert.equal(write(player), sets, "nothing written on the first tick");
+  await mock.advance(1); // 60 poured: the first can is dry
+  assert.equal(player.slots[12], undefined, "the emptiest can went first and is gone");
+  assert.equal(player.slots[0].damage, 1140);
+  assert.equal(player.sounds.at(-1), "random.break");
+  assert.equal(player.slots[7].damage, 600, "the next can is untouched until then");
+  await mock.advance(5); // 5 ticks from the half can
+  assert.equal(player.slots[0].damage, 1140 - 150, "the held weapon's bar rises at the write cadence");
+  assert.equal(player.slots[7].damage, 750, "and the can's bar falls with it");
+  await mock.advance(15); // the half can is dry after 20 ticks
+  assert.equal(player.slots[7], undefined);
+  assert.equal(player.slots[0].damage, 540);
+  assert.equal(player.slots[20].damage, 0, "the full can is last");
+  await mock.advance(18); // 540 more: 40 ticks in all
+  assert.equal(player.slots[0].damage, 0, "full after 2 s");
+  assert.equal(player.slots[20].damage, 540, "the full can lost exactly the rest");
   assert.ok(player.sounds.includes("fire.ignite"));
   assert.deepEqual(player.particles, ["minecraft:basic_smoke_particle"]);
+  assert.equal(player.sounds.filter((x) => x === "random.break").length, 2);
+  const after = write(player);
   await mock.advance(60);
   stop(player);
+  assert.equal(write(player), after, "holding on after the reload does nothing");
   assert.equal(player.slots[0].damage, 0, "the hold after the reload does not drain");
-  assert.equal(player.cooldowns.length, 1, "no cooldown clear after a finished reload");
-  // the last can is used up and its stack is emptied; the chainsaw sweeps in its own category
-  player.slots[0] = new Stack("okw:chainsaw", 1, 1200, 1200);
-  start(player);
-  assert.deepEqual(player.cooldowns.at(-1), ["okw_reload_chainsaw", 40]);
-  await mock.advance(40);
-  assert.equal(player.slots[0].damage, 0);
-  assert.equal(player.slots[7], undefined);
-  stop(player);
+  assert.equal(player.slots[20].damage, 540);
   assert.equal(mock.errors.length, 0);
-  console.log("ok reload consumes one can per full tank, never writes the bar");
+  console.log("ok reload pours from the emptiest can first, goes on with the next, removes dry cans");
 }
-{ // releasing before 2 s: the tank is still empty, never written, nothing consumed, the sweep is cleared
+{ // releasing mid-reload keeps the poured fuel (both bars written once more); the next press fires instead of reloading
   const { player } = await scenario();
-  player.slots[0] = new Stack("okw:flamethrower", 1, 600);
-  player.slots[7] = new Stack("okw:fuel_can", 1);
+  player.slots[0] = new Stack("okw:chainsaw", 1, 1200);
+  player.slots[30] = new Stack("okw:fuel_can", 1, 0);
   start(player);
-  await mock.advance(39);
-  const sets = player.stats.sets;
+  await mock.advance(12);
   stop(player);
-  assert.equal(player.slots[0].damage, 600);
-  assert.equal(player.stats.sets, sets, "cancel writes nothing");
-  assert.equal(player.slots[7].amount, 1);
-  assert.deepEqual(player.cooldowns.at(-1), ["okw_reload_flamethrower", 0]);
-  // Q-drop mid-reload: the dropped copy is the item as it was in the slot (empty), nothing leaked
+  assert.equal(player.slots[0].damage, 1200 - 360, "the weapon keeps what was poured");
+  assert.equal(player.slots[30].damage, 360, "the can lost it");
   start(player);
-  await mock.advance(20);
+  await mock.advance(10);
+  stop(player);
+  assert.equal(player.slots[0].damage, 850, "a tank with fuel fires (drains) on the next press");
+  assert.equal(player.slots[30].damage, 360, "and pours nothing");
+  assert.equal(mock.errors.length, 0);
+}
+{ // Q-drop mid-reload: the dropped weapon carries the last write and the can matches it (nothing leaks); slot switch and
+  // death; the only can runs dry before the tank is full: the reload ends there, the weapon keeps the fuel
+  const { player } = await scenario();
+  player.slots[0] = new Stack("okw:flamethrower", 1, 1200);
+  player.slots[9] = new Stack("okw:fuel_can", 1, 0);
+  start(player);
+  await mock.advance(7);
   const dropped = player.slots[0];
   player.slots[0] = undefined;
   await mock.advance(2);
-  assert.equal(dropped.damage, 600, "a weapon dropped mid-reload is still empty");
-  // slot switch and death mid-reload leave it empty too
-  player.slots[0] = new Stack("okw:flamethrower", 1, 600);
+  assert.equal(dropped.damage, 1200 - 150, "the dropped weapon has the last write (5 ticks)");
+  assert.equal(player.slots[9].damage, 150, "the can paid exactly that");
+  player.slots[0] = new Stack("okw:flamethrower", 1, 1200);
   start(player);
-  await mock.advance(20);
+  await mock.advance(3);
   player.selectedSlotIndex = 1;
   await mock.advance(2);
-  assert.equal(player.slots[0].damage, 600, "slot switch leaves it empty");
-  assert.deepEqual(player.cooldowns.at(-1), ["okw_reload_flamethrower", 0]);
+  assert.equal(player.slots[0].damage, 1200 - 90, "a slot switch keeps what was poured");
+  assert.equal(player.slots[9].damage, 240);
   player.selectedSlotIndex = 0;
+  player.slots[0] = new Stack("okw:flamethrower", 1, 1200);
+  player.slots[9] = new Stack("okw:fuel_can", 1, 1140); // 60 left, the only can
   start(player);
-  await mock.advance(20);
+  await mock.advance(10);
+  assert.equal(player.slots[9], undefined, "the can is used up");
+  assert.equal(player.slots[0].damage, 1140, "the reload ends where the fuel ran out");
+  assert.ok(!player.sounds.includes("fire.ignite"), "no done signal: the tank is not full");
+  const sets = write(player);
+  await mock.advance(30);
+  stop(player);
+  assert.equal(write(player), sets, "nothing more after the last can");
+  player.slots[0] = new Stack("okw:flamethrower", 1, 1200);
+  player.slots[9] = new Stack("okw:fuel_can", 1, 0);
+  start(player);
+  await mock.advance(3);
   mock.fire("entityDie", { deadEntity: player });
-  assert.equal(player.slots[0].damage, 600, "death leaves it empty");
-  // a can that vanished gives no fuel
-  start(player);
-  player.slots[7] = undefined;
-  await mock.advance(40);
-  assert.equal(player.slots[0].damage, 600, "no can, no fuel");
+  assert.equal(player.slots[0].damage, 1200, "death writes nothing (the drop is the last write)");
+  assert.equal(player.slots[9].damage, 0);
   assert.equal(mock.errors.length, 0);
 }
-{ // Creative reload fills the tank and consumes nothing
+{ // Creative reload fills the tank and takes nothing from the can
   const { player } = await scenario();
   player.creative = true;
-  player.slots[0] = new Stack("okw:chainsaw", 1, 1200, 1200);
-  player.slots[7] = new Stack("okw:fuel_can", 1);
+  player.slots[0] = new Stack("okw:chainsaw", 1, 1200);
+  player.slots[7] = new Stack("okw:fuel_can", 1, 1100);
   start(player);
   await mock.advance(40);
   assert.equal(player.slots[0].damage, 0);
-  assert.equal(player.slots[7].amount, 1);
+  assert.equal(player.slots[7].damage, 1100);
 }
 
 { // effect hook: pulses every `period` ticks only in mode "fire", staggered per player, onEnd when the session closes
@@ -279,8 +315,8 @@ const use = (player) => {
   assert.ok(pulses.slice(before).every(([, id]) => id === "p2"), "no pulses after the session closed");
   // an empty tank and a reload never pulse
   const { player: empty } = await scenario();
-  empty.slots[0] = new Stack("okw:flamethrower", 1, 600);
-  empty.slots[5] = new Stack("okw:fuel_can", 1);
+  empty.slots[0] = new Stack("okw:flamethrower", 1, 1200);
+  empty.slots[5] = new Stack("okw:fuel_can");
   start(empty);
   await mock.advance(30);
   assert.equal(pulses.length, 0, "reload mode does not fire");
@@ -293,62 +329,118 @@ const use = (player) => {
   console.log("ok effect hook cadence, stagger, mode and end");
 }
 
-// ---- Fuel Can ----
-const canUse = (player) => { // what the engine does for a full hold: start, then completion after 40 ticks
+// ---- Fuel Can: hold use to pour into the emptiest hotbar weapon ----
+const canUse = (player) => { // what the engine does when the button goes down: the use starts (it never completes: 3600 s)
   const itemStack = player.slots[player.selectedSlotIndex];
-  mock.fire("itemStartUse", { source: player, itemStack, useDuration: 40 });
+  mock.fire("itemStartUse", { source: player, itemStack, useDuration: 72000 });
 };
-{ // registration + target choice: emptiest hotbar weapon, sweep on the can, one can used at completion
-  const { player, components } = await scenario();
-  assert.ok(components["okw:fuel_can"], "okw:fuel_can registered");
+{ // target = the emptiest hotbar weapon; both bars move at the write cadence (2 setItem per write, none between); a partial
+  // fill takes proportionally less; full -> done sound + puff; the can keeps the rest
+  const { player } = await scenario();
   player.slots[0] = new Stack("okw:flamethrower", 1, 0);          // full
-  player.slots[2] = new Stack("okw:chainsaw", 1, 600, 1200);       // 50%
-  player.slots[4] = new Stack("okw:flamethrower", 1, 450);         // 25%
-  player.slots[20] = new Stack("okw:flamethrower", 1, 600);        // empty but not in the hotbar
-  player.slots[8] = new Stack("okw:fuel_can", 3);
+  player.slots[2] = new Stack("okw:chainsaw", 1, 600);             // 50%
+  player.slots[4] = new Stack("okw:flamethrower", 1, 900);         // 25%: the target
+  player.slots[20] = new Stack("okw:flamethrower", 1, 1200);       // empty but not in the hotbar
+  player.slots[8] = new Stack("okw:fuel_can", 1, 0);
   player.selectedSlotIndex = 8;
   assert.equal(use(player).cancel, false);
   canUse(player);
-  assert.deepEqual(player.cooldowns, [["okw_refuel_can", 40]]);
-  assert.deepEqual(player.sounds, ["bucket.fill_lava"]);
-  const sets = player.stats.sets;
-  await mock.advance(40);
-  assert.equal(player.stats.sets, sets, "no work and no writes while pouring");
-  components["okw:fuel_can"].onCompleteUse({ source: player });
-  assert.equal(player.slots[4].damage, 0, "the 25% weapon is filled");
+  assert.deepEqual(player.sounds, ["okw.fuel.pour.self"]);
+  const sets = write(player);
+  await mock.advance(4);
+  assert.equal(write(player), sets, "nothing written between writes");
+  await mock.advance(1);
+  assert.equal(write(player), sets + 2, "one write = the weapon and the can");
+  assert.equal(player.slots[4].damage, 750, "the weapon's bar rises");
+  assert.equal(player.slots[8].damage, 150, "the can's bar falls");
+  await mock.advance(5);
+  assert.equal(player.slots[4].damage, 600);
+  assert.equal(player.slots[8].damage, 300);
+  await mock.advance(20); // 900 missing = 30 ticks
+  assert.equal(player.slots[4].damage, 0, "full after 1.5 s: a partial fill is shorter");
+  assert.equal(player.slots[8].damage, 900, "the can keeps the rest");
   assert.equal(player.slots[2].damage, 600, "others untouched");
-  assert.equal(player.slots[20].damage, 600, "off-hotbar weapon untouched");
-  assert.equal(player.slots[8].amount, 2, "one can used");
+  assert.equal(player.slots[20].damage, 1200, "off-hotbar weapon untouched");
   assert.ok(player.sounds.includes("fire.ignite"));
   assert.deepEqual(player.particles, ["minecraft:basic_smoke_particle"]);
+  assert.equal(write(player), sets + 12, "6 writes of 2 items for a 30-tick pour");
   assert.equal(mock.errors.length, 0);
-  console.log("ok Fuel Can refills the emptiest hotbar weapon");
+  console.log("ok Fuel Can pours gradually into the emptiest hotbar weapon");
 }
-{ // tie -> lowest slot; the last can empties the stack; Creative consumes nothing
-  const { player, components } = await scenario();
-  player.slots[6] = new Stack("okw:flamethrower", 1, 600);
-  player.slots[3] = new Stack("okw:flamethrower", 1, 600);
-  player.slots[8] = new Stack("okw:fuel_can", 1);
+{ // the target is locked for the whole pour, even when another weapon becomes emptier; one pour per press: holding on after
+  // the pour does nothing, a new press fills the next weapon
+  const { player } = await scenario();
+  player.slots[1] = new Stack("okw:flamethrower", 1, 600);
+  player.slots[3] = new Stack("okw:chainsaw", 1, 300);
+  player.slots[8] = new Stack("okw:fuel_can", 1, 0);
   player.selectedSlotIndex = 8;
   canUse(player);
-  components["okw:fuel_can"].onCompleteUse({ source: player });
-  assert.equal(player.slots[3].damage, 0);
-  assert.equal(player.slots[6].damage, 600);
-  assert.equal(player.slots[8], undefined);
-  const { player: c, components: cc } = await scenario();
-  c.creative = true;
-  c.slots[1] = new Stack("okw:chainsaw", 1, 900, 1200);
-  c.slots[8] = new Stack("okw:fuel_can", 1);
-  c.selectedSlotIndex = 8;
-  canUse(c);
-  cc["okw:fuel_can"].onCompleteUse({ source: c });
-  assert.equal(c.slots[1].damage, 0);
-  assert.equal(c.slots[8].amount, 1, "Creative keeps the can");
+  await mock.advance(5);
+  player.slots[3] = new Stack("okw:chainsaw", 1, 1200); // now emptier than the target
+  await mock.advance(15);
+  assert.equal(player.slots[1].damage, 0, "the weapon chosen at the start is filled");
+  assert.equal(player.slots[3].damage, 1200, "the newly emptier one gets nothing from this pour");
+  assert.equal(player.slots[8].damage, 600);
+  const sets = write(player);
+  for (let i = 0; i < 12; i++) { use(player); await mock.advance(5); } // the button is still held
+  assert.equal(write(player), sets, "holding on after the pour does nothing");
+  assert.equal(player.slots[3].damage, 1200);
+  stop(player);
+  canUse(player); // a new press
+  await mock.advance(40);
+  assert.equal(player.slots[3].damage, 600, "the next press pours into it, until the can runs dry");
+  assert.equal(player.slots[8], undefined, "the dry can is gone");
+  assert.equal(mock.errors.length, 0);
+  console.log("ok Fuel Can: target locked, one pour per press");
 }
-{ // nothing needs fuel: refused up front with one rate-limited click; Creative too (nothing to fill)
+{ // the can runs dry first: removed with a break sound, the weapon keeps what it got, no done signal
+  const { player } = await scenario();
+  player.slots[0] = new Stack("okw:flamethrower", 1, 1200);
+  player.slots[8] = new Stack("okw:fuel_can", 1, 1100); // 100 left
+  player.selectedSlotIndex = 8;
+  canUse(player);
+  await mock.advance(4);
+  assert.equal(player.slots[8], undefined, "the empty can is destroyed");
+  assert.equal(player.slots[0].damage, 1100);
+  assert.deepEqual(player.sounds, ["okw.fuel.pour.self", "random.break"]);
+  assert.deepEqual(player.particles, []);
+  const sets = write(player);
+  await mock.advance(20);
+  stop(player);
+  assert.equal(write(player), sets, "nothing after the can is gone");
+  assert.equal(mock.errors.length, 0);
+}
+{ // releasing mid-pour keeps the poured fuel: the weapon keeps it, the can loses it; Q-drop of the can: both keep the last
+  // write (nothing leaks); a slot switch writes both like a release
+  const { player } = await scenario();
+  player.slots[0] = new Stack("okw:chainsaw", 1, 1200);
+  player.slots[8] = new Stack("okw:fuel_can", 1, 0);
+  player.selectedSlotIndex = 8;
+  canUse(player);
+  await mock.advance(7);
+  stop(player);
+  assert.equal(player.slots[0].damage, 1200 - 210);
+  assert.equal(player.slots[8].damage, 210);
+  canUse(player);
+  await mock.advance(8);
+  const dropped = player.slots[8];
+  player.slots[8] = undefined;
+  await mock.advance(2);
+  assert.equal(dropped.damage, 210 + 150, "the dropped can has the last write");
+  assert.equal(player.slots[0].damage, 1200 - 360, "and the weapon exactly what the can paid");
+  player.slots[8] = dropped; // picked up again
+  canUse(player);
+  await mock.advance(3);
+  player.selectedSlotIndex = 2;
+  await mock.advance(1);
+  assert.equal(player.slots[0].damage, 1200 - 450);
+  assert.equal(player.slots[8].damage, 450);
+  assert.equal(mock.errors.length, 0);
+}
+{ // a full weapon receives nothing: nothing needs fuel -> refused up front with one rate-limited click (Creative too)
   const { player } = await scenario();
   player.slots[0] = new Stack("okw:flamethrower", 1, 0);
-  player.slots[8] = new Stack("okw:fuel_can", 1);
+  player.slots[8] = new Stack("okw:fuel_can", 1, 0);
   player.selectedSlotIndex = 8;
   assert.equal(use(player).cancel, true);
   await mock.advance(1);
@@ -356,46 +448,38 @@ const canUse = (player) => { // what the engine does for a full hold: start, the
   assert.equal(use(player).cancel, true);
   await mock.advance(1);
   assert.equal(player.sounds.length, 1, "no click spam");
-  player.slots[1] = new Stack("okw:chainsaw", 1, 5, 1200);
+  canUse(player); // even if a use started anyway, nothing is poured
+  await mock.advance(10);
+  assert.equal(player.slots[8].damage, 0);
+  assert.equal(player.slots[0].damage, 0);
+  player.slots[1] = new Stack("okw:chainsaw", 1, 5);
   assert.equal(use(player).cancel, false, "a weapon in the hotbar needing fuel lets the use start");
   assert.equal(mock.errors.length, 0);
 }
-{ // cancel keeps the can and clears the sweep; completion re-checks the target
-  const { player, components } = await scenario();
-  player.slots[0] = new Stack("okw:flamethrower", 1, 300);
-  player.slots[8] = new Stack("okw:fuel_can", 2);
+{ // tie -> lowest slot; Creative pours without draining the can
+  const { player } = await scenario();
+  player.slots[6] = new Stack("okw:flamethrower", 1, 1200);
+  player.slots[3] = new Stack("okw:flamethrower", 1, 1200);
+  player.slots[8] = new Stack("okw:fuel_can", 1, 0);
   player.selectedSlotIndex = 8;
   canUse(player);
-  await mock.advance(20);
-  stop(player);
-  assert.deepEqual(player.cooldowns.at(-1), ["okw_refuel_can", 0]);
-  assert.equal(player.slots[0].damage, 300);
-  assert.equal(player.slots[8].amount, 2);
-  // weapon filled by other means (full) before completion: nothing happens, can kept
-  canUse(player);
-  player.slots[0].damage = 0;
-  components["okw:fuel_can"].onCompleteUse({ source: player });
-  assert.equal(player.slots[8].amount, 2);
-  // weapon swapped for another type / removed
-  player.slots[0] = new Stack("okw:chainsaw", 1, 300, 1200);
-  canUse(player);
-  player.slots[0] = new Stack("okw:flamethrower", 1, 300);
-  components["okw:fuel_can"].onCompleteUse({ source: player });
-  assert.equal(player.slots[0].damage, 300);
-  player.slots[0] = undefined;
-  components["okw:fuel_can"].onCompleteUse({ source: player });
-  // can gone from the hand
-  player.slots[0] = new Stack("okw:flamethrower", 1, 300);
-  canUse(player);
-  player.slots[8] = undefined;
-  components["okw:fuel_can"].onCompleteUse({ source: player });
-  assert.equal(player.slots[0].damage, 300);
-  assert.equal(mock.errors.length, 0);
-  console.log("ok Fuel Can cancel and completion re-check");
+  await mock.advance(40);
+  assert.equal(player.slots[3].damage, 0);
+  assert.equal(player.slots[6].damage, 1200);
+  assert.equal(player.slots[8], undefined, "a full can for a full tank");
+  const { player: c } = await scenario();
+  c.creative = true;
+  c.slots[1] = new Stack("okw:chainsaw", 1, 900);
+  c.slots[8] = new Stack("okw:fuel_can", 1, 1000);
+  c.selectedSlotIndex = 8;
+  canUse(c);
+  await mock.advance(40);
+  assert.equal(c.slots[1].damage, 0);
+  assert.equal(c.slots[8].damage, 1000, "Creative keeps the can's fuel");
 }
 
 // ---- under water ----
-{ // a use with the head under water is refused with a fizz (rate-limited), for both weapons; the Fuel Can still works
+{ // a use with the head under water is refused with a fizz (rate-limited), for both weapons; the Fuel Can still works (and pours)
   const { player } = await scenario();
   player.slots[0] = new Stack("okw:flamethrower");
   player.slots[1] = new Stack("okw:chainsaw", 1, 0, 1200);
@@ -417,118 +501,90 @@ const canUse = (player) => { // what the engine does for a full hold: start, the
   player.slots[1] = new Stack("okw:chainsaw", 1, 5, 1200);
   player.selectedSlotIndex = 8;
   assert.equal(use(player).cancel, false, "the Fuel Can is not a weapon: it works under water");
+  canUse(player);
+  await mock.advance(10);
+  assert.equal(player.slots[1].damage, 0, "and pours under water");
   assert.equal(mock.errors.length, 0);
 }
-{ // the head goes under water mid-use: the session stalls at the next check (<= 5 ticks), writes the tank, one fizz, no more drain or pulses
+{ // the head goes under water mid-use: at the next check (<= 5 ticks) the tank is written, one fizz, the session closes
+  // WITHOUT the effect's onEnd (no stop sound) and the use itself ends by a hotbar blink (another slot, then back)
   const { player } = await scenario();
   player.slots[0] = new Stack("okw:flamethrower");
+  player.slots[1] = new Stack("minecraft:dirt", 64);
   start(player);
   await mock.advance(12);
+  player.sounds.length = 0; // the start sound
   player.water = true;
-  await mock.advance(5);
+  const blinks = [];
+  for (let n = 0; n < 5 && !blinks.length; n++) {
+    await mock.advance(1);
+    if (player.selectedSlotIndex !== 0) blinks.push(player.selectedSlotIndex);
+  }
+  assert.deepEqual(blinks, [2], "the use ends by selecting the first empty hotbar slot");
   const used = player.slots[0].damage;
-  assert.ok(used >= 12 && used <= 17, `drained up to the stall (${used})`);
-  assert.equal(player.slots[0].damage, used, "written at the stall");
-  const pulseCount = pulses.length;
+  assert.ok(used >= 12 && used <= 17, `drained up to the end (${used})`);
+  assert.equal(player.slots[0].damage, used, "written at the end");
+  assert.deepEqual(ends, [], "no onEnd: the stop sound must not play under water");
+  assert.deepEqual(player.sounds, ["okw.weapon.water_fizz.self"], "the fizz is the only sound");
+  // the engine answers the slot switch with itemStopUse: nothing is left to end or write
   const sets = player.stats.sets;
-  await mock.advance(60);
-  assert.equal(player.slots[0].damage, used, "no drain after the stall");
-  assert.equal(pulses.length, pulseCount, "no effect pulses after the stall");
-  assert.equal(player.sounds.filter((x) => x === "okw.weapon.water_fizz.self").length, 1, "one fizz");
-  player.water = false;
-  await mock.advance(30);
-  assert.equal(player.slots[0].damage, used, "surfacing does not restart it");
-  assert.equal(pulses.length, pulseCount);
   stop(player);
-  assert.equal(player.slots[0].damage, used);
-  assert.equal(player.stats.sets, sets, "nothing left to write at release");
+  assert.deepEqual(ends, [], "the engine's stop after the blink does not end the session again");
+  await mock.advance(2);
+  assert.equal(player.selectedSlotIndex, 0, "the weapon's slot is selected again after the blink");
+  // the button is still held: the engine's repeated use attempts are refused, the first one silently (the fizz just played)
+  assert.equal(use(player).cancel, true, "a held button under water is refused");
+  await mock.advance(1);
+  assert.equal(player.sounds.length, 1, "no second fizz right after the first");
+  const pulseCount = pulses.length;
+  for (let n = 0; n < 30; n++) { use(player); await mock.advance(1); }
+  const fizzes = player.sounds.filter((x) => x === "okw.weapon.water_fizz.self").length;
+  assert.ok(fizzes >= 3 && fizzes <= 4, `held refusals fizz at most every 10 ticks (${fizzes})`);
+  assert.equal(player.slots[0].damage, used, "no drain after the end");
+  assert.equal(pulses.length, pulseCount, "no effect pulses after the end");
+  assert.equal(player.stats.sets, sets, "nothing written after the end");
+  assert.deepEqual(ends, []);
+  player.water = false;
   start(player);
   await mock.advance(10);
   stop(player);
   assert.ok(player.slots[0].damage > used, "a new press drains again");
   assert.ok(pulses.length > pulseCount, "and pulses again");
+  assert.deepEqual(ends, ["p1"], "a normal release ends with onEnd (the stop sound)");
   assert.equal(mock.errors.length, 0);
 }
-{ // a reload stalls under water too: the sweep is cleared, nothing is consumed or written
+{ // the blink back is skipped when the player picked another slot meanwhile; a full hotbar blinks to the neighbour
   const { player } = await scenario();
-  player.slots[0] = new Stack("okw:flamethrower", 1, 600);
-  player.slots[7] = new Stack("okw:fuel_can", 2);
+  for (let i = 1; i < 9; i++) player.slots[i] = new Stack("minecraft:dirt", 64);
+  player.slots[0] = new Stack("okw:flamethrower");
   start(player);
-  await mock.advance(10);
+  await mock.advance(3);
+  player.water = true;
+  await mock.advance(3); // the check at held 5 runs on the 6th tick
+  assert.equal(player.selectedSlotIndex, 1, "no empty slot, no other weapon: the neighbour");
+  player.selectedSlotIndex = 6; // the player scrolls during the blink
+  await mock.advance(5);
+  assert.equal(player.selectedSlotIndex, 6, "the player's own choice stands");
+  assert.deepEqual(ends, []);
+  assert.equal(mock.errors.length, 0);
+}
+{ // a reload ends under water too: what was poured stays (both bars written), it goes no further, no onEnd
+  const { player } = await scenario();
+  player.slots[0] = new Stack("okw:flamethrower", 1, 1200);
+  player.slots[7] = new Stack("okw:fuel_can", 1, 0);
+  start(player);
+  await mock.advance(8);
   player.water = true;
   await mock.advance(5);
-  assert.deepEqual(player.cooldowns.at(-1), ["okw_reload_flamethrower", 0], "sweep cleared");
+  const poured = 1200 - player.slots[0].damage;
+  assert.ok(poured >= 240 && poured <= 360, `poured until the check (${poured})`);
+  assert.equal(player.slots[7].damage, poured, "the can paid exactly that");
   await mock.advance(60);
-  assert.equal(player.slots[0].damage, 600, "no reload completes under water");
-  assert.equal(player.slots[7].amount, 2, "no can consumed");
+  assert.equal(player.slots[0].damage, 1200 - poured, "the reload goes no further under water");
   assert.ok(player.sounds.includes("okw.weapon.water_fizz.self"));
+  assert.deepEqual(ends, [], "no onEnd");
+  assert.equal(player.selectedSlotIndex, 0, "blinked and back");
 }
 
-// ---- Fuel Can: one fill per press ----
-const canPress = (player) => use(player).cancel; // a use attempt of the can; true = cancelled
-{ // after a completed fill the repeats of the same press are swallowed silently; a later press works; a slot change clears it
-  const { player, components } = await scenario();
-  player.slots[0] = new Stack("okw:flamethrower", 1, 600);
-  player.slots[1] = new Stack("okw:chainsaw", 1, 900, 1200);
-  player.slots[8] = new Stack("okw:fuel_can", 5);
-  player.selectedSlotIndex = 8;
-  assert.equal(canPress(player), false, "first press starts");
-  canUse(player);
-  await mock.advance(40);
-  components["okw:fuel_can"].onCompleteUse({ source: player });
-  assert.equal(player.slots[0].damage, 0, "first weapon filled");
-  assert.equal(player.slots[8].amount, 4);
-  const sounds = player.sounds.length;
-  for (let i = 0; i < 6; i++) { // the button is still held: the engine re-fires the use every few ticks
-    await mock.advance(4);
-    assert.equal(canPress(player), true, `repeat ${i} is cancelled`);
-  }
-  await mock.advance(1);
-  assert.equal(player.sounds.length, sounds, "silently: no click");
-  assert.equal(player.slots[1].damage, 900, "the second weapon is not refilled");
-  assert.equal(player.slots[8].amount, 4, "no second can used");
-  // released, then a genuine second press well after the last attempt
-  await mock.advance(20);
-  assert.equal(canPress(player), false, "a new press after a longer gap proceeds");
-  canUse(player);
-  await mock.advance(40);
-  components["okw:fuel_can"].onCompleteUse({ source: player });
-  assert.equal(player.slots[1].damage, 0, "second weapon filled by the second press");
-  assert.equal(player.slots[8].amount, 3);
-  // slot change: select another slot and come back right away: the first attempt proceeds
-  player.slots[2] = new Stack("okw:flamethrower", 1, 300);
-  player.slots[8].amount = 3;
-  components["okw:fuel_can"].onCompleteUse({ source: player }); // latch on again (slot 8)
-  await mock.advance(2);
-  assert.equal(canPress(player), true, "swallowed right after a completion");
-  player.selectedSlotIndex = 3;
-  mock.fire("playerHotbarSelectedSlotChange", { player, newSlotSelected: 3, previousSlotSelected: 8 });
-  player.selectedSlotIndex = 8;
-  mock.fire("playerHotbarSelectedSlotChange", { player, newSlotSelected: 8, previousSlotSelected: 3 });
-  assert.equal(canPress(player), false, "attempt right after a slot change is not swallowed");
-  assert.equal(mock.errors.length, 0);
-  console.log("ok Fuel Can: one fill per press, a genuine second press and a slot change work");
-}
-{ // the latch is per player and also swallows the "nothing needs fuel" click
-  const { player, components } = await scenario();
-  const other = makePlayer("p2");
-  player.slots[0] = new Stack("okw:flamethrower", 1, 600);
-  player.slots[8] = new Stack("okw:fuel_can", 3);
-  other.slots[0] = new Stack("okw:flamethrower", 1, 600);
-  other.slots[8] = new Stack("okw:fuel_can", 3);
-  player.selectedSlotIndex = 8;
-  other.selectedSlotIndex = 8;
-  canUse(player);
-  components["okw:fuel_can"].onCompleteUse({ source: player });
-  await mock.advance(3);
-  assert.equal(canPress(player), true, "held: swallowed even though nothing needs fuel any more (no click)");
-  await mock.advance(1);
-  assert.equal(player.sounds.filter((x) => x === "random.click").length, 0, "no click while latched");
-  assert.equal(canPress(other), false, "another player is not affected");
-  await mock.advance(30);
-  assert.equal(canPress(player), true, "a new press with nothing to fill gets the normal refusal");
-  await mock.advance(1);
-  assert.equal(player.sounds.filter((x) => x === "random.click").length, 1, "the click is back for a genuine press");
-  assert.equal(mock.errors.length, 0);
-}
+assert.equal(cooldownCalls, 0, "no cooldown sweeps anywhere");
 console.log("ok fuel glue");

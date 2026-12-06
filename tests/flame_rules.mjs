@@ -1,9 +1,11 @@
 // Pure flame rules: cone filter, damage cadence, pvp rule, ray pattern.
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import {
   bodyInCone, CONE_COS, MAX_RANGE, EXCLUDED_TYPES, damagePulse, canHurt, inCone, flameRays, DAMAGE, BURN_SECONDS, PULSE_TICKS,
   RAY_RANGE, isFireBlock, tooCloseToBody, MIN_FIRE_DISTANCE, jetReach, JET_REACH, JET_TIP, jetShot, needsRoll, QUERY_AHEAD, QUERY_DROP, QUERY_RADIUS,
-  meltResult, meltAllowed, MELT_TICKS, fireAllowed,
+  meltResult, meltAllowed, MELT_TICKS, fireAllowed, meltPuff, primeOnce, PRIME_MEMORY_TICKS, CREEPER_FUSE_TICKS, CREEPER_PRIME_EVENT,
+  CREEPER_QUERY, CREEPER_FAMILY,
 } from "../overkill_weapons_bp/scripts/flame_rules.js";
 import { newAim, aimAt } from "../overkill_weapons_bp/scripts/saw_rules.js";
 
@@ -94,9 +96,9 @@ const at = (angleDegrees, dist) => {
   assert.equal(isFireBlock("minecraft:short_grass"), false);
   assert.equal(isFireBlock("minecraft:air"), false);
 }
-{ // extras react at once; everything else rolls
+{ // extras react at once; every other hit rolls (obsidian and plants are ordinary surfaces since 2026-12-06)
   for (const kind of ["campfire", "candle", "tnt"]) assert.equal(needsRoll(kind), false, kind);
-  for (const kind of ["flammable", "plant", "infiniburn"]) assert.equal(needsRoll(kind), true, kind);
+  for (const kind of ["surface"]) assert.equal(needsRoll(kind), true, kind);
 }
 { // no fire beside the user: cell centre vs the vertical segment feet..head, 1.5 blocks
   assert.equal(MIN_FIRE_DISTANCE, 1.5);
@@ -164,7 +166,29 @@ console.log("ok flame rules");
     assert.equal(meltResult(id, "minecraft:overworld"), "minecraft:air");
     assert.equal(meltResult(id, "minecraft:nether"), "minecraft:air");
   }
-  for (const id of ["minecraft:packed_ice", "minecraft:blue_ice", "minecraft:stone", "minecraft:water", "minecraft:air"]) assert.equal(meltResult(id, "minecraft:overworld"), undefined, id);
+  for (const id of ["minecraft:packed_ice", "minecraft:blue_ice", "minecraft:stone", "minecraft:water", "minecraft:air", "minecraft:sponge"]) assert.equal(meltResult(id, "minecraft:overworld"), undefined, id);
+  // a wet sponge dries in every dimension, with a steam puff; ice and snow have no puff
+  for (const dim of ["minecraft:overworld", "minecraft:nether", "minecraft:the_end"]) assert.equal(meltResult("minecraft:wet_sponge", dim), "minecraft:sponge", dim);
+  assert.equal(meltPuff("minecraft:wet_sponge"), "minecraft:water_evaporation_bucket_emitter");
+  assert.equal(meltPuff("minecraft:ice"), undefined);
+}
+{ // creeper priming: vanilla's flint-and-steel event, once per creeper for its fuse plus a margin; the memory stays small
+  assert.equal(CREEPER_PRIME_EVENT, "minecraft:start_exploding_forced");
+  // recognised by the family vanilla creeper.json lists (type_family creeper, monster, mob), so other add-ons' creepers count
+  assert.equal(CREEPER_FAMILY, "creeper");
+  assert.deepEqual(CREEPER_QUERY, { families: ["creeper"] }, "a families-only entity query, no id");
+  const creeperJson = readFileSync(new URL("../../../reference/vanilla/current/behavior_packs/vanilla/entities/creeper.json", import.meta.url), "utf8");
+  assert.match(creeperJson, /"minecraft:type_family"\s*:\s*\{\s*"family"\s*:\s*\[[^\]]*"creeper"/, "vanilla creepers carry the family");
+  assert.ok(creeperJson.includes(`"${CREEPER_PRIME_EVENT}"`), "vanilla creepers define the prime event");
+  assert.ok(PRIME_MEMORY_TICKS > CREEPER_FUSE_TICKS && CREEPER_FUSE_TICKS === 30);
+  const primed = new Map();
+  assert.equal(primeOnce(primed, "a", 0), true);
+  assert.equal(primeOnce(primed, "a", 10), false, "remembered");
+  assert.equal(primeOnce(primed, "b", 10), true, "another creeper");
+  assert.equal(primeOnce(primed, "a", PRIME_MEMORY_TICKS - 1), false);
+  assert.equal(primeOnce(primed, "a", PRIME_MEMORY_TICKS), true, "memory over");
+  for (let i = 0; i < 100; i++) primeOnce(primed, `c${i}`, 1000 + i * 50); // one creeper every 2.5 s
+  assert.ok(primed.size <= 2, `pruned on each priming, size ${primed.size}`);
 }
 { // melting gate: setting and game mode only, never doFireTick; ignition still needs doFireTick
   const on = { setting: true, gameMode: "Survival" };

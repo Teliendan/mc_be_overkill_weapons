@@ -1,20 +1,26 @@
 // Flamethrower effect (milestones 2 and 3): plugs into the fuel session loop of fuel_weapons.js as an effect module
 // ({ period, onPulse(session) }). One pulse every 5 ticks per user while the weapon is in use with fuel.
-// Per pulse: <= 3 block rays (+ <= 3 solid-only continuation rays when a ray hits fire) + 1 jet-reach ray + <= 1 face-cell
-// read per ray whose roll succeeds + <= 1 placement + <= 1 melt (the centre ray's hit is reused: no extra ray; one setType, one fizz sound, only when a block
-// melts) + 1 particle, and on every second pulse 1 capped entity query + <= 8 line-of-sight rays. Nothing grows
-// with the world; no per-block memory. Under water the session loop stalls the weapon, so no pulse runs there.
+// Per pulse: <= 3 block rays (+ <= 3 solid-only continuation rays when a ray hits fire) + 1 jet-reach ray; ignition is
+// pure string checks on the hit's type id (no tag read, no table), then per ray whose roll succeeds <= 1 face-cell read
+// (+ 1 `getTopmostBlock` while it rains), and <= 1 placement per pulse (fire, soul fire, a lit extra or primed TNT: one
+// setType/setPermutation, + 1 spawnEntity for TNT); <= 1 melt (the centre ray's hit is reused: no extra ray; one setType,
+// one fizz sound, only when a block melts or a wet sponge dries, + 1 steam particle for the sponge) + 1 particle, and on
+// every second pulse 1 capped entity query + <= 8 line-of-sight rays + <= 8 family checks (entity.matches) + <= 8 creeper
+// primings (one triggerEvent each, once per creeper per fuse: a Map of the creepers primed in the last 2 s, pruned when one
+// is added). Nothing grows with the world; no per-block memory (the primed-creeper Map only for the length of a fuse).
+// Under water the session loop stalls the weapon, so no pulse runs there.
 import * as server from "@minecraft/server";
 import {
   PULSE_TICKS, ORIGIN_OFFSET, QUERY_AHEAD, QUERY_DROP, QUERY_RADIUS, QUERY_CAP, EXCLUDED_TYPES, RAY_RANGE, DAMAGE, BURN_SECONDS,
-  DIFFICULTY_VALUE, damagePulse, canHurt, bodyInCone, flameRays, rollIgnite, fireAllowed, cellAllowsFire, fireTargetKind,
-  isFireBlock, tooCloseToBody, needsRoll, jetShot, JET_REACH, meltAllowed, meltResult, MELT_TICKS, MELT_SOUND,
+  damagePulse, canHurt, bodyInCone, flameRays, rollIgnite, fireAllowed, cellAllowsFire, cellTakesFire, hitKind, fireFor,
+  faceTakesFire, isFireBlock, tooCloseToBody, needsRoll, jetShot, JET_REACH, meltAllowed, meltResult, meltPuff, MELT_TICKS,
+  MELT_SOUND, CREEPER_QUERY, CREEPER_PRIME_EVENT, primeOnce,
 } from "./flame_rules.js";
-import { describeBlock, isPlant } from "./flammability.js";
 import { playDef, runDue, okwDef } from "./weapon_sounds.js";
-import { newAim, clearAim, aimAt } from "./saw_rules.js"; // the chainsaw's one-block-in-the-sights timer
+import { newAim, clearAim, aimAt, aimOrigin } from "./saw_rules.js";
+import { blockInReach, hitDistance } from "./ray_reach.js"; // the chainsaw's one-block-in-the-sights timer
 
-const { world } = server;
+const { world, system } = server;
 
 export const FIRE_SETTING = "okw:flamethrower_fire";
 // Sounds (owner picks 2026-12-04, docs/AUDIO.md): see weapon_sounds.js. A pulse is 5 ticks, so a segment every 2 pulses
@@ -30,7 +36,7 @@ const PARTICLE_JET = "okw:flame_jet";
 const JET_SHOT = { x: 0, y: 0, z: 0, dx: 0, dy: 0, dz: 1, reach: 0 }; // reused: nozzle point, aim direction, reach
 const JET_DIRECTION = { x: 0, y: 0, z: 1 }; // reused Molang vector
 const JET_AT = { x: 0, y: 0, z: 0 }; // reused spawn location
-const FIRE = "minecraft:fire";
+const AIM = { x: 0, y: 0, z: 0 }; // reused: the aim origin of the current pulse (aimOrigin: the head)
 const AIR = "minecraft:air";
 const FACE_STEP = {
   Up: [0, 1, 0], Down: [0, -1, 0], East: [1, 0, 0], West: [-1, 0, 0], North: [0, 0, -1], South: [0, 0, 1],
@@ -40,18 +46,25 @@ const QUERY = { location: { x: 0, y: 0, z: 0 }, maxDistance: QUERY_RADIUS, close
 // block beyond or below it, like the visible jet (JET_RAY_OPTIONS) and the crosshair. No fire is ever placed in a liquid
 // (cellAllowsFire); ice under a water surface melts. With liquids included, the water from the previous melt caught the
 // ray aimed at the next ice block and nothing melted (owner's ice row, 1.26.65).
-const RAY_OPTIONS = { maxDistance: RAY_RANGE, includePassableBlocks: true, includeLiquidBlocks: false };
+const RAY_OPTIONS = { maxDistance: 0, includePassableBlocks: true, includeLiquidBlocks: false };
 // Behind a fire block: the same ray again, solid blocks only (fire is passable, plants behind it are skipped).
-const SOLID_RAY_OPTIONS = { maxDistance: RAY_RANGE, includePassableBlocks: false, includeLiquidBlocks: false };
-const JET_RAY_OPTIONS = { maxDistance: JET_REACH, includePassableBlocks: false, includeLiquidBlocks: false };
+const SOLID_RAY_OPTIONS = { maxDistance: 0, includePassableBlocks: false, includeLiquidBlocks: false };
+// Line of sight to a mob: solid blocks only, said explicitly (block rays skip passable blocks and liquids by default; tall
+// grass does not shield a mob. MCPE-191405, grass stopping a ray, is an entity-ray bug: the flame casts no entity ray).
+const LOS_OPTIONS = { maxDistance: 0, includePassableBlocks: false, includeLiquidBlocks: false };
+const JET_RAY_OPTIONS = { maxDistance: 0, includePassableBlocks: false, includeLiquidBlocks: false };
 
 // Rain per dimension, from the weather event: 2.8.0 has no weather read. Unknown at world load = clear (a limit).
 const raining = new Map();
 // The event names the dimension as a plain string; key both sides without the namespace so they always match.
 const dimKey = (id) => (id.startsWith("minecraft:") ? id.slice(10) : id);
+// Creepers primed by any user: entity id -> tick the memory ends (flame_rules.js primeOnce; shared, so a second user does not
+// prime the same creeper again).
+const primed = new Map();
 // Called once when fuel_weapons.js loads (the effect hook's optional init).
 function init() {
   raining.clear();
+  primed.clear();
   world.afterEvents.weatherChange.subscribe(({ dimension, newWeather }) => {
     raining.set(dimKey(dimension), newWeather !== "Clear");
   });
@@ -78,7 +91,7 @@ function onPulse(session) {
   const fx = stateOf(session);
   const n = fx.pulses++;
   const dimension = player.dimension;
-  const head = player.getHeadLocation();
+  const head = aimOrigin(player, AIM); // nozzle, rays and mob cone start at the head
   const dir = player.getViewDirection();
   const origin = { x: head.x + dir.x * ORIGIN_OFFSET, y: head.y + dir.y * ORIGIN_OFFSET, z: head.z + dir.z * ORIGIN_OFFSET };
 
@@ -91,7 +104,7 @@ function onPulse(session) {
   if (melt) {
     const centre = castRay(dimension, origin, dir); // the centre ray: melting and ignition share it
     meltBlock(player, dimension, centre, fx.aim);
-    if (fire) igniteBlocks(dimension, origin, dir, n, player.location, head, centre);
+    if (fire) igniteBlocks(dimension, origin, dir, n, player.location, player.getHeadLocation(), centre); // the body test uses the real head
   } else clearAim(fx.aim);
   try {
     if (runDue(SOUNDS.run, n)) playDef(player, SOUNDS.run);
@@ -104,15 +117,8 @@ function onPulse(session) {
 // the centre ray itself (damage, ignition) is untouched. One particle is seen by everybody: in third person the nozzle is
 // near the right hand.
 function spawnJet(dimension, head, origin, dir) {
-  const hit = dimension.getBlockFromRay(origin, dir, JET_RAY_OPTIONS);
-  let distance;
-  if (hit) { // the hit point is the block corner + faceLocation (faceLocation is relative to the block)
-    const at = hit.faceLocation;
-    const px = hit.block.x + (at ? at.x : 0.5);
-    const py = hit.block.y + (at ? at.y : 0.5);
-    const pz = hit.block.z + (at ? at.z : 0.5);
-    distance = Math.hypot(px - origin.x, py - origin.y, pz - origin.z);
-  }
+  const hit = blockInReach(dimension, origin, dir, JET_REACH, JET_RAY_OPTIONS);
+  const distance = hit ? hitDistance(hit, origin, dir) : undefined;
   const variables = hooks.newMolangMap();
   const shot = jetShot(head, dir, origin, distance, JET_SHOT);
   JET_DIRECTION.x = shot.dx; JET_DIRECTION.y = shot.dy; JET_DIRECTION.z = shot.dz;
@@ -138,33 +144,46 @@ function hurtMobs(player, dimension, origin, dir) {
     const dy = body.y - origin.y;
     const dz = body.z - origin.z;
     const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
-    if (dist > 0.3 && dimension.getBlockFromRay(origin, { x: dx / dist, y: dy / dist, z: dz / dist }, { maxDistance: dist })) continue; // a solid block is in the way
+    if (dist > 0.3 && blockInReach(dimension, origin, { x: dx / dist, y: dy / dist, z: dz / dist }, dist, LOS_OPTIONS)) continue; // a solid block is in the way
     entity.applyDamage(DAMAGE, { cause: "fire", damagingEntity: player });
-    if (entity.isValid) entity.setOnFire(BURN_SECONDS, true);
+    if (!entity.isValid) continue;
+    entity.setOnFire(BURN_SECONDS, true);
+    // a creeper (family `creeper`, any add-on) is primed like flint and steel: it hisses, swells and explodes after its fuse
+    // (vanilla's own event); a creeper-family mob without that event throws, and is then only hurt and burnt
+    if (entity.matches(CREEPER_QUERY) && primeOnce(primed, entity.id, system.currentTick)) {
+      try { entity.triggerEvent(CREEPER_PRIME_EVENT); } catch { /* no vanilla prime event on this mob */ }
+    }
   }
 }
 
 // ---- blocks ----
 // One block ray; a fire block does not end it: look behind it with a solid-only ray from the same origin.
 function castRay(dimension, origin, ray) {
-  const hit = dimension.getBlockFromRay(origin, ray, RAY_OPTIONS);
-  return hit && isFireBlock(hit.block.typeId) ? dimension.getBlockFromRay(origin, ray, SOLID_RAY_OPTIONS) : hit;
+  const hit = blockInReach(dimension, origin, ray, RAY_RANGE, RAY_OPTIONS);
+  return hit && isFireBlock(hit.block.typeId) ? blockInReach(dimension, origin, ray, RAY_RANGE, SOLID_RAY_OPTIONS) : hit;
 }
 
 // Melting: only the block the centre ray hits (includePassableBlocks, so thin snow layers count) and only one block in the
-// sights per user (aim = three numbers + a tick count, restart on a new cell). No per-block memory.
+// sights per user (aim = three numbers + a tick count, restart on a new cell). No per-block memory. A wet sponge dries
+// the same way (meltResult), with a steam puff.
 function meltBlock(player, dimension, hit, aim) {
   const block = hit?.block;
-  const result = block && meltResult(block.typeId, dimension.id);
+  const typeId = block?.typeId;
+  const result = block && meltResult(typeId, dimension.id);
   if (!result) { clearAim(aim); return; }
   if (!aimAt(aim, block.x, block.y, block.z, PULSE_TICKS, MELT_TICKS)) return;
   block.setType(result);
   playDef(player, MELT_SOUND); // cosmetic: playDef never throws
+  const puff = meltPuff(typeId);
+  if (puff) {
+    try { dimension.spawnParticle(puff, { x: block.x + 0.5, y: block.y + 0.5, z: block.z + 0.5 }); } catch { /* cosmetic only */ }
+  }
 }
 
+// Ignition (design section 21): each distinct block a ray hits rolls IGNITE_CHANCE (extras: no roll); the first success that
+// passes the gates places, then the pulse is done.
 function igniteBlocks(dimension, origin, dir, pulse, feet, head, centre) {
   const rays = flameRays(dir, pulse);
-  const difficulty = DIFFICULTY_VALUE[world.getDifficulty()] ?? 2;
   let lastX = NaN;
   let lastY = NaN;
   let lastZ = NaN;
@@ -174,10 +193,11 @@ function igniteBlocks(dimension, origin, dir, pulse, feet, head, centre) {
     const block = hit.block;
     if (block.x === lastX && block.y === lastY && block.z === lastZ) continue; // two rays on one block roll once
     lastX = block.x; lastY = block.y; lastZ = block.z;
-    const info = describeBlock(block.typeId, (tag) => block.hasTag(tag));
-    if (!info || block.isWaterlogged) continue;
-    if (needsRoll(info.kind) && !rollIgnite(info.odds, difficulty, hooks.random)) continue; // campfire, candle, TNT: no roll
-    if (apply(dimension, block, hit.face, info, feet, head)) return; // at most one placement per pulse
+    if (block.isWaterlogged) continue; // a wet block takes no fire (its face cell may be dry air)
+    const typeId = block.typeId;
+    const kind = hitKind(typeId);
+    if (needsRoll(kind) && !rollIgnite(hooks.random)) continue; // campfire, candle, TNT: no roll
+    if (apply(dimension, block, typeId, hit.face, kind, feet, head)) return; // at most one placement per pulse
   }
 }
 
@@ -187,26 +207,21 @@ function skyOpen(dimension, cell) {
 }
 
 // Returns true when something changed.
-function apply(dimension, block, face, info, feet, head) {
-  if (info.kind === "tnt" || info.kind === "campfire" || info.kind === "candle") {
+function apply(dimension, block, typeId, face, kind, feet, head) {
+  if (kind === "tnt" || kind === "campfire" || kind === "candle") {
     if (tooCloseToBody(block, feet, head)) return false; // the extra itself is the cell: not right next to the user
     if (behindLiquid(dimension, block, face)) return false; // reached through water: heat passes, fire does not
-    return info.kind === "tnt" ? primeTnt(dimension, block) : lightBlock(dimension, block, info.kind);
+    return kind === "tnt" ? primeTnt(dimension, block) : lightBlock(dimension, block, kind);
   }
-  if (info.kind === "infiniburn" && face !== "Up") return false;
-  let cell = block;
-  if (info.kind !== "plant") {
-    const step = FACE_STEP[face];
-    if (!step) return false;
-    cell = dimension.getBlock({ x: block.x + step[0], y: block.y + step[1], z: block.z + step[2] });
-    if (!cell) return false;
-  }
-  if (tooCloseToBody(cell, feet, head)) return false; // never a fire in the cell beside the user
-  const target = info.kind === "plant" ? "replace" : fireTargetKind(cell.typeId, isPlant(cell.typeId));
-  if (target === "none") return false;
+  // any other block keeps its cell: the fire goes into the cell the ray came through
+  const step = FACE_STEP[face];
+  if (!step || !faceTakesFire(face)) return false;
+  const cell = dimension.getBlock({ x: block.x + step[0], y: block.y + step[1], z: block.z + step[2] });
+  if (!cell || tooCloseToBody(cell, feet, head)) return false; // never a fire in the cell beside the user
+  if (!cellTakesFire(cell.typeId)) return false; // the cell must be air
   const rain = raining.get(dimKey(dimension.id)) === true;
   if (!cellAllowsFire({ liquid: cell.isLiquid, waterlogged: cell.isWaterlogged, raining: rain, skyAccess: rain && skyOpen(dimension, cell) })) return false;
-  cell.setType(info.kind === "infiniburn" ? info.fire : FIRE);
+  cell.setType(fireFor(typeId, face));
   return true;
 }
 

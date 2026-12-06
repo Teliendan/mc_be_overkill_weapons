@@ -13,9 +13,9 @@ long `use_duration`, like the vanilla spear) plus `itemStartUse` / `itemStopUse`
 loop runs only while at least one player is using a weapon. Slowness while in use is native
 (`use_modifiers.movement_modifier`), no effect icon.
 
-- **Flamethrower**: 3-block flame cone; burns and damages mobs (fire cause, attacker = user); ignites blocks through
-  the vanilla fire-spread roll per tick of exposure, governed by a new world setting (default on).
-- **Chainsaw**: vanilla axe reach (5.2 from the eye, section 16); damages mobs (melee cause) and cuts wood-type blocks (axe-destructible blocks with the
+- **Flamethrower**: 4-block flame cone; burns and damages mobs (fire cause, attacker = user); puts real fire on any
+  surface it hits like flint and steel (one uniform chance per pulse, section 21), governed by a world setting (default on).
+- **Chainsaw**: vanilla reach per game mode and input (blocks like an axe, mobs like a sword; section 16); damages mobs (melee cause) and cuts wood-type blocks (axe-destructible blocks with the
   `wood`/`log` tag, containers excluded) one at a time with vanilla drops; no dirt/stone.
 - The biggest unknowns (touch long-press, writing durability during use, crafting with a damaged weapon) get a
   throw-away spike (M0) before any real build.
@@ -26,8 +26,8 @@ loop runs only while at least one player is using a weapon. Slowness while in us
 
 | Item | Id (proposal) | Components (proposal) |
 |---|---|---|
-| Fuel can | `okw:fuel_can` ("Fuel Can"; alt "Blaze Fuel Can") | stack 16, `menu_category` items; no use, no `fuel` component (blaze powder is not furnace fuel either) |
-| Flamethrower | `okw:flamethrower` | stack 1, `durability` max 600, `use_modifiers` {use_duration 3600, movement_modifier 0.7}, `hand_equipped`, custom component `okw:fuel_weapon`; no `enchantable`, `repairable`, `digger`, `damage` |
+| Fuel can | `okw:fuel_can` ("Fuel Can"; alt "Blaze Fuel Can") | stack 1, `durability` max 1200 (its fuel, section 19), `use_modifiers` {use_duration 3600, movement_modifier 0.5}, custom component `okw:fuel_can`, `menu_category` items; no `fuel` component (blaze powder is not furnace fuel either), no `cooldown` |
+| Flamethrower | `okw:flamethrower` | stack 1, `durability` max 1200 (600 until 2026-12-05), `use_modifiers` {use_duration 3600, movement_modifier 0.7}, `hand_equipped`, custom component `okw:fuel_weapon`; no `enchantable`, `repairable`, `digger`, `damage` |
 | Chainsaw | `okw:chainsaw` | same shape, durability max 1200, movement_modifier 0.6 |
 
 - Durability unit = 1 tick of use. Fuel = `maxDurability - damage`. Empty bar = `damage == max`; the item stays.
@@ -64,6 +64,9 @@ loop runs only while at least one player is using a weapon. Slowness while in us
   durability items [A: M0]; if it refuels, record a known limit or decide then.
 
 ### Refuelling
+
+Superseded 2026-12-05 by gradual pouring (section 19): the Fuel Can has a durability bar of fuel, pours 30 points per
+tick, reload pours from the emptiest can, no cooldown sweeps. The bullets below are the M1/M1c history.
 
 - **Crafting**: none. The two refuel recipes (weapon + can -> weapon) were removed by the owner 2026-12-04: the
   recipe book shows one entry per result item, so the build recipe and the refuel recipe hid each other.
@@ -104,34 +107,29 @@ loop runs only while at least one player is using a weapon. Slowness while in us
   cube, wither skeleton, ghast, zombified piglin) and Fire Resistance should ignore fire-cause damage natively
   [A: M2]. In water or rain the hit damage stays; burning is extinguished natively.
 
-### Ignition: the vanilla "catch fire" roll (world setting `okw:flamethrower_fire`, toggle, default on)
+### Ignition: real fire like flint and steel (world setting `okw:flamethrower_fire`, toggle, default on)
 
-Owner 2026-12-03: use vanilla fire mechanics. The engine has no "try to ignite" call, so the flame acts as a fresh
-(age 0) vanilla fire beside every block it hits and rolls vanilla's spread chance for it, once per tick of exposure:
-a pulse every 5 ticks rolls 5 checks (`1 - (1-p)^5`, same odds, a fifth of the cost). No per-block memory.
+Owner 2026-12-06 (section 21, D2 reversed): a stream of burning fuel splashes and keeps burning where it lands. The vanilla
+"catch fire" roll, its odds table and the infiniburn rule (sections 13, 20) are gone.
 
-- Per-check chance `p`: vanilla spread formula `k = (igniteOdds + 40 + difficulty*7) / (age + 30)`, chance
-  `(k+1)/100` for an adjacent cell (Java formula from memory and minecraft.wiki "Fire"; Bedrock's exact formula and
-  its check rate: section 13 [A]). Rough feel at Normal: planks ~2 %/check (mean ~2.5 s of steady aim), wool
-  ~3 % (~1.7 s), grass ~4 % (~1.2 s); a 0.25 s tap lights planks about 1 time in 10. Overall speed is tuned in game
-  with one multiplier; the ratios stay vanilla.
-- Ignite odds table: a pure `flammability.js` map (vanilla Fire table, id patterns `_log`, `_planks`, `_wool`...),
-  tested against `vanilla_item_ids.txt`; 2.8.0 cannot read flammability, so custom blocks count by tags (`wood`/`log`
-  -> 5, `leaves` -> 30), else non-flammable.
-- Non-flammable surface (D2, owner: same vanilla-based design): vanilla fire cannot spread onto it, so the flame only
-  lights it on the infiniburn blocks (netherrack, magma, soul sand/soil -> soul fire), as flint and steel would; plain
-  stone never catches.
-- Placing fire: `minecraft:fire` in the air cell on the hit face (a flammable plant is replaced); from then on vanilla
-  fire burns, spreads and dies by its own rules.
-- Flint-and-steel extras (D8, yes): campfires, candles lit; TNT primed on a successful roll. All behind the setting.
-- Gating: setting off, Adventure, `doFireTick` false (D1), waterlogged/liquid cell, rain with sky access -> no roll.
+- Every distinct block a ray hits (any block, vanilla or from any add-on, any face) rolls one uniform chance per pulse,
+  `IGNITE_CHANCE` 0.15 (owner 2026-12-06, was 0.25): one block in the sights lights after 1.7 s on average. No difficulty term.
+- Placing fire: `minecraft:fire` in the cell on the hit face (the cell the ray came through). No block is replaced, not
+  even grass or flowers (owner 2026-12-06: no plant list); the engine burns a plant from that cell. From then on
+  the engine's own fire rules burn, spread or put it out (custom blocks by their `minecraft:flammable`).
+- Soul fire: on the top face of soul sand and soul soil, as flint and steel gives. Netherrack and magma get plain fire.
+- Flint-and-steel extras (D8): unlit campfires and candles lit, TNT primed, at once (no roll). A Nether portal frame
+  lights natively from the general rule (section 17).
+- Gating: setting off, Adventure, `doFireTick` false (D1); the cell must be air, not liquid, not
+  waterlogged, no rain falling on it (sky access), not beside the user; a waterlogged hit block takes nothing. At most one
+  placement per pulse.
 
 ## 4. Chainsaw
 
 - Every 2 ticks per user: one ray (`player.getBlockFromViewDirection`, maxDistance 2.5 from the eye ≈ 2 blocks in
-  front of the body, passable blocks excluded) finds the target. (Reach 5.2 since section 16.)
+  front of the body, passable blocks excluded) finds the target. (Reach 5.2 since section 16; vanilla per mode and input since 2026-12-05, end of section 16.)
 - **Cuttable rule** (owner 2026-12-03, superseded the same day: "it should work like an axe, chests too"): every block
-  tagged `minecraft:is_axe_item_destructible`, nothing else; vanilla blocks rely on the same runtime tag (owner: "let's
+  tagged `minecraft:is_axe_item_destructible`, nothing else (plus leaves and cobwebs since 2026-12-05, section 19); vanilla blocks rely on the same runtime tag (owner: "let's
   hope it is not hardcoded"; M0 dumps the tags). Earlier note: the whole wood family, also Lothlorien wood: logs, wood, planks, slabs,
   stairs, buttons, plates, doors, trapdoors, fences, gates, shelves, bamboo...). Pure module, tested: custom blocks by
   tags `minecraft:is_axe_item_destructible` + (`wood` or `log`) — every Mallorn wood block carries both (source
@@ -150,7 +148,7 @@ a pulse every 5 ticks rolls 5 checks (`1 - (1-p)^5`, same odds, a fifth of the c
 - Adventure mode: no cutting (vanilla Adventure cannot break blocks). A script break fires no `playerBreakBlock`, so
   other packs' break hooks do not see it (as with explosions) [D].
 - **Mobs** every 10 ticks: `getEntities({location: eye + dir*1.2, maxDistance: 1.3, closest: 4, …})` within 30 degrees,
-  LOS ray each, `applyDamage(6, {cause: entityAttack, damagingEntity: user})`.
+  LOS ray each (aimed entity ray through blocks plus one LOS ray since section 19), `applyDamage(6, {cause: entityAttack, damagingEntity: user})`.
 - Left click: plain fist (no `damage`, no `digger`); `onBeforeDurabilityDamage` -> 0.
 - No item tag `minecraft:is_axe`: if it gave native axe actions, use on a log would strip it and collide with hold-use
   (reasoned omission; M0 checks whether the tag does anything on custom items).
@@ -164,15 +162,15 @@ a pulse every 5 ticks rolls 5 checks (`1 - (1-p)^5`, same odds, a fifth of the c
 | Chainsaw recipe | `"  H"`, `"IH "`, `"KI "`: 2 `minecraft:iron_chain`, 2 iron ingots, fuel can | ~4.5 iron, above an iron axe (3), below diamond |
 | Refuel recipes | none | Removed by the owner 2026-12-04 (recipe book showed one entry per result item) |
 | Unlock | `minecraft:blaze_powder` on all recipes | Owner decision |
-| Flamethrower tank | 600 = 30 s of spraying | ~60 damage pulses per tank |
+| Flamethrower tank | 1200 = 60 s of spraying (owner 2026-12-05; was 600) | ~120 damage pulses per tank |
 | Chainsaw tank | 1200 = 60 s | ~150 blocks at 0.4 s: a few trees per tank with aiming slack |
 | Drain | 1 per tick held (Survival/Adventure); none in Creative | Vanilla tools lose no durability in Creative |
 | Flamethrower damage | proposal 7 (fire) per 0.5 s + burn 1 HP/s (~15 DPS per target, up to 8) — was 3 | ~7 DPS per target, up to 8 targets in a 3-block cone. Fire charge ~5 + ~5 s burn per shot; Fire Aspect II sword 7 + 8 s burn per click (wiki values recalled, re-read in M2) |
 | Chainsaw damage | proposal 8 (melee) per 0.5 s = 16 DPS, up to 4 targets, 2 blocks — was 6 | = iron-axe hit at the hurt-immunity rate (Bedrock axes 4/5/6/7/8 [D, wiki "Axe"]), hands-free and multi-target |
 | Cut time | 8 ticks per block | Log: diamond axe 0.4 s, iron 0.5 s, netherite 0.35 s [D, wiki "Axe"] |
-| Ignition | thresholds in section 3 | Scaled by vanilla ignite odds |
+| Ignition | one chance per hit, section 3 | Flint and steel: instant, any surface |
 | Slowdown | `movement_modifier` 0.7 / 0.6 (owner) | Eating 0.35, Miruvor 0.5; no icon, ends on release |
-| Reload | 2.0 s hold, 1 can | Crossbow load 1.25 s; a deliberate pause in a fight |
+| Reload | pour 30 per tick: a full tank in 2.0 s, a partial fill shorter; one full can = one full tank (section 19) | Crossbow load 1.25 s; a deliberate pause in a fight |
 
 ## 6. Performance budget (target: the tablet)
 
@@ -182,13 +180,17 @@ a counting-mock budget test still pins the caps.
 
 | Per active user | Every tick | Flame pulse (5 t) | Flame damage (10 t) | Chainsaw (2 t / 10 t) |
 |---|---|---|---|---|
-| Native reads | 2 (slot index, item type) | 3 block rays + <= 1 cell read | 1 `getEntities` (closest 8) + <= 8 LOS rays | 1 ray / 1 query + <= 4 rays |
+| Native reads | 2 (slot index, item type) | 3 block rays (+ <= 3 behind fire) + <= 3 face-cell reads (one per successful roll) | 1 `getEntities` (closest 8) + <= 8 LOS rays | 1 ray / 1 query + <= 4 rays |
 | Writes | fuel every 20 t | <= 1 fire placement | <= 8 `applyDamage` + `setOnFire` | <= 1 `setblock` per 8 t / <= 4 `applyDamage` |
 | Effects | - | 1 `spawnParticle` | - | 1 `spawnParticle` |
 
 - Worst single callback (flamethrower damage pulse): ~22 native calls, all cheap. Pulses are staggered by player index;
   10 users average ~30 calls per tick. The interval exists only while someone holds use.
 - Ignition keeps no per-block state: no map, no sweep, no block timers, no saved data.
+- Ignition (section 21) reads no block tags and keeps no table: the hit's type id is classified by string checks; a cell
+  read follows only a successful roll. Obsidian is an ordinary block; a portal frame needs no frame search.
+- Creepers (section 18): on a damage pulse <= 1 `triggerEvent` per creeper in the cone (<= 8), once per creeper per fuse;
+  a Map of the creepers primed in the last 2 s, pruned when one is added. A wet sponge drying is a melt (+ 1 particle).
 - DIAG on the tablet in M5 (the mod needs a `diag` entry in `mods.json` first).
 
 ## 7. Feasibility findings
@@ -246,13 +248,18 @@ a counting-mock budget test still pins the caps.
   includePassableBlocks so thin snow layers count; no extra ray, no minimum distance). Gating: melting follows the pack setting
   and game mode like ignition, but not doFireTick (owner 2026-12-04: the mod setting is the "flamethrower destroys or not"
   switch): `blocksAllowed` = setting on + not Adventure/Spectator; `fireAllowed` = that + `doFireTick`. Fizz sound `random.fizz` per melted block. Unverified in game.
-- D2 Non-flammable surfaces: vanilla-based roll (section 3); only infiniburn blocks catch, as with flint and steel.
+- D1c Creepers and wet sponges (owner 2026-12-05, section 18): a creeper the flame hits is primed like flint and steel
+  (vanilla `minecraft:start_exploding_forced`), once per fuse, not gated by the setting, `doFireTick` or Adventure; a wet
+  sponge in the centre ray's sights dries into a sponge on the melting timer, gate and fizz, plus a steam puff.
+- D2 Non-flammable surfaces: ~~vanilla-based roll (section 3); only infiniburn blocks catch, as with flint and steel.~~
+  **Reversed by the owner 2026-12-06** ("I like the simplification and agree with every point"): the flame puts real
+  fire on any surface like flint and steel, one uniform chance, no flammability table (section 21).
 - D3 Reload: hold use 2 s on an empty tank with a can in the inventory. Refuel crafting removed by the owner
   2026-12-04 (the recipe book hid the build recipe behind the refuel one). Owner 2026-12-04 (M1b check): the sweep
   shows only on the reloading weapon (own category per weapon), the bar does not fill during a reload, and holding use
   with a Fuel Can refills the emptiest hotbar weapon (new route, built M1c). Grindstone merging and crafting-grid
   repair of two damaged copies (owner-verified on the flamethrower, 2026-12-04) stay accepted known limits: a merge
-  costs a whole second weapon.
+  costs a whole second weapon. Owner 2026-12-05: gradual pouring with a fuel bar on the Fuel Can, no sweeps (section 19).
 - D4 Enchantments: deferred by the owner (2026-12-03, "I'll think about it"). Wanted: Looting, Sharpness, Fire Aspect;
   unwanted: Unbreaking, Knockback, Mending. Only slot `sword` has all three wanted ones. Open proposal: on
   `playerInventoryItemChange` (includeItems = the weapons) move the unwanted ones onto enchanted books given to the
@@ -378,7 +385,8 @@ custom `okw:flame_jet`.) Sound `fire.fire` at the origin every 2nd pulse (volume
 `sound_definitions.json`.
 Fire-immune mobs and Fire Resistance rely on native immunity: **untested**.
 
-**Ignition.** Gating once per pulse: setting `okw:flamethrower_fire` (manifest toggle, default on, treated as on when
+**Ignition.** (Superseded 2026-12-06 by section 21: one uniform chance, any block, no odds table, no infiniburn rule; the
+gating below still holds.) Gating once per pulse: setting `okw:flamethrower_fire` (manifest toggle, default on, treated as on when
 unreadable; read every pulse), game mode not Adventure, `doFireTick` not false; then per ray a roll, per cell the water
 and rain gate. Rays: centre + two opposite at 8 degrees rotating 60 degrees per pulse, `maxDistance 3`, passable and
 liquid included; the ray's hit ends it (a liquid or any non-flammable block gives no roll; a fire block no longer
@@ -393,7 +401,7 @@ arrives in the 2.12 beta); the script tracks `weatherChange` per dimension and r
 only while it rains. Limit: rain already falling when the world loads counts as clear until the first change.
 Difficulty from `world.getDifficulty()` (Peaceful 0 ... Hard 3).
 
-**The fire formula (source and solidity).** Per check, vanilla fire in an air cell beside a flammable block catches with
+**The fire formula (source and solidity).** (Removed 2026-12-06, section 21; kept as the record of the old design.) Per check, vanilla fire in an air cell beside a flammable block catches with
 chance `(k + 1) / 100`, `k = floor((igniteOdds + 40 + 7 x difficulty) / (age + 30))`, the flame is a fresh fire (age 0);
 one pulse = 5 checks = `1 - (1 - p)^5`; `SPEED` (1.0, in `flame_rules.js`) multiplies `p`. Odds are the wiki's "Ignite" column
 (planks/logs 5, TNT/vines 15, wool/leaves/bookshelf/carpet/one-block flowers 30, grass/hay/two-block flowers 60), the
@@ -484,12 +492,19 @@ itself.
 `minecraft:flowing_water` or waterlogged (`isWaterBlock` in `fuel_rules.js`; the Flamethrower's old bubble branch is gone).
 Starting a use there is refused in `beforeEvents.itemUse` (Creative too) with `random.fizz` one tick later, rate-limited with
 the same 10-tick gap as the empty click. During a use the session loop checks every `WATER_CHECK_EVERY = 5` ticks (starting
-with the first loop tick): the session stalls (`submerge`: mode "idle", like a tank that ran dry): no drain, no pulses, one
-fizz, unwritten drain is written; a stalled reload clears its sweep and consumes nothing. The player must release and press
-again after surfacing. Up to 4 ticks of flame can still run before the check notices. The Fuel Can is not a weapon and works
-under water.
+with the first loop tick): the use ends (`submerge`, owner 2026-12-05: "going under water should stop the use"): one fizz,
+unwritten drain is written, a reload clears its sweep and consumes nothing; the session closes WITHOUT the effect's `onEnd`,
+so no stop sound follows (the fizz is the only sound of that moment), and the item use itself is ended by a hotbar blink
+(`blinkSlot`: an empty hotbar slot, else another fuel weapon, else the neighbour; `BLINK_TICKS = 2` later the weapon's slot
+again, unless the player picked another slot meanwhile), so the chain stops, the tilt drops and the use slowdown ends. No
+script call ends a use (`container.setItem` and `startItemCooldown` do not, owner-verified); the blink is UNVERIFIED in game.
+The fizz also sets the click gap, so the engine's repeated use attempts of a still-held button are refused silently at first,
+then with the rate-limited fizz every 10 ticks. Up to 4 ticks of flame can still run before the check notices. A session
+already idle (tank ran dry, reload finished) is not checked. The Fuel Can is not a weapon and works under water.
+Fallback if the blink fails in game: gate the attachable's spin/tilt on `!query.is_in_water` (a real query, 92 uses in
+vanilla), but it tests the body, not the head, so a wading user would lose the spin while the weapon still works.
 
-**Fuel Can: one fill per press (task 7).** The engine re-fires the use while the button is held and a completed native use has
+**Fuel Can: one fill per press (task 7; superseded 2026-12-05 by section 19, the latch is gone).** The engine re-fires the use while the button is held and a completed native use has
 no release event. After `onCompleteUse` a per-player latch (`newLatch`, `latchOnComplete`, `latchBlocks`) swallows every Fuel
 Can `itemUse` attempt (cancelled, silent, no click) while attempts keep arriving within `CAN_REPEAT_GAP_TICKS = 8` of the
 previous one (each swallowed attempt extends the window); an attempt after a longer gap (a new press), from another slot, or
@@ -533,7 +548,7 @@ Java for comparison 4.5 / 3. `minecraft:piercing_weapon` defaults `reach {min 0,
 spear sets `{2, 4.5}`, creative 7.5 (vanilla 1.26.0 item files). Measured from the eye along the view, to the hit point of
 a block and to an entity's hitbox [A for Bedrock: the docs say "along the user's view vector"].
 
-**Chainsaw: one reach (owner: the larger of axe mining and sword attack, for both).** `REACH = 5.2` (was 2.5): the block ray
+**Chainsaw: one reach (owner: the larger of axe mining and sword attack, for both; superseded 2026-12-05 by vanilla per mode, end of this section).** `REACH = 5.2` (was 2.5): the block ray
 `getBlockFromViewDirection` and a new aimed-mob route: on each mob pulse one `player.getEntitiesFromViewDirection({ maxDistance:
 5.2, excludeTypes })` (engine ray against hitboxes, stops at solid blocks, so no extra line-of-sight ray); the first eligible
 mob on the line is hurt (the user skipped, players only with pvp), and nobody behind it, like a sword. The close cone stays
@@ -569,7 +584,356 @@ shortens the flight so the average tip lands on the centre ray's end point (`jet
 purpose (planks: 2 % per check, 9.6 % per pulse per ray, a mean of about 2.6 s of steady aim; leaves/wool 14 % per pulse).
 Crouched, the eye offset also moves the fire short of the crosshair at grazing angles.
 
-**Open (owner check).** Is `getHeadLocation()` (and so the engine's view-ray origin) below the camera while sneaking? Probe:
-crouch with the Chainsaw and aim along the floor at the far edge of a log 4-5 blocks away; if the saw cuts a nearer block than
-the outlined one, the offset is real (Bedrock sneak-camera reports: MCPE-173338 "camera height does not match sneaking", Won't
-Fix 2025; MCPE-167559 crouch aim, fixed 1.19.73). A fix would lift the flame origin by the measured offset while `isSneaking`.
+**Sneaking (2026-12-05, owner 1.26.65): the camera lowers with the head.** An earlier diagnosis (camera stays at 1.62 while
+sneaking, so `aimOrigin` lifted the origin to `STANDING_EYE`) is WITHDRAWN. With the lift the owner saw the flame start above
+the held weapon; without it, at the weapon. `getHeadLocation()` (1.27 above the feet sneaking) is the camera, and `aimOrigin`
+returns it unchanged (the helper stays only as the shared origin). The crouch shortfall (Chainsaw ~4 blocks aimed low along the
+floor, axe ~6) was the step-budget metric below: a ray aimed low spends steps on the vertical and horizontal axis. Tests:
+`saw_glue.mjs` (sneaking floor log within 5.2 of the head is cut, the step-limited mock fails the old budget), `melt_glue.mjs`.
+
+**Reach is a step budget, not a length: the taxicab diamond (2026-12-05, owner test 1.26.65; owner check pending).** Owner
+experiment: standing at the outer corner of a large flat wall of logs, cutting everything reachable at eye level. The Chainsaw
+cleared a TRIANGLE with a straight 45-degree staircase boundary (|dx| + |dz| = const, a taxicab diamond); a vanilla axe cleared
+a nearly square area (long straight edges along both axes, the corner cut by about two steps: a Euclidean limit to each
+block's nearest face point). Cause (inferred from the shape; later confirmed by Mojira MCPE-237014: block-ray `maxDistance` is a Manhattan budget, confirmed by Mojang; MCPE-183984: `maxDistance` is floored): `maxDistance` of
+`getBlockFromRay` (and of the line-of-sight rays we gave the distance as `maxDistance`) limits the voxel traversal, the
+number of cells the ray walks. A diagonal ray enters |dx| + |dy| + |dz| cells, so REACH 5.2 meant about 5 cells along a
+diagonal step path (the old mock walked a Euclidean length and could not show this). Fix: one helper, `blockInReach(dimension,
+origin, dir, reach, options)` in `ray_reach.js` (shared by the Chainsaw, the Flamethrower and the grenade blast; moved out of `saw_rules.js`): cast with the budget `ceil(reach x sqrt 3) + 1` (covers the worst 3D
+diagonal), measure the exact ray distance to the hit face's plane (`hitDistance(hit, origin, dir)`, see below) and keep the hit only when its Euclidean
+distance from the origin is within `reach`. Used for every block ray that means a distance: the Chainsaw cut ray (5.2) and
+mob line-of-sight rays (`dist`, still "a solid block strictly before the mob"), the Flamethrower centre/side/behind-fire rays
+(4), the jet ray (its visible length comes from the same hit distance) and its line-of-sight rays. One native ray per call,
+no allocation. The aimed-mob entity ray (`getEntitiesFromRay`) is cast with the same generous budget and `aimedTarget(...,
+REACH)` stops at the first hit whose `EntityRaycastHit.distance` (origin to hitbox) exceeds REACH; unknown whether the
+engine's entity ray is step-limited too, so this is safe either way. REACH 5.2 and flame range 4 unchanged. The grenade
+blast's line-of-sight rays (`main.js`, 3 per mob) use the same budget through `blockBefore` (a solid block strictly before the
+mob; owner-verified 1.26.65, 2026-12-05; tests/blast_damage.mjs has a diagonal and a negative-coordinate wall). Tests: the mock's block ray is now an exact voxel traversal limited to `maxDistance` cells
+(`world.stepLimited`, default on; the true entry point is the `faceLocation`); `reach_shape.mjs` sweeps a flat wall corner:
+the old call gives the diamond (`x + z <= 5`), `blockInReach` gives the Euclidean nearest-point shape (ASCII maps from the
+test: `temp/overkill_weapons/reach_shape.txt`), plus a diagonal line-of-sight case. Expected in game when the owner repeats the wall
+experiment: the Chainsaw's cleared area is a rounded quarter-disc like the axe's, not a triangle.
+
+**Distance without `faceLocation` (2026-12-05).** `hitDistance` is `t = (plane - origin.axis) / dir.axis` for the axis and side of `hit.face` (nearest box point if the ray is parallel). `faceLocation` has a per-face, per-sign quirk (Mojira MCPE-223452: fractional part of the world point, measured from the far side at negative coordinates, y 0 on the top face; MCPE-227192: side faces offset about 2 px), the likely cause of an orientation dependence in a symmetric corner test. Only cosmetics (sawdust) still read it. Tests: `reach_shape.mjs`, six faces at negative coordinates with the mock's `faceLocation` zeroed (`world.badFaceLocation`).
+**Reach per game mode and input: like vanilla (2026-12-05, game 1.26.65; owner check pending).** Owner report: "the sword
+is shorter in survival! In creative it is as long as an axe" (the 5.2 for both came from a Creative test); with one 5.2 the
+Chainsaw hit mobs farther than a Survival sword and a few pixels short of a Creative sword. Owner lean, decided by the
+orchestrator: shorter mob hits, longer wood cutting, i.e. vanilla per mode. `saw_rules.js` `VANILLA_REACH` / `reachFor(gameMode,
+inputMode)`, from minecraft.wiki "Interaction range" (Bedrock table, read 2026-12-05, [D] documented, not measured):
+
+| Input | Blocks (Survival, Adventure) | Blocks (Creative) | Mobs (Survival, Adventure) | Mobs (Creative) |
+|---|---|---|---|---|
+| Keyboard and mouse, gamepad (and VR) | 5.2 | 5.2 | 2.9 | 5.6 |
+| Touch | 6.2 | 11.5 | 2.9 | 7 |
+
+The input is `player.inputInfo.lastInputModeUsed` (2.8.0 stable; a throw counts as keyboard/mouse), read once per pulse with
+the game mode; the block ray uses `block`, the aimed entity ray `entity` (its step budget and the `aimedTarget` cut follow it).
+The close cone (2.2 from the eye) is unchanged and inside every mob reach. Adventure still cuts nothing. Flame range 4
+unchanged. The aimed entity ray was re-checked (typings: `distance` = origin to entity bounds; solid blocks stop it, passable
+and liquid blocks do not by default): no defect found, and the owner's Survival result (past the sword) shows it hits.
+Mojira MCPE-191405 (passable blocks stop entity rays even with `includePassableBlocks: false`) was confirmed by the owner on
+2026-12-05 (tall grass blocked the aimed hit) and worked around in section 19. Tests:
+`saw_rules.mjs` (the table, shared frozen rows), `saw_glue.mjs` (every mode/input pair: a mob 0.1 inside the reach is hit,
+0.15 beyond is not; a block inside is cut, the next is not; the Survival aimed mob at 2.8, not at 3.1). Mutation check: mobs
+on the block reach, ignoring the input, ignoring the game mode each fail a test.
+
+## 17. Nether portal (2026-12-05, Bedrock 1.26.65, Script API 2.8.0; owner-verified 2026-12-05)
+
+**Superseded 2026-12-06 (section 21):** the obsidian kind is gone; obsidian is an ordinary block that rolls the one
+ignition chance, and its fire lights a frame natively as before. `tests/portal_glue.mjs` keeps the frame test.
+
+**Owner result (2026-12-05, 1.26.65): "Portal ignition works well."** Script-placed fire in a complete obsidian frame lights
+the portal natively; the native route below is final and the parked fill route (`temp/flame-portal/`) was deleted.
+
+Owner request: the Flamethrower lights a Nether portal like flint and steel. Obsidian is not flammable, so the ignition path
+never put fire into a frame.
+
+**Native route (owner's choice, 2026-12-05).** Obsidian is an extra (`describeBlock` kind `obsidian`, in `INSTANT_KINDS`: no
+roll, on the first pulse): `minecraft:fire` goes into the air cell on the hit face, on any face, exactly as for a flammable
+block. The engine runs its portal check for fire placed by script [V, owner 2026-12-05], so a complete frame lights by
+itself, with vanilla's own frame rules, axis and End rule. Gates: the fire setting, Adventure/Spectator, `doFireTick`; the cell must be air
+and not waterlogged (the rays see through water, the fire does not go into it), no rain falling on it (sky access), not
+beside the user (`tooCloseToBody`); one placement per pulse. The ray passes through the new fire, finds its cell taken and
+places nothing more there.
+- No frame check: flint and steel also lights any obsidian face, fire on bare obsidian burns out by vanilla rules, the
+  ray-through-fire rule stops repeats on one cell, and a frame search would cost reads and copy engine rules for nothing.
+  Bare obsidian (an End platform, an obsidian floor) gets short-lived fires as the flame sweeps it, one per pulse at most.
+  Fire in the End is placed too: vanilla fire burns there, a portal never lights.
+- Tests: `tests/portal_glue.mjs` (fire in the opening, no roll, no portal placed by script, no cell lit twice, any face,
+  the End, crying obsidian ignored, stone/water/waterlogged cell, setting/doFireTick/Adventure/rain/roof/beside the user).
+  Dropping the obsidian kind or its no-roll entry fails it.
+- The fill fallback (a script frame search plus `fillBlocks` of `minecraft:portal`) is not needed and was deleted with
+  `temp/flame-portal/` after the owner's result.
+
+## 18. Creepers and wet sponges (2026-12-05, Bedrock 1.26.65, Script API 2.8.0; owner check pending)
+
+Owner picks 2026-12-05: "working as vanilla would be nice (prime him, not explode instantly)" and wet sponges dry like ice
+melts. Cobweb burning and food cooking declined (cobwebs a maybe, not now).
+
+- Creeper, source: vanilla `behavior_packs/vanilla/entities/creeper.json` (1.26.65). Its `minecraft:interact` fires
+  `minecraft:start_exploding_forced` on itself when a player uses `flint_and_steel` on it and it has no `minecraft:explode`
+  yet. The event adds `minecraft:forced_exploding` (`forced_charged_exploding` when charged: power 6): explode power 3,
+  `fuse_length` 1.5 s, `fuse_lit`, `destroy_affected_by_griefing`, and it empties the target sensor and on_target_escape, so
+  the fuse never stops. The creeper's `fuse` sound (`random.fuse`) comes with the lit fuse; the interact's own `ignite`
+  click (`fire.ignite`) is not played (the flame roars over it).
+- Built: in `hurtMobs` (cone + line of sight, damage pulses only), after the damage and the burn, a creeper (family
+  `creeper` since section 20, so other add-ons' creepers too) is primed with
+  `entity.triggerEvent("minecraft:start_exploding_forced")` when `primeOnce` (flame_rules.js) allows it: a module Map
+  entity id -> tick + 40 (fuse 30 + margin), shared by all users, cleared on load, pruned on each new priming. A primed
+  creeper is not primed again on later pulses or by a second user.
+- Gating decision (owner may flip): not gated by the setting `okw:flamethrower_fire`, `doFireTick` or Adventure, like the
+  damage path and like vanilla flint and steel (usable in Adventure on a mob, works with mobGriefing off). The explosion's
+  block damage follows mobGriefing by itself. Flip: wrap the priming in `blocksAllowed` in `hurtMobs`.
+- Play note: the flame kills a creeper (20 health) on its third damage pulse, 1 s, before the 1.5 s fuse ends; a short
+  burst lets it explode. Killing a primed creeper stops the explosion, as in vanilla.
+- Unknown [U]: vanilla filters out a creeper already swelling on its own (`has_component minecraft:explode`); the script does
+  not read that (whether `hasComponent` sees a non-scripting component is unchecked), so such a creeper gets the forced
+  group too, which may restart its fuse once.
+- Wet sponge: `meltResult("minecraft:wet_sponge")` = `minecraft:sponge` in every dimension: same centre-ray target, timer
+  (`MELT_TICKS` 5), gate (`meltAllowed`) and `random.fizz`. Vanilla Bedrock dries a wet sponge in the Nether with a puff of
+  steam and `random.fizz` (minecraft.wiki "Sponge", read 2026-12-05; volume/pitch marked [verify] there); the steam's
+  particle id is not in the vanilla files, so `minecraft:water_evaporation_bucket_emitter` (vanilla's water-evaporation
+  puff) spawns at the block centre [U] how it looks.
+- Tests: `flame_glue.mjs` (creeper primed once in three gates, not again during the fuse, one priming for two users,
+  memory ends, behind a wall nothing, zombie no event), `melt_glue.mjs` (sponge after the heating time, not before, Nether,
+  dry sponge stays, Adventure / setting off nothing, doFireTick irrelevant, one puff), `flame_rules.mjs` (`primeOnce`,
+  `meltResult`, `meltPuff`). Mutation check: re-priming every pulse, priming every mob, priming before line of sight,
+  an instant sponge, a Nether-only sponge, an ungated melt each fail a test.
+
+## 19. Chainsaw through tall grass, leaves, cobwebs and vines (2026-12-05, Bedrock 1.26.65, Script API 2.8.0; owner check pending)
+
+**Tall grass blocked the aimed mob hit** (owner 2026-12-05, 1.26.65): Mojira MCPE-191405, passable blocks stop
+`getEntitiesFromRay` even with `includePassableBlocks: false`. Fix in `saw_weapon.js` `hurtMobs`: the aimed entity ray is cast
+with `ignoreBlockCollision: true` (2.8.0 `EntityRaycastOptions`) and the same step budget up to the entity reach (`reachFor`);
+`aimedTarget` now returns the first eligible hit `{ entity, distance }`, and one solid-only block ray (`blockBefore`,
+`includePassableBlocks: false`, `includeLiquidBlocks: false`) from the camera along the view up to `hit.distance` decides the
+wall: a solid block strictly before the hitbox blocks the hit. Cost: at most one extra block ray per mob pulse (every 10 ticks),
+and it decides the whole list exactly: every later hit lies on the same line behind the same wall, so the first candidate is
+the only one checked. Grass, flowers and water no longer shield a mob; walls, leaves and other solid blocks still do.
+- Flamethrower and the Chainsaw's close cone: no grass problem. Their mob path is `getEntities` + `bodyInCone` + block-ray
+  line of sight; block rays skip passable blocks and liquids by default (the typings state no default; the Lothlorien ground
+  probes rely on it, `bedrock-mobs` guidance.md), and MCPE-191405 is an entity-ray bug. Both `LOS_OPTIONS` now
+  say `includePassableBlocks: false, includeLiquidBlocks: false` explicitly. The flame casts no entity ray.
+- Tests: `saw_glue.mjs` (tall grass, a flower, water between the user and an aimed mob at 2.8: hit; stone, stone behind grass,
+  leaves: not hit; a wall between two mobs on the line), the mock's entity ray stops at passable blocks like the engine;
+  `saw_budget.mjs` allows the extra ray. Mutation check: no `ignoreBlockCollision` fails the grass case, no line-of-sight
+  ray fails the wall cases.
+
+**Leaves** (owner 2026-12-05: "shouldn't the chainsaw also cut leaves (on trees)? without dropping the block, just destroying
+like a hand or an axe"). `cuttable` accepts the block tags `CUT_TAGS` = `minecraft:is_axe_item_destructible` and
+`minecraft:leaves`, or an id in `EXTRA_CUT_IDS` (empty: a later owner pick such as cobwebs is one id there). Source of the
+leaves tag [D]: the 1.26.50+ vanilla tree features (`reference/vanilla/current/behavior_packs/vanilla_1.26.50/features/*_tree_feature.json`)
+replace `query.any_tag('minecraft:leaves')` where the 1.17 features listed every leaf block (26.50 changelog: trees replace
+`minecraft:leaves`), so every vanilla leaf carries it: oak, spruce, birch, jungle, acacia, dark oak, mangrove, cherry, pale
+oak, azalea, flowering azalea; Lothlorien's mallorn leaves carry it too. Leaf litter is listed beside the tag in those
+features, so it is not tagged and is not cut. The hoe tag was rejected (it covers far more than leaves). Same cut timer (6
+ticks), same `setblock x y z air destroy`. Drops [D, medium confidence]: minecraft.wiki "Commands/setblock": destroy = "the
+old block drops both itself and its contents (as if destroyed by a player)", no tool named, so leaves drop what a bare hand
+gets (saplings, sticks, apples by chance), not the leaf block (that needs shears or Silk Touch); not checked in game. Leaves
+are solid for block rays (not passable), so the solid-only view ray stops at them and the wood behind a leaf is not cut
+first. Tests: `saw_rules.mjs` (every vanilla leaf id with the tag, leaf litter, the bare `leaves` tag, Adventure, the extra-id
+list), `saw_glue.mjs` (oak, flowering azalea and pale oak leaves cut after 6 ticks, not the planks behind; leaf litter not).
+Mutation check: dropping the leaves tag from `CUT_TAGS` fails both files.
+
+**Cobwebs, vines, hanging plants** (owner 2026-12-05: cobwebs drop string as with a sword; vines and hanging plants; not hoe
+blocks, grass, ferns or flowers). Owner rule the same day: "Careful with item lists! These would now work with other mods!":
+blocks are recognised by tags, so other add-ons' blocks follow; an id list only where no tag exists.
+- Tags [D: minecraft.wiki "Block tag (Bedrock Edition)", read 2026-12-05, no game version or extraction method given; not
+  read in game]: `minecraft:web` is the only vanilla member of `minecraft:is_sword_item_destructible` and of
+  `minecraft:is_shears_item_destructible` (wool, leaves and plants are not in the shears tag there: shears speed on them is
+  hardcoded). `minecraft:vine` and `minecraft:glow_lichen` are in `minecraft:is_axe_item_destructible`. `weeping_vines`,
+  `twisting_vines`, `cave_vines`, `cave_vines_body_with_berries`, `cave_vines_head_with_berries`, `hanging_roots` and
+  `pale_hanging_moss` are in no tag at all; no vines-only tag exists.
+- 2026-12-06: the block-tag audit (`.claude/skills/bedrock-lookup/reference/block_tags.json`, 1.26.65) confirms the cobweb,
+  vine, glow lichen and leaves tags, and that weeping, twisting and cave vines carry no tag at all. Owner: "add the three
+  vines by list": `EXTRA_CUT_IDS` names the five vanilla ids, the one exception to the tags rule (other add-ons' untagged
+  hanging vines are not cut).
+- Built: `CUT_TAGS` gains `minecraft:is_sword_item_destructible` (cobwebs, "as with a sword"). Vines and glow lichen are
+  cut by the axe tag they already carry; glow lichen comes with it (a vanilla axe breaks it fast, the same rule as wood).
+  The weeping, twisting and cave vines are NOT built: no tag identifies them; options for the owner: an in-game tag audit
+  (`.claude/skills/bedrock-blocks/scripts/tag_inventory.js` in a DIAG build) to confirm, or an id list in `EXTRA_CUT_IDS`
+  (vanilla only, other add-ons' hanging plants would not follow).
+- The cut ray sees passable blocks (cobwebs, vines and lichen are passable): `cutTarget` casts with
+  `includePassableBlocks: true` (liquids skipped); when that first hit is not cuttable (tall grass, a flower, a torch,
+  fire, or a solid block such as stone), the same ray with solid blocks only finds the block behind it, as the
+  flamethrower does behind fire. At most 2 block rays per pulse (nothing in reach for the first ray skips the second; a
+  cuttable first hit needs no second). Budget: plain pulse <= 2 rays, mob pulse <= 4 + 2 + 1.
+- Drops: `setblock … destroy` "as if destroyed by a player" [D]: cobwebs should drop string, vines and glow lichen
+  nothing (they need shears), same medium confidence as the leaves.
+- Tests: `saw_rules.mjs` (cobweb by the sword tag, another add-on's cobweb, the shears tag alone not, vine and lichen by
+  the axe tag, untagged weeping vines not, grass/fern/poppy/wool/torch not), `saw_glue.mjs` (grass, tall grass, a poppy, a
+  torch, fire in front of a log: the log is cut, the plant stays, <= 2 rays a pulse; a vine, glow lichen, a cobweb in front
+  of a log: cut first; a lone cobweb with one ray a pulse; nothing in reach: one ray). The mock treats cobwebs, glow lichen
+  and torches as passable. Mutation check: a solid-only first ray, no second ray, no sword tag each fail a test.
+
+## 19. Gradual pouring (2026-12-05, Bedrock 1.26.65, Script API 2.8.0; owner check pending)
+
+Owner decisions 2026-12-05: 60 s of fuel for all three items; pouring is gradual and visible; cans do not stack and are
+destroyed when empty; no cooldown sweeps (their categories are per item type, so every Flamethrower in the hotbar swept).
+
+- **Items.** Flamethrower `max_durability` 1200 (was 600), Chainsaw 1200, Fuel Can `durability` 1200 = its fuel, so one
+  full can = one full tank of either weapon. Can `max_stack_size` 1 (set explicitly; a durability item stacks to 1 anyway).
+  `minecraft:cooldown` removed from all three: it existed only for the sweeps (the Fuel Can latch never used it; the
+  Grenade's own cooldown is untouched). The `okw:fuel_can` component now only zeroes durability damage on a punch, like
+  `okw:fuel_weapon`. The can recipe's result is a fresh item (damage 0 = full); nothing to change.
+- **Rate.** `POUR_PER_TICK` 30 (fuel_rules.js; 1200 / 40 ticks): a full tank in 2 s, a partial fill proportionally
+  shorter, the last tick moves only what the tank misses or the can holds.
+- **Fuel Can pour** (mode `pour`). Hold use with a can: the target is the emptiest hotbar weapon at the start
+  (`pickRefuelTarget`, unchanged) and stays locked even if another weapon becomes emptier. Stops when the weapon is full
+  (ignite sound + smoke puff), when the can is empty (the can is removed from its slot with `random.break`), or on
+  release / slot switch / Q / death. Releasing keeps what was poured: the weapon keeps it, the can loses it. A partial can
+  is never refilled. Nothing in the hotbar needs fuel: the use is refused with the rate-limited click, as before. The can
+  is not a weapon: it pours under water. Creative pours without draining the can.
+- **Reload** (mode `reload`, the main route). Holding an empty weapon with cans anywhere in the inventory pours into the
+  held weapon from the emptiest can first (`pickSourceCan`: highest damage fraction with fuel left, tie -> lowest slot), so
+  partial cans get used up. A can that runs dry is removed (`random.break`) and the reload goes on from the next emptiest
+  can (decision: continuing is what a player holding the button expects; a weapon needs at most 1200 = 40 ticks whatever
+  the number of cans). No can left: the reload ends where it is and the weapon keeps the fuel. Full: ignite + puff. A
+  weapon with some fuel fires on the next press (a reload only starts on an empty tank). Under water a reload ends like a
+  use (fizz, pending pour written, blink). Creative: fills, takes nothing.
+- **Writes.** `POUR_WRITE_EVERY` 5: both bars (weapon and can) are written together every 5 ticks and once when the pour
+  ends (full, can empty, release). The fuel moved since the last write is in flight; the glue reads both slots before
+  writing either, so the two bars always show the same transfer, and a Q-dropped weapon or can carries only the last write
+  (nothing leaks or doubles). Cost: a full pour is 8 writes of 2 items (2 `getItem` + 2 `setItem` per write, 0.4
+  `setItem` per tick per pouring player), plus one 36-slot inventory scan at a reload's start and one per can that runs
+  dry; no per-tick inventory work. Writes do not interrupt a use (owner-verified for the held weapon; the held can is
+  the same mechanism, [U] in game).
+- **use_duration and one pour per press.** The can's `use_duration` is 3600 s like the weapons', not 2.0 s. Options
+  weighed: (a) 2.0 s native completion fits a full pour exactly, but a completed use is re-fired by the engine while the
+  button is held (the latch with an unmeasured repeat gap, section 15), the completion tick and the script's 40th pour
+  tick can be off by one, a partial fill ends before the use does (the latch is needed even then), and a reload from
+  several cans cannot use it at all; (b) a use that never completes, ended by script: the session goes `idle` after the
+  pour and stays so until the engine's release/stop event, so one press is one pour with no timing guess. Chosen (b): the
+  latch (`CAN_REPEAT_GAP_TICKS`, `newLatch`...) and the `playerHotbarSelectedSlotChange` subscription are gone. Cost: a
+  player who keeps holding after the pour keeps the 0.5 slowdown until release, as after a finished reload; the slot blink
+  could end it, not done (it flickers the hotbar).
+- **Crafting-grid combining of cans** (owner question 2026-12-05, exploration only): see the hand-over and
+  `.claude/skills/bedrock-items/references/hold-use-items.md`; two partial cans combine in the grid like two weapons
+  (`minecraft:durability` alone enables it, plus a 5 % bonus); a weapon recipe accepts a partial can and gives a full
+  weapon. Both are open owner decisions; the second is kept as a known limitation (owner 2026-12-05; wiki record
+  `okw:fuel_can/recipe_ignores_fuel`).
+- **Removed.** `RELOAD_TICKS`, `REFUEL_TICKS`, `RELOAD_CATEGORY`, `CAN_CATEGORY`, `CAN_REPEAT_GAP_TICKS`, the latch,
+  `refuelStillValid`, `onCompleteUse` on the can, every `startItemCooldown` call.
+- Tests: `fuel_rules.mjs` (rate, cadence, both bars per write, partial fill, can dry, release pending, Creative, reload
+  from one can to the next and without one, source can choice, reload under water), `fuel_glue.mjs` (pour into the
+  emptiest hotbar weapon at the write cadence with 2 setItem per write, target locked, one pour per press, dry can
+  destroyed with its sound, release / Q / slot switch keep a consistent transfer, full weapon refused, reload from the
+  emptiest can on to the next, release mid-reload, Creative, under water, no cooldown call anywhere). Mutation check
+  (`temp/fuel-pour/mutate.py`): rate 40, write every tick, fullest can first, no idle at full, overfill, empty can kept,
+  no next can, release losing the pour, a can that never pays, a cooldown call, pouring again after full each fail a test.
+
+## 20. Tags and families, louder pour (2026-12-05/06, Bedrock 1.26.65, Script API 2.8.0; owner check pending)
+
+Owner rule 2026-12-05: identify blocks and mobs by tags or families wherever one exists, so other add-ons' content works.
+
+- **Leaves burn by tag.** (Superseded 2026-12-06 by section 21: `flammability.js` is deleted; leaves burn by the engine's
+  own fire rules like every block.) `flammability.js` dropped the `_leaves` name pattern: `describeBlock` reads
+  `block.hasTag("minecraft:leaves")` (`LEAVES_TAG`) for a vanilla id that matched nothing else, and `tagOdds` accepts
+  `minecraft:leaves` as well as the bare `leaves` for custom blocks; odds 30 either way. Source: the 1.26.50+ vanilla tree
+  features replace `query.any_tag('minecraft:leaves')` (35 uses) where older ones listed every leaf id, and the chainsaw
+  already cuts by this tag (`saw_rules.js` `CUT_TAGS`). The tag read is cached per type with the rest of the description,
+  so it costs one `hasTag` per block type per world load. Leaf litter keeps its own id entry (60).
+  [U] the script read of the tag on vanilla leaves is not yet seen in game (same as the chainsaw).
+- **Creepers by family.** `flame_rules.js` `CREEPER_QUERY = { families: ["creeper"] }`; `hurtMobs` calls
+  `entity.matches(CREEPER_QUERY)` (one native call per hurt mob, at most 8 per damage pulse; cheaper than
+  `getComponent("minecraft:type_family").hasTypeFamily`, which is a component read plus a call). Vanilla creeper.json has
+  type_family `creeper, monster, mob`. A creeper-family mob from another add-on may lack `minecraft:start_exploding_forced`;
+  the 2.8.0 typings say triggerEvent then throws, so the call is wrapped in try/catch and such a mob is only hurt and
+  burnt (it is still remembered by `primeOnce`, so it is tried once per 2 s, not every pulse).
+- **Fuel recipe.** A weapon recipe takes a Fuel Can by item id and cannot see its fuel, so a nearly empty can gives a
+  weapon with a full tank. Owner: keep it, as a known limitation (wiki `okw:fuel_can/recipe_ignores_fuel`).
+- **Pour sound.** Owner 2026-12-06: pouring works, "the pour sound is kind of quiet". The pour start is now `okw.fuel.pour`
+  through `playDef` (the user hears `okw.fuel.pour.self`, is3D:false; others within 24 hear the 3D id at the head), with
+  vanilla's `sounds/bucket/fill_lava1-3` at volume 2.0 (vanilla `bucket.fill_lava`: volume 1.0, category `bucket`);
+  `fire.ignite` and `random.break` unchanged. Details and the [U] on volume above 1.0: `docs/AUDIO.md`, Pouring.
+- **Open: custom plants (owner question 2026-12-05, research only).** (Decided 2026-12-06 by section 21: every block,
+  custom plants included, takes fire in the face cell; custom blocks are never replaced.) Custom blocks without a `wood`/`log`/leaves tag
+  never burn directly: Lothlorien's flowers, golden fern, chrysalis, elven rope and leaf carpet (catch 60 / destroy 100,
+  collision false) stop the ray, describe as nothing, and shield the block behind them; they burn only when a fire lit
+  elsewhere spreads to them natively. Lothlorien's `wood`-tagged doors, trapdoors, buttons and plates (not flammable) get
+  a fire beside them at odds 5 that burns out. 2.8.0-2.12 beta cannot read flammability, `isSolid` is beta, vanilla has
+  no plant tag. Recommended: an unknown custom passable block (two rays, passable-included vs solid-only, cached per
+  type) gets a fixed roll (60) and a real fire in the hit-face air cell, never replacing it; the engine's own
+  `minecraft:flammable` then burns it or lets the fire die. Covers other add-ons' plants, no list, no tag, no budget
+  change, D2 untouched. Owner picks: also a top-face fire on unknown custom solid blocks (softens D2)? A shared
+  `teliendan:*` tag convention is not recommended (our mods only). In-game checks then: elanor from the side and above,
+  phial light and a mallorn pressure plate unharmed, hanging elven rope, a flower no longer shielding a log.
+- Tests: `ignite_rules.mjs` (no leaf id by name; every vanilla `_leaves` id by its tag; custom `minecraft:leaves` and bare
+  `leaves`; a leaf name without the tag never burns; leaf litter 60), `ignite_glue.mjs` (a custom and a vanilla wall with
+  the tag catch, an untagged lookalike does not), `flame_rules.mjs` (family query, vanilla creeper.json family and event),
+  `flame_glue.mjs` (another add-on's creeper primed, one without the event hurt and burnt with no error, a zombie and a
+  creeper-named mob without the family not primed), `flame_budget.mjs` (<= 8 `matches` per damage pulse, bound 53),
+  `fuel_glue.mjs` (the user hears `okw.fuel.pour.self`, a nearby player the 3D id at the head). Mutation check: creeper by
+  id, triggerEvent unguarded, leaves tag not read on vanilla ids, `tagOdds` without `minecraft:leaves` each fail a test.
+
+## 21. Ignition like flint and steel (2026-12-06, Bedrock 1.26.65, Script API 2.8.0; owner-tested 2026-12-06)
+
+Owner decision 2026-12-06: variant 1, real fire like flint and steel, "I like the simplification and agree with every
+point". D2 ("plain stone never catches") is reversed. Fiction: a stream of burning fuel that splashes and keeps burning
+where it lands. Supersedes the roll and odds table of sections 3 and 13, the obsidian kind of section 17 and the leaves tag
+and the custom-plant question of section 20.
+
+**The rule (`flame_rules.js` `hitKind`, `fireFor`, `cellTakesFire`, `faceTakesFire`; glue `flame_weapon.js`
+`igniteBlocks`/`apply`).**
+- Each distinct block a ray hits rolls `IGNITE_CHANCE` = 0.15 per pulse (a side ray that hits the same block as the ray
+  before rolls with it once); the first success that passes the gates places, then the pulse is done (at most one
+  placement). Campfires, candles and TNT do not roll.
+- Kinds by type id, string checks only: `tnt`, `campfire` (campfire, soul campfire), `candle` (candles, candle cakes) and
+  `surface` (everything else: vanilla or add-on, plants included). A surface hit puts the fire into the cell on the hit
+  face, the cell the ray came through; the hit block is never replaced. No block list remains.
+- Plants (owner 2026-12-06, second round: "We did this so we could drop the list of blocks... so let's drop the flower and
+  grass lists"): the vanilla plant list and its replace-in-own-cell rule are gone; grass and flowers take the fire in front
+  of them, like other add-ons' plants, and the engine burns them from there. A plant in the face cell (only reachable
+  behind a fire, where the solid-only ray skips it) blocks the fire.
+- Soul fire on the Up face of `minecraft:soul_sand` and `minecraft:soul_soil`, by id: vanilla's
+  `minecraft:soul_fire_base_blocks` appears only as an item tag in the soul torch and soul campfire recipes, not as a known
+  block tag (the runtime tag database is still a placeholder). Netherrack and magma get plain fire.
+- Gates unchanged: the setting, Adventure/Spectator, `doFireTick`; the face cell must be air; never into liquid or a
+  waterlogged cell; a waterlogged hit block takes nothing; rain with sky access; never in the cell beside the user
+  (`tooCloseToBody`); a ray that hits fire looks behind it (`castRay`), so a burning cell is not lit twice.
+- Melting is independent: ice in the sights also gets a fire in front and still melts on its timer.
+
+**The chance.** First 0.25 (my choice, ~1 s on one block). Owner 2026-12-06 after the game test: "It catches a lot, probably
+because many blocks are hit. We should lower the chance a bit. Maybe 20%? 15%?" Now 0.15: one block in the sights lights
+after 6.7 pulses = 1.7 s on average (48 % within 1 s, 73 % within 2 s); on a wall the spinning side rays usually land on one
+or two more blocks, each with its own chance: 28 % per pulse for two blocks (0.9 s), 39 % for three (0.65 s); a tap lights
+a block about 1 time in 7. Not scaled by difficulty: flint and steel ignores it, and the engine's own spread already reads
+it. One constant to tune in game.
+
+**Guard point.** `faceTakesFire(face)` returns true for every face; no guard is needed, because the engine drops a side fire
+with nothing to burn by itself [V, below]. A guard would be that one line (`face === "Up"`).
+
+**Deleted.** `flammability.js` (odds table, name patterns, `tagOdds`, `INFINIBURN`, `EXTRA_ODDS`, the type cache, the leaves tag
+read, the plant list), `checkChance`, `pulseChance`, `SPEED`, `CHECKS_PER_PULSE`, `DIFFICULTY_VALUE`, the `obsidian`,
+`infiniburn` and `plant` kinds, `fireTargetKind`/`isReplacedPlant` (now `cellTakesFire`: air only); the wiki coverage row
+for `flammability.js`.
+
+**Budget.** Same rays (3 + <= 3 behind fire + 1 jet); per ray whose roll succeeds <= 1 face-cell read; <= 1 placement. No
+`hasTag` any more (the per-type tag read is gone, `flame_budget.mjs` asserts zero). A cell read now follows a success on any
+block, not only on flammable ones, so a pulse on stone reads and places where it did nothing before; the worst case is
+unchanged.
+
+**Owner game test (2026-12-06, 1.26.65), all [V]:**
+- Stone wall: no fire appears: the engine drops a script-placed side fire that has nothing to burn at once.
+- Stone floor: the fire burns out by itself.
+- Lothlorien flowers and elven rope (custom blocks with `minecraft:flammable`): the fire lands in front of them, and they
+  catch and burn.
+- Soul sand gives blue soul fire, netherrack keeps burning, the Nether portal lights.
+- Campfire, candle and TNT react at once; the water, rain and setting gates work; fire spreads by itself near wood
+  (intended).
+- Then the chance was lowered to 0.15 and the plant list dropped (both not yet seen in game).
+
+**Tests.** `ignite_rules.mjs` (chance and feel numbers, seeded rate, kinds incl. vanilla plants and add-on ids as surfaces,
+soul fire top only, every face, gating, air-only face cell), `ignite_glue.mjs` (stone side, top and bottom face; netherrack
+side, obsidian, crying obsidian, an add-on block, planks, a door; failed and edge rolls; one roll per block; grass, a poppy and
+an add-on flower kept with the fire in front, from the side and above; a plant in the face cell behind fire blocks it; soul
+fire on soul sand and soul soil tops, plain on the side and on netherrack; water, sunk TNT, waterlogged cell and block,
+rain/roof/other dimension, beside the user; campfire, soul campfire, candle, candle cake, TNT instant, lit ones untouched;
+setting, `doFireTick`, Adventure for stone and TNT; reach 4; through fire, no second fire in a burning cell; ice fire + melt;
+one placement per pulse, no cell twice), `portal_glue.mjs` (fire in a frame's opening, rolls like any block, any face, the
+End, occupied cells, gates), `melt_glue.mjs` (rolls fail there: melting only), `flame_budget.mjs` (worst case: every roll
+succeeds, every face cell burning; <= 4 `getBlock`, no `hasTag`). Mutation check (`temp/overkill_weapons/flame-ignite/mutate.py`):
+chance 0.05, chance back to 0.25, top face only, vanilla plants replaced, add-on blocks replaced, a plant in the face cell
+replaced, no soul fire, soul fire on every face, several placements per pulse, no liquid/rain gate, fire beside the user,
+waterlogged hit block burning, extras rolling, two rays rolling one block twice, `doFireTick` ignored, no look behind fire,
+an occupied face cell taking fire, TNT not primed: each fails a test.

@@ -3,6 +3,7 @@ import { runInNewContext } from "node:vm";
 
 const source = readFileSync(new URL("../../overkill_weapons_bp/scripts/main.js", import.meta.url), "utf8")
   .replace(/^import \{ world, system, EntityDamageCause \} from "@minecraft\/server";\r?\n/, "")
+  .replace(/^import \{ blockBefore \} from "\.\/ray_reach\.js";\r?\n/m, readFileSync(new URL("../../overkill_weapons_bp/scripts/ray_reach.js", import.meta.url), "utf8").replace(/^export /gm, "")) // the real ray helpers, inlined
   .replace(/^import "\.\/[a-z_]+\.js";\r?\n/gm, ""); // sibling modules have their own suites
 
 const NORMALS = {
@@ -51,9 +52,26 @@ export function harness(packSettings = {}) {
       calls[calls.length - 1].query = query;
       return this.nearby;
     },
+    // Tests may also fill `solid` with "x,y,z" keys: a step-limited ray (exact voxel traversal, `maxDistance` = most cells entered,
+    // like the engine) that reports the hit face and block. `blocked(...)` is the simple switch: a hit at the start cell.
+    solid: new Set(),
     getBlockFromRay(center, direction, options) {
       record("ray", center);
-      return this.blocked(center, direction, options.maxDistance) ? { block: {} } : undefined;
+      if (this.blocked(center, direction, options.maxDistance)) return { block: { x: Math.floor(center.x), y: Math.floor(center.y), z: Math.floor(center.z) } };
+      if (!this.solid.size) return undefined;
+      let x = Math.floor(center.x), y = Math.floor(center.y), z = Math.floor(center.z);
+      const step = [Math.sign(direction.x), Math.sign(direction.y), Math.sign(direction.z)];
+      const delta = [direction.x, direction.y, direction.z].map((v) => (v ? Math.abs(1 / v) : Infinity));
+      const c = [center.x, center.y, center.z], cell = [x, y, z];
+      const next = c.map((v, i) => (step[i] ? (step[i] > 0 ? cell[i] + 1 - v : v - cell[i]) * delta[i] : Infinity));
+      const faces = [["West", "East"], ["Down", "Up"], ["North", "South"]]; // entered cell: the face we crossed
+      for (let steps = 1; steps <= options.maxDistance; steps++) {
+        const axis = next[0] <= next[1] && next[0] <= next[2] ? 0 : next[1] <= next[2] ? 1 : 2;
+        cell[axis] += step[axis];
+        next[axis] += delta[axis];
+        if (this.solid.has(cell.join(","))) return { face: faces[axis][step[axis] > 0 ? 0 : 1], block: { x: cell[0], y: cell[1], z: cell[2] } };
+      }
+      return undefined;
     },
   };
   // A mob standing at `location`, `height` blocks tall; applyDamage records its arguments.

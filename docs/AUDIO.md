@@ -39,7 +39,8 @@ part ending at the natural tail). ffmpeg libvorbis q5, bitexact. Candidate scrip
 Playback (`scripts/weapon_sounds.js`): script cannot loop or stop a sound. Start plays on use, a run segment every
 0.5 s (Chainsaw from 0.5 s, over the rev-up tail; `cut` instead of `run` while a cuttable block is in the sights;
 Flamethrower from 0.5 s), stop on release; the last segment dies out within 0.6 s. The fizz plays for the user when a
-use is refused or stalls under water; running dry keeps vanilla `random.fizz`. Not judged in game yet: levels against
+use is refused under water, or when the head goes under water during a use: that ends the use with the fizz as its only
+sound (no stop sound, 2026-12-05); running dry keeps vanilla `random.fizz`. Not judged in game yet: levels against
 vanilla, the seam between segments, and the 24-block reach.
 
 Playback position (2026-12-04, UNVERIFIED in game): owner heard the sound stronger in some directions, and walking forward left
@@ -52,8 +53,23 @@ an object `{ "name": ..., "is3D": false }`, non-directional stereo at the listen
 plays its plain id) to the user with no location, and sends every other player within 24 blocks
 (`dimension.getPlayers({ location: head, maxDistance: 24 })`, one query per sound, at most one per 0.5 s per user) the 3D id:
 `other.playSound(id, { ...options, location: head })`. A `.self` id is never sent to others (it would play at full level
-everywhere). The water fizz for the user (`fuel_weapons.js` SOUND_WATER) is `okw.weapon.water_fizz.self`; vanilla clicks and
-reload sounds are unchanged. `tests/saw_rules.mjs` checks that every `.self` id has an `is3D: false` entry set and a base id.
+everywhere). The water fizz for the user (`fuel_weapons.js` SOUND_WATER) is `okw.weapon.water_fizz.self`; the pour start is
+`okw.fuel.pour` (below); vanilla clicks and the other pouring sounds are unchanged. `tests/saw_rules.mjs` checks that every `.self` id has an `is3D: false` entry set and a base id.
+
+## Pouring (2026-12-05, Bedrock 1.26.65)
+
+A pour start (Fuel Can or reload) plays `okw.fuel.pour` through `playDef`: the user hears `okw.fuel.pour.self` (is3D:false),
+players within 24 blocks the 3D id at the user's head. Both use vanilla's lava-bucket files (`sounds/bucket/fill_lava1-3`,
+the `bucket.fill_lava` entries in the vanilla 1.26.x `sound_definitions.json`: category `bucket`, volume 1.0) at volume 2.0,
+category `player`, distance 4-24 like the other weapon sounds. History: owner tested pouring 2026-12-06 (works) and found
+the plain `player.playSound("bucket.fill_lava")` "kind of quiet" (a 3D sound at a fixed point, clip about -23 dBFS RMS /
+-5 peak, bedrock-mobs `sounds.md`); raised then. Whether a definition volume above 1.0 makes an is3D:false sound louder,
+rather than only carrying a 3D one further, is not documented (vanilla uses 1.3-10 on 3D sounds): owner ear check pending.
+Fallback if it is still quiet: a louder baked clip (needs a licensed source, the vanilla `.fsb` files are not decodable).
+Still vanilla placeholders played to the user only with `player.playSound`: `fire.ignite` plus a smoke puff when a pour
+fills the tank, and `random.break` when a Fuel Can poured dry is removed (not reported as quiet). `random.break` is vanilla's sound of a tool breaking at the end of its durability (category `player`, subtitle
+`subtitles.entity.item.break` in the 1.26.0 `sound_definitions.json`): the can's fuel is its durability bar, so a can
+that runs dry ends the way a worn-out tool does. The cooldown sweeps are gone (design section 19).
 
 ## Grenade pin (owner accepted in game 2026-12-05, Bedrock 1.26.65, commit `cbcee9c`)
 

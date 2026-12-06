@@ -1,8 +1,10 @@
-// Pure fuel rules: drain, Creative, write cadence, reload timer (never writes the bar), refusing an empty use, Fuel Can target.
+// Pure fuel rules: drain, Creative, write cadence, pouring (Fuel Can and reload), refusing an empty use, Fuel Can target,
+// reload source can.
 import assert from "node:assert/strict";
 import {
-  openSession, refuseUse, refuseReason, tick, needsFinalWrite, pickRefuelTarget, refuelStillValid, RELOAD_TICKS, WRITE_EVERY,
-  isWaterBlock, submerge, waterCheckDue, WATER_CHECK_EVERY, newLatch, latchOnComplete, latchBlocks, CAN_REPEAT_GAP_TICKS,
+  openSession, openPour, nextCan, refuseUse, refuseReason, tick, needsFinalWrite, pickRefuelTarget, pickSourceCan,
+  WRITE_EVERY, POUR_PER_TICK, POUR_WRITE_EVERY, isWaterBlock, submerge, waterCheckDue, WATER_CHECK_EVERY,
+  blinkSlot, BLINK_TICKS,
 } from "../overkill_weapons_bp/scripts/fuel_rules.js";
 
 const run = (session, ticks) => {
@@ -54,23 +56,109 @@ const tank = (damage, over = {}) => ({ damage, max: 600, creative: false, hasCan
   assert.equal(openSession(tank(600)).mode, "dry");
   assert.equal(openSession(tank(600, { hasCan: true })).mode, "reload");
 }
-{ // reload: the bar is never written (no fill, no leak); "reloaded" at exactly 40; then idle (no firing until re-press)
-  const s = openSession(tank(600, { hasCan: true }));
-  const log = run(s, RELOAD_TICKS - 1);
-  assert.deepEqual(log, [], "no action at all before the end: no bar writes");
-  assert.equal(s.damage, 600, "the tank stays empty during the reload");
-  assert.ok(!needsFinalWrite(s), "a cancelled reload has nothing to write back");
-  assert.deepEqual(run(s, 1), [[1, "reloaded"]]);
+// ---- pouring ----
+const can = (damage, max = 1200) => ({ damage, max });
+{ // the constants: a full tank of 1200 pours in 40 ticks (2 s); both bars are written every 5 ticks
+  assert.equal(POUR_PER_TICK, 30);
+  assert.equal(1200 / POUR_PER_TICK, 40);
+  assert.equal(POUR_WRITE_EVERY, 5);
+}
+{ // a full can into an empty weapon: the tank rises and the can falls 30 per tick, written every 5 ticks, full at 40, the can
+  // ends empty on the same tick (write, canEmpty, full), then idle: holding on does nothing
+  const s = openPour({ damage: 1200, max: 1200, creative: false, can: can(0) });
+  assert.equal(s.mode, "pour");
+  const log = [];
+  const bars = [];
+  for (let n = 1; n <= 40; n++) for (const a of tick(s)) { log.push([n, a]); if (a === "write") bars.push([s.damage, s.can.damage]); }
+  assert.deepEqual(log.filter(([, a]) => a === "write").map(([n]) => n), [5, 10, 15, 20, 25, 30, 35, 40], "a write every 5 ticks");
+  assert.deepEqual(bars.slice(0, 3), [[1050, 150], [900, 300], [750, 450]], "the weapon's bar rises, the can's falls");
+  assert.ok(bars.every(([w, c]) => w + c === 1200), "every write shows the same transfer on both bars");
+  assert.deepEqual(log.slice(-3), [[40, "write"], [40, "canEmpty"], [40, "full"]]);
   assert.equal(s.damage, 0);
   assert.equal(s.mode, "idle");
   assert.ok(!needsFinalWrite(s));
-  assert.deepEqual(run(s, 100), []);
-  assert.equal(s.damage, 0, "the hold after a reload does not drain");
-  console.log("ok reload: no writes until full at 40");
+  assert.deepEqual(run(s, 100), [], "after the pour nothing happens until a new press");
+  assert.equal(s.can.damage, 1200);
+  console.log("ok pour: 30 per tick, both bars every 5 ticks, full tank in 2 s");
 }
-{ // reload in Creative still runs (the glue consumes no can there)
-  const s = openSession(tank(600, { creative: true, hasCan: true }));
+{ // a partial fill takes proportionally less: a tank missing 300 is full after 10 ticks; the can keeps the rest
+  const s = openPour({ damage: 300, max: 1200, creative: false, can: can(0) });
+  const log = run(s, 30);
+  assert.deepEqual(log, [[5, "write"], [10, "write"], [10, "full"]]);
+  assert.equal(s.damage, 0);
+  assert.equal(s.can.damage, 300, "the can lost exactly what the weapon got");
+  // a tank missing 290 gets a short last tick (20), not a full 30
+  const odd = openPour({ damage: 290, max: 1200, creative: false, can: can(0) });
+  run(odd, 10);
+  assert.equal(odd.damage, 0);
+  assert.equal(odd.can.damage, 290);
+  console.log("ok pour: partial fill, never more than the tank misses");
+}
+{ // releasing mid-pour: the unwritten part is pending (the glue writes both bars once at the end)
+  const s = openPour({ damage: 1200, max: 1200, creative: false, can: can(0) });
+  assert.deepEqual(run(s, 7), [[5, "write"]]);
+  assert.ok(needsFinalWrite(s), "two ticks of pour are still unwritten");
+  assert.equal(s.damage, 1200 - 7 * 30);
+  assert.equal(s.can.damage, 7 * 30, "the can lost what the weapon keeps");
+}
+{ // the can runs dry before the tank is full: write + canEmpty, the pour ends (idle) and the tank keeps what it got
+  const s = openPour({ damage: 1200, max: 1200, creative: false, can: can(1100) });
+  const log = run(s, 20);
+  assert.deepEqual(log, [[4, "write"], [4, "canEmpty"]], "100 points: 3 ticks of 30, then 10");
+  assert.equal(s.damage, 1100);
+  assert.equal(s.can.damage, 1200);
+  assert.equal(s.mode, "idle");
+}
+{ // a full weapon receives nothing (the glue never opens a pour for one; the step itself moves nothing)
+  const s = openPour({ damage: 0, max: 1200, creative: false, can: can(0) });
+  assert.deepEqual(run(s, 1), [[1, "write"], [1, "full"]]);
+  assert.equal(s.can.damage, 0, "the can is not touched");
+}
+{ // Creative pours without draining the can
+  const s = openPour({ damage: 600, max: 1200, creative: true, can: can(1100) });
+  const log = run(s, 30);
+  assert.deepEqual(log.at(-1), [20, "full"]);
+  assert.equal(s.damage, 0);
+  assert.equal(s.can.damage, 1100);
+  assert.ok(!log.some(([, a]) => a === "canEmpty"));
+}
+{ // reload: pours into the held empty weapon from the given can; when it runs dry the next can goes on; no can left: idle
+  const s = openSession(tank(1200, { max: 1200, hasCan: true }));
   assert.equal(s.mode, "reload");
+  nextCan(s, can(1140)); // 60 left
+  const log = run(s, 2);
+  assert.deepEqual(log, [[2, "write"], [2, "canEmpty"]]);
+  assert.equal(s.damage, 1140);
+  nextCan(s, can(600)); // the next emptiest can
+  assert.equal(s.mode, "reload");
+  const more = run(s, 20);
+  assert.deepEqual(more, [[5, "write"], [10, "write"], [15, "write"], [20, "write"], [20, "canEmpty"]]);
+  assert.equal(s.damage, 540);
+  nextCan(s, undefined); // no can left: the reload ends where it is, the tank keeps the fuel
+  assert.equal(s.mode, "idle");
+  assert.deepEqual(run(s, 50), [], "a finished reload neither fires nor drains");
+  assert.equal(s.damage, 540);
+  // a reload that fills the tank ends idle like a pour; a glue that never hands over a next can ends the reload too
+  const fills = openSession(tank(1200, { max: 1200, hasCan: true }));
+  nextCan(fills, can(0));
+  assert.deepEqual(run(fills, 40).at(-1), [40, "full"]);
+  assert.equal(fills.mode, "idle");
+  const stuck = openSession(tank(1200, { max: 1200, hasCan: true }));
+  nextCan(stuck, can(1170));
+  run(stuck, 1);
+  assert.deepEqual(run(stuck, 3), [], "no next can handed over: nothing more");
+  assert.equal(stuck.mode, "idle");
+  console.log("ok reload: pours from the given can, goes on with the next, ends without one");
+}
+{ // reload source: the emptiest can with fuel left; tie -> lowest slot; empty cans skipped
+  const c = (slot, damage, max = 1200) => ({ slot, damage, max });
+  assert.equal(pickSourceCan([]), undefined);
+  assert.equal(pickSourceCan([c(4, 0), c(9, 900), c(20, 300)]).slot, 9, "the emptiest can first");
+  assert.equal(pickSourceCan([c(20, 600), c(3, 600)]).slot, 3, "tie -> lowest slot");
+  assert.equal(pickSourceCan([c(3, 600), c(20, 600)]).slot, 3, "tie in either order");
+  assert.equal(pickSourceCan([c(1, 1200), c(2, 0)]).slot, 2, "a can without fuel is skipped");
+  assert.equal(pickSourceCan([c(1, 1200)]), undefined);
+  console.log("ok reload source can");
 }
 { // a dry hold does nothing
   const s = openSession(tank(600));
@@ -87,13 +175,9 @@ const tank = (damage, over = {}) => ({ damage, max: 600, creative: false, hasCan
   assert.equal(pickRefuelTarget([w(8, 300), w(2, 600, 1200)]), 2, "50% (slot 8) vs 50% (slot 2): lowest slot");
   assert.equal(pickRefuelTarget([w(2, 600, 1200), w(8, 300)]), 2, "same fraction in either order: lowest slot");
   assert.equal(pickRefuelTarget([w(7, 590), w(1, 1000, 1200)]), 7, "1.7% full beats 16.7% full");
-  assert.equal(refuelStillValid({ type: "okw:chainsaw" }, { typeId: "okw:chainsaw", damage: 1 }), true);
-  assert.equal(refuelStillValid({ type: "okw:chainsaw" }, { typeId: "okw:chainsaw", damage: 0 }), false, "now full");
-  assert.equal(refuelStillValid({ type: "okw:chainsaw" }, { typeId: "okw:flamethrower", damage: 9 }), false, "swapped type");
-  assert.equal(refuelStillValid({ type: "okw:chainsaw" }, undefined), false, "gone");
   console.log("ok Fuel Can target");
 }
-{ // under water: the head block test, the refusal reason, the stall
+{ // under water: the head block test, the refusal reason, the use ends
   assert.equal(isWaterBlock("minecraft:water", false), true);
   assert.equal(isWaterBlock("minecraft:flowing_water", false), true);
   assert.equal(isWaterBlock("minecraft:oak_slab", true), true, "waterlogged");
@@ -108,41 +192,36 @@ const tank = (damage, over = {}) => ({ damage, max: 600, creative: false, hasCan
   assert.equal(refuseUse(tank(0, { submerged: true })), true);
   assert.equal(WATER_CHECK_EVERY, 5);
   assert.deepEqual([0, 1, 4, 5, 10].map(waterCheckDue), [true, false, false, true, true]);
-  // a running session stalls: unwritten drain is written, one fizz, then nothing (no drain)
+  // a running session ends: unwritten drain is written, one fizz, then the use ends (glue: no onEnd, slot blink)
   const s = openSession(tank(0));
   run(s, 7);
-  assert.deepEqual(submerge(s), ["fizz", "write"]);
+  assert.deepEqual(submerge(s), ["fizz", "write", "endUse"]);
   assert.equal(s.mode, "idle");
   assert.equal(s.damage, 7);
   assert.ok(!needsFinalWrite(s), "the stall wrote the tank");
   assert.deepEqual(run(s, 100), [], "no drain, no write after the stall");
   assert.equal(s.damage, 7);
   assert.deepEqual(submerge(s), [], "a stalled session stalls once");
-  const fresh = openSession(tank(0)); // nothing unwritten: only the fizz
-  assert.deepEqual(submerge(fresh), ["fizz"]);
-  const reload = openSession(tank(600, { hasCan: true })); // a reload stalls too and never writes the bar
-  run(reload, 10);
-  assert.deepEqual(submerge(reload), ["fizz", "clearSweep"]);
-  assert.deepEqual(run(reload, 100), [], "no reload completes after the stall");
-  assert.equal(reload.damage, 600);
+  const fresh = openSession(tank(0)); // nothing unwritten: the fizz and the end
+  assert.deepEqual(submerge(fresh), ["fizz", "endUse"]);
+  const reload = openSession(tank(600, { hasCan: true })); // a reload stalls too: the poured part not yet written is written
+  nextCan(reload, can(0));
+  run(reload, 7);
+  assert.deepEqual(submerge(reload), ["fizz", "write", "endUse"]);
+  assert.deepEqual(run(reload, 100), [], "the reload goes no further after the stall");
+  assert.equal(reload.damage, 600 - 7 * 30);
+  assert.deepEqual(submerge(openPour({ damage: 600, max: 600, creative: false, can: can(0) })), [], "a Fuel Can pour works under water");
   assert.deepEqual(submerge(openSession(tank(600))), [], "a dry session has nothing to stall");
-  console.log("ok under water: refuse and stall");
+  console.log("ok under water: refuse and end the use");
 }
-{ // Fuel Can latch: one fill per press
-  assert.equal(CAN_REPEAT_GAP_TICKS, 8);
-  const latch = newLatch();
-  assert.equal(latchBlocks(latch, 100, 3), false, "nothing completed yet: a press proceeds");
-  latchOnComplete(latch, 140, 3);
-  assert.equal(latchBlocks(latch, 144, 3), true, "held button: the repeat is swallowed");
-  assert.equal(latchBlocks(latch, 148, 3), true);
-  assert.equal(latchBlocks(latch, 156, 3), true, "each swallowed attempt extends the window (exactly the gap)");
-  assert.equal(latchBlocks(latch, 400, 3), false, "a long gap is a genuine new press");
-  assert.equal(latchBlocks(latch, 404, 3), false, "the latch is cleared for the rest of that press");
-  latchOnComplete(latch, 500, 3);
-  assert.equal(latchBlocks(latch, 504, 5), false, "another slot clears it at once");
-  assert.equal(latchBlocks(latch, 506, 5), false);
-  latchOnComplete(latch, 600, 3);
-  assert.equal(latchBlocks(latch, 600 + CAN_REPEAT_GAP_TICKS, 3), true, "the gap itself still belongs to the press");
-  assert.equal(latchBlocks(latch, 600 + CAN_REPEAT_GAP_TICKS + CAN_REPEAT_GAP_TICKS + 1, 3), false, "one tick past the gap is a new press");
-  console.log("ok Fuel Can latch");
+{ // the slot blink that ends a use: an empty slot first, then another fuel weapon, else the neighbour; never the weapon's own slot
+  assert.equal(BLINK_TICKS, 1);
+  const F = "okw:flamethrower", C = "okw:chainsaw", B = "minecraft:dirt";
+  assert.equal(blinkSlot([F, B, undefined, B, B, B, B, B, B], 0), 2, "the first empty slot");
+  assert.equal(blinkSlot([undefined, B, B, F, B, B, B, B, B], 3), 0, "an empty slot before the weapon's slot");
+  assert.equal(blinkSlot([F, B, B, B, B, B, C, B, B], 0), 6, "no empty slot: another fuel weapon");
+  assert.equal(blinkSlot([B, B, B, B, B, B, B, B, C], 8), 0, "neither: the neighbour, wrapping");
+  assert.equal(blinkSlot([B, B, B, C, B, B, B, B, B], 3), 4, "neither: the neighbour");
+  assert.equal(blinkSlot(new Array(9).fill(C), 4), 0, "a hotbar of chainsaws: another one");
+  console.log("ok slot blink target");
 }

@@ -24,15 +24,15 @@
       "featureId": "okw:flamethrower"
     },
     {
-      "pattern": "overkill_weapons_bp/scripts/flammability.js",
-      "featureId": "okw:flamethrower"
-    },
-    {
       "pattern": "overkill_weapons_bp/scripts/saw_*.js",
       "featureId": "okw:chainsaw"
     },
     {
       "pattern": "overkill_weapons_bp/scripts/weapon_sounds.js",
+      "featureId": "okw:chainsaw"
+    },
+    {
+      "pattern": "overkill_weapons_bp/scripts/ray_reach.js",
       "featureId": "okw:chainsaw"
     }
   ],

@@ -1,1 +1,51 @@
-[]
+[
+  {
+    "featureId": "okw:flamethrower",
+    "id": "okw:flamethrower/dive_flicker",
+    "text": "When you dive while the Flamethrower runs, your hotbar selection jumps to another slot and back for a moment: that is how the weapon is switched off under water.",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/scripts/fuel_rules.js",
+        "sha256": "7da69ae96b7cec10a06dd4bc5b143738ef6a90da22bd3af6736d415eeb4a491e"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/fuel_weapons.js",
+        "sha256": "448d8f6183fec6d11e5d16ea89cdac80049c31512e44943e95aa5bc30873b1a5"
+      }
+    ]
+  },
+  {
+    "featureId": "okw:chainsaw",
+    "id": "okw:chainsaw/dive_flicker",
+    "text": "When you dive while the Chainsaw runs, your hotbar selection jumps to another slot and back for a moment: that is how the weapon is switched off under water.",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/scripts/fuel_rules.js",
+        "sha256": "7da69ae96b7cec10a06dd4bc5b143738ef6a90da22bd3af6736d415eeb4a491e"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/fuel_weapons.js",
+        "sha256": "448d8f6183fec6d11e5d16ea89cdac80049c31512e44943e95aa5bc30873b1a5"
+      }
+    ]
+  },
+  {
+    "featureId": "okw:fuel_can",
+    "id": "okw:fuel_can/recipe_ignores_fuel",
+    "text": "Crafting a Flamethrower or a Chainsaw does not look at how much fuel the Fuel Can in the recipe has left: even a nearly empty can gives a weapon with a full tank.",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/recipes/flamethrower.json",
+        "sha256": "f6818a72053905d23fca01e0ab3304166d6e99a58826f7a20fff4d2ef38dd340"
+      },
+      {
+        "path": "overkill_weapons_bp/recipes/chainsaw.json",
+        "sha256": "f320e14925659155da4edb738b8c33b5c2ff03ac30cddddb74b859208bd4a171"
+      },
+      {
+        "path": "overkill_weapons_bp/items/fuel_can.json",
+        "sha256": "0b1e54647db4e1c69de2459cda4465f64e9bada576e1c0a21ea1d99b08837bda"
+      }
+    ]
+  }
+]

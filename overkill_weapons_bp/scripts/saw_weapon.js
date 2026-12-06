@@ -1,12 +1,13 @@
 // Chainsaw effect (milestone 4): plugs into the fuel session loop of fuel_weapons.js as an effect module
 // ({ period, onPulse(session) }). One pulse every 2 ticks per user while the weapon is in use with fuel.
-// Per pulse: 1 view ray; on a cut +1 command; while cutting +1 particle; on every 5th pulse 1 capped entity query
-// (closest 4) + <= 4 line-of-sight rays + 1 entity ray along the view. Nothing grows with the world; no per-block memory beyond the one block in the
+// Per pulse: 1 view ray (from the aim origin, see aimOrigin), +1 solid-only view ray when the first hit is not cuttable; on a cut +1 command; while cutting +1 particle; on every 5th pulse 1 capped entity query
+// (closest 4) + <= 4 line-of-sight rays + 1 entity ray along the view (through blocks) + <= 1 line-of-sight ray for the aimed mob. The reach is vanilla's for the game mode and input (reachFor), read once per pulse. Nothing grows with the world; no per-block memory beyond the one block in the
 // sights. The aim and the cut come first and never depend on the cosmetics (a failed particle or sound cannot block a cut).
 import {
-  PULSE_TICKS, REACH, QUERY_AHEAD, QUERY_DROP, QUERY_RADIUS, QUERY_CAP, EXCLUDED_TYPES, DAMAGE, cuttable, newAim, clearAim, aimAt,
-  mobPulse, canHurt, bodyInCone, aimedTarget,
+  PULSE_TICKS, reachFor, QUERY_AHEAD, QUERY_DROP, QUERY_RADIUS, QUERY_CAP, EXCLUDED_TYPES, DAMAGE, cuttable, newAim, clearAim, aimAt,
+  mobPulse, canHurt, bodyInCone, aimedTarget, aimOrigin,
 } from "./saw_rules.js";
+import { blockInReach, blockBefore, reachBudget } from "./ray_reach.js";
 import * as server from "@minecraft/server";
 import { playDef, runDue, okwDef } from "./weapon_sounds.js";
 
@@ -27,10 +28,19 @@ const PARTICLE_DUST = "okw:sawdust";
 const FACE_NORMAL = {
   Up: [0, 1, 0], Down: [0, -1, 0], East: [1, 0, 0], West: [-1, 0, 0], North: [0, 0, -1], South: [0, 0, 1],
 };
-const RAY_OPTIONS = { maxDistance: REACH, includePassableBlocks: false };
+// The cut ray sees passable blocks (vines, glow lichen, cobwebs can be cut); when its first hit is not cuttable (tall grass,
+// a flower, a torch, fire, or a solid block) the same ray again with solid blocks only finds what is behind it, like the
+// flamethrower behind fire. Liquids are skipped by both. maxDistance is a step budget, set by blockInReach.
+const RAY_OPTIONS = { maxDistance: 0, includePassableBlocks: true, includeLiquidBlocks: false };
+const SOLID_RAY_OPTIONS = { maxDistance: 0, includePassableBlocks: false, includeLiquidBlocks: false };
+// Line of sight to a mob (cone and aimed): solid blocks only, said explicitly (tall grass, flowers and water do not block).
+const LOS_OPTIONS = { maxDistance: 0, includePassableBlocks: false, includeLiquidBlocks: false };
 const QUERY = { location: { x: 0, y: 0, z: 0 }, maxDistance: QUERY_RADIUS, closest: QUERY_CAP, excludeTypes: EXCLUDED_TYPES };
-const AIM_RAY = { maxDistance: REACH, excludeTypes: EXCLUDED_TYPES }; // solid blocks stop it, passable and liquid do not
+// Through blocks: passable blocks (tall grass) stop an entity ray even with includePassableBlocks false (MCPE-191405, owner
+// 2026-12-05, 1.26.65), so blocks are ignored and LOS_OPTIONS decides walls. maxDistance = a generous budget, the hits are cut to the reach.
+const AIM_RAY = { maxDistance: 0, excludeTypes: EXCLUDED_TYPES, ignoreBlockCollision: true };
 const DUST = { x: 0, y: 0, z: 0 };
+const AIM = { x: 0, y: 0, z: 0 }; // reused: the ray origin of the current pulse (aimOrigin)
 
 // Tests replace the Molang map factory (the mock server has no MolangVariableMap).
 export const hooks = { newMolangMap: () => new server.MolangVariableMap() };
@@ -53,17 +63,36 @@ function onPulse(session) {
   const fx = stateOf(session);
   const n = fx.pulses++;
   const dimension = player.dimension;
-  cutBlock(player, dimension, fx, n);
-  if (mobPulse(n)) hurtMobs(player, dimension);
+  const gameMode = player.getGameMode();
+  const reach = reachFor(gameMode, inputMode(player));
+  cutBlock(player, dimension, fx, gameMode, reach.block);
+  if (mobPulse(n)) hurtMobs(player, dimension, reach.entity);
   const engine = fx.cutting ? SOUNDS.cut : SOUNDS.run;
   if (runDue(engine, n)) playDef(player, engine);
 }
 
+// The input mode picks the touch or the pointer reach row; unreadable (a throw) = the pointer row.
+function inputMode(player) {
+  try { return player.inputInfo.lastInputModeUsed; } catch { return undefined; }
+}
+
 // ---- blocks ----
-function cutBlock(player, dimension, fx, n) {
-  const hit = player.getBlockFromViewDirection(RAY_OPTIONS);
+const canCut = (block, gameMode) => cuttable({ typeId: block.typeId, isLiquid: block.isLiquid, gameMode, hasTag: (tag) => block.hasTag(tag) });
+
+// The cuttable block in the sights, or undefined: at most 2 block rays. Nothing in reach for the passable-inclusive ray means
+// nothing for the solid-only one either (it stops at a subset of the same cells), so the second ray is skipped then.
+function cutTarget(dimension, origin, dir, reach, gameMode) {
+  const first = blockInReach(dimension, origin, dir, reach, RAY_OPTIONS);
+  if (!first) return undefined;
+  if (canCut(first.block, gameMode)) return first;
+  const behind = blockInReach(dimension, origin, dir, reach, SOLID_RAY_OPTIONS);
+  return behind && canCut(behind.block, gameMode) ? behind : undefined;
+}
+
+function cutBlock(player, dimension, fx, gameMode, reach) {
+  const hit = cutTarget(dimension, aimOrigin(player, AIM), player.getViewDirection(), reach, gameMode);
   const block = hit?.block;
-  if (!block || !cuttable({ typeId: block.typeId, isLiquid: block.isLiquid, gameMode: player.getGameMode(), hasTag: (tag) => block.hasTag(tag) })) {
+  if (!block) {
     clearAim(fx.aim);
     fx.cutting = false;
     return;
@@ -86,8 +115,8 @@ function cutBlock(player, dimension, fx, n) {
 }
 
 // ---- mobs ----
-function hurtMobs(player, dimension) {
-  const eye = player.getHeadLocation();
+function hurtMobs(player, dimension, reach) {
+  const eye = aimOrigin(player, AIM);
   const dir = player.getViewDirection();
   const center = QUERY.location;
   center.x = eye.x + dir.x * QUERY_AHEAD;
@@ -103,12 +132,13 @@ function hurtMobs(player, dimension) {
     const dy = body.y - eye.y;
     const dz = body.z - eye.z;
     const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
-    if (dist > 0.3 && dimension.getBlockFromRay(eye, { x: dx / dist, y: dy / dist, z: dz / dist }, { maxDistance: dist })) continue; // a solid block is in the way
+    if (dist > 0.3 && blockInReach(dimension, eye, { x: dx / dist, y: dy / dist, z: dz / dist }, dist, LOS_OPTIONS)) continue; // a solid block is in the way
     hit(player, entity, hurt);
   }
   if (hurt.length >= QUERY_CAP) return;
-  const aimed = aimedTarget(player.getEntitiesFromViewDirection(AIM_RAY), player.id, hurt, pvp);
-  if (aimed) hit(player, aimed, hurt);
+  AIM_RAY.maxDistance = reachBudget(reach);
+  const aimed = aimedTarget(dimension.getEntitiesFromRay(eye, dir, AIM_RAY), player.id, hurt, pvp, reach);
+  if (aimed && !blockBefore(dimension, eye, dir, aimed.distance, LOS_OPTIONS)) hit(player, aimed.entity, hurt); // a solid block in front of the hitbox
 }
 
 function hit(player, entity, hurt) {

@@ -1,4 +1,4 @@
 ---
 type: new
 ---
-Draft: Fuel Can, Flamethrower and Chainsaw. Craft the Fuel Can from five Copper Ingots and a Blaze Powder; holding it refills one weapon's tank (durability bar). The Flamethrower shoots a 4-block jet that burns mobs and lights blocks like vanilla fire and melts ice and snow (world setting). The Chainsaw cuts any axe-breakable block in 0.3 seconds and hurts mobs. Neither works under water.
+Draft: Fuel Can, Flamethrower and Chainsaw. Tanks last a minute; a Fuel Can (five Copper Ingots, a Blaze Powder) pours one in. The Flamethrower's 4-block jet burns mobs, primes Creepers, sets fire to any surface like Flint and Steel, melts ice and dries Wet Sponges (world setting). The Chainsaw cuts wood, leaves and cobwebs and hurts mobs. Not under water. Other add-ons' leaves and Creepers count.

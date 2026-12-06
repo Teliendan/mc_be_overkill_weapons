@@ -21,13 +21,12 @@ let runNo = 0;
 export const errors = [];
 console.error = (...args) => errors.push(args.join(" "));
 
-// `settings` = world.getPackSettings(), `rules` = world.gameRules, `difficulty` = world.getDifficulty().
-export async function scenario({ settings = {}, rules = { doFireTick: true, pvp: true }, difficulty = "Normal", random = () => 0, weapon = "okw:flamethrower", gameMode } = {}) {
+// `settings` = world.getPackSettings(), `rules` = world.gameRules, `random` = the ignition roll's rng (0 = always lights).
+export async function scenario({ settings = {}, rules = { doFireTick: true, pvp: true }, random = () => 0, weapon = "okw:flamethrower", gameMode } = {}) {
   mock.reset();
   errors.length = 0;
   server.world.getPackSettings = () => settings;
   server.world.gameRules = rules;
-  server.world.getDifficulty = () => difficulty;
   flame.hooks.random = random;
   await import(`../../overkill_weapons_bp/scripts/fuel_weapons.js?run=${++runNo}`);
   mock.fire("startup", { itemComponentRegistry: { registerCustomComponent: () => {} } }, "sysbefore");

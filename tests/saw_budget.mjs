@@ -32,12 +32,12 @@ for (const d of pulses) {
   if (d.getEntities) {
     assert.equal(d.getEntities, 1, "one entity query");
     assert.ok((d.applyDamage ?? 0) <= 4, "<= 4 targets");
-    assert.ok((d.getBlockFromRay ?? 0) <= 4 + 1, "<= 4 line-of-sight rays + the view ray");
-    assert.ok((d.getEntitiesFromViewDirection ?? 0) <= 1, "<= 1 entity ray along the view");
+    assert.ok((d.getBlockFromRay ?? 0) <= 4 + 2 + 1, "<= 4 cone line-of-sight rays + 2 view rays + 1 for the aimed mob");
+    assert.ok((d.getEntitiesFromRay ?? 0) <= 1, "<= 1 entity ray along the view");
     maxMob = Math.max(maxMob, sum);
   } else {
-    assert.ok((d.getBlockFromRay ?? 0) <= 1);
-    assert.equal(d.getEntitiesFromViewDirection ?? 0, 0, "no entity ray outside mob pulses");
+    assert.ok((d.getBlockFromRay ?? 0) <= 2, "<= 2 view rays (passable-inclusive, then solid-only)");
+    assert.equal(d.getEntitiesFromRay ?? 0, 0, "no entity ray outside mob pulses");
     maxPlain = Math.max(maxPlain, sum);
   }
 }

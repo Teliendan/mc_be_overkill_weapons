@@ -1,5 +1,6 @@
 import { world, system, EntityDamageCause } from "@minecraft/server";
 import "./fuel_weapons.js";
+import { blockBefore } from "./ray_reach.js";
 
 const PROJECTILE_ID = "okw:grenade_projectile";
 // Adds the entity's harmless minecraft:explode group (vanilla fireball pattern): sound,
@@ -46,6 +47,9 @@ const HIT_PARTICLE = "okw:grenade_poof";
 const IMPACT_SETTLE_TICKS = 3;
 const pendingImpacts = new Set();
 
+// Reusable ray options; ray_reach.js sets maxDistance to a step budget (a diagonal ray stops short with a plain length: MCPE-237014, MCPE-183984),
+// and the hit is judged by its exact face-plane distance, not faceLocation (MCPE-223452).
+const SIGHT_OPTIONS = { maxDistance: 0 };
 // Share of the entity the blast can see: rays to its feet, middle and head that no
 // solid block stops (vanilla samples a grid over the whole collision box).
 function exposure(dimension, center, entity) {
@@ -65,7 +69,7 @@ function exposure(dimension, center, entity) {
       continue;
     }
     const direction = { x: offset.x / distance, y: offset.y / distance, z: offset.z / distance };
-    if (!dimension.getBlockFromRay(center, direction, { maxDistance: distance })) seen++;
+    if (!blockBefore(dimension, center, direction, distance, SIGHT_OPTIONS)) seen++;
   }
   return seen / points.length;
 }

@@ -96,7 +96,7 @@ const noFire = { "okw:flamethrower_fire": false }; // keep these tests about cre
   startUse(player);
   await mock.advance(5);
   const reach = world.log.particleVars[0]["variable.reach"];
-  assert.ok(reach > 1.5 && reach < 2.3, `reach ${reach} + JET_TIP ends at the stone 2 blocks away (the hit point uses corner + faceLocation)`);
+  assert.ok(reach > 0.9 && reach < 1.8, `reach ${reach} ends at the near face of the stone 2 blocks away (exact ray distance to the face plane)`);
   const grass = await scenario({ settings: noFire });
   grass.world.set(0, 65, 2, "minecraft:short_grass");
   startUse(grass.player);
@@ -220,5 +220,73 @@ const noFire = { "okw:flamethrower_fire": false }; // keep these tests about cre
   assert.equal((world.log.dimensionSounds ?? []).length, 0, "no fixed-point dimension sound any more");
   stopUse(player);
   console.log("ok sounds follow the user, others hear them at the head");
+}
+{ // creepers (owner 2026-12-05): primed once with vanilla's flint-and-steel event, not again while its fuse burns, not
+  // behind a wall; other mobs get no event; not gated by the fire setting or Adventure (like the damage)
+  const prime = "minecraft:start_exploding_forced";
+  for (const opts of [{ settings: noFire }, { gameMode: "Adventure" }, { rules: { doFireTick: false, pvp: true } }]) {
+    const { world, player } = await scenario(opts);
+    const creeper = world.mob("c1", 0, 64, 2, "minecraft:creeper");
+    const zombie = world.mob("z1", 0.4, 64, 2.4);
+    startUse(player);
+    await mock.advance(5);
+    assert.deepEqual(creeper.events, [prime], `primed on the first hit (${JSON.stringify(opts)})`);
+    assert.equal(creeper.damage.length, 1, "and hurt like any mob");
+    assert.deepEqual(zombie.events, [], "a zombie gets no event");
+    await mock.advance(30); // three more damage pulses inside the fuse
+    assert.equal(creeper.damage.length, 4);
+    assert.deepEqual(creeper.events, [prime], "not primed again while its fuse burns");
+    stopUse(player);
+    assert.deepEqual(errors, []);
+  }
+  { // a second user does not prime it again either; the memory ends after the fuse plus a margin (by then it has exploded)
+    const { world, player } = await scenario({ settings: noFire });
+    const { makePlayer } = await import("./support/flame_mock.mjs");
+    const second = makePlayer(world, "p2");
+    second.slots[0] = new player.slots[0].constructor("okw:flamethrower");
+    const creeper = world.mob("c1", 0, 64, 2, "minecraft:creeper");
+    startUse(player);
+    startUse(second);
+    await mock.advance(20);
+    assert.deepEqual(creeper.events, [prime], "one priming for two users");
+    await mock.advance(40);
+    assert.equal(creeper.events.length, 2, "memory ends after the fuse plus a margin");
+    stopUse(player);
+    stopUse(second);
+  }
+  { // behind a wall: no damage, no priming
+    const { world, player } = await scenario({ settings: noFire });
+    const creeper = world.mob("c1", 0, 64, 3, "minecraft:creeper");
+    world.set(0, 65, 1, "minecraft:stone");
+    world.set(0, 64, 1, "minecraft:stone");
+    startUse(player);
+    await mock.advance(20);
+    assert.deepEqual(creeper.events, [], "a wall blocks the priming");
+    assert.equal(creeper.damage.length, 0);
+    stopUse(player);
+  }
+  { // creepers are recognised by family `creeper`, not by id (owner rule 2026-12-05): another add-on's creeper is primed,
+    // one without vanilla's event is hurt and burnt (the throwing triggerEvent is caught), a zombie gets no event
+    const { world, player } = await scenario({ settings: noFire });
+    const modded = world.mob("m1", 0, 64, 2, "mod:boomer", { families: ["creeper", "monster", "mob"], defined: [prime] });
+    const bare = world.mob("m2", 0.3, 64, 2.2, "mod:fizzer", { families: ["creeper", "mob"], defined: [] });
+    const zombie = world.mob("z1", -0.3, 64, 2.2);
+    const lookalike = world.mob("m3", 0, 64, 2.6, "mod:creeper_statue", { families: ["mob"], defined: [prime] });
+    startUse(player);
+    await mock.advance(5);
+    assert.deepEqual(modded.events, [prime], "a creeper-family mob from another add-on is primed");
+    assert.deepEqual(bare.events, [prime], "the priming is tried on a creeper-family mob without the event ...");
+    assert.equal(bare.damage.length, 1, "... which is still hurt");
+    assert.equal(bare.burn.length, 1, "... and set on fire");
+    assert.deepEqual(zombie.events, [], "a zombie is not primed");
+    assert.equal(zombie.damage.length, 1, "but hurt");
+    assert.deepEqual(lookalike.events, [], "an id that says creeper but no creeper family: no event");
+    assert.deepEqual(errors, [], "the missing event does not break the pulse");
+    await mock.advance(10);
+    assert.equal(zombie.damage.length, 2, "the flame keeps working after a caught triggerEvent");
+    assert.deepEqual(bare.events, [prime], "remembered like any primed creeper: not tried again inside the fuse");
+    stopUse(player);
+  }
+  console.log("ok creepers primed once like flint and steel");
 }
 console.log("ok flame glue");
