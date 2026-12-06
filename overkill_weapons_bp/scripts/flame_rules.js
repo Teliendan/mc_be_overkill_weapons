@@ -1,6 +1,6 @@
 // Pure rules for the Flamethrower (no engine API; tested in tests/flame_rules.mjs and tests/ignite_rules.mjs).
 
-// ---- cadence and geometry (owner D9; design weapons.md section 3) ----
+// ---- cadence and geometry (owner D9; design weapons.md, Flamethrower) ----
 export const PULSE_TICKS = 5; // a pulse every 5 ticks per user
 export const DAMAGE_EVERY = 2; // pulses: damage every 10 ticks (the vanilla hurt-immunity window)
 export const DAMAGE = 7;
@@ -142,7 +142,7 @@ export function flameRays(dir, pulseNumber) {
   return [dir, sideA, sideB];
 }
 
-// ---- ignition: real fire like flint and steel (owner 2026-12-06, design weapons.md section 21; D2 reversed) ----
+// ---- ignition: real fire like flint and steel (owner 2026-12-06, design weapons.md, Ignition; D2 reversed) ----
 // A stream of burning fuel splashes and keeps burning where it lands: every ray hit (any block, vanilla or from any add-on,
 // any face) has the same chance per pulse to put a real `minecraft:fire` into the cell on the hit face. There is no
 // flammability table: the engine's own fire rules then burn, spread or put the fire out (custom blocks by their

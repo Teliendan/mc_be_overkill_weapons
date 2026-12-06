@@ -1,4 +1,4 @@
-// Ignition through the real registration path (design section 21): any block, any face takes a real fire in the cell
+// Ignition through the real registration path (design weapons.md, Ignition): any block, any face takes a real fire in the cell
 // the ray came through; no block is ever replaced (plants vanilla or add-on burn from that cell); soul fire on soul sand
 // tops; extras at once; the gates. The mock does not simulate fire (it never burns, spreads or goes out).
 import assert from "node:assert/strict";

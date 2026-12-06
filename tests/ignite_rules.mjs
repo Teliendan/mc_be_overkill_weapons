@@ -1,4 +1,4 @@
-// Ignition rules (design section 21): one uniform chance per hit, hit kinds (no block is replaced), soul fire, the
+// Ignition rules (design weapons.md, Ignition): one uniform chance per hit, hit kinds (no block is replaced), soul fire, the
 // face-cell test, gating.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";

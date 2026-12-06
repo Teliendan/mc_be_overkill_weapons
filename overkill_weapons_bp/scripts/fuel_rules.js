@@ -13,7 +13,7 @@ export const POUR_PER_TICK = 30;
 // is 8 writes of 2 items, 0.4 setItem per tick per pouring player, only while a pour runs.
 export const POUR_WRITE_EVERY = 5;
 export const HOTBAR_SLOTS = 9;
-// Under water neither weapon works (design weapons.md, underwater): the head block is checked on the session loop this
+// Under water neither weapon works (design weapons.md, Under water): the head block is checked on the session loop this
 // often (ticks); a running use ends there (submerge), and a use cannot start with the head under water.
 export const WATER_CHECK_EVERY = 5;
 

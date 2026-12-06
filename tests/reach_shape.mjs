@@ -1,9 +1,7 @@
 // Reach is a Euclidean distance, not a step budget (owner 2026-12-05, 1.26.65: the Chainsaw cleared a taxicab diamond, a vanilla
 // axe a near-square). The mock's block ray is step-limited like the engine appears to be (flame_mock.mjs traverse), so the OLD
-// call (maxDistance = reach) reproduces the diamond here and the fix gives the Euclidean shape. Design: docs/design/weapons.md 16.
+// call (maxDistance = reach) reproduces the diamond here and the fix gives the Euclidean shape. Design: docs/design/weapons.md, "Block rays and reach".
 import assert from "node:assert/strict";
-import { mkdirSync, writeFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
 import { scenario, startUse, stopUse, mock, errors } from "./support/flame_scenario.mjs";
 import { VANILLA_REACH } from "../overkill_weapons_bp/scripts/saw_rules.js";
 
@@ -146,8 +144,4 @@ const newCut = await sweep(newCast);
   assert.ok(!walled.damaged, "the fixed line of sight sees the wall: the mob behind it is not hurt");
 }
 
-// the maps for the report
-const dir = fileURLToPath(new URL("../../../temp/overkill_weapons/", import.meta.url));
-mkdirSync(dir, { recursive: true });
-writeFileSync(`${dir}reach_shape.txt`, `Chainsaw reach on a flat eye-level log wall, standing at the outer corner (@), REACH ${REACH}, # = cut, one cell per char (+x right, +z up)\n\nOLD: maxDistance = REACH (step budget, taxicab diamond)\n${map(oldCut)}\n\nNEW: blockInReach (Euclidean hit distance <= REACH)\n${map(newCut)}\n`, { encoding: "utf8" });
 console.log("ok reach is Euclidean: old = L1 diamond, new = nearest-point circle");

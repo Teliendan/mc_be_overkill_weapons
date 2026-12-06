@@ -1,5 +1,5 @@
 // Block rays measured as a distance (no engine import; shared by the Chainsaw, the Flamethrower and the grenade blast;
-// tested in tests/reach_shape.mjs and tests/blast_damage.mjs). Design: docs/design/weapons.md, "block rays".
+// tested in tests/reach_shape.mjs and tests/blast_damage.mjs). Design: docs/design/weapons.md, "Block rays and reach".
 // The engine's `maxDistance` on a block ray is a budget of voxel STEPS (Manhattan), not a Euclidean length: a diagonal ray stops
 // short (Mojira MCPE-237014), and the value is floored (MCPE-183984). Verified in game by the owner, 1.26.65, 2026-12-05
 // (the Chainsaw cleared a taxicab diamond |dx|+|dz| <= const, a vanilla axe a near-square). A diagonal ray crosses

@@ -1,4 +1,4 @@
-// Obsidian through the real registration path: since 2026-12-06 obsidian is an ordinary block (design section 21): a ray hit
+// Obsidian through the real registration path: since 2026-12-06 obsidian is an ordinary block (design weapons.md, Ignition): a ray hit
 // rolls the one ignition chance and puts a real fire into the air cell on the hit face, like flint and steel, so a Nether
 // portal frame lights natively (owner-verified 2026-12-05; the mock does not simulate it). The gates hold; never a portal
 // fill by script.

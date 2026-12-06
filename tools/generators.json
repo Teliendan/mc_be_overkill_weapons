@@ -1,0 +1,11 @@
+{
+ "version": 1,
+ "about": "Generators of this mod and what each one writes. check: regen = rerun in a scratch copy and require zero byte differences (workspace command `mods regen overkill_weapons`). outputs: files relative to the mod that the generator may write. needs: pillow, skills, vanilla-reference. The weapon sounds are not generated here: they are cut MOSS takes (docs/AUDIO.md).",
+ "generators": [
+  {"name": "make_graphics", "command": ["tools/make_graphics.py"], "cwd": "mod", "needs": ["pillow"], "after": [], "check": "regen", "outputs": ["overkill_weapons_rp/textures/grenade.png", "overkill_weapons_rp/textures/grenade_thrown.png"]},
+  {"name": "make_pack_icon", "command": ["tools/make_pack_icon.py"], "cwd": "mod", "needs": ["pillow"], "after": ["make_graphics"], "check": "regen", "outputs": ["overkill_weapons_bp/pack_icon.png", "overkill_weapons_rp/pack_icon.png"]},
+  {"name": "make_particles", "command": ["tools/make_particles.py"], "cwd": "mod", "needs": ["pillow"], "after": [], "check": "regen", "outputs": ["overkill_weapons_rp/textures/particle/okw_flame.png", "overkill_weapons_rp/textures/particle/okw_sawdust.png"]},
+  {"name": "make_weapon_icons", "command": ["tools/make_weapon_icons.py"], "cwd": "mod", "needs": ["pillow"], "after": [], "check": "regen", "outputs": ["overkill_weapons_rp/textures/fuel_can.png", "overkill_weapons_rp/textures/flamethrower.png", "overkill_weapons_rp/textures/chainsaw.png", "overkill_weapons_rp/textures/attachables/chainsaw_run_*.png"]},
+  {"name": "make_pbr", "command": [".claude/skills/bedrock-art/scripts/pbr_mers.py", "build", "mods/overkill_weapons/tools/pbr_spec.json"], "cwd": "workspace", "needs": ["pillow", "skills", "vanilla-reference"], "after": ["make_graphics", "make_particles", "make_weapon_icons"], "check": "regen", "outputs": ["overkill_weapons_rp/textures/**/*_mers.tga", "overkill_weapons_rp/textures/*_mers.tga", "overkill_weapons_rp/textures/**/*.texture_set.json", "overkill_weapons_rp/textures/*.texture_set.json"]}
+ ]
+}

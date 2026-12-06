@@ -180,7 +180,7 @@ function meltBlock(player, dimension, hit, aim) {
   }
 }
 
-// Ignition (design section 21): each distinct block a ray hits rolls IGNITE_CHANCE (extras: no roll); the first success that
+// Ignition (design weapons.md, Ignition): each distinct block a ray hits rolls IGNITE_CHANCE (extras: no roll); the first success that
 // passes the gates places, then the pulse is done.
 function igniteBlocks(dimension, origin, dir, pulse, feet, head, centre) {
   const rays = flameRays(dir, pulse);

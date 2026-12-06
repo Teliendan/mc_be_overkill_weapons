@@ -1,19 +1,17 @@
 """Generate the 16x16 item icons of the Fuel Can, Flamethrower and Chainsaw and the chainsaw's 32x32 held frames.
 
-    python -B tools/make_weapon_icons.py                       write the default candidates (DEFAULTS) into the RP
-    python -B tools/make_weapon_icons.py --use chainsaw=b      write another candidate for one item (repeatable; the
-                                                               chainsaw candidate also picks its held frames)
-    python -B tools/make_weapon_icons.py --sheet [DIR]         every candidate + contact sheet (default temp/overkill_weapons/icons)
-    python -B tools/make_weapon_icons.py --chain-sheet [DIR]   chainsaw review: every variant's icon, held frame, in-hand
-                                                               mock, chain GIFs (default temp/overkill_weapons/chainsaw_art;
-                                                               DIR/current/ with older PNGs adds them for comparison)
+    python -B tools/make_weapon_icons.py                 write the three icons and the four held chainsaw frames into the RP
+    python -B tools/make_weapon_icons.py --sheet [DIR]   review sheets, not the RP (default temp/overkill_weapons/review):
+                                                         the icons beside vanilla references and in a 2x hotbar, the
+                                                         chainsaw's held frame and 2D in-hand mock, a GIF of the chain
 
 Style (bedrock-art skill): vanilla's own iron and copper ramps shared by all three icons, light from the top-left, no
 black outline: the rim is derived (every empty texel beside a part takes that part's lit-side or shadow-side rim
 colour, lighter on the top-left as vanilla iron and copper ingots). The fuel can is a front view drawn by rule; the
 weapons lie in the vanilla tool diagonal (grip bottom-left, business end top-right) and are authored as side-view grids
-(see "weapons: side-view grids"). To ship another candidate for good, change DEFAULTS. After any change rebuild the PBR
-maps (docs/GRAPHICS_TASKS.md).
+(see "weapons: side-view grids"). Owner picks (2026-12-04/05): fuel can with the stamped X and a flame, the gun-profile
+flamethrower, the chainsaw with a 5-texel bar; the other candidates were dropped on acceptance (commit 0e3798f). After
+any change rebuild the PBR maps (docs/GRAPHICS_TASKS.md); `mods regen overkill_weapons` proves the RP matches.
 """
 import argparse
 import sys
@@ -24,7 +22,7 @@ from PIL import Image, ImageDraw
 ROOT = Path(__file__).resolve().parents[1]
 WORKSPACE = ROOT.parents[1]
 TEXTURES = ROOT / 'overkill_weapons_rp/textures'
-SHEET_DIR = WORKSPACE / 'temp/overkill_weapons/icons'
+SHEET_DIR = WORKSPACE / 'temp/overkill_weapons/review'
 
 # Ramps run dark -> light. IRON and COPPER are vanilla's own (items/iron_ingot + bucket_empty, items/copper_ingot without
 # its near-duplicate #9c4e31), WOOD is the iron axe's handle, GLOW is blaze powder's.
@@ -93,10 +91,10 @@ class Icon:
 
 # ---------------------------------------------------------------------------------------------------------- fuel can
 
-def jerry(cross=True, flame=False, label=False):
+def fuel_can():
     """Copper jerry can, front view (10 x 10 body), lit top-left: a handle loop on the right half of the top, an iron
-    screw cap on a short neck at the chamfered top-left corner; on the face the stamped X of a jerry can (cross), a
-    blaze-orange flame (flame), or the flame on a recessed plate (label)."""
+    screw cap on a short neck at the chamfered top-left corner; on the face the stamped X of a jerry can and a
+    blaze-orange flame over it."""
     ic = Icon()
     x0, y0, x1, y1 = 3, 4, 12, 13
 
@@ -111,33 +109,23 @@ def jerry(cross=True, flame=False, label=False):
     ic.rect(x0, y0, x1, y1, 'copper', shade)
     ic.clear((x0, y0), (x0 + 1, y0), (x0, y0 + 1))
     cx = (x0 + x1) // 2
-    if cross:
-        n = x1 - x0 - 3
-        ridge = {(x0 + 2 + i, y0 + 2 + i) for i in range(n)} | {(x1 - 2 - i, y0 + 2 + i) for i in range(n)}
-        for x, y in ridge:
-            ic.put(x, y, 'copper', ic.px[x, y][1] + 1)
-        for x, y in ridge:
-            if (x, y + 1) not in ridge and (x, y + 1) in ic.px and y + 1 < y1:
-                ic.put(x, y + 1, 'copper', ic.px[x, y + 1][1] - 1)
-    if flame:
-        flame = ['..4.',
-                 '.43.',
-                 '.432',
-                 '3432',
-                 '2321',
-                 '.11.']
-        for dy, row in enumerate(flame):
-            for dx, ch in enumerate(row):
-                if ch != '.':
-                    ic.put(cx - 1 + dx, y0 + 2 + dy, 'glow', int(ch))
-    if label:  # recessed plate behind the flame: shadowed top and left inner edge, lit bottom and right lip
-        lx0, ly0, lx1, ly1 = cx - 2, y0 + 1, cx + 3, y0 + 8
-        for y in range(ly0, ly1 + 1):
-            for x in range(lx0, lx1 + 1):
-                if ic.px[x, y][0] == 'copper':
-                    edge_dark = x == lx0 or y == ly0
-                    edge_lit = x == lx1 or y == ly1
-                    ic.put(x, y, 'copper', 1 if edge_dark else 4 if edge_lit else 2)
+    n = x1 - x0 - 3  # the stamped X: a lit ridge with a shadowed texel under it
+    ridge = {(x0 + 2 + i, y0 + 2 + i) for i in range(n)} | {(x1 - 2 - i, y0 + 2 + i) for i in range(n)}
+    for x, y in ridge:
+        ic.put(x, y, 'copper', ic.px[x, y][1] + 1)
+    for x, y in ridge:
+        if (x, y + 1) not in ridge and (x, y + 1) in ic.px and y + 1 < y1:
+            ic.put(x, y + 1, 'copper', ic.px[x, y + 1][1] - 1)
+    flame = ['..4.',
+             '.43.',
+             '.432',
+             '3432',
+             '2321',
+             '.11.']
+    for dy, row in enumerate(flame):
+        for dx, ch in enumerate(row):
+            if ch != '.':
+                ic.put(cx - 1 + dx, y0 + 2 + dy, 'glow', int(ch))
     # handle loop over the right half of the top, its hole one texel high
     hx0, hx1 = x0 + 3, x1 - 1
     for x in range(hx0, hx1 + 1):
@@ -151,18 +139,6 @@ def jerry(cross=True, flame=False, label=False):
         ic.put(x, y, 'iron', st)
     ic.outline(keep_empty=hole)
     return ic
-
-
-def fuel_can_a():
-    return jerry()
-
-
-def fuel_can_b():
-    return jerry(flame=True)
-
-
-def fuel_can_c():
-    return jerry(cross=False, flame=True, label=True)
 
 
 # ------------------------------------------------------------------------------------------- weapons: side-view grids
@@ -179,13 +155,12 @@ SIDE_KEY = {**{ch: ('iron', i) for i, ch in enumerate('abcdefg')}, **{ch: ('copp
             'k': ('chain', 0), 'l': ('chain', 2), 'm': ('chain', 3), 'n': ('chain', 4)}
 
 
-def side_view(rows, after=(), swap=None, size=16):
+def side_view(rows, after=(), size=16):
     """Paint a side-view grid, derive the rim with the holes ('~') kept open, then paint the `after` side-view grids
-    (the glow) over the rim. swap = {char: char} recolours a part (a housing in another material) without a second grid.
-    size 32 (the held chainsaw): row r is b = 16 + r, column i is u = i - 16, centre b 31 (the same rule scaled)."""
+    (the glow) over the rim. size 32 (the held chainsaw): row r is b = 16 + r, column i is u = i - 16, centre b 31 (the
+    same rule scaled)."""
     ic = Icon(size)
     holes = set()
-    swap = swap or {}
     half = size // 2
 
     def put(x, y, ch, hole_set):
@@ -193,7 +168,7 @@ def side_view(rows, after=(), swap=None, size=16):
         if ch == '~':
             hole_set.add((x, y))
         else:
-            ic.put(x, y, *SIDE_KEY[swap.get(ch, ch)])
+            ic.put(x, y, *SIDE_KEY[ch])
 
     def paint(grid, hole_set):
         for r, row in enumerate(grid):
@@ -218,7 +193,7 @@ def side_cell(r, i, size=16):
 
 # ------------------------------------------------------------------------------------------------------ flamethrower
 #                    u = -8      0      7
-FLAME_A = [         # 0123456789012345
+FLAME = [           # 0123456789012345
     '................',  # b 8
     '................',  # b 9
     '................',  # b10
@@ -235,25 +210,6 @@ FLAME_A = [         # 0123456789012345
     '.....x.2343.....',  # b21
     '........23......',  # b22
 ]
-# B: the tank further forward under the nozzle on a valve, a shorter grip under the receiver's rear.
-FLAME_B = [         # 0123456789012345
-    '................',  # b 8
-    '................',  # b 9
-    '................',  # b10
-    '................',  # b11
-    '................',  # b12
-    '............d...',  # b13
-    '....deee....ee..',  # b14
-    '....cdddfffffg..',  # b15
-    '....bcccddddde..',  # b16
-    '....zbbb.c..c...',  # b17
-    '....yz...45.....',  # b18
-    '....xy.3564.....',  # b19
-    '.....x.3454.....',  # b20
-    '.......2343.....',  # b21
-    '.......1232.....',  # b22
-    '........12......',  # b23
-]
 FLAME_GLOW = ['................'] * 6 + [
     '..............H.',  # b14  igniter flame just past the muzzle
     '..............K.',  # b15
@@ -261,19 +217,14 @@ FLAME_GLOW = ['................'] * 6 + [
 ]
 
 
-def flamethrower_a():
+def flamethrower():
     """Gun profile: iron receiver, barrel and flared nozzle with the igniter flame at the muzzle, a wooden pistol grip
     and a round copper tank on a valve under the barrel."""
-    return side_view(FLAME_A, after=[FLAME_GLOW])
-
-
-def flamethrower_b():
-    """Tank further forward under the nozzle on a valve, short grip under the receiver's rear."""
-    return side_view(FLAME_B, after=[FLAME_GLOW])
+    return side_view(FLAME, after=[FLAME_GLOW])
 
 
 # ---------------------------------------------------------------------------------------------------------- chainsaw
-# One design, drawn twice per variant: the 16x16 hotbar icon and the 32x32 held frames (attachables/chainsaw.json).
+# One design, drawn twice: the 16x16 hotbar icon and the 32x32 held frames (attachables/chainsaw.json).
 # Vanilla precedent: the spear's held texture is 32x32 (spear.geo.json texture_width 32) while its icon stays 16x16, so
 # a long held item keeps the 1/16-block texel and simply gets a bigger canvas. Each drawing is a body grid (rear D-handle,
 # painted housing with cooling slots, front handle tube, iron clutch cover) laid over a procedural guide bar whose edge
@@ -296,30 +247,17 @@ PLATE = {2: 'fd', 3: 'fec', 4: 'feec', 5: 'ffeec', 6: 'ffeedc'}
 #   intake  (top, bottom, left, right)  dark air intake on the housing with a lit lip below, or None
 #   grip    (row, column)               the cell held in the fist (32x32: the geometry's local_pivot)
 # bar = (top, bottom, root, tip) rows/columns incl. both chain rows; nose = corner cut depth; cutters = protruding teeth.
-CHAINSAW_VARIANTS = {
-    'a': {  # bar 7 rows (5 texels wide), tip column 27: 2.2 blocks from grip to tip; icon bar 5 rows
-        32: dict(housing=(8, 19, 5, 10), front=(4, 6, 10), rear=(11, 18, 2), cover=(10, 19, 9, 11),
-                 intake=(11, 15, 6, 8), grip=(15, 2), bar=(12, 18, 10, 27), nose=2, cutters=True),
-        16: dict(housing=(3, 10, 3, 5), front=(0, 3, 6), rear=(5, 9, 1), cover=(4, 10, 5, 6),
-                 intake=None, grip=(7, 1), bar=(5, 9, 5, 14), nose=1, cutters=False),
-    },
-    'b': {  # narrower bar: 6 rows (4 texels), same length and body; icon bar 4 rows
-        32: dict(housing=(8, 19, 5, 10), front=(4, 6, 10), rear=(11, 18, 2), cover=(10, 19, 9, 11),
-                 intake=(11, 15, 6, 8), grip=(15, 2), bar=(12, 17, 10, 27), nose=1, cutters=True),
-        16: dict(housing=(3, 10, 3, 5), front=(0, 3, 6), rear=(5, 9, 1), cover=(5, 10, 5, 6),
-                 intake=None, grip=(7, 1), bar=(6, 9, 5, 14), nose=1, cutters=False),
-    },
-    'c': {  # long: bar 7 rows, compact body, tip column 30: 2.5 blocks; icon bar 5 rows, smaller housing
-        32: dict(housing=(9, 19, 5, 9), front=(5, 6, 9), rear=(11, 18, 2), cover=(10, 19, 8, 10),
-                 intake=(12, 15, 6, 6), grip=(15, 2), bar=(12, 18, 9, 30), nose=2, cutters=True),
-        16: dict(housing=(4, 10, 3, 4), front=(1, 3, 5), rear=(5, 9, 1), cover=(4, 10, 4, 5),
-                 intake=None, grip=(7, 1), bar=(5, 9, 4, 14), nose=1, cutters=False),
-    },
+# Bar 7 rows (5 texels wide), tip column 27: 2.2 blocks from grip to tip; icon bar 5 rows.
+CHAINSAW = {
+    32: dict(housing=(8, 19, 5, 10), front=(4, 6, 10), rear=(11, 18, 2), cover=(10, 19, 9, 11),
+             intake=(11, 15, 6, 8), grip=(15, 2), bar=(12, 18, 10, 27), nose=2, cutters=True),
+    16: dict(housing=(3, 10, 3, 5), front=(0, 3, 6), rear=(5, 9, 1), cover=(4, 10, 5, 6),
+             intake=None, grip=(7, 1), bar=(5, 9, 5, 14), nose=1, cutters=False),
 }
 
 
 def saw_body(v):
-    """Body cells {(row, col): char} of one drawing (see CHAINSAW_VARIANTS); later parts overwrite earlier ones."""
+    """Body cells {(row, col): char} of one drawing (see CHAINSAW); later parts overwrite earlier ones."""
     cells = {}
     ht, hb, hl, hr = v['housing']
     for r in range(ht, hb + 1):
@@ -402,9 +340,9 @@ def bar_details(v):
     return out
 
 
-def chainsaw_grid(variant, size, f=0):
+def chainsaw_grid(size, f=0):
     """Side-view rows of one chainsaw drawing: bar plate, chain at frame f, bar details, then the body on top."""
-    v = CHAINSAW_VARIANTS[variant][size]
+    v = CHAINSAW[size]
     cells = {}
     r0, r1, c0, c1 = v['bar']
     plate, loop, out = bar_cells(r0, r1, c0, c1, v['nose'])
@@ -423,20 +361,20 @@ def chainsaw_grid(variant, size, f=0):
     return [''.join(r) for r in rows]
 
 
-def chainsaw_grip(variant):
+def chainsaw_grip():
     """Texel of the held frames' grip cell: the geometry's local_pivot is [x, 0.5, y] of it."""
-    v = CHAINSAW_VARIANTS[variant][32]
+    v = CHAINSAW[32]
     assert saw_body(v).get(v['grip'], '~') != '~', 'the grip cell must be painted'
     return side_cell(*v['grip'], 32)
 
 
-def chainsaw_icon(variant, swap=None):
-    return side_view(chainsaw_grid(variant, 16), swap=swap)
+def chainsaw_icon():
+    return side_view(chainsaw_grid(16))
 
 
-def chainsaw_frame(f, variant=None, swap=None):
-    """Held frame f (32x32) of a variant (default: DEFAULTS['chainsaw'])."""
-    return side_view(chainsaw_grid(variant or DEFAULTS['chainsaw'], 32, f), swap=swap, size=32)
+def chainsaw_frame(f):
+    """Held frame f (32x32)."""
+    return side_view(chainsaw_grid(32, f), size=32)
 
 
 SKY, LIGHT, SLOT, HOTBAR = (120, 167, 255, 255), (198, 198, 198, 255), (139, 139, 139, 255), (38, 38, 38, 255)
@@ -474,62 +412,35 @@ def in_hand_mock(held, grip, scale=4):
 
 
 def chainsaw_review(out_dir):
-    """Review sheet of every chainsaw variant (plus the previous design if out_dir/current/ holds its chainsaw.png and
-    chainsaw_run_0..3.png): icon at 1x/2x on the slot and hotbar and at 8x, held frame 0 at 6x, a 2D in-hand mock with a
-    1-block grid; one GIF of the running chain per variant and one with all side by side."""
-    out_dir.mkdir(parents=True, exist_ok=True)
-    rows = []
-    cur = out_dir / 'current'
-    if (cur / 'chainsaw.png').exists():
-        frames = [Image.open(cur / f'chainsaw_run_{f}.png').convert('RGBA') for f in range(CHAIN_FRAMES)]
-        rows.append(('current (16x16 held, grip 3,13)', Image.open(cur / 'chainsaw.png').convert('RGBA'), frames, (3, 13)))
-    for v in CHAINSAW_VARIANTS:
-        spec = CHAINSAW_VARIANTS[v][32]
-        r0, r1, c0, c1 = spec['bar']
-        frames = [chainsaw_frame(f, v).image() for f in range(CHAIN_FRAMES)]
-        label = f'{v}{" *" if v == DEFAULTS["chainsaw"] else ""}: bar {r1 - r0 + 1} rows ({(r1 - r0 + 1) * 0.707:.1f} tx), grip {chainsaw_grip(v)}'
-        rows.append((label, chainsaw_icon(v).image(), frames, chainsaw_grip(v)))
+    """Review sheet of the chainsaw: icon at 1x/2x on the slot and hotbar and at 8x, held frame 0 at 6x, a 2D in-hand
+    mock with a 1-block grid; and a GIF of the running chain."""
+    frames = [chainsaw_frame(f).image() for f in range(CHAIN_FRAMES)]
+    icon, grip = chainsaw_icon().image(), chainsaw_grip()
+    r0, r1 = CHAINSAW[32]['bar'][:2]
+    label = f'bar {r1 - r0 + 1} rows ({(r1 - r0 + 1) * 0.707:.1f} tx), grip {grip}'
     cw = [70, 136, 32 * 6 + 8, 60 * 4 + 8]
     rh = max(32 * 6, 64 * 4) + 26
-    sheet = Image.new('RGBA', (sum(cw) + 16, rh * len(rows) + 6), (225, 225, 225, 255))
+    sheet = Image.new('RGBA', (sum(cw) + 16, rh + 6), (225, 225, 225, 255))
     d = ImageDraw.Draw(sheet)
-    for k, (label, icon, frames, grip) in enumerate(rows):
-        y = k * rh + 4
-        d.text((6, y), label, fill=(0, 0, 0, 255))
-        y += 14
-        x = 6
-        for j, (sc, bg) in enumerate(((1, SLOT), (2, SLOT), (2, HOTBAR))):
-            sheet.alpha_composite(_on(icon, sc, bg), (x, y + [0, 24, 64][j]))
-        x += cw[0]
-        sheet.alpha_composite(_on(icon, 8, LIGHT), (x, y))
-        x += cw[1]
-        held = frames[0]
-        sheet.alpha_composite(_on(held, 6 * 32 // held.width, LIGHT, 0), (x, y))
-        x += cw[2]
-        sheet.alpha_composite(in_hand_mock(held, grip), (x, y))
+    y = 4
+    d.text((6, y), label, fill=(0, 0, 0, 255))
+    y += 14
+    x = 6
+    for j, (sc, bg) in enumerate(((1, SLOT), (2, SLOT), (2, HOTBAR))):
+        sheet.alpha_composite(_on(icon, sc, bg), (x, y + [0, 24, 64][j]))
+    x += cw[0]
+    sheet.alpha_composite(_on(icon, 8, LIGHT), (x, y))
+    x += cw[1]
+    sheet.alpha_composite(_on(frames[0], 6, LIGHT, 0), (x, y))
+    x += cw[2]
+    sheet.alpha_composite(in_hand_mock(frames[0], grip), (x, y))
     sheet.save(out_dir / 'chainsaw_review.png')
-    gifs = []
-    for label, icon, frames, grip in rows:
-        name = 'current' if label.startswith('current') else label[0]
-        seq = [_on(fr, 8 * 32 // fr.width, SKY, 8).convert('P') for fr in frames]
-        seq[0].save(out_dir / f'chain_anim_{name}.gif', save_all=True, append_images=seq[1:], duration=100, loop=0)
-        gifs.append(frames)
-    allseq = []
-    for f in range(CHAIN_FRAMES):
-        strip = Image.new('RGBA', ((32 * 6 + 12) * len(gifs) + 12, 32 * 6 + 24), SKY)
-        for k, frames in enumerate(gifs):
-            strip.alpha_composite(_on(frames[f], 6 * 32 // frames[f].width, SKY, 0), (12 + k * (32 * 6 + 12), 12))
-        allseq.append(strip.convert('P'))
-    allseq[0].save(out_dir / 'chain_anim_all.gif', save_all=True, append_images=allseq[1:], duration=100, loop=0)
+    seq = [_on(fr, 8, SKY, 8).convert('P') for fr in frames]
+    seq[0].save(out_dir / 'chain_anim.gif', save_all=True, append_images=seq[1:], duration=100, loop=0)
     return out_dir / 'chainsaw_review.png'
 
 
-CANDIDATES = {
-    'fuel_can': {'a': fuel_can_a, 'b': fuel_can_b, 'c': fuel_can_c},
-    'flamethrower': {'a': flamethrower_a, 'b': flamethrower_b},
-    'chainsaw': {v: (lambda v=v: chainsaw_icon(v)) for v in CHAINSAW_VARIANTS},
-}
-DEFAULTS = {'fuel_can': 'b', 'flamethrower': 'a', 'chainsaw': 'a'}
+ICONS = {'fuel_can': fuel_can, 'flamethrower': flamethrower, 'chainsaw': chainsaw_icon}
 
 VANILLA = WORKSPACE / 'reference/vanilla/current/resource_packs'
 REFS = {
@@ -540,8 +451,8 @@ REFS = {
 }
 
 
-def build(item, cand):
-    img = CANDIDATES[item][cand]().image()
+def build(item):
+    img = ICONS[item]().image()
     assert img.size == (16, 16) and set(img.getchannel('A').tobytes()) <= {0, 255}
     return img
 
@@ -554,17 +465,17 @@ def tile(img, scale, bg):
 
 def contact_sheet(out_dir):
     """Rows = items; per icon: 1x on the slot grey and the hotbar dark, 4x light and dark, 8x light. Vanilla refs last.
-    A bottom strip shows the three defaults among vanilla items in a 2x hotbar."""
+    A bottom strip shows the three icons among vanilla items in a 2x hotbar."""
     light, slot, dark = (198, 198, 198, 255), (139, 139, 139, 255), (38, 38, 38, 255)
     cells = []
-    for item in CANDIDATES:
-        row = [(f'{item}:{c}' + (' *' if DEFAULTS[item] == c else ''), build(item, c)) for c in CANDIDATES[item]]
+    for item in ICONS:
+        row = [(item, build(item))]
         row += [(Path(r).stem, Image.open(VANILLA / r).convert('RGBA')) for r in REFS[item]]
         cells.append(row)
     cw = 24 + 70 + 70 + 132 + 14
     ch = 150
     width = cw * max(len(r) for r in cells)
-    hot = [build(i, DEFAULTS[i]) for i in CANDIDATES] + [Image.open(VANILLA / r).convert('RGBA') for r in (
+    hot = [build(i) for i in ICONS] + [Image.open(VANILLA / r).convert('RGBA') for r in (
         'vanilla_1.21.90/textures/items/bucket_empty.png', 'vanilla_1.21.90/textures/items/flint_and_steel.png',
         'vanilla_1.21.90/textures/items/iron_axe.png', 'vanilla_1.21.90/textures/items/copper_ingot.png',
         'vanilla_1.21.90/textures/items/crossbow_standby.png', 'vanilla/textures/items/shears.png')]
@@ -581,7 +492,7 @@ def contact_sheet(out_dir):
             sheet.alpha_composite(tile(img, 4, dark), (x + 24 + 70, y))
             sheet.alpha_composite(tile(img, 8, light), (x + 24 + 140, y))
     y0 = ch * len(cells) + 8
-    d.text((6, y0), 'hotbar 2x: defaults, then bucket, flint and steel, iron axe, copper ingot, crossbow, shears', fill=(0, 0, 0, 255))
+    d.text((6, y0), 'hotbar 2x: ours, then bucket, flint and steel, iron axe, copper ingot, crossbow, shears', fill=(0, 0, 0, 255))
     for i, img in enumerate(hot):
         for j, bg in enumerate((dark, slot)):
             sheet.alpha_composite(tile(img, 2, bg), (6 + i * 40, y0 + 16 + j * 40))
@@ -592,34 +503,21 @@ def contact_sheet(out_dir):
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    p.add_argument('--use', action='append', default=[], metavar='ITEM=CANDIDATE', help='write this candidate instead of the default')
-    p.add_argument('--sheet', nargs='?', const=str(SHEET_DIR), metavar='DIR', help='write every candidate and the contact sheet, not the RP')
-    p.add_argument('--chain-sheet', nargs='?', const=str(WORKSPACE / 'temp/overkill_weapons/chainsaw_art'), metavar='DIR',
-                   help='write the chainsaw review sheet (all variants) and chain GIFs, not the RP')
+    p.add_argument('--sheet', nargs='?', const=str(SHEET_DIR), metavar='DIR',
+                   help='write the review sheets and the chain GIF, not the RP')
     args = p.parse_args(argv)
-    choice = dict(DEFAULTS)
-    for u in args.use:
-        item, _, cand = u.partition('=')
-        if item not in CANDIDATES or cand not in CANDIDATES[item]:
-            sys.exit(f'unknown {u!r}; candidates: ' + ', '.join(f'{i}={"|".join(c)}' for i, c in CANDIDATES.items()))
-        choice[item] = cand
-    if args.chain_sheet:
-        print(chainsaw_review(Path(args.chain_sheet)))
-        return 0
     if args.sheet:
         out_dir = Path(args.sheet)
         out_dir.mkdir(parents=True, exist_ok=True)
-        for item in CANDIDATES:
-            for c in CANDIDATES[item]:
-                build(item, c).save(out_dir / f'{item}_{c}.png')
         print(contact_sheet(out_dir))
+        print(chainsaw_review(out_dir))
         return 0
-    for item, cand in choice.items():
-        build(item, cand).save(TEXTURES / f'{item}.png')
-        print(f'{item}.png <- candidate {cand}')
+    for item in ICONS:
+        build(item).save(TEXTURES / f'{item}.png')
+        print(f'{item}.png written')
     (TEXTURES / 'attachables').mkdir(exist_ok=True)
     for f in range(CHAIN_FRAMES):
-        chainsaw_frame(f, choice['chainsaw']).image().save(TEXTURES / f'attachables/chainsaw_run_{f}.png')
+        chainsaw_frame(f).image().save(TEXTURES / f'attachables/chainsaw_run_{f}.png')
     print(f'attachables/chainsaw_run_0..{CHAIN_FRAMES - 1}.png written (held chainsaw frames)')
     print('Now rebuild the PBR maps: python -I .claude/skills/bedrock-art/scripts/pbr_mers.py build mods/overkill_weapons/tools/pbr_spec.json')
     return 0

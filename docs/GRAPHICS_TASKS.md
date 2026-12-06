@@ -23,49 +23,42 @@ Rebuild after any change to `grenade.png`: `python -I .claude/skills/bedrock-art
 
 ## Fuel Can, Flamethrower and Chainsaw icons
 
-`tools/make_weapon_icons.py` draws the three 16x16 item icons (replacing the bucket, flint-and-steel and iron-axe
-placeholders; 2026-12-04, contact sheets only, not yet seen in game). All three use vanilla's own iron
+`tools/make_weapon_icons.py` draws the three 16x16 item icons and the Chainsaw's four 32x32 held frames (commit `91b509f`,
+32x32 frames `476c2f5`; accepted in game with the weapons 2026-12-06). All three use vanilla's own iron
 (`items/iron_ingot`, `bucket_empty`) and copper (`items/copper_ingot`) ramps, light from the top-left and a derived
 rim in each part's own dark steps (no black outline, as the grenade). The weapons lie in the vanilla tool diagonal
 (grip bottom-left, business end top-right) and are authored as side-view grids in diagonal coordinates (explained in
-the script).
+the script). Owner picks 2026-12-04; the other candidates were dropped from the generator on acceptance (2026-12-06).
 
-- **Fuel Can**: a copper jerry can, front view: handle loop on top, iron screw cap on the chamfered top-left corner.
-  Candidates: `a` stamped X; **`b` X with a blaze-orange flame over its centre (default)**: the X says jerry can,
-  the flame says fuel and breaks the plain face (largest one-colour area 13 %); `c` flame on a recessed plate, no X.
-  An oxidised-teal accent was tried and dropped: at 16 px it read as dirt.
+- **Fuel Can**: a copper jerry can, front view: handle loop on top, iron screw cap on the chamfered top-left corner, the
+  stamped X of a jerry can with a blaze-orange flame over its centre (the X says jerry can, the flame says fuel and breaks
+  the plain face). Dropped: an oxidised-teal accent (read as dirt at 16 px), a flame on a recessed plate without the X.
 - **Flamethrower**: gun profile: iron receiver, barrel and flared nozzle, a 3-texel igniter flame past the muzzle,
-  a wooden pistol grip under the receiver, a round copper tank on a valve under the barrel.
-  Candidates: **`a` (default)** tank under the barrel middle, grip hanging below the receiver; `b` tank further
-  forward under the nozzle, shorter grip at the rear. A long cylindrical tank parallel to the barrel read as two
-  sticks; a band round the tank split it into two lumps; a wooden stock at the rear read as feet.
+  a wooden pistol grip under the receiver, a round copper tank on a valve under the barrel. Dropped: a long cylindrical
+  tank parallel to the barrel (read as two sticks), a band round the tank (two lumps), a wooden stock (read as feet).
 - **Chainsaw** (redrawn 2026-12-04 after the owner's in-game note: bar wider, may be long, reach about 2 blocks):
   red-orange painted housing with two cooling slots and a painted clutch cover with an iron bolt (an iron cover merged
-  with the iron bar), iron rear D-handle and front handle tube (open holes), a long guide bar with two rivets and a nose
-  sprocket whose edge is the chain. Built from one parametric description (`CHAINSAW_VARIANTS`) twice: the 16x16 icon
-  and the 32x32 held run frames (vanilla spear precedent: 32x32 held texture, 16x16 icon, same texel size in hand).
-  Held frames have protruding cutters on the straight edges (dark texels riding with the chain); the icon has none
-  (noise at 1x). Icon and frame 0 share parts, ramps and the chain's tooth phase, not pixels.
-  Candidates: **`a` (default)** bar 5 texels wide, grip to tip 2.2 blocks, icon bar 5 rows; `b` bar 4 texels, same
-  length, icon bar 4 rows; `c` bar 5 texels, compact body, 2.5 blocks. Replaced design (thin 2.8-texel bar, 1 block,
-  16x16 held = icon) kept only as PNGs in `temp/overkill_weapons/chainsaw_art/current/` for the comparison sheet.
-  Review: `python -B tools/make_weapon_icons.py --chain-sheet` -> `temp/overkill_weapons/chainsaw_art/`
-  (`chainsaw_review.png`, `chain_anim_<variant>.gif`, `chain_anim_all.gif`).
-- Commands (from the mod folder): `python -B tools/make_weapon_icons.py` writes the defaults into the RP;
-  `--use chainsaw=b` (repeatable) writes another candidate; `--sheet` writes every candidate and
-  `temp/overkill_weapons/icons/weapon_icons_sheet.png` (1x slot and hotbar, 4x light and dark, 8x, vanilla references,
-  a 2x hotbar strip). To ship another candidate for good, change `DEFAULTS` in the script. Then rebuild the PBR maps.
+  with the iron bar), iron rear D-handle and front handle tube (open holes), a long guide bar (5 texels wide, grip to tip
+  2.2 blocks) with two rivets and a nose sprocket whose edge is the chain. Built from one parametric description
+  (`CHAINSAW`) twice: the 16x16 icon and the 32x32 held run frames (vanilla spear precedent: 32x32 held texture, 16x16
+  icon, same texel size in hand). Held frames have protruding cutters on the straight edges; the icon has none (noise at
+  1x). Icon and frame 0 share parts, ramps and the chain's tooth phase, not pixels.
+- Commands (from the mod folder): `python -B tools/make_weapon_icons.py` writes the icons and frames into the RP;
+  `--sheet [DIR]` writes review sheets to `temp/overkill_weapons/review/` (icons at 1x slot and hotbar, 4x, 8x beside
+  vanilla references and in a 2x hotbar strip; the Chainsaw's held frame, 2D in-hand mock and chain GIF). Then rebuild
+  the PBR maps. `.\mods regen overkill_weapons` reruns every generator (`tools/generators.json`) and fails on any byte
+  difference.
 - PBR (same `pbr_spec.json` build as the grenade): iron parts like `items/bucket_empty`, copper like
   `items/copper_ingot`, wood like `items/stick`, chainsaw paint like `items/turtle_helmet`; the flamethrower's
   igniter flame like `items/blaze_powder` (emissive 3-28); the fuel can's flame is a painted label (emissive 0).
 - Pack icon: still the grenade alone; the "weapons in a V" composition is not done (not trivial with the extruded
   3D pack-icon renderer).
-- Verdict: to check in game (owner).
 
 ## Particle textures (Flamethrower jet, Chainsaw sawdust)
 
 `tools/make_particles.py` writes `overkill_weapons_rp/textures/particle/okw_flame.png` (16 x 64, 4 flipbook frames of
 16 x 16: white-yellow core, orange tongue, deep-orange wisp, sparse ember) and `okw_sawdust.png` (16 x 8: four wood chips over
 four sparks, 4 x 4 each); original pixel art, deterministic. The particles are `particles/flame_jet.json` and
-`particles/sawdust.json` (design/weapons.md section 15). PBR sets come from `tools/pbr_spec.json` (same build command as
-above, which also rebuilds the weapon sets). Look and density: not seen in game yet (owner test list 2).
+`particles/sawdust.json` (design/weapons.md, Flamethrower and Chainsaw). PBR sets come from `tools/pbr_spec.json` (same build
+command as above, which also rebuilds the weapon sets). Accepted in game with the weapons (2026-12-06); density on the
+tablet is part of the M5 check (TODO.md).

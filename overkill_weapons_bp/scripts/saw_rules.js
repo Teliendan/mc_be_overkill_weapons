@@ -1,4 +1,4 @@
-// Pure rules for the Chainsaw (no engine API; tested in tests/saw_rules.mjs). Design: docs/design/weapons.md, sections 4 and 14.
+// Pure rules for the Chainsaw (no engine API; tested in tests/saw_rules.mjs). Design: docs/design/weapons.md, Chainsaw.
 import { EXCLUDED_TYPES, canHurt } from "./flame_rules.js";
 
 export { EXCLUDED_TYPES, canHurt };

@@ -3,7 +3,7 @@
 // through the remembered slot does not interrupt the use; a slot switch or Q ends it (itemStopUse). The head going under
 // water ends a weapon's use: the session closes without the effect's stop sound and the glue blinks the selected hotbar
 // slot (blinkSlot in fuel_rules.js, owner-verified 2026-12-05).
-// Pouring (design weapons.md section 19): a held Fuel Can pours into the emptiest hotbar weapon, and a held empty weapon
+// Pouring (design weapons.md, Pouring): a held Fuel Can pours into the emptiest hotbar weapon, and a held empty weapon
 // pours from the inventory's emptiest cans, 30 points per tick, both bars written every 5 ticks. The can's use_duration is
 // 3600 s like the weapons': the use never completes, the script ends the pour and the session idles until release, so one
 // press is one pour without any repeat latch.

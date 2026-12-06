@@ -6,11 +6,11 @@
     "evidence": [
       {
         "path": "overkill_weapons_bp/scripts/fuel_rules.js",
-        "sha256": "7da69ae96b7cec10a06dd4bc5b143738ef6a90da22bd3af6736d415eeb4a491e"
+        "sha256": "0cb4d81bdccb716a68d42774f55d1705730d7ab1ddfe65c0b7c52c4b3bbec9a7"
       },
       {
         "path": "overkill_weapons_bp/scripts/fuel_weapons.js",
-        "sha256": "448d8f6183fec6d11e5d16ea89cdac80049c31512e44943e95aa5bc30873b1a5"
+        "sha256": "7258f6348f086e8fd63071bba8338d2d3f6544cbcc3c7c88244417ca773680de"
       }
     ]
   },
@@ -21,11 +21,11 @@
     "evidence": [
       {
         "path": "overkill_weapons_bp/scripts/fuel_rules.js",
-        "sha256": "7da69ae96b7cec10a06dd4bc5b143738ef6a90da22bd3af6736d415eeb4a491e"
+        "sha256": "0cb4d81bdccb716a68d42774f55d1705730d7ab1ddfe65c0b7c52c4b3bbec9a7"
       },
       {
         "path": "overkill_weapons_bp/scripts/fuel_weapons.js",
-        "sha256": "448d8f6183fec6d11e5d16ea89cdac80049c31512e44943e95aa5bc30873b1a5"
+        "sha256": "7258f6348f086e8fd63071bba8338d2d3f6544cbcc3c7c88244417ca773680de"
       }
     ]
   },
