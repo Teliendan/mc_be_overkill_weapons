@@ -2,6 +2,21 @@
 
 Player-facing changes of each published release, newest first.
 
+## 0.10.0 (2026-12-06)
+
+> ⚠ Changes marked ⚠ change or remove content in existing worlds. Back up your worlds first.
+
+### New
+
+- **Chainsaw**: Hold use to cut wood, leaves, vines and cobwebs one block at a time, within an axe's reach, and to hurt creatures in front of you. A tank lasts a minute. Blocks from other add-ons that an axe breaks are cut too. It does not work under water.
+- **Flamethrower**: Hold use for a 4-block jet that burns creatures, primes Creepers, sets fire where it lands like Flint and Steel, melts ice and snow and dries Wet Sponges. A tank lasts a minute. A world setting stops it from setting blocks on fire. It does not work under water.
+- **Fuel Can**: Crafted from five Copper Ingots and a Blaze Powder, it holds one full tank. Hold use on an empty Flamethrower or Chainsaw with cans in your inventory to refuel it, or pour a can into the emptiest weapon in your hotbar.
+
+### Changed
+
+- **Grenade**: The Grenade has a new look: a rounder olive body with frag segments, a pull ring and a spoon down its side, without the heavy black outline. When you throw it, you hear the pin pulled and the spoon spring off, and the grenade flies without its ring and spoon; in your hand and inventory it still has both.
+- The add-on is now the Overkill Weapon Pack: the Grenade, the Flamethrower, the Chainsaw and the Fuel Can. Its pack icon shows the Flamethrower firing. Grenades from earlier builds do not carry over into existing worlds, and the world setting for grenade explosions breaking blocks starts over: switch it on again if you want it. ⚠
+
 ## 0.9.1 (2026-11-30)
 
 ### New

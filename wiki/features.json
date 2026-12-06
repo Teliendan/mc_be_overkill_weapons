@@ -63,7 +63,7 @@
         },
         {
           "path": "overkill_weapons_bp/manifest.json",
-          "sha256": "ec220654fd180623eb98e9e69318267e9a3caa6178065cf3c4bec756f2d7bec2"
+          "sha256": "9d36f5f404faa41a9be28c69cc0dd68aeeb10c45e7d862b843c7219e5e35170f"
         },
         {
           "path": "overkill_weapons_bp/recipes/flamethrower.json",

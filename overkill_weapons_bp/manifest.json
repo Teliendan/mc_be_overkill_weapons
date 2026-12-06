@@ -4,7 +4,7 @@
         "name": "pack.name",
         "description": "pack.description",
         "uuid": "b80702b8-9267-47f9-813f-1a759bd64e09",
-        "version": "0.9.1",
+        "version": "0.10.0",
         "min_engine_version": "1.21.130"
     },
     "modules": [
@@ -28,7 +28,7 @@
         },
         {
             "uuid": "f4c9023e-8ef0-4b6e-982f-f587a5bc9587",
-            "version": "0.9.1"
+            "version": "0.10.0"
         }
     ],
     "metadata": {
