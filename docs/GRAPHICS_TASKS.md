@@ -4,10 +4,7 @@ The art is a 16x16 olive frag grenade: a round body shaded by rule with no black
 ramp, a steel fuse cap on a brass collar, the spoon down the right side and a pull ring. The projectile uses the same
 texture.
 
-- Regenerate the texture: `python -B tools/make_graphics.py`; then the PBR map (below) and the pack icons.
-- Pack icons (both packs, workspace house style, `.claude/skills/bedrock-art/references/pack-icons.md`): the
-  texture as a 3D held item on the blast-red background, `python -B tools/make_pack_icon.py`
-  (`--preview PATH [--sprite PNG]` for a trial). With more weapons, stand them in a V under the same camera.
+- Regenerate the texture: `python -B tools/make_graphics.py`; then the PBR map (below).
 - Owner's choice: "olive-frag", picked 2026-12-03 from four candidates (olive-ribbed, olive-frag, iron-brass,
   copper; render sheets only, not yet seen in game). It replaced f5_current (2026-11-12, commit `9445ce4`), whose
   black outline and grid read as a turtle shell, and the flat badge icon over an amber blast.
@@ -51,8 +48,15 @@ the script). Owner picks 2026-12-04; the other candidates were dropped from the 
 - PBR (same `pbr_spec.json` build as the grenade): iron parts like `items/bucket_empty`, copper like
   `items/copper_ingot`, wood like `items/stick`, chainsaw paint like `items/turtle_helmet`; the flamethrower's
   igniter flame like `items/blaze_powder` (emissive 3-28); the fuel can's flame is a painted label (emissive 0).
-- Pack icon: still the grenade alone; the "weapons in a V" composition is not done (not trivial with the extruded
-  3D pack-icon renderer).
+
+## Pack icon (owner pick 2026-12-06, for 0.10.0; seen on sheets, in game only through the install test)
+
+The Flamethrower firing, on the blast-red house background: `python -B tools/make_pack_icon.py` writes both packs'
+icons (`--preview PATH`, `--sheet PATH`). The weapon is the shipped sprite extruded as a held item (yaw -28, 10 px per
+texel); the jet is the shipped `okw_flame.png` flipbook drawn as 16 billboards along the barrel diagonal with
+`flame_jet.json`'s own size, tint and fade rules, over a warm halo. It replaced the grenade alone (2026-12-03).
+Rejected on sheets the same day: the three weapons in a V or an X, with the grenade in front, behind or floating
+above; at 32 px the two grey-and-copper weapons merged into one tangle.
 
 ## Particle textures (Flamethrower jet, Chainsaw sawdust)
 
