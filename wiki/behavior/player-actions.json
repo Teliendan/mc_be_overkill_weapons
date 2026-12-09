@@ -433,7 +433,7 @@
   {
     "featureId": "okw:flamethrower",
     "id": "okw:flamethrower/melting",
-    "text": "The block the flame hits melts after a quarter of a second of steady aim: Ice, and the ice that Frost Walker boots make, turns into water (into nothing in the Nether), and snow layers, Snow Blocks and Powder Snow vanish. Icicles break (an icicle's top segment, where it attaches, stays; a lone icicle stays), and what hangs below falls. Packed Ice, Blue Ice, Brittle Ice, Snow Bricks and Packed Ice Bricks never melt. A Wet Sponge dries into a Sponge the same way, with a puff of steam. Melting still works while the fire spread game rule is off.",
+    "text": "The block the flame hits melts after a quarter of a second of steady aim. Ice and Frost Walker ice become water (nothing in the Nether); snow layers, Snow Blocks and Powder Snow vanish. Icicles break, except their top segment, and what hangs below falls. Packed Ice, Blue Ice, Brittle Ice and the new snow and ice bricks never melt. A Wet Sponge dries the same way, with steam. This works with fire spread off.",
     "evidence": [
       {
         "path": "overkill_weapons_bp/items/flamethrower.json",
