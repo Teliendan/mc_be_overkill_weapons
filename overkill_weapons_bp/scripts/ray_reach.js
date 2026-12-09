@@ -1,3 +1,5 @@
+// WORKAROUND (docs/workarounds.md in the workspace; re-check after every game update): exact-distance block rays. Candidate
+// replacement: `usePreciseRaycast` on Block/EntityRaycastOptions, beta in 26.70; replace when it is stable.
 // Block rays measured as a distance (no engine import; shared by the Chainsaw, the Flamethrower and the grenade blast;
 // tested in tests/reach_shape.mjs and tests/blast_damage.mjs). Design: docs/design/weapons.md, "Block rays and reach".
 // The engine's `maxDistance` on a block ray is a budget of voxel STEPS (Manhattan), not a Euclidean length: a diagonal ray stops
