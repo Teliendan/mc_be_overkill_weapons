@@ -4,7 +4,7 @@
 // (closest 8, a sphere over the reach cone) + <= 8 line-of-sight rays (hits stop at 4) + 1 entity ray along the view (through blocks) + <= 1 line-of-sight ray for the aimed mob. The reach is vanilla's for the game mode and input (reachFor), read once per pulse. Nothing grows with the world; no per-block memory beyond the one block in the
 // sights. The aim and the cut come first and never depend on the cosmetics (a failed particle or sound cannot block a cut).
 import {
-  PULSE_TICKS, reachFor, QUERY_CAP, QUERY_SCAN, coneRange, coneQuery, EXCLUDED_TYPES, DAMAGE, cuttable, newAim, clearAim, aimAt,
+  PULSE_TICKS, reachFor, QUERY_CAP, QUERY_SCAN, coneRange, coneQuery, EXCLUDED_TYPES, EXCLUDED_FAMILIES, DAMAGE, cuttable, newAim, clearAim, aimAt,
   mobPulse, canHurt, bodyInCone, aimedTarget, aimOrigin,
 } from "./saw_rules.js";
 import { blockInReach, blockBefore, reachBudget } from "./ray_reach.js";
@@ -35,10 +35,10 @@ const RAY_OPTIONS = { maxDistance: 0, includePassableBlocks: true, includeLiquid
 const SOLID_RAY_OPTIONS = { maxDistance: 0, includePassableBlocks: false, includeLiquidBlocks: false };
 // Line of sight to a mob (cone and aimed): solid blocks only, said explicitly (tall grass, flowers and water do not block).
 const LOS_OPTIONS = { maxDistance: 0, includePassableBlocks: false, includeLiquidBlocks: false };
-const QUERY = { location: { x: 0, y: 0, z: 0 }, maxDistance: 0, closest: QUERY_SCAN, excludeTypes: EXCLUDED_TYPES };
+const QUERY = { location: { x: 0, y: 0, z: 0 }, maxDistance: 0, closest: QUERY_SCAN, excludeTypes: EXCLUDED_TYPES, excludeFamilies: EXCLUDED_FAMILIES };
 // Through blocks: passable blocks (tall grass) stop an entity ray even with includePassableBlocks false (MCPE-191405, owner
 // 2026-12-05, 1.26.65), so blocks are ignored and LOS_OPTIONS decides walls. maxDistance = a generous budget, the hits are cut to the reach.
-const AIM_RAY = { maxDistance: 0, excludeTypes: EXCLUDED_TYPES, ignoreBlockCollision: true };
+const AIM_RAY = { maxDistance: 0, excludeTypes: EXCLUDED_TYPES, excludeFamilies: EXCLUDED_FAMILIES, ignoreBlockCollision: true };
 const DUST = { x: 0, y: 0, z: 0 };
 const AIM = { x: 0, y: 0, z: 0 }; // reused: the ray origin of the current pulse (aimOrigin)
 

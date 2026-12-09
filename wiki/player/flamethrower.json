@@ -11,11 +11,11 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/flame_rules.js",
-        "sha256": "4b51347ca65f120fd17de7dc036d69da6f18400db1b34f24948f47fbabda8ac3"
+        "sha256": "0dacd159b4871986876f3b80b12682c43173be85ac1facd35490b999155f25ea"
       },
       {
         "path": "overkill_weapons_bp/scripts/flame_weapon.js",
-        "sha256": "b2e8976615eb2780c65b2ff731b46fab0ef3ddc27c1c5ecbedc83c23f205770d"
+        "sha256": "91effe29278ba068902a483664940ba5cd98407882889f8a0f2012208b508a17"
       }
     ]
   }

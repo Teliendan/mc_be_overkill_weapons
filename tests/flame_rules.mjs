@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
-  bodyInCone, CONE_COS, MAX_RANGE, EXCLUDED_TYPES, damagePulse, canHurt, inCone, flameRays, DAMAGE, BURN_SECONDS, PULSE_TICKS,
+  bodyInCone, CONE_COS, MAX_RANGE, EXCLUDED_TYPES, EXCLUDED_FAMILIES, ICICLE, attachmentSide, icicleMelts, damagePulse, canHurt, inCone, flameRays, DAMAGE, BURN_SECONDS, PULSE_TICKS,
   RAY_RANGE, isFireBlock, tooCloseToBody, MIN_FIRE_DISTANCE, jetReach, JET_REACH, JET_TIP, jetShot, needsRoll, QUERY_AHEAD, QUERY_DROP, QUERY_RADIUS,
   meltResult, meltAllowed, MELT_TICKS, fireAllowed, meltPuff, primeOnce, PRIME_MEMORY_TICKS, CREEPER_FUSE_TICKS, CREEPER_PRIME_EVENT,
   CREEPER_QUERY, CREEPER_FAMILY,
@@ -61,9 +61,11 @@ const at = (angleDegrees, dist) => {
   assert.equal(canHurt("minecraft:player", undefined), true);
   assert.equal(canHurt("minecraft:zombie", false), true);
 }
-{ // excluded types cover the items, orbs, our grenade and the common projectiles
-  for (const id of ["minecraft:item", "minecraft:xp_orb", "okw:grenade_projectile", "minecraft:arrow", "minecraft:snowball"]) assert.ok(EXCLUDED_TYPES.includes(id), id);
-  assert.ok(!EXCLUDED_TYPES.includes("minecraft:player"));
+{ // excluded: items, orbs, the firework by id; every projectile (ours, vanilla, other add-ons') by the family `projectile`
+  for (const id of ["minecraft:item", "minecraft:xp_orb", "minecraft:firework_rocket"]) assert.ok(EXCLUDED_TYPES.includes(id), id);
+  assert.deepEqual(EXCLUDED_FAMILIES, ["projectile"]);
+  assert.ok(!EXCLUDED_TYPES.includes("minecraft:player") && !EXCLUDED_FAMILIES.includes("player"));
+  assert.ok(!EXCLUDED_TYPES.includes("minecraft:ice_ball"), "the ice ball is covered by its family, not by an id");
 }
 { // rays: three unit vectors, the sides 8 degrees off the centre, opposite each other, spinning pulse by pulse
   const dirs = [dir, { x: 1, y: 0, z: 0 }, { x: 0, y: 1, z: 0 }, { x: 0, y: -1, z: 0 }, { x: 0.6, y: 0.64, z: 0.48 }];
@@ -171,6 +173,18 @@ console.log("ok flame rules");
   for (const dim of ["minecraft:overworld", "minecraft:nether", "minecraft:the_end"]) assert.equal(meltResult("minecraft:wet_sponge", dim), "minecraft:sponge", dim);
   assert.equal(meltPuff("minecraft:wet_sponge"), "minecraft:water_evaporation_bucket_emitter");
   assert.equal(meltPuff("minecraft:ice"), undefined);
+}
+{ // icicles: the segment toward the attachment decides; only an icicle neighbour there makes a segment breakable
+  assert.equal(ICICLE, "minecraft:icicle");
+  assert.equal(attachmentSide(true), "above", "hanging: attached above");
+  assert.equal(attachmentSide(false), "below", "standing: attached below");
+  assert.equal(icicleMelts("minecraft:icicle"), true);
+  for (const id of ["minecraft:packed_ice", "minecraft:stone", "minecraft:air", undefined]) assert.equal(icicleMelts(id), false, String(id));
+  assert.equal(meltResult("minecraft:icicle", "minecraft:overworld"), undefined, "the block swap table has no icicle: it breaks instead");
+  for (const id of ["minecraft:brittle_ice", "minecraft:snow_bricks", "minecraft:packed_ice_bricks", "minecraft:chiseled_packed_ice", "minecraft:ice_crystal"]) {
+    assert.equal(meltResult(id, "minecraft:overworld"), undefined, id);
+    assert.equal(meltResult(id, "minecraft:nether"), undefined, id);
+  }
 }
 { // creeper priming: vanilla's flint-and-steel event, once per creeper for its fuse plus a margin; the memory stays small
   assert.equal(CREEPER_PRIME_EVENT, "minecraft:start_exploding_forced");

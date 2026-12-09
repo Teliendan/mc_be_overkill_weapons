@@ -80,8 +80,8 @@ Related notes: held models [HELD_WEAPONS.md](../HELD_WEAPONS.md), sounds [AUDIO.
 - A pulse every 5 ticks per user. Aim origin = the head (`getHeadLocation()` is the camera, also while sneaking [V]);
   flame origin = head + 0.4 x view.
 - **Mobs** on every second pulse (10 ticks = the vanilla hurt-immunity window; the first pulse hurts at once):
-  `getEntities` centred at origin + 2.0 x view, lowered 0.8, radius 3.4, `closest: 8`, `excludeTypes` items, XP orbs, the
-  grenade and vanilla projectiles. A mob counts when its feet (+0.2), middle or head is within 25 degrees and 4 blocks of
+  `getEntities` centred at origin + 2.0 x view, lowered 0.8, radius 3.4, `closest: 8`, `excludeTypes` items, XP orbs and
+  firework rockets, `excludeFamilies` `projectile` (our grenade, vanilla and other add-ons' projectiles; owner D2, 2026-12-10). A mob counts when its feet (+0.2), middle or head is within 25 degrees and 4 blocks of
   the origin (closer than 0.8 the angle is ignored), with one solid-only block ray of line of sight. The query is lowered
   because the engine measures to an entity's feet: a standing mob's feet are 1.6 below the eye.
 - Damage `applyDamage(7, { cause: fire, damagingEntity: user })` then `setOnFire(4, true)` (owner D9): about 15 DPS per
@@ -124,7 +124,10 @@ Fiction: a stream of burning fuel splashes and keeps burning where it lands.
 
 - Melting (owner D1b, 2026-12-04): the block the centre ray hits melts after 5 ticks in the sights (the second pulse;
   one block, three numbers, restart on a new cell): `ice`, `frosted_ice` -> water (air in the Nether); `snow_layer`,
-  `snow`, `powder_snow` -> air; packed and blue ice never. `random.fizz` per block. Gated by the setting and game mode,
+  `snow`, `powder_snow` -> air; packed and blue ice never (nor Brittle Ice, Snow Bricks, Packed Ice Bricks, Ice Crystal: vanilla says they do not melt).
+  Icicles (26.70, owner D1 2026-12-10): the hit segment breaks (`setblock ... air destroy`, drops an item; the segments below a
+  hanging one fall natively) unless it is the base, i.e. the neighbour toward its attachment (above when `hanging`, below
+  otherwise) is not an icicle; a lone icicle never breaks, as in vanilla. 1 state read + 1 neighbour read per melt aim. `random.fizz` per block. Gated by the setting and game mode,
   not by `doFireTick` (owner: the setting is the "flamethrower changes blocks" switch). A wet sponge dries into a sponge
   on the same timer with a `minecraft:water_evaporation_bucket_emitter` puff.
 - Creepers (owner 2026-12-05: "prime him, not explode instantly"): a mob of family `creeper` hurt by the flame gets
@@ -236,6 +239,7 @@ tests pin the caps (`flame_budget.mjs`, `saw_budget.mjs`).
 
 - D1 2026-12-03: `doFireTick` false -> no fire placed (mobs still burn).
 - D1b 2026-12-04: the Flamethrower melts ice and snow; gated by the setting and game mode, not `doFireTick`.
+- D1d 2026-12-10 (26.70): icicle segments other than the base break under the flame; D2b: projectiles are excluded by family.
 - D1c 2026-12-05: creepers primed like flint and steel, ungated; wet sponges dry. Cobweb burning, food cooking declined.
 - D2 2026-12-06 (reversed): real fire on any surface like flint and steel, no flammability table, no plant list; 0.15.
 - D3 2026-12-04/05: no refuel recipes; reload by holding an empty weapon; gradual pouring, cans do not stack, a dry can

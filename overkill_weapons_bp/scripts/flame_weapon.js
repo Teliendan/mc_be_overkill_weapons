@@ -11,9 +11,9 @@
 // Under water the session loop stalls the weapon, so no pulse runs there.
 import * as server from "@minecraft/server";
 import {
-  PULSE_TICKS, ORIGIN_OFFSET, QUERY_AHEAD, QUERY_DROP, QUERY_RADIUS, QUERY_CAP, EXCLUDED_TYPES, RAY_RANGE, DAMAGE, BURN_SECONDS,
+  PULSE_TICKS, ORIGIN_OFFSET, QUERY_AHEAD, QUERY_DROP, QUERY_RADIUS, QUERY_CAP, EXCLUDED_TYPES, EXCLUDED_FAMILIES, RAY_RANGE, DAMAGE, BURN_SECONDS,
   damagePulse, canHurt, bodyInCone, flameRays, rollIgnite, fireAllowed, cellAllowsFire, cellTakesFire, hitKind, fireFor,
-  faceTakesFire, isFireBlock, tooCloseToBody, needsRoll, jetShot, JET_REACH, meltAllowed, meltResult, meltPuff, MELT_TICKS,
+  faceTakesFire, isFireBlock, tooCloseToBody, needsRoll, jetShot, JET_REACH, meltAllowed, meltResult, meltPuff, MELT_TICKS, ICICLE, attachmentSide, icicleMelts,
   MELT_SOUND, CREEPER_QUERY, CREEPER_PRIME_EVENT, primeOnce,
 } from "./flame_rules.js";
 import { playDef, runDue, okwDef } from "./weapon_sounds.js";
@@ -41,7 +41,7 @@ const AIR = "minecraft:air";
 const FACE_STEP = {
   Up: [0, 1, 0], Down: [0, -1, 0], East: [1, 0, 0], West: [-1, 0, 0], North: [0, 0, -1], South: [0, 0, 1],
 };
-const QUERY = { location: { x: 0, y: 0, z: 0 }, maxDistance: QUERY_RADIUS, closest: QUERY_CAP, excludeTypes: EXCLUDED_TYPES };
+const QUERY = { location: { x: 0, y: 0, z: 0 }, maxDistance: QUERY_RADIUS, closest: QUERY_CAP, excludeTypes: EXCLUDED_TYPES, excludeFamilies: EXCLUDED_FAMILIES };
 // Liquids are see-through for the flame (owner 2026-12-04): a water surface does not end a ray, so the flame reaches the
 // block beyond or below it, like the visible jet (JET_RAY_OPTIONS) and the crosshair. No fire is ever placed in a liquid
 // (cellAllowsFire); ice under a water surface melts. With liquids included, the water from the previous melt caught the
@@ -170,14 +170,25 @@ function meltBlock(player, dimension, hit, aim) {
   const block = hit?.block;
   const typeId = block?.typeId;
   const result = block && meltResult(typeId, dimension.id);
-  if (!result) { clearAim(aim); return; }
+  // An icicle breaks unless it is the base (one state read + one neighbour read, only for the block in the sights).
+  const breaks = !result && typeId === ICICLE && !isIcicleBase(block);
+  if (!result && !breaks) { clearAim(aim); return; }
   if (!aimAt(aim, block.x, block.y, block.z, PULSE_TICKS, MELT_TICKS)) return;
-  block.setType(result);
+  if (breaks) {
+    // Like a player break: the segment drops as an item and the segments below a hanging one fall natively.
+    try { dimension.runCommand(`setblock ${block.x} ${block.y} ${block.z} air destroy`); } catch { clearAim(aim); return; }
+  } else block.setType(result);
   playDef(player, MELT_SOUND); // cosmetic: playDef never throws
   const puff = meltPuff(typeId);
   if (puff) {
     try { dimension.spawnParticle(puff, { x: block.x + 0.5, y: block.y + 0.5, z: block.z + 0.5 }); } catch { /* cosmetic only */ }
   }
+}
+
+// The base segment of an icicle: the neighbour toward its attachment is not an icicle (a lone icicle is its own base).
+function isIcicleBase(block) {
+  const side = attachmentSide(block.permutation.getState("hanging") === true);
+  return !icicleMelts(block[side]()?.typeId);
 }
 
 // Ignition (design weapons.md, Ignition): each distinct block a ray hits rolls IGNITE_CHANCE (extras: no roll); the first success that

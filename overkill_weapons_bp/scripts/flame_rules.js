@@ -81,15 +81,11 @@ export function jetShot(head, dir, origin, hitDistance, out) {
   return out;
 }
 export const RAY_SPIN = Math.PI / 3; // the two side rays rotate 60 degrees per pulse
-// Entities the flame never touches (items, orbs, projectiles, our grenade).
-export const EXCLUDED_TYPES = [
-  "minecraft:item", "minecraft:xp_orb", "okw:grenade_projectile",
-  "minecraft:arrow", "minecraft:snowball", "minecraft:egg", "minecraft:thrown_trident", "minecraft:ender_pearl",
-  "minecraft:fireball", "minecraft:small_fireball", "minecraft:dragon_fireball", "minecraft:wither_skull",
-  "minecraft:wither_skull_dangerous", "minecraft:xp_bottle", "minecraft:splash_potion", "minecraft:lingering_potion",
-  "minecraft:fishing_hook", "minecraft:wind_charge_projectile", "minecraft:breeze_wind_charge_projectile",
-  "minecraft:llama_spit", "minecraft:shulker_bullet", "minecraft:firework_rocket",
-];
+// Entities the flame never touches. Projectiles go by family (owner 2026-12-10): every vanilla projectile, our grenade and
+// other add-ons' projectiles (Frostbite's ice ball too) carry the family `projectile`; no id list to keep up to date. Items,
+// xp orbs and the firework rocket have no family, so they stay by id.
+export const EXCLUDED_FAMILIES = ["projectile"];
+export const EXCLUDED_TYPES = ["minecraft:item", "minecraft:xp_orb", "minecraft:firework_rocket"];
 
 export const damagePulse = (pulseNumber) => pulseNumber % DAMAGE_EVERY === 0; // the first pulse hurts at once
 
@@ -201,7 +197,7 @@ export const cellTakesFire = (cellTypeId) => cellTypeId === "minecraft:air";
 // ---- melting (owner 2026-12-04) ----
 // The block the centre ray hits (no minimum distance) melts after steady aim: the chainsaw's timer (saw_rules.js aimAt)
 // with this weapon's 5-tick pulse. The saw's 0.3 s (6 ticks) rounds to the pulse grid: first pulse sees the block (tick 0),
-// the second (tick 5, 0.25 s) melts it. Packed and blue ice never melt (vanilla heat does not melt them). A wet sponge
+// the second (tick 5, 0.25 s) melts it. Packed and blue ice never melt (vanilla heat does not melt them); nor do the 26.70 Brittle Ice, Snow Bricks and Packed Ice Bricks sets. A wet sponge
 // dries the same way (below).
 export const MELT_TICKS = 5;
 export const MELT_SOUND = { id: "random.fizz" };
@@ -221,6 +217,14 @@ export function meltResult(typeId, dimensionId) {
   if (MELT_TO_WATER.includes(typeId)) return dimensionId === NETHER ? "minecraft:air" : "minecraft:water";
   return undefined;
 }
+// Icicles (26.70, owner D1 2026-12-10): vanilla heat breaks every icicle segment except its base. The block the centre ray
+// hits breaks like a player break (drops the segment; the engine lets the segments below a hanging one fall) unless it is
+// the base: the neighbour toward its attachment (above when `hanging`, below when standing) is not an icicle. A one-segment
+// icicle is its own base and never melts, as in vanilla. The `hanging` state's meaning (true = attached above) is taken from
+// pointed dripstone; only documented, not yet seen in game (26.70).
+export const ICICLE = "minecraft:icicle";
+export const attachmentSide = (hanging) => (hanging ? "above" : "below");
+export const icicleMelts = (neighbourTypeId) => neighbourTypeId === ICICLE;
 // The particle a melt shows at the block, or undefined (ice and snow: the fizz only).
 export const meltPuff = (typeId) => (typeId === WET_SPONGE ? DRY_PUFF : undefined);
 

@@ -39,7 +39,8 @@ const noFire = { "okw:flamethrower_fire": false }; // keep these tests about cre
   assert.equal(world.log.particleAt.length, 3, "one emitter per pulse");
   const query = world.log.queries[0];
   assert.equal(query.closest, 8);
-  assert.ok(query.excludeTypes.includes("minecraft:item") && query.excludeTypes.includes("okw:grenade_projectile"));
+  assert.ok(query.excludeTypes.includes("minecraft:item") && query.excludeTypes.includes("minecraft:xp_orb"));
+  assert.deepEqual(query.excludeFamilies, ["projectile"]);
   assert.deepEqual(errors, []);
   assert.equal(mock.errors.length, 0);
   stopUse(player);
@@ -288,5 +289,15 @@ const noFire = { "okw:flamethrower_fire": false }; // keep these tests about cre
     stopUse(player);
   }
   console.log("ok creepers primed once like flint and steel");
+}
+{ // projectiles in the cone (our grenade, an arrow, Frostbite's ice ball) are left alone, a zombie beside them is hurt
+  const { world, player } = await scenario({ settings: noFire });
+  const zombie = world.mob("z1", 0, 64, 2);
+  const shots = [world.mob("g", 0, 64, 1.5, "okw:grenade_projectile"), world.mob("a", 0, 64, 2.5, "minecraft:arrow"), world.mob("i", 0, 64, 3, "minecraft:ice_ball")];
+  startUse(player);
+  await mock.advance(5);
+  assert.equal(zombie.damage.length, 1, "the zombie is hurt");
+  for (const shot of shots) assert.deepEqual([shot.damage.length, shot.burn.length], [0, 0], shot.typeId);
+  console.log("ok projectiles by family are ignored");
 }
 console.log("ok flame glue");

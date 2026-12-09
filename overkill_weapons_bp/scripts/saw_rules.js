@@ -1,7 +1,7 @@
 // Pure rules for the Chainsaw (no engine API; tested in tests/saw_rules.mjs). Design: docs/design/weapons.md, Chainsaw.
-import { EXCLUDED_TYPES, canHurt } from "./flame_rules.js";
+import { EXCLUDED_TYPES, EXCLUDED_FAMILIES, canHurt } from "./flame_rules.js";
 
-export { EXCLUDED_TYPES, canHurt };
+export { EXCLUDED_TYPES, EXCLUDED_FAMILIES, canHurt };
 
 // ---- cadence and geometry (owner D9) ----
 export const PULSE_TICKS = 2; // one block ray every 2 ticks

@@ -162,3 +162,83 @@ async function melt(typeId, { settings, rules, gameMode, nether = false, ticks =
   assert.ok(rays <= 2 * 4, `<= 4 rays per pulse (3 block + jet), got ${rays} in 2 pulses`);
   console.log("ok melting adds no ray");
 }
+
+{ // icicles (26.70, owner D1): a hanging column of three under stone; the sights hit the middle segment (0,65,2)
+  const column = (world, hit, { hanging = true } = {}) => {
+    const ys = hanging ? [66, 65, 64] : [64, 65, 66]; // attachment first: top for hanging, bottom for standing
+    for (const y of ys) world.set(0, y, 2, "minecraft:icicle", { states: { hanging } });
+    world.set(0, hanging ? 67 : 63, 2, "minecraft:packed_ice"); // the full block it hangs from / stands on
+    return hit;
+  };
+  { // the non-base segment breaks after the heating time with ONE destroy command (like a player break), nothing set directly
+    const { world, player } = await scenario({ random: NO_FIRE });
+    column(world);
+    startUse(player);
+    await mock.advance(9);
+    assert.equal(world.log.commands?.length ?? 0, 0, "not before the heating time");
+    await mock.advance(1);
+    assert.deepEqual(world.log.commands, ["setblock 0 65 2 air destroy"]);
+    assert.equal(typeAt(world, 0, 65, 2), "minecraft:air");
+    assert.equal(world.counts.setType ?? 0, 0, "no setType: it is a break, not a swap");
+    assert.ok(world.log.sounds.includes("random.fizz"));
+    assert.equal(typeAt(world, 0, 66, 2), "minecraft:icicle", "the base above stays");
+    assert.deepEqual(errors, []);
+    console.log("ok a non-base icicle segment breaks");
+  }
+  { // the base segment (icicle above, hanging) of a column never breaks, however long the flame stays
+    const { world, player } = await scenario({ random: NO_FIRE });
+    world.set(0, 65, 2, "minecraft:icicle", { states: { hanging: true } }); // its attachment above is packed ice: base
+    world.set(0, 66, 2, "minecraft:packed_ice");
+    world.set(0, 64, 2, "minecraft:icicle", { states: { hanging: true } }); // a segment below the one in the sights
+    startUse(player);
+    await mock.advance(40);
+    assert.equal(world.log.commands?.length ?? 0, 0, "the base never breaks");
+    assert.equal(typeAt(world, 0, 65, 2), "minecraft:icicle");
+    console.log("ok the base icicle segment is safe");
+  }
+  { // a one-segment icicle is its own base
+    const { world, player } = await scenario({ random: NO_FIRE });
+    world.set(0, 65, 2, "minecraft:icicle", { states: { hanging: true } });
+    startUse(player);
+    await mock.advance(40);
+    assert.equal(world.log.commands?.length ?? 0, 0);
+    console.log("ok a lone icicle is safe");
+  }
+  { // a standing column: the base is below, so the segment in the sights has an icicle below and breaks; the lowest does not
+    const up = await scenario({ random: NO_FIRE });
+    column(up.world, undefined, { hanging: false });
+    startUse(up.player);
+    await mock.advance(10);
+    assert.deepEqual(up.world.log.commands, ["setblock 0 65 2 air destroy"], "standing: the attachment is below");
+    const base = await scenario({ random: NO_FIRE });
+    base.world.set(0, 65, 2, "minecraft:icicle", { states: { hanging: false } });
+    base.world.set(0, 66, 2, "minecraft:icicle", { states: { hanging: false } }); // above it, not below
+    base.world.set(0, 64, 2, "minecraft:stone");
+    startUse(base.player);
+    await mock.advance(40);
+    assert.equal(base.world.log.commands?.length ?? 0, 0, "a standing segment on stone is the base even with an icicle above");
+    console.log("ok standing icicles use the segment below");
+  }
+  { // gating: setting off and Adventure mode break nothing (same gate as the other melts)
+    const off = await scenario({ settings: { "okw:flamethrower_fire": false }, random: NO_FIRE });
+    column(off.world);
+    startUse(off.player);
+    await mock.advance(30);
+    assert.equal(off.world.log.commands?.length ?? 0, 0, "setting off");
+    const adv = await scenario({ gameMode: "Adventure", random: NO_FIRE });
+    column(adv.world);
+    startUse(adv.player);
+    await mock.advance(30);
+    assert.equal(adv.world.log.commands?.length ?? 0, 0, "Adventure");
+    console.log("ok icicle gating");
+  }
+  { // the new 26.70 ice blocks never melt
+    for (const id of ["minecraft:brittle_ice", "minecraft:snow_bricks", "minecraft:packed_ice_bricks", "minecraft:chiseled_packed_ice", "minecraft:ice_crystal"]) {
+      const r = await melt(id, { ticks: 30 });
+      assert.equal(r.now, id, id);
+      assert.equal(r.world.counts.setType ?? 0, 0, id);
+      assert.equal(r.world.log.commands?.length ?? 0, 0, id);
+    }
+    console.log("ok brittle ice, snow bricks, packed ice bricks untouched");
+  }
+}

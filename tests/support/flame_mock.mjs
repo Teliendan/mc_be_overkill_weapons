@@ -9,6 +9,10 @@ const VANILLA_FAMILIES = {
   "minecraft:creeper": ["creeper", "monster", "mob"],
   "minecraft:zombie": ["zombie", "undead", "monster", "mob"],
   "minecraft:player": ["player"],
+  "minecraft:arrow": ["arrow", "projectile"],
+  "minecraft:snowball": ["snowball", "projectile"],
+  "minecraft:ice_ball": ["projectile", "ice_ball"],
+  "okw:grenade_projectile": ["projectile"],
 };
 const VANILLA_EVENTS = {
   "minecraft:creeper": ["minecraft:become_charged", "minecraft:stop_exploding", "minecraft:start_exploding", "minecraft:start_exploding_forced"],
@@ -51,6 +55,8 @@ export function makeWorld() {
         const states = (cells.get(key(x, y, z)) ?? cell).states;
         return { getState: (name) => states[name], withState: (name, value) => ({ getState: (n) => ({ ...states, [name]: value })[n], states: { ...states, [name]: value } }) };
       },
+      above: () => blockAt(x, y + 1, z),
+      below: () => blockAt(x, y - 1, z),
       setType(typeId) { count("setType"); log.placed.push({ x, y, z, typeId }); world.set(x, y, z, typeId); },
       setPermutation(p) { count("setPermutation"); log.placed.push({ x, y, z, states: p.states }); const old = cells.get(key(x, y, z)); old.states = { ...p.states }; },
     };
@@ -112,6 +118,7 @@ export function makeWorld() {
       log.queries.push(query);
       const c = query.location;
       let list = mobs.filter((m) => m.isValid && !(query.excludeTypes ?? []).includes(m.typeId)
+        && !(query.excludeFamilies ?? []).some((f) => m.families.includes(f))
         && Math.hypot(m.location.x - c.x, m.location.y - c.y, m.location.z - c.z) <= query.maxDistance);
       list.sort((a, b) => Math.hypot(a.location.x - c.x, a.location.y - c.y, a.location.z - c.z) - Math.hypot(b.location.x - c.x, b.location.y - c.y, b.location.z - c.z));
       return query.closest ? list.slice(0, query.closest) : list;
@@ -133,7 +140,7 @@ export function makeWorld() {
       const stop = wall ? Math.hypot(wall.block.x + 0.5 - o.x, wall.block.y + 0.5 - o.y, wall.block.z + 0.5 - o.z) - 0.5 : options.maxDistance;
       const hits = [];
       for (const m of world.mobs) {
-        if (!m.isValid || (options.excludeTypes ?? []).includes(m.typeId)) continue;
+        if (!m.isValid || (options.excludeTypes ?? []).includes(m.typeId) || (options.excludeFamilies ?? []).some((f) => m.families.includes(f))) continue;
         for (let d = 0; d <= Math.min(stop, options.maxDistance); d += 0.02) {
           const x = o.x + v.x * d, y = o.y + v.y * d, z = o.z + v.z * d;
           if (Math.abs(x - m.location.x) <= 0.3 && Math.abs(z - m.location.z) <= 0.3 && y >= m.location.y && y <= m.location.y + 1.9) { hits.push({ entity: m, distance: d }); break; }

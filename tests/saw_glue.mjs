@@ -158,6 +158,7 @@ const planks = (world, x = 0, y = 65, z = 2) => world.set(x, y, z, "minecraft:oa
   const query = world.log.queries[0];
   assert.equal(query.closest, 8);
   assert.ok(query.excludeTypes.includes("minecraft:item"));
+  assert.deepEqual(query.excludeFamilies, ["projectile"]);
   assert.deepEqual(errors, []);
   console.log("ok mob hit cadence");
 }
@@ -441,5 +442,16 @@ const planks = (world, x = 0, y = 65, z = 2) => world.set(x, y, z, "minecraft:oa
   assert.ok(errors.length >= 2 && /boom/.test(errors[0]));
   assert.equal(mock.errors.length, 0, "the interval survives");
   console.log("ok underwater stalls, dry tank, throwing effect");
+}
+{ // a projectile (family `projectile`) between the saw and a zombie is neither hit nor aimed at; the zombie is
+  const { world, player } = await saw();
+  const zombie = world.mob("z", 0, 64, 1.6);
+  const arrow = world.mob("a", 0, 64, 1.2, "minecraft:arrow");
+  const iceBall = world.mob("i", 0, 64, 1.0, "minecraft:ice_ball");
+  startUse(player);
+  await mock.advance(10);
+  assert.ok(zombie.damage.length >= 1, "the zombie is hurt");
+  assert.deepEqual([arrow.damage.length, iceBall.damage.length], [0, 0], "projectiles ignored");
+  console.log("ok projectiles by family are ignored");
 }
 console.log("ok saw glue");

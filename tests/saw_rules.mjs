@@ -1,7 +1,7 @@
 // Pure chainsaw rules: cuttable rule (tag cases), cut timer and reset, mob cone, pvp, Adventure, cadence.
 import assert from "node:assert/strict";
 import {
-  cuttable, newAim, aimAt, clearAim, mobPulse, bodyInCone, inCone, canHurt, aimedTarget, EXCLUDED_TYPES,
+  cuttable, newAim, aimAt, clearAim, mobPulse, bodyInCone, inCone, canHurt, aimedTarget, EXCLUDED_TYPES, EXCLUDED_FAMILIES,
   CUT_TAG, LEAVES_TAG, SWORD_TAG, CUT_TAGS, EXTRA_CUT_IDS, CUT_TICKS, PULSE_TICKS, DAMAGE, MOB_EVERY, QUERY_CAP, QUERY_SCAN, CONE_COS, CONE_PAD, coneRange, coneQuery, VANILLA_REACH, reachFor,
 } from "../overkill_weapons_bp/scripts/saw_rules.js";
 
@@ -75,6 +75,7 @@ const block = (typeId, tags = [], extra = {}) => ({ typeId, isLiquid: false, gam
   assert.equal(DAMAGE, 8);
   assert.equal(QUERY_CAP, 4);
   assert.ok(EXCLUDED_TYPES.includes("minecraft:item") && EXCLUDED_TYPES.includes("minecraft:xp_orb"));
+  assert.ok(EXCLUDED_FAMILIES.includes("projectile"));
   assert.equal(canHurt("minecraft:player", false), false);
   assert.equal(canHurt("minecraft:player", true), true);
   assert.equal(canHurt("minecraft:player", undefined), true);
