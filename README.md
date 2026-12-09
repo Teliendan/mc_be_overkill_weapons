@@ -30,7 +30,7 @@ A grenade, a flamethrower and a chainsaw, with the Fuel Can that keeps them runn
 
 Xbox, PlayStation and Switch can't import add-on files directly, but console players can join a world that already has it.
 
-Requirements: tested on Minecraft Bedrock 1.26.65. Newer updates usually work too. No experimental toggles are needed. It works on its own and needs none of my other add-ons.
+Requirements: needs Minecraft Bedrock 1.26.70 or newer (tested on 1.26.70). No experimental toggles are needed. It works on its own and needs none of my other add-ons.
 
 Coming from the Grenade add-on: grenades from those builds do not carry over into existing worlds, and the grenade block damage setting starts over, so switch it on again if you want it.
 

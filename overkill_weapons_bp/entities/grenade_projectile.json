@@ -1,5 +1,5 @@
 {
-    "format_version": "1.21.120",
+    "format_version": "1.26.70",
     "minecraft:entity": {
         "description": {
             "identifier": "okw:grenade_projectile",
@@ -52,10 +52,8 @@
                 "angle_offset": -10.0,
                 "isolated_physics": true
             },
-            "minecraft:pushable": {
-                "is_pushable": true,
-                "is_pushable_by_piston": true
-            },
+            "minecraft:pushable_by_entity": {},
+            "minecraft:pushable_by_block": {},
             "minecraft:damage_sensor": {
                 "triggers": {
                     "cause": "all",

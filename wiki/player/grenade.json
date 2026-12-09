@@ -11,11 +11,11 @@
       },
       {
         "path": "overkill_weapons_bp/entities/grenade_projectile.json",
-        "sha256": "c513587e77aa404205d571be8de6af2cf81248a4d2dc688404c940805feea919"
+        "sha256": "1f2955d1c1e765202243b276b6b728da11e5e71559e3ef8fead39d8c58d8bbdf"
       },
       {
         "path": "overkill_weapons_bp/items/grenade.json",
-        "sha256": "646b9f97cb45cd8d5cf9d1eade76c78d5c7d2f750f719209b8694873dddef804"
+        "sha256": "65dc2bffb3dcd9eef932b9d2221a07afbcb49da6419af5ce7f48dffa52e2d9d9"
       },
       {
         "path": "overkill_weapons_bp/scripts/main.js",

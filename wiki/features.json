@@ -26,11 +26,11 @@
         },
         {
           "path": "overkill_weapons_bp/entities/grenade_projectile.json",
-          "sha256": "c513587e77aa404205d571be8de6af2cf81248a4d2dc688404c940805feea919"
+          "sha256": "1f2955d1c1e765202243b276b6b728da11e5e71559e3ef8fead39d8c58d8bbdf"
         },
         {
           "path": "overkill_weapons_bp/items/grenade.json",
-          "sha256": "646b9f97cb45cd8d5cf9d1eade76c78d5c7d2f750f719209b8694873dddef804"
+          "sha256": "65dc2bffb3dcd9eef932b9d2221a07afbcb49da6419af5ce7f48dffa52e2d9d9"
         },
         {
           "path": "overkill_weapons_bp/scripts/main.js",
@@ -59,11 +59,11 @@
       "evidence": [
         {
           "path": "overkill_weapons_bp/items/flamethrower.json",
-          "sha256": "2034a8e7314a200d28425cf89455b239300902be3aa4c47b9df433239f359602"
+          "sha256": "1a12d2652358b2eaec0c5946e3051ae3f8fd31826564d816a6faf1fa28553109"
         },
         {
           "path": "overkill_weapons_bp/manifest.json",
-          "sha256": "6e94a09b90909b80f3c5bf1c34ad230cd3b152ead9707597dc1ca7e4bea9d139"
+          "sha256": "7df1e43d541b3d97d3c7073f62907979a28f33701f6c2f7457e1ca2076b0e32c"
         },
         {
           "path": "overkill_weapons_bp/recipes/flamethrower.json",
@@ -100,7 +100,7 @@
       "evidence": [
         {
           "path": "overkill_weapons_bp/items/fuel_can.json",
-          "sha256": "0b1e54647db4e1c69de2459cda4465f64e9bada576e1c0a21ea1d99b08837bda"
+          "sha256": "39a1b37cae8fcd483acbe7d90af535d94d6968fb7f9c6384447d8080884c0c92"
         },
         {
           "path": "overkill_weapons_bp/recipes/fuel_can.json",
@@ -137,7 +137,7 @@
       "evidence": [
         {
           "path": "overkill_weapons_bp/items/chainsaw.json",
-          "sha256": "5622fa7211db99d2eb63c3ece982ff9ff82cdb51fea13864a4976f3e8f334bb7"
+          "sha256": "bfe3be887d9cb64dda384af1a6ef3404e89c8be4c62fd6155643ca1992876fe7"
         },
         {
           "path": "overkill_weapons_bp/recipes/chainsaw.json",
