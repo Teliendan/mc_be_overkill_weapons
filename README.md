@@ -51,6 +51,7 @@ Made by [Teliendan](https://teliendan.com/?utm_source=github&utm_medium=referral
 - The item sprites are drawn by scripts written for this mod, using Minecraft's own iron and copper colours.
 - The chainsaw, flamethrower and grenade pin sounds were generated with the open MOSS-SoundEffect model (Apache-2.0) and picked by ear.
 - The explosion, fire, pouring and breaking sounds and the particles are Minecraft's own.
+- **Translations** into Czech, German, French, Spanish, Portuguese and Polish are made with AI and are not word for word. Anything Minecraft already names keeps the game's own word in your language. The rest is written to read naturally. Corrections from native speakers are welcome through the [report form](https://teliendan.com/contact/?project=overkill-weapons&type=translation&utm_source=github&utm_medium=referral&utm_campaign=profile&utm_content=readme#report).
 
 ## Disclaimer
 
