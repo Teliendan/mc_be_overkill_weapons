@@ -783,7 +783,7 @@
   },
   {
     "featureId": "okw:railgun",
-    "id": "okw:railgun/charge",
+    "id": "okw:railgun/charging",
     "text": "Hold use to charge it: a green bar along the gun fills over {{okw:railgun/charge}} seconds while your view zooms in and you move slower. When it is full you hear a chime and see sparks, and it stays charged for as long as you hold. Release to fire.",
     "evidence": [
       {
@@ -862,7 +862,7 @@
   },
   {
     "featureId": "okw:railgun",
-    "id": "okw:railgun/shots",
+    "id": "okw:railgun/ammo",
     "text": "Each shot uses one of its {{okw:railgun/shots}} charges from its durability bar. Empty, it only clicks. Recharge it in a Charging Station; nothing else refills it. In Creative it uses no charge.",
     "evidence": [
       {
