@@ -34,6 +34,14 @@
     {
       "pattern": "overkill_weapons_bp/scripts/ray_reach.js",
       "featureId": "okw:chainsaw"
+    },
+    {
+      "pattern": "overkill_weapons_bp/scripts/rail*.js",
+      "featureId": "okw:railgun"
+    },
+    {
+      "pattern": "overkill_weapons_bp/scripts/station*.js",
+      "featureId": "okw:charging_station"
     }
   ],
   "ruleValues": [
@@ -86,6 +94,48 @@
       "label": "Full tank",
       "unit": "seconds",
       "featureId": "okw:chainsaw"
+    },
+    {
+      "id": "okw:railgun/damage",
+      "file": "overkill_weapons_bp/scripts/rail_rules.js",
+      "constant": "DAMAGE",
+      "label": "Damage per hit",
+      "unit": "damage",
+      "featureId": "okw:railgun"
+    },
+    {
+      "id": "okw:railgun/range",
+      "file": "overkill_weapons_bp/scripts/rail_rules.js",
+      "constant": "RANGE",
+      "label": "Reach",
+      "unit": "blocks",
+      "featureId": "okw:railgun"
+    },
+    {
+      "id": "okw:railgun/charge",
+      "file": "overkill_weapons_bp/scripts/rail_rules.js",
+      "constant": "CHARGE_TICKS",
+      "scale": 0.05,
+      "label": "Charge time",
+      "unit": "seconds",
+      "featureId": "okw:railgun"
+    },
+    {
+      "id": "okw:railgun/shots",
+      "file": "overkill_weapons_bp/items/railgun.json",
+      "pointer": "/minecraft:item/components/minecraft:durability/max_durability",
+      "label": "Shots",
+      "unit": "shots",
+      "featureId": "okw:railgun"
+    },
+    {
+      "id": "okw:charging_station/per-shot",
+      "file": "overkill_weapons_bp/scripts/station_rules.js",
+      "constant": "TICKS_PER_SHOT",
+      "scale": 0.05,
+      "label": "Recharge per shot",
+      "unit": "seconds",
+      "featureId": "okw:charging_station"
     }
   ],
   "settingBindings": [

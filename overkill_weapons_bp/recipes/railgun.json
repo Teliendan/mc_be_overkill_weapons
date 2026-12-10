@@ -1,0 +1,42 @@
+{
+    "format_version": "1.20.10",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "okw:railgun_recipe"
+        },
+        "tags": [
+            "crafting_table"
+        ],
+        "pattern": [
+            "LLS",
+            "DB ",
+            "GD "
+        ],
+        "key": {
+            "L": {
+                "item": "minecraft:lightning_rod"
+            },
+            "S": {
+                "item": "minecraft:spyglass"
+            },
+            "D": {
+                "item": "minecraft:diamond"
+            },
+            "B": {
+                "item": "minecraft:redstone_block"
+            },
+            "G": {
+                "item": "minecraft:gold_ingot"
+            }
+        },
+        "unlock": [
+            {
+                "item": "minecraft:amethyst_shard"
+            }
+        ],
+        "result": {
+            "item": "okw:railgun",
+            "count": 1
+        }
+    }
+}

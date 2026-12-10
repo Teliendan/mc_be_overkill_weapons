@@ -171,7 +171,10 @@ const block = (typeId, tags = [], extra = {}) => ({ typeId, isLiquid: false, gam
     const dir = new URL("../overkill_weapons_bp/scripts/", import.meta.url);
     const src = readdirSync(dir).filter((f) => f.endsWith(".js")).map((f) => readFileSync(new URL(f, dir), "utf8")).join(" ");
     const used = new Set([...src.matchAll(/"(okw\.[a-z_.]+)"/g)].map((m) => m[1]));
-    const selfIds = new Set([...used].map((id) => (id.endsWith(".self") ? id : id + ".self")));
+    // Block sounds play at a block for everyone (station.js dimension.playSound), never through playDef: no twin.
+    const BLOCK_SOUNDS = new Set(["okw.station.insert", "okw.station.remove", "okw.station.full"]);
+    for (const id of BLOCK_SOUNDS) assert.ok(defs[id] && !defs[id + ".self"], id + ": a block sound without a twin");
+    const selfIds = new Set([...used].filter((id) => !BLOCK_SOUNDS.has(id)).map((id) => (id.endsWith(".self") ? id : id + ".self")));
     assert.ok(selfIds.size >= 8, "found the weapon sound ids");
     for (const sid of selfIds) {
       assert.ok(defs[sid], sid + " exists");
@@ -182,7 +185,7 @@ const block = (typeId, tags = [], extra = {}) => ({ typeId, isLiquid: false, gam
     // Client-entity sounds play at the entity (grenade_projectile sound_effects), never through playDef: no twin.
     const CLIENT_ENTITY_SOUNDS = new Set(["okw.grenade.pin"]);
     for (const id of Object.keys(defs)) {
-      if (id.endsWith(".self") || CLIENT_ENTITY_SOUNDS.has(id)) continue;
+      if (id.endsWith(".self") || CLIENT_ENTITY_SOUNDS.has(id) || BLOCK_SOUNDS.has(id)) continue;
       assert.ok(defs[id + ".self"], id + " has a .self twin");
     }
   }

@@ -13,6 +13,9 @@
         },
         "okw:chainsaw": {
             "textures": "textures/chainsaw"
+        },
+        "okw:railgun": {
+            "textures": "textures/railgun"
         }
     }
 }

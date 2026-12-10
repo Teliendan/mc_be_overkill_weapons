@@ -1,0 +1,42 @@
+{
+    "format_version": "1.20.10",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "okw:charging_station_recipe"
+        },
+        "tags": [
+            "crafting_table"
+        ],
+        "pattern": [
+            "DLD",
+            "CAC",
+            "DBD"
+        ],
+        "key": {
+            "D": {
+                "item": "minecraft:diamond"
+            },
+            "L": {
+                "item": "minecraft:lightning_rod"
+            },
+            "C": {
+                "item": "minecraft:copper_block"
+            },
+            "A": {
+                "item": "minecraft:amethyst_block"
+            },
+            "B": {
+                "item": "minecraft:redstone_block"
+            }
+        },
+        "unlock": [
+            {
+                "item": "minecraft:amethyst_shard"
+            }
+        ],
+        "result": {
+            "item": "okw:charging_station",
+            "count": 1
+        }
+    }
+}

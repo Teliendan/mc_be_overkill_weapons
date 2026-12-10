@@ -1,0 +1,266 @@
+{
+    "format_version": "1.26.70",
+    "minecraft:block": {
+        "description": {
+            "identifier": "okw:charging_station",
+            "menu_category": {
+                "category": "equipment"
+            },
+            "states": {
+                "okw:gun": [
+                    false,
+                    true
+                ],
+                "okw:bar": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "okw:rest": [
+                    0,
+                    1,
+                    2,
+                    3
+                ]
+            },
+            "traits": {
+                "minecraft:placement_position": {
+                    "enabled_states": [
+                        "minecraft:block_face"
+                    ]
+                },
+                "minecraft:placement_direction": {
+                    "enabled_states": [
+                        "minecraft:cardinal_direction"
+                    ]
+                }
+            }
+        },
+        "components": {
+            "okw:charging_station": {},
+            "minecraft:tags": [
+                "minecraft:is_pickaxe_item_destructible"
+            ],
+            "minecraft:destructible_by_mining": {
+                "base_time_to_destroy": 5
+            },
+            "minecraft:destructible_by_explosion": {
+                "explosion_resistance": 6
+            },
+            "minecraft:flammable": false,
+            "minecraft:movable": {
+                "movement_type": "immovable"
+            },
+            "minecraft:liquid_detection": {
+                "detection_rules": [
+                    {
+                        "liquid_type": "water",
+                        "can_contain_liquid": false,
+                        "on_liquid_touches": "blocking"
+                    }
+                ]
+            },
+            "minecraft:map_color": "#4a535e",
+            "minecraft:sound": {
+                "sound": "iron"
+            },
+            "minecraft:geometry": {
+                "identifier": "geometry.okw_charging_station",
+                "bone_visibility": {
+                    "gun": "q.block_state('okw:gun')",
+                    "bore_dim": "q.block_state('okw:gun') && q.block_state('okw:bar') < 5",
+                    "bore_full": "q.block_state('okw:bar') == 5",
+                    "seg0_on": "q.block_state('okw:bar') >= 1",
+                    "seg0_off": "q.block_state('okw:gun') && q.block_state('okw:bar') < 1",
+                    "seg1_on": "q.block_state('okw:bar') >= 2",
+                    "seg1_off": "q.block_state('okw:gun') && q.block_state('okw:bar') < 2",
+                    "seg2_on": "q.block_state('okw:bar') >= 3",
+                    "seg2_off": "q.block_state('okw:gun') && q.block_state('okw:bar') < 3",
+                    "seg3_on": "q.block_state('okw:bar') >= 4",
+                    "seg3_off": "q.block_state('okw:gun') && q.block_state('okw:bar') < 4",
+                    "seg4_on": "q.block_state('okw:bar') >= 5",
+                    "seg4_off": "q.block_state('okw:gun') && q.block_state('okw:bar') < 5",
+                    "lamp_off": "!q.block_state('okw:gun')",
+                    "lamp_charge": "q.block_state('okw:gun') && q.block_state('okw:bar') < 5",
+                    "lamp_full": "q.block_state('okw:bar') == 5"
+                }
+            },
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "okw_charging_station",
+                    "render_method": "opaque"
+                }
+            },
+            "minecraft:light_dampening": 0
+        },
+        "permutations": [
+            {
+                "condition": "q.block_state('minecraft:block_face') == 'up' && q.block_state('minecraft:cardinal_direction') == 'east'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [
+                            0,
+                            0,
+                            0
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:block_face') == 'down' && q.block_state('minecraft:cardinal_direction') == 'east'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [
+                            180,
+                            0,
+                            0
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:block_face') == 'up' && q.block_state('minecraft:cardinal_direction') == 'north'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [
+                            0,
+                            90,
+                            0
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:block_face') == 'down' && q.block_state('minecraft:cardinal_direction') == 'north'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [
+                            180,
+                            90,
+                            0
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:block_face') == 'up' && q.block_state('minecraft:cardinal_direction') == 'west'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [
+                            0,
+                            180,
+                            0
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:block_face') == 'down' && q.block_state('minecraft:cardinal_direction') == 'west'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [
+                            180,
+                            180,
+                            0
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:block_face') == 'up' && q.block_state('minecraft:cardinal_direction') == 'south'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [
+                            0,
+                            -90,
+                            0
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:block_face') == 'down' && q.block_state('minecraft:cardinal_direction') == 'south'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [
+                            180,
+                            -90,
+                            0
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:block_face') == 'south'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [
+                            90,
+                            0,
+                            0
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:block_face') == 'north'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [
+                            90,
+                            180,
+                            0
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:block_face') == 'east'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [
+                            90,
+                            90,
+                            0
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:block_face') == 'west'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [
+                            90,
+                            -90,
+                            0
+                        ]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('okw:gun') && q.block_state('okw:bar') < 5",
+                "components": {
+                    "minecraft:tick": {
+                        "interval_range": [
+                            240,
+                            240
+                        ],
+                        "looping": true
+                    },
+                    "okw:charging_station": {},
+                    "minecraft:light_emission": 3
+                }
+            },
+            {
+                "condition": "q.block_state('okw:bar') == 5",
+                "components": {
+                    "minecraft:light_emission": 7
+                }
+            }
+        ]
+    }
+}

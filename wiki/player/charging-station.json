@@ -1,0 +1,22 @@
+[
+  {
+    "featureId": "okw:charging_station",
+    "details": {
+      "summary": "A machine block that holds one Railgun and slowly recharges it, showing the gun, its charge and whether it is full."
+    },
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/blocks/charging_station.json",
+        "sha256": "15924c2a784f2a9366e13d7ff1274a8beff66c92df1669b8251ab6de1417cd76"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/station.js",
+        "sha256": "5f719598d795f8ebc560b82ebc8db1af1d250382d01b6c06e82ea1516cd288f4"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/station_rules.js",
+        "sha256": "afbb7708674a1a8b7a14febdf023612f2473a6f0450f7f1e3b18307bd3116b50"
+      }
+    ]
+  }
+]

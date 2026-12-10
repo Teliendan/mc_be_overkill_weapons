@@ -6,3 +6,5 @@ pack.description=v0.10.1 · Pack de ressources d'Overkill Weapon Pack : textures
 item.okw:fuel_can=Jerrican de carburant
 item.okw:flamethrower=Lance-flammes
 item.okw:chainsaw=Tronçonneuse
+item.okw:railgun=Canon électrique
+tile.okw:charging_station.name=Station de recharge

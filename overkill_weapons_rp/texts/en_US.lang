@@ -11,3 +11,7 @@ item.okw:fuel_can=Fuel Can
 item.okw:flamethrower=Flamethrower
 ## Context: Hold-to-use motorised saw whose fuel tank is shown as its durability bar; not a vanilla axe (Chainsaw).
 item.okw:chainsaw=Chainsaw
+## Context: Hold-to-charge electromagnetic rail weapon that fires an instant piercing beam; its charge (shots left) is shown as its durability bar. A science-fiction railgun, not a minecart rail or a vanilla item.
+item.okw:railgun=Railgun
+## Context: Placeable block that holds one Railgun and recharges it one shot at a time; the gun is shown lying in it.
+tile.okw:charging_station.name=Charging Station

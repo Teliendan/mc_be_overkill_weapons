@@ -1,6 +1,6 @@
 # Overkill Weapon Pack for Minecraft Bedrock
 
-A grenade, a flamethrower and a chainsaw, with the Fuel Can that keeps them running. The grenade hurts every creature around the blast, the flamethrower's burning fuel sets fire like Flint and Steel, and the chainsaw cuts a log in a third of a second. They follow the game's own rules, so fire spreads, cut blocks drop and kills count the way vanilla does.
+A grenade, a flamethrower and a chainsaw, with the Fuel Can that keeps them running. The grenade hurts every creature around the blast, the flamethrower's burning fuel sets fire like Flint and Steel, and the chainsaw cuts a log in a third of a second. They follow the game's own rules, so fire spreads, cut blocks drop and kills count the way vanilla does. For the Nether there is also a Railgun: a charged shot that crosses a whole fortress hall, with only so many shots before it goes back to its Charging Station.
 
 > **Status: Test version.** Things may still change before the public release, so back up any world you care about. Download: [Releases page](https://github.com/Teliendan/mc_be_overkill_weapons/releases).
 
@@ -14,12 +14,15 @@ A grenade, a flamethrower and a chainsaw, with the Fuel Can that keeps them runn
 - **Flamethrower:** hold use for a jet of fire that reaches 4 blocks. Creatures in front of you, up to eight at a time, take fire damage twice a second and catch fire, apart from mobs that cannot burn and anyone with Fire Resistance; Creepers it hits are lit like with Flint and Steel, so step back.
 - **Real fire:** the burning fuel sets fire where it lands, on stone as well as on wood. From there it is ordinary fire: it spreads to flammable blocks and goes out on stone. It also lights campfires, candles, TNT and a finished Nether Portal frame, melts ice and snow and dries Wet Sponges. The world setting "Flamethrower sets blocks on fire" (on by default) turns all block changes off.
 - **Chainsaw:** hold use and aim at wood, planks, chests, leaves, vines or cobwebs within an axe's reach: each block breaks in about a third of a second and drops what it would with the right tool. It cuts your house as readily as a tree, so mind where you aim. Creatures in front of you take 8 damage twice a second. Blocks from other add-ons that an axe breaks are cut too.
+- **Railgun:** hold use to charge it: a green bar fills over two seconds while you zoom in and move slower, and a chime and sparks tell you it is ready. Release to fire an instant green beam up to 64 blocks that hurts every creature in its line, up to ten, for 30 damage, enough for a Ghast, Blaze or Wither Skeleton in one hit. Solid blocks stop it, and it destroys Ghast and Blaze fireballs it crosses. Let go early and nothing fires or is spent.
+- **Shots:** the Railgun holds 20 shots, shown as the durability bar. Empty, it only clicks.
+- **Charging Station:** place it on any side of a block, like an Item Frame, and use it with a Railgun to put the gun in. It adds one shot every 12 seconds while you are nearby, like a furnace, so an empty gun is full in four minutes. You see the gun, its charge in five green segments and a lamp that turns bright green with a chime when full. Use it again with anything in hand to take the gun out, name and charge kept; breaking the station drops the gun too.
 - **Fuel:** the Flamethrower and the Chainsaw run on a tank shown as the durability bar; a full tank lasts one minute of use. Hold use on an empty weapon with Fuel Cans in your inventory to refuel it in two seconds, or pour a can into the emptiest weapon in your hotbar. A can poured dry breaks.
-- **Under water:** the Flamethrower and the Chainsaw do not run under water; diving switches them off with a fizz.
-- **Your kills:** a creature killed by your grenade blast, flame or chainsaw counts as yours, so you get the XP and the drops that only a player kill gives. The Flamethrower and the Chainsaw hit other players only while Friendly fire is on in the world settings.
-- **Crafting:** at a crafting table. Grenade: four Copper Nuggets in a plus shape around one Gunpowder (stacks to 16). Fuel Can: five Copper Ingots and a Blaze Powder. Flamethrower: two Iron Ingots, a Flint and Steel, a Copper Ingot and a Fuel Can. Chainsaw: two Iron Ingots, two Iron Chains and a Fuel Can. The fuel recipes unlock once you pick up Blaze Powder.
+- **Under water:** the Flamethrower, the Chainsaw and the Railgun do not run with your head under water; diving switches them off with a fizz. The Railgun still fires into water from above.
+- **Your kills:** a creature killed by your grenade blast, flame, chainsaw or railgun beam counts as yours, so you get the XP and the drops that only a player kill gives. These weapons also hurt pets and villagers in their way; the Flamethrower, the Chainsaw and the Railgun hit other players only while Friendly fire is on in the world settings.
+- **Crafting:** at a crafting table. Grenade: four Copper Nuggets in a plus shape around one Gunpowder (stacks to 16). Fuel Can: five Copper Ingots and a Blaze Powder. Flamethrower: two Iron Ingots, a Flint and Steel, a Copper Ingot and a Fuel Can. Chainsaw: two Iron Ingots, two Iron Chains and a Fuel Can. The fuel recipes unlock once you pick up Blaze Powder. Railgun: two Lightning Rods, a Spyglass, two Diamonds, a Block of Redstone and a Gold Ingot. Charging Station: four Diamonds, a Lightning Rod, two Blocks of Copper, a Block of Amethyst and a Block of Redstone. These two unlock once you pick up an Amethyst Shard.
 - **Dispensers:** dispensers fire grenades too. Their kills give no player-kill rewards.
-- **Vibrant Visuals:** with Vibrant Visuals on, the grenade has a painted-metal look, with a shiny steel pin and lever.
+- **Vibrant Visuals:** with Vibrant Visuals on, the grenade has a painted-metal look, with a shiny steel pin and lever, and the Railgun's and the Charging Station's green parts glow.
 - **Languages:** English, Czech, German, French, Polish, Spanish (Spain and Mexico) and Portuguese (Portugal and Brazil). The translations are AI drafts; corrections are welcome.
 
 ## Install
@@ -36,7 +39,8 @@ Coming from the Grenade add-on: grenades from those builds do not carry over int
 
 ## Known issues
 
-- When you dive while the Flamethrower or the Chainsaw runs, your hotbar selection jumps to another slot and back for a moment: that is how the weapon is switched off under water.
+- When you dive while the Flamethrower or the Chainsaw runs or the Railgun charges, your hotbar selection jumps to another slot and back for a moment: that is how the weapon is switched off under water.
+- A torch, button or other small block placed on the cradle side of a Charging Station overlaps the gun inside; place it on another side.
 - Crafting a Flamethrower or a Chainsaw ignores how much fuel the Fuel Can in the recipe has left: even a nearly empty can gives a full tank.
 
 ## Feedback
@@ -48,9 +52,9 @@ Found a bug or have an idea? Tell me through the [report form](https://teliendan
 Made by [Teliendan](https://teliendan.com/?utm_source=github&utm_medium=referral&utm_campaign=profile&utm_content=readme).
 
 - Code written with AI coding agents, directed and tested by Teliendan.
-- The item sprites are drawn by scripts written for this mod, using Minecraft's own iron and copper colours.
+- The item sprites and the Charging Station are drawn by scripts written for this mod, using Minecraft's own iron and copper colours.
 - The chainsaw, flamethrower and grenade pin sounds were generated with the open MOSS-SoundEffect model (Apache-2.0) and picked by ear.
-- The explosion, fire, pouring and breaking sounds and the particles are Minecraft's own.
+- The explosion, fire, pouring and breaking sounds, the Railgun and Charging Station sounds and most particles are Minecraft's own.
 
 ## Disclaimer
 

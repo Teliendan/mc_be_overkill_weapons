@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "blocks": {
+    "okw:charging_station": {
+      "profile": "metal_machine",
+      "reason": "Steel and copper machine; counterpart Block of Iron as the vending machines. Pistons cannot move it (immovable): it stores a gun.",
+      "harvest": "Native self-drop; pickaxe is efficient, any tool or hand collects (owner standard). A stored gun drops by script on any break (station.js onBreak)."
+    }
+  }
+}

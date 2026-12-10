@@ -40,6 +40,26 @@
       "#d9572e",
       "#ef7d3e",
       "#f9a865"
+    ],
+    "STEEL": [
+      "#1c2026",
+      "#2a3038",
+      "#38404a",
+      "#4a535e",
+      "#606b77",
+      "#828e9a",
+      "#aab6c0"
+    ],
+    "GOLD": [
+      "#7a4c10",
+      "#b8862a",
+      "#e3b53c",
+      "#fdf55f"
+    ],
+    "AMETHYST": [
+      "#4f2e83",
+      "#8a63c7",
+      "#c79cf5"
     ]
   },
   "textures": {
@@ -262,6 +282,704 @@
             "palette": "PAINT"
           },
           "like": "items/turtle_helmet"
+        }
+      ]
+    },
+    "railgun": {
+      "regions": [
+        {
+          "select": {
+            "palette": "STEEL"
+          },
+          "like": "items/netherite_ingot"
+        },
+        {
+          "select": {
+            "palette": "COPPER"
+          },
+          "like": "items/copper_ingot"
+        },
+        {
+          "select": {
+            "palette": "GOLD"
+          },
+          "like": "items/gold_ingot"
+        },
+        {
+          "select": {
+            "palette": "AMETHYST"
+          },
+          "like": "items/amethyst_shard"
+        },
+        {
+          "select": {
+            "colors": [
+              "#0d3319",
+              "#16502a"
+            ]
+          },
+          "like": "items/emerald",
+          "E": 0
+        },
+        {
+          "select": {
+            "colors": [
+              "#24873f"
+            ]
+          },
+          "like": "items/emerald",
+          "E": 30
+        },
+        {
+          "select": {
+            "colors": [
+              "#3dc35a"
+            ]
+          },
+          "like": "items/emerald",
+          "E": 60
+        }
+      ]
+    },
+    "attachables/railgun_charge_0": {
+      "regions": [
+        {
+          "select": {
+            "palette": "STEEL"
+          },
+          "like": "items/netherite_ingot"
+        },
+        {
+          "select": {
+            "palette": "COPPER"
+          },
+          "like": "items/copper_ingot"
+        },
+        {
+          "select": {
+            "palette": "GOLD"
+          },
+          "like": "items/gold_ingot"
+        },
+        {
+          "select": {
+            "palette": "AMETHYST"
+          },
+          "like": "items/amethyst_shard"
+        },
+        {
+          "select": {
+            "colors": [
+              "#0d3319",
+              "#16502a"
+            ]
+          },
+          "like": "items/emerald",
+          "E": 0
+        },
+        {
+          "select": {
+            "colors": [
+              "#24873f"
+            ]
+          },
+          "like": "items/emerald",
+          "E": 30
+        },
+        {
+          "select": {
+            "colors": [
+              "#3dc35a"
+            ]
+          },
+          "like": "items/emerald",
+          "E": 60
+        }
+      ]
+    },
+    "attachables/railgun_charge_1": {
+      "regions": [
+        {
+          "select": {
+            "palette": "STEEL"
+          },
+          "like": "items/netherite_ingot"
+        },
+        {
+          "select": {
+            "palette": "COPPER"
+          },
+          "like": "items/copper_ingot"
+        },
+        {
+          "select": {
+            "palette": "GOLD"
+          },
+          "like": "items/gold_ingot"
+        },
+        {
+          "select": {
+            "palette": "AMETHYST"
+          },
+          "like": "items/amethyst_shard"
+        },
+        {
+          "select": {
+            "colors": [
+              "#0d3319",
+              "#16502a"
+            ]
+          },
+          "like": "items/emerald",
+          "E": 0
+        },
+        {
+          "select": {
+            "colors": [
+              "#24873f"
+            ]
+          },
+          "like": "items/emerald",
+          "E": 30
+        },
+        {
+          "select": {
+            "colors": [
+              "#3dc35a"
+            ]
+          },
+          "like": "items/emerald",
+          "E": 60
+        },
+        {
+          "select": {
+            "colors": [
+              "#7af58a"
+            ]
+          },
+          "like": "items/emerald",
+          "E": 110
+        }
+      ]
+    },
+    "attachables/railgun_charge_2": {
+      "regions": [
+        {
+          "select": {
+            "palette": "STEEL"
+          },
+          "like": "items/netherite_ingot"
+        },
+        {
+          "select": {
+            "palette": "COPPER"
+          },
+          "like": "items/copper_ingot"
+        },
+        {
+          "select": {
+            "palette": "GOLD"
+          },
+          "like": "items/gold_ingot"
+        },
+        {
+          "select": {
+            "palette": "AMETHYST"
+          },
+          "like": "items/amethyst_shard"
+        },
+        {
+          "select": {
+            "colors": [
+              "#0d3319",
+              "#16502a"
+            ]
+          },
+          "like": "items/emerald",
+          "E": 0
+        },
+        {
+          "select": {
+            "colors": [
+              "#24873f"
+            ]
+          },
+          "like": "items/emerald",
+          "E": 30
+        },
+        {
+          "select": {
+            "colors": [
+              "#3dc35a"
+            ]
+          },
+          "like": "items/emerald",
+          "E": 60
+        },
+        {
+          "select": {
+            "colors": [
+              "#7af58a"
+            ]
+          },
+          "like": "items/emerald",
+          "E": 110
+        }
+      ]
+    },
+    "attachables/railgun_charge_3": {
+      "regions": [
+        {
+          "select": {
+            "palette": "STEEL"
+          },
+          "like": "items/netherite_ingot"
+        },
+        {
+          "select": {
+            "palette": "COPPER"
+          },
+          "like": "items/copper_ingot"
+        },
+        {
+          "select": {
+            "palette": "GOLD"
+          },
+          "like": "items/gold_ingot"
+        },
+        {
+          "select": {
+            "palette": "AMETHYST"
+          },
+          "like": "items/amethyst_shard"
+        },
+        {
+          "select": {
+            "colors": [
+              "#0d3319",
+              "#16502a"
+            ]
+          },
+          "like": "items/emerald",
+          "E": 0
+        },
+        {
+          "select": {
+            "colors": [
+              "#24873f"
+            ]
+          },
+          "like": "items/emerald",
+          "E": 30
+        },
+        {
+          "select": {
+            "colors": [
+              "#3dc35a"
+            ]
+          },
+          "like": "items/emerald",
+          "E": 60
+        },
+        {
+          "select": {
+            "colors": [
+              "#7af58a"
+            ]
+          },
+          "like": "items/emerald",
+          "E": 110
+        }
+      ]
+    },
+    "attachables/railgun_charge_4": {
+      "regions": [
+        {
+          "select": {
+            "palette": "STEEL"
+          },
+          "like": "items/netherite_ingot"
+        },
+        {
+          "select": {
+            "palette": "COPPER"
+          },
+          "like": "items/copper_ingot"
+        },
+        {
+          "select": {
+            "palette": "GOLD"
+          },
+          "like": "items/gold_ingot"
+        },
+        {
+          "select": {
+            "palette": "AMETHYST"
+          },
+          "like": "items/amethyst_shard"
+        },
+        {
+          "select": {
+            "colors": [
+              "#0d3319",
+              "#16502a"
+            ]
+          },
+          "like": "items/emerald",
+          "E": 0
+        },
+        {
+          "select": {
+            "colors": [
+              "#24873f"
+            ]
+          },
+          "like": "items/emerald",
+          "E": 30
+        },
+        {
+          "select": {
+            "colors": [
+              "#3dc35a"
+            ]
+          },
+          "like": "items/emerald",
+          "E": 60
+        },
+        {
+          "select": {
+            "colors": [
+              "#7af58a"
+            ]
+          },
+          "like": "items/emerald",
+          "E": 110
+        }
+      ]
+    },
+    "attachables/railgun_charge_5": {
+      "regions": [
+        {
+          "select": {
+            "palette": "STEEL"
+          },
+          "like": "items/netherite_ingot"
+        },
+        {
+          "select": {
+            "palette": "COPPER"
+          },
+          "like": "items/copper_ingot"
+        },
+        {
+          "select": {
+            "palette": "GOLD"
+          },
+          "like": "items/gold_ingot"
+        },
+        {
+          "select": {
+            "palette": "AMETHYST"
+          },
+          "like": "items/amethyst_shard"
+        },
+        {
+          "select": {
+            "colors": [
+              "#0d3319",
+              "#16502a"
+            ]
+          },
+          "like": "items/emerald",
+          "E": 0
+        },
+        {
+          "select": {
+            "colors": [
+              "#24873f"
+            ]
+          },
+          "like": "items/emerald",
+          "E": 30
+        },
+        {
+          "select": {
+            "colors": [
+              "#3dc35a"
+            ]
+          },
+          "like": "items/emerald",
+          "E": 60
+        },
+        {
+          "select": {
+            "colors": [
+              "#7af58a"
+            ]
+          },
+          "like": "items/emerald",
+          "E": 110
+        }
+      ]
+    },
+    "attachables/railgun_charge_6": {
+      "regions": [
+        {
+          "select": {
+            "palette": "STEEL"
+          },
+          "like": "items/netherite_ingot"
+        },
+        {
+          "select": {
+            "palette": "COPPER"
+          },
+          "like": "items/copper_ingot"
+        },
+        {
+          "select": {
+            "palette": "GOLD"
+          },
+          "like": "items/gold_ingot"
+        },
+        {
+          "select": {
+            "palette": "AMETHYST"
+          },
+          "like": "items/amethyst_shard"
+        },
+        {
+          "select": {
+            "colors": [
+              "#0d3319",
+              "#16502a"
+            ]
+          },
+          "like": "items/emerald",
+          "E": 0
+        },
+        {
+          "select": {
+            "colors": [
+              "#24873f"
+            ]
+          },
+          "like": "items/emerald",
+          "E": 30
+        },
+        {
+          "select": {
+            "colors": [
+              "#3dc35a"
+            ]
+          },
+          "like": "items/emerald",
+          "E": 60
+        },
+        {
+          "select": {
+            "colors": [
+              "#7af58a"
+            ]
+          },
+          "like": "items/emerald",
+          "E": 110
+        }
+      ]
+    },
+    "attachables/railgun_charge_7": {
+      "regions": [
+        {
+          "select": {
+            "palette": "STEEL"
+          },
+          "like": "items/netherite_ingot"
+        },
+        {
+          "select": {
+            "palette": "COPPER"
+          },
+          "like": "items/copper_ingot"
+        },
+        {
+          "select": {
+            "palette": "GOLD"
+          },
+          "like": "items/gold_ingot"
+        },
+        {
+          "select": {
+            "palette": "AMETHYST"
+          },
+          "like": "items/amethyst_shard"
+        },
+        {
+          "select": {
+            "colors": [
+              "#0d3319",
+              "#16502a"
+            ]
+          },
+          "like": "items/emerald",
+          "E": 0
+        },
+        {
+          "select": {
+            "colors": [
+              "#24873f"
+            ]
+          },
+          "like": "items/emerald",
+          "E": 30
+        },
+        {
+          "select": {
+            "colors": [
+              "#3dc35a"
+            ]
+          },
+          "like": "items/emerald",
+          "E": 60
+        },
+        {
+          "select": {
+            "colors": [
+              "#7af58a"
+            ]
+          },
+          "like": "items/emerald",
+          "E": 110
+        }
+      ]
+    },
+    "attachables/railgun_charge_8": {
+      "regions": [
+        {
+          "select": {
+            "palette": "STEEL"
+          },
+          "like": "items/netherite_ingot"
+        },
+        {
+          "select": {
+            "palette": "COPPER"
+          },
+          "like": "items/copper_ingot"
+        },
+        {
+          "select": {
+            "palette": "GOLD"
+          },
+          "like": "items/gold_ingot"
+        },
+        {
+          "select": {
+            "palette": "AMETHYST"
+          },
+          "like": "items/amethyst_shard"
+        },
+        {
+          "select": {
+            "colors": [
+              "#3dc35a"
+            ]
+          },
+          "like": "items/emerald",
+          "E": 60
+        },
+        {
+          "select": {
+            "colors": [
+              "#7af58a"
+            ]
+          },
+          "like": "items/emerald",
+          "E": 110
+        },
+        {
+          "select": {
+            "colors": [
+              "#d4ffd9"
+            ]
+          },
+          "like": "items/emerald",
+          "E": 160
+        }
+      ]
+    },
+    "particle/okw_rail": {
+      "regions": [
+        {
+          "select": "rest",
+          "like": "flame_atlas"
+        }
+      ]
+    },
+    "blocks/okw_charging_station": {
+      "light": 7,
+      "regions": [
+        {
+          "select": {
+            "palette": "STEEL"
+          },
+          "like": "blocks/iron_block"
+        },
+        {
+          "select": {
+            "palette": "COPPER"
+          },
+          "like": "blocks/copper_block"
+        },
+        {
+          "select": {
+            "palette": "GOLD"
+          },
+          "like": "blocks/gold_block"
+        },
+        {
+          "select": {
+            "colors": [
+              "#16502a"
+            ]
+          },
+          "like": "items/emerald",
+          "E": 0
+        },
+        {
+          "select": {
+            "colors": [
+              "#24873f"
+            ]
+          },
+          "like": "items/emerald",
+          "E": 30
+        },
+        {
+          "select": {
+            "colors": [
+              "#3dc35a"
+            ]
+          },
+          "like": "items/emerald",
+          "E": 60
+        },
+        {
+          "select": {
+            "colors": [
+              "#7af58a"
+            ]
+          },
+          "like": "items/emerald",
+          "E": 110
+        },
+        {
+          "select": {
+            "colors": [
+              "#d4ffd9"
+            ]
+          },
+          "like": "items/emerald",
+          "E": 160
         }
       ]
     }

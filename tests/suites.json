@@ -33,6 +33,12 @@
       "saw_glue.mjs",
       "saw_budget.mjs",
       "reach_shape.mjs"
+    ],
+    "rail": [
+      "rail_rules.mjs",
+      "rail_glue.mjs",
+      "station_rules.mjs",
+      "station_glue.mjs"
     ]
   },
   "support_files": {}

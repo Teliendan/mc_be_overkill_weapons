@@ -34,7 +34,7 @@
         },
         {
           "path": "overkill_weapons_bp/scripts/main.js",
-          "sha256": "a9861c56ac0e7eec1145be39129f069fcb5e51b964e743bee1afd49bb1951c4b"
+          "sha256": "896237fdd710b967a12bf9a48d442fa22c95c0d4d3eb077ac5640a0572535bbf"
         }
       ]
     },
@@ -150,6 +150,84 @@
         {
           "path": "overkill_weapons_bp/scripts/saw_weapon.js",
           "sha256": "63d8110b807d0b21be83b7541593fc5ce5acf2ddb83b1c1c1610e3982b610d6a"
+        }
+      ]
+    },
+    {
+      "id": "okw:railgun",
+      "slug": "railgun",
+      "name": "Railgun",
+      "kind": "item",
+      "aliases": [],
+      "nativeIds": [
+        "okw:railgun"
+      ],
+      "obtaining": [
+        {
+          "id": "okw:railgun/obtain",
+          "kind": "crafting",
+          "related": [
+            "okw:charging_station"
+          ],
+          "text": "Craft it at a crafting table from two Lightning Rods, a Spyglass, two Diamonds, a Block of Redstone and a Gold Ingot. The recipe unlocks once you pick up an Amethyst Shard. A new Railgun is fully charged."
+        }
+      ],
+      "relations": [],
+      "evidence": [
+        {
+          "path": "overkill_weapons_bp/items/railgun.json",
+          "sha256": "2c26d99a5653fab199d8d3af6dada0abb94960000596761a01ac4100b0b22f4c"
+        },
+        {
+          "path": "overkill_weapons_bp/recipes/railgun.json",
+          "sha256": "09f0fb75e133c645605b6a42cc535c862832ee1b1adc7db48d91304c0e0d55d7"
+        },
+        {
+          "path": "overkill_weapons_bp/scripts/rail_rules.js",
+          "sha256": "f02dc92ba57123344b4c47cc3c5efc8660d53862fc3e124d7fee90301541790b"
+        },
+        {
+          "path": "overkill_weapons_bp/scripts/railgun.js",
+          "sha256": "d927415bae9e39056db641ea196dd647285c637533e3dc75857b2c9c05c8c18c"
+        }
+      ]
+    },
+    {
+      "id": "okw:charging_station",
+      "slug": "charging-station",
+      "name": "Charging Station",
+      "kind": "block",
+      "aliases": [],
+      "nativeIds": [
+        "okw:charging_station"
+      ],
+      "obtaining": [
+        {
+          "id": "okw:charging_station/obtain",
+          "kind": "crafting",
+          "related": [
+            "okw:railgun"
+          ],
+          "text": "Craft it at a crafting table from four Diamonds, a Lightning Rod, two Blocks of Copper, a Block of Amethyst and a Block of Redstone. The recipe unlocks once you pick up an Amethyst Shard."
+        }
+      ],
+      "relations": [],
+      "evidence": [
+        {
+          "path": "overkill_weapons_bp/blocks/charging_station.json",
+          "sha256": "15924c2a784f2a9366e13d7ff1274a8beff66c92df1669b8251ab6de1417cd76"
+        },
+        {
+          "path": "overkill_weapons_bp/recipes/charging_station.json",
+          "sha256": "c59c1fbaafbf0a7bd91f9056f4ac6968803fb6c2af8ad116782533eb99fa882f"
+        },
+        {
+          "path": "overkill_weapons_bp/scripts/station.js",
+          "sha256": "5f719598d795f8ebc560b82ebc8db1af1d250382d01b6c06e82ea1516cd288f4"
+        },
+        {
+          "path": "overkill_weapons_bp/scripts/station_rules.js",
+          "sha256": "afbb7708674a1a8b7a14febdf023612f2473a6f0450f7f1e3b18307bd3116b50"
         }
       ]
     }

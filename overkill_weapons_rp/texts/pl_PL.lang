@@ -5,3 +5,5 @@ pack.description=v0.10.1 · Paczka zasobów Overkill Weapon Pack: tekstury, mode
 item.okw:fuel_can=Kanister z paliwem
 item.okw:flamethrower=Miotacz ognia
 item.okw:chainsaw=Piła łańcuchowa
+item.okw:railgun=Działo szynowe
+tile.okw:charging_station.name=Stacja ładowania

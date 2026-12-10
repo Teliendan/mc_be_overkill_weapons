@@ -71,7 +71,7 @@
           }
         },
         "pack.description": {
-          "source": "Overkill Weapon Pack behavior pack: grenades, a flamethrower, a chainsaw and fuel cans.",
+          "source": "Overkill Weapon Pack behavior pack: grenades, a flamethrower, a chainsaw, fuel cans and a railgun.",
           "context": {
             "meaning": "Pack title or description for overkill_weapons_bp. BP means behavior pack; RP means resource pack. Keep mod brands unchanged.",
             "location": "overkill_weapons_bp: pack selection screen",
@@ -83,43 +83,43 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Balíček chování Overkill Weapon Pack: granáty, plamenomet, motorová pila a kanystry s palivem.",
-              "based_on": "cb084d7b1575ed809189f69d214f8053407c9e412865d0e300f6805f567a546a",
+              "text": "Balíček chování Overkill Weapon Pack: granáty, plamenomet, motorová pila, kanystry s palivem a railgun.",
+              "based_on": "26b3e83ce48d8b30b11155d9fdca0bf9ad25da013cf7f9b7e588c12dc8d53746",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Pack de comportamientos de Overkill Weapon Pack: granadas, un lanzallamas, una motosierra y bidones de combustible.",
-              "based_on": "cb084d7b1575ed809189f69d214f8053407c9e412865d0e300f6805f567a546a",
+              "text": "Pack de comportamientos de Overkill Weapon Pack: granadas, un lanzallamas, una motosierra, bidones de combustible y un cañón de riel.",
+              "based_on": "26b3e83ce48d8b30b11155d9fdca0bf9ad25da013cf7f9b7e588c12dc8d53746",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Pack de comportamiento de Overkill Weapon Pack: granadas, un lanzallamas, una motosierra y bidones de combustible.",
-              "based_on": "cb084d7b1575ed809189f69d214f8053407c9e412865d0e300f6805f567a546a",
+              "text": "Pack de comportamiento de Overkill Weapon Pack: granadas, un lanzallamas, una motosierra, bidones de combustible y un cañón de riel.",
+              "based_on": "26b3e83ce48d8b30b11155d9fdca0bf9ad25da013cf7f9b7e588c12dc8d53746",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Pack de comportamento do Overkill Weapon Pack: granadas, um lança-chamas, uma motosserra e jerricãs de combustível.",
-              "based_on": "cb084d7b1575ed809189f69d214f8053407c9e412865d0e300f6805f567a546a",
+              "text": "Pack de comportamento do Overkill Weapon Pack: granadas, um lança-chamas, uma motosserra, jerricãs de combustível e um canhão de trilho.",
+              "based_on": "26b3e83ce48d8b30b11155d9fdca0bf9ad25da013cf7f9b7e588c12dc8d53746",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Pacote de comportamento do Overkill Weapon Pack: granadas, um lança-chamas, uma motosserra e galões de combustível.",
-              "based_on": "cb084d7b1575ed809189f69d214f8053407c9e412865d0e300f6805f567a546a",
+              "text": "Pacote de comportamento do Overkill Weapon Pack: granadas, um lança-chamas, uma motosserra, galões de combustível e um canhão de trilho.",
+              "based_on": "26b3e83ce48d8b30b11155d9fdca0bf9ad25da013cf7f9b7e588c12dc8d53746",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Verhaltenspaket für Overkill Weapon Pack: Granaten, ein Flammenwerfer, eine Kettensäge und Kraftstoffkanister.",
-              "based_on": "cb084d7b1575ed809189f69d214f8053407c9e412865d0e300f6805f567a546a",
+              "text": "Verhaltenspaket für Overkill Weapon Pack: Granaten, ein Flammenwerfer, eine Kettensäge, Kraftstoffkanister und eine Railgun.",
+              "based_on": "26b3e83ce48d8b30b11155d9fdca0bf9ad25da013cf7f9b7e588c12dc8d53746",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Pack de comportement d'Overkill Weapon Pack : des grenades, un lance-flammes, une tronçonneuse et des jerricans de carburant.",
-              "based_on": "cb084d7b1575ed809189f69d214f8053407c9e412865d0e300f6805f567a546a",
+              "text": "Pack de comportement d'Overkill Weapon Pack : des grenades, un lance-flammes, une tronçonneuse, des jerricans de carburant et un canon électrique.",
+              "based_on": "26b3e83ce48d8b30b11155d9fdca0bf9ad25da013cf7f9b7e588c12dc8d53746",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Paczka zachowań Overkill Weapon Pack: granaty, miotacz ognia, piła łańcuchowa i kanistry z paliwem.",
-              "based_on": "cb084d7b1575ed809189f69d214f8053407c9e412865d0e300f6805f567a546a",
+              "text": "Paczka zachowań Overkill Weapon Pack: granaty, miotacz ognia, piła łańcuchowa, kanistry z paliwem i działo szynowe.",
+              "based_on": "26b3e83ce48d8b30b11155d9fdca0bf9ad25da013cf7f9b7e588c12dc8d53746",
               "status": "ai-draft"
             }
           }
@@ -557,6 +557,114 @@
             "pl_PL": {
               "text": "Piła łańcuchowa",
               "based_on": "d9ba6a8e97c161605cbcc2c04f2dc6abc54e2db41bc5ff11ca7cc384e53bbadc",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "item.okw:railgun": {
+          "source": "Railgun",
+          "context": {
+            "meaning": "Hold-to-charge electromagnetic rail weapon that fires an instant piercing beam; its charge (shots left) is shown as its durability bar. A science-fiction railgun, not a minecart rail or a vanilla item.",
+            "location": "overkill_weapons_rp: inventory tooltip, item name",
+            "trigger": "Viewed in inventory, Creative inventory or when held.",
+            "tone": "Clear Minecraft UI",
+            "grammar": "Standalone noun phrase, no sentence punctuation.",
+            "constraints": "Preserve namespace IDs, commands, coordinates, color codes, placeholder order and lore proper names. Action-bar labels must stay short; no assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Railgun",
+              "based_on": "fe1f790eff0486d23893562589ac859e7a2b7961db59922854b51bf0de9b4085",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Cañón de riel",
+              "based_on": "fe1f790eff0486d23893562589ac859e7a2b7961db59922854b51bf0de9b4085",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Cañón de riel",
+              "based_on": "fe1f790eff0486d23893562589ac859e7a2b7961db59922854b51bf0de9b4085",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Canhão de trilho",
+              "based_on": "fe1f790eff0486d23893562589ac859e7a2b7961db59922854b51bf0de9b4085",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Canhão de trilho",
+              "based_on": "fe1f790eff0486d23893562589ac859e7a2b7961db59922854b51bf0de9b4085",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Railgun",
+              "based_on": "fe1f790eff0486d23893562589ac859e7a2b7961db59922854b51bf0de9b4085",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Canon électrique",
+              "based_on": "fe1f790eff0486d23893562589ac859e7a2b7961db59922854b51bf0de9b4085",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Działo szynowe",
+              "based_on": "fe1f790eff0486d23893562589ac859e7a2b7961db59922854b51bf0de9b4085",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tile.okw:charging_station.name": {
+          "source": "Charging Station",
+          "context": {
+            "meaning": "Placeable block that holds one Railgun and recharges it one shot at a time; the gun is shown lying in it.",
+            "location": "overkill_weapons_rp: block name in the inventory and when targeted",
+            "trigger": "Viewed in inventory, Creative inventory or block targeting.",
+            "tone": "Clear Minecraft UI",
+            "grammar": "Standalone noun phrase, no sentence punctuation.",
+            "constraints": "Preserve namespace IDs, commands, coordinates, color codes, placeholder order and lore proper names. Action-bar labels must stay short; no assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Nabíjecí stanice",
+              "based_on": "ced2cc988a06cbe48a9a3b41273ec87a6a0fa10bc1ccf801d662626772c80473",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Estación de carga",
+              "based_on": "ced2cc988a06cbe48a9a3b41273ec87a6a0fa10bc1ccf801d662626772c80473",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Estación de carga",
+              "based_on": "ced2cc988a06cbe48a9a3b41273ec87a6a0fa10bc1ccf801d662626772c80473",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Estação de carregamento",
+              "based_on": "ced2cc988a06cbe48a9a3b41273ec87a6a0fa10bc1ccf801d662626772c80473",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Estação de carregamento",
+              "based_on": "ced2cc988a06cbe48a9a3b41273ec87a6a0fa10bc1ccf801d662626772c80473",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Ladestation",
+              "based_on": "ced2cc988a06cbe48a9a3b41273ec87a6a0fa10bc1ccf801d662626772c80473",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Station de recharge",
+              "based_on": "ced2cc988a06cbe48a9a3b41273ec87a6a0fa10bc1ccf801d662626772c80473",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Stacja ładowania",
+              "based_on": "ced2cc988a06cbe48a9a3b41273ec87a6a0fa10bc1ccf801d662626772c80473",
               "status": "ai-draft"
             }
           }

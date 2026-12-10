@@ -1,0 +1,7 @@
+{
+  "format_version": "1.21.30",
+  "minecraft:texture_set": {
+    "color": "railgun_charge_0",
+    "metalness_emissive_roughness_subsurface": "railgun_charge_0_mers"
+  }
+}

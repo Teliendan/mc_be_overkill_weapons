@@ -1,0 +1,32 @@
+{
+    "format_version": "1.10.0",
+    "render_controllers": {
+        "controller.render.okw.railgun": {
+            "arrays": {
+                "textures": {
+                    "array.okw_charge_frames": [
+                        "texture.default",
+                        "texture.charge_1",
+                        "texture.charge_2",
+                        "texture.charge_3",
+                        "texture.charge_4",
+                        "texture.charge_5",
+                        "texture.charge_6",
+                        "texture.charge_7",
+                        "texture.charge_8"
+                    ]
+                }
+            },
+            "geometry": "geometry.default",
+            "materials": [
+                {
+                    "*": "variable.is_enchanted ? material.enchanted : material.default"
+                }
+            ],
+            "textures": [
+                "array.okw_charge_frames[variable.charge_frame]",
+                "texture.enchanted"
+            ]
+        }
+    }
+}

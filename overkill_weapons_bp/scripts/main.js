@@ -1,5 +1,7 @@
 import { world, system, EntityDamageCause } from "@minecraft/server";
 import "./fuel_weapons.js";
+import "./railgun.js";
+import "./station.js";
 import { blockBefore } from "./ray_reach.js";
 
 const PROJECTILE_ID = "okw:grenade_projectile";

@@ -47,5 +47,31 @@
         "sha256": "39a1b37cae8fcd483acbe7d90af535d94d6968fb7f9c6384447d8080884c0c92"
       }
     ]
+  },
+  {
+    "featureId": "okw:railgun",
+    "id": "okw:railgun/dive_flicker",
+    "text": "When you dive while charging the Railgun, your hotbar selection jumps to another slot and back for a moment as it stops. It comes back by itself; surface and hold use again.",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/scripts/fuel_rules.js",
+        "sha256": "0cb4d81bdccb716a68d42774f55d1705730d7ab1ddfe65c0b7c52c4b3bbec9a7"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/railgun.js",
+        "sha256": "d927415bae9e39056db641ea196dd647285c637533e3dc75857b2c9c05c8c18c"
+      }
+    ]
+  },
+  {
+    "featureId": "okw:charging_station",
+    "id": "okw:charging_station/attached_blocks",
+    "text": "A torch, button or other small block placed on the cradle side of the station overlaps the gun inside. Place it on another side of the station instead.",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/blocks/charging_station.json",
+        "sha256": "15924c2a784f2a9366e13d7ff1274a8beff66c92df1669b8251ab6de1417cd76"
+      }
+    ]
   }
 ]

@@ -5,3 +5,5 @@ pack.description=v0.10.1 · Ressourcenpaket für Overkill Weapon Pack: Texturen,
 item.okw:fuel_can=Kraftstoffkanister
 item.okw:flamethrower=Flammenwerfer
 item.okw:chainsaw=Kettensäge
+item.okw:railgun=Railgun
+tile.okw:charging_station.name=Ladestation

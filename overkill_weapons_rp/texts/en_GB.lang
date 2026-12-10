@@ -6,3 +6,5 @@ pack.description=v0.10.1 · Overkill Weapon Pack resource pack: textures, models
 item.okw:fuel_can=Fuel Can
 item.okw:flamethrower=Flamethrower
 item.okw:chainsaw=Chainsaw
+item.okw:railgun=Railgun
+tile.okw:charging_station.name=Charging Station

@@ -5,3 +5,5 @@ pack.description=v0.10.1 · Pacote de recursos do Overkill Weapon Pack: texturas
 item.okw:fuel_can=Galão de combustível
 item.okw:flamethrower=Lança-chamas
 item.okw:chainsaw=Motosserra
+item.okw:railgun=Canhão de trilho
+tile.okw:charging_station.name=Estação de carregamento

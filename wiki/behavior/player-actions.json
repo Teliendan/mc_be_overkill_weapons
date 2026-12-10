@@ -18,7 +18,7 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/main.js",
-        "sha256": "a9861c56ac0e7eec1145be39129f069fcb5e51b964e743bee1afd49bb1951c4b"
+        "sha256": "896237fdd710b967a12bf9a48d442fa22c95c0d4d3eb077ac5640a0572535bbf"
       },
       {
         "path": "overkill_weapons_rp/entity/grenade_projectile.entity.json",
@@ -49,7 +49,7 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/main.js",
-        "sha256": "a9861c56ac0e7eec1145be39129f069fcb5e51b964e743bee1afd49bb1951c4b"
+        "sha256": "896237fdd710b967a12bf9a48d442fa22c95c0d4d3eb077ac5640a0572535bbf"
       }
     ]
   },
@@ -72,7 +72,7 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/main.js",
-        "sha256": "a9861c56ac0e7eec1145be39129f069fcb5e51b964e743bee1afd49bb1951c4b"
+        "sha256": "896237fdd710b967a12bf9a48d442fa22c95c0d4d3eb077ac5640a0572535bbf"
       }
     ]
   },
@@ -95,7 +95,7 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/main.js",
-        "sha256": "a9861c56ac0e7eec1145be39129f069fcb5e51b964e743bee1afd49bb1951c4b"
+        "sha256": "896237fdd710b967a12bf9a48d442fa22c95c0d4d3eb077ac5640a0572535bbf"
       },
       {
         "path": "overkill_weapons_bp/manifest.json",
@@ -122,7 +122,7 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/main.js",
-        "sha256": "a9861c56ac0e7eec1145be39129f069fcb5e51b964e743bee1afd49bb1951c4b"
+        "sha256": "896237fdd710b967a12bf9a48d442fa22c95c0d4d3eb077ac5640a0572535bbf"
       },
       {
         "path": "overkill_weapons_bp/manifest.json",
@@ -149,7 +149,7 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/main.js",
-        "sha256": "a9861c56ac0e7eec1145be39129f069fcb5e51b964e743bee1afd49bb1951c4b"
+        "sha256": "896237fdd710b967a12bf9a48d442fa22c95c0d4d3eb077ac5640a0572535bbf"
       }
     ]
   },
@@ -172,7 +172,7 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/main.js",
-        "sha256": "a9861c56ac0e7eec1145be39129f069fcb5e51b964e743bee1afd49bb1951c4b"
+        "sha256": "896237fdd710b967a12bf9a48d442fa22c95c0d4d3eb077ac5640a0572535bbf"
       }
     ]
   },
@@ -778,6 +778,205 @@
       {
         "path": "overkill_weapons_bp/scripts/fuel_weapons.js",
         "sha256": "7258f6348f086e8fd63071bba8338d2d3f6544cbcc3c7c88244417ca773680de"
+      }
+    ]
+  },
+  {
+    "featureId": "okw:railgun",
+    "id": "okw:railgun/charge",
+    "text": "Hold use to charge it: a green bar along the gun fills over {{okw:railgun/charge}} seconds while your view zooms in and you move slower. When it is full you hear a chime and see sparks, and it stays charged for as long as you hold. Release to fire.",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/items/railgun.json",
+        "sha256": "2c26d99a5653fab199d8d3af6dada0abb94960000596761a01ac4100b0b22f4c"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/rail_rules.js",
+        "sha256": "f02dc92ba57123344b4c47cc3c5efc8660d53862fc3e124d7fee90301541790b"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/railgun.js",
+        "sha256": "d927415bae9e39056db641ea196dd647285c637533e3dc75857b2c9c05c8c18c"
+      }
+    ]
+  },
+  {
+    "featureId": "okw:railgun",
+    "id": "okw:railgun/shot",
+    "text": "The shot is an instant green beam up to {{okw:railgun/range}} blocks long. It passes through creatures and hurts each one in its line, up to ten, for {{okw:railgun/damage}} damage: enough to kill a Ghast, Blaze, Skeleton or Wither Skeleton in one hit. Solid blocks stop it; tall grass, flowers and water do not.",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/scripts/rail_rules.js",
+        "sha256": "f02dc92ba57123344b4c47cc3c5efc8660d53862fc3e124d7fee90301541790b"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/railgun.js",
+        "sha256": "d927415bae9e39056db641ea196dd647285c637533e3dc75857b2c9c05c8c18c"
+      }
+    ]
+  },
+  {
+    "featureId": "okw:railgun",
+    "id": "okw:railgun/friendly-fire",
+    "text": "Friendly fire: the beam also hurts pets and villagers in its line, and other players while Friendly fire is on in the world settings. Your kills count as yours, with the XP and the drops only a player kill gives.",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/scripts/rail_rules.js",
+        "sha256": "f02dc92ba57123344b4c47cc3c5efc8660d53862fc3e124d7fee90301541790b"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/railgun.js",
+        "sha256": "d927415bae9e39056db641ea196dd647285c637533e3dc75857b2c9c05c8c18c"
+      }
+    ]
+  },
+  {
+    "featureId": "okw:railgun",
+    "id": "okw:railgun/fireballs",
+    "text": "The beam destroys Ghast and Blaze fireballs it crosses, so a well-aimed shot stops one in the air.",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/scripts/rail_rules.js",
+        "sha256": "f02dc92ba57123344b4c47cc3c5efc8660d53862fc3e124d7fee90301541790b"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/railgun.js",
+        "sha256": "d927415bae9e39056db641ea196dd647285c637533e3dc75857b2c9c05c8c18c"
+      }
+    ]
+  },
+  {
+    "featureId": "okw:railgun",
+    "id": "okw:railgun/cancel",
+    "text": "Let go before the bar is full, switch slots or drop the gun, and nothing fires: the charge winds down and no shot is spent.",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/scripts/rail_rules.js",
+        "sha256": "f02dc92ba57123344b4c47cc3c5efc8660d53862fc3e124d7fee90301541790b"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/railgun.js",
+        "sha256": "d927415bae9e39056db641ea196dd647285c637533e3dc75857b2c9c05c8c18c"
+      }
+    ]
+  },
+  {
+    "featureId": "okw:railgun",
+    "id": "okw:railgun/shots",
+    "text": "Each shot uses one of its {{okw:railgun/shots}} charges from its durability bar. Empty, it only clicks. Recharge it in a Charging Station; nothing else refills it. In Creative it uses no charge.",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/items/railgun.json",
+        "sha256": "2c26d99a5653fab199d8d3af6dada0abb94960000596761a01ac4100b0b22f4c"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/rail_rules.js",
+        "sha256": "f02dc92ba57123344b4c47cc3c5efc8660d53862fc3e124d7fee90301541790b"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/railgun.js",
+        "sha256": "d927415bae9e39056db641ea196dd647285c637533e3dc75857b2c9c05c8c18c"
+      }
+    ]
+  },
+  {
+    "featureId": "okw:railgun",
+    "id": "okw:railgun/water",
+    "text": "With your head under water it does not charge: you cannot start it there, and diving while charging stops it with a fizz. Shooting into water from above works.",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/scripts/fuel_rules.js",
+        "sha256": "0cb4d81bdccb716a68d42774f55d1705730d7ab1ddfe65c0b7c52c4b3bbec9a7"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/rail_rules.js",
+        "sha256": "f02dc92ba57123344b4c47cc3c5efc8660d53862fc3e124d7fee90301541790b"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/railgun.js",
+        "sha256": "d927415bae9e39056db641ea196dd647285c637533e3dc75857b2c9c05c8c18c"
+      }
+    ]
+  },
+  {
+    "featureId": "okw:railgun",
+    "id": "okw:railgun/tool",
+    "text": "Left-click is a plain punch that never wears it down. It cannot be enchanted or repaired on an anvil.",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/items/railgun.json",
+        "sha256": "2c26d99a5653fab199d8d3af6dada0abb94960000596761a01ac4100b0b22f4c"
+      }
+    ]
+  },
+  {
+    "featureId": "okw:charging_station",
+    "id": "okw:charging_station/place",
+    "text": "Place it on any side of a block, like an Item Frame: on a wall the cradle faces out, on the floor or ceiling the gun lines up with the way you face. Pistons cannot move it.",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/blocks/charging_station.json",
+        "sha256": "15924c2a784f2a9366e13d7ff1274a8beff66c92df1669b8251ab6de1417cd76"
+      }
+    ]
+  },
+  {
+    "featureId": "okw:charging_station",
+    "id": "okw:charging_station/use",
+    "text": "Use it while holding a Railgun to put the gun in. Use it again, with anything in your hand, to take the gun out: it goes to your empty hand, else into your inventory, else drops on top. The gun keeps its charge and its name.",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/scripts/station.js",
+        "sha256": "5f719598d795f8ebc560b82ebc8db1af1d250382d01b6c06e82ea1516cd288f4"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/station_rules.js",
+        "sha256": "afbb7708674a1a8b7a14febdf023612f2473a6f0450f7f1e3b18307bd3116b50"
+      }
+    ]
+  },
+  {
+    "featureId": "okw:charging_station",
+    "id": "okw:charging_station/charge",
+    "text": "A gun inside gains one shot every {{okw:charging_station/per-shot}} seconds, so an empty Railgun is full in four minutes. Like a furnace, it charges only while you are nearby and its area is loaded; it pauses while you are away.",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/blocks/charging_station.json",
+        "sha256": "15924c2a784f2a9366e13d7ff1274a8beff66c92df1669b8251ab6de1417cd76"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/station_rules.js",
+        "sha256": "afbb7708674a1a8b7a14febdf023612f2473a6f0450f7f1e3b18307bd3116b50"
+      }
+    ]
+  },
+  {
+    "featureId": "okw:charging_station",
+    "id": "okw:charging_station/display",
+    "text": "You see the gun lying in the cradle, its charge as five green segments (one per four shots) and a lamp: dark when empty, dim green while charging, bright green with a chime when full. It gives off a little light while it holds a gun.",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/blocks/charging_station.json",
+        "sha256": "15924c2a784f2a9366e13d7ff1274a8beff66c92df1669b8251ab6de1417cd76"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/station.js",
+        "sha256": "5f719598d795f8ebc560b82ebc8db1af1d250382d01b6c06e82ea1516cd288f4"
+      }
+    ]
+  },
+  {
+    "featureId": "okw:charging_station",
+    "id": "okw:charging_station/break",
+    "text": "Breaking the station drops it and the gun inside, with the gun's charge and name.",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/blocks/charging_station.json",
+        "sha256": "15924c2a784f2a9366e13d7ff1274a8beff66c92df1669b8251ab6de1417cd76"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/station.js",
+        "sha256": "5f719598d795f8ebc560b82ebc8db1af1d250382d01b6c06e82ea1516cd288f4"
       }
     ]
   }

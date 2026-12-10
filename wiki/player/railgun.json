@@ -1,0 +1,22 @@
+[
+  {
+    "featureId": "okw:railgun",
+    "details": {
+      "summary": "A charged long-range gun: hold use to charge, release to fire an instant green beam that passes through every creature in its line. It holds a limited number of shots and recharges only in a Charging Station."
+    },
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/items/railgun.json",
+        "sha256": "2c26d99a5653fab199d8d3af6dada0abb94960000596761a01ac4100b0b22f4c"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/rail_rules.js",
+        "sha256": "f02dc92ba57123344b4c47cc3c5efc8660d53862fc3e124d7fee90301541790b"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/railgun.js",
+        "sha256": "d927415bae9e39056db641ea196dd647285c637533e3dc75857b2c9c05c8c18c"
+      }
+    ]
+  }
+]
