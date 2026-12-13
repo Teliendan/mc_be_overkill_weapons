@@ -2,6 +2,18 @@
 
 Player-facing changes of each published release, newest first.
 
+## 0.11.0 (2026-12-14)
+
+### New
+
+- **Railgun**: Hold use to charge it for two seconds while you zoom in, then release to fire an instant green beam up to 64 blocks. It hurts every creature in its line for 30 damage, enough for a Ghast, Blaze or Wither Skeleton in one hit, destroys fireballs it crosses and sets off End Crystals. It holds 20 shots.
+- **Charging Station**: Put a Railgun in it to recharge one shot every 12 seconds while you are nearby. It shows the gun inside it, its charge, and a lamp that pulses while charging and turns bright green when full.
+
+### Changed
+
+- **Flamethrower**: It now breaks Icicles it aims at, except the top segment where an icicle attaches. Its jet burns up Snowballs, Ice Balls, Llama spit and arrows, even arrows stuck in the ground, and sets off Grenades flying into it. The Chainsaw ignores projectiles.
+- Now needs Minecraft Bedrock 1.26.70 or newer.
+
 ## 0.10.1 (2026-12-06)
 
 ### Changed
