@@ -14,6 +14,26 @@
           0
         ]
       },
+      "item_display_transforms": {
+        "gui": {
+          "rotation": [
+            30,
+            225,
+            0
+          ],
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.625,
+            0.625,
+            0.625
+          ],
+          "fit_to_frame": false
+        }
+      },
       "bones": [
         {
           "name": "station",
@@ -1889,63 +1909,69 @@
               "uv": {
                 "north": {
                   "uv": [
-                    16,
-                    16
+                    0,
+                    0
                   ],
                   "uv_size": [
-                    4,
-                    4
-                  ]
+                    32,
+                    32
+                  ],
+                  "material_instance": "lamp"
                 },
                 "south": {
                   "uv": [
-                    16,
-                    16
+                    0,
+                    0
                   ],
                   "uv_size": [
-                    4,
-                    4
-                  ]
+                    32,
+                    32
+                  ],
+                  "material_instance": "lamp"
                 },
                 "east": {
                   "uv": [
-                    16,
-                    16
+                    0,
+                    0
                   ],
                   "uv_size": [
-                    4,
-                    4
-                  ]
+                    32,
+                    32
+                  ],
+                  "material_instance": "lamp"
                 },
                 "west": {
                   "uv": [
-                    16,
-                    16
+                    0,
+                    0
                   ],
                   "uv_size": [
-                    4,
-                    4
-                  ]
+                    32,
+                    32
+                  ],
+                  "material_instance": "lamp"
                 },
                 "up": {
                   "uv": [
-                    16,
-                    16
+                    0,
+                    0
                   ],
                   "uv_size": [
-                    4,
-                    4
-                  ]
+                    32,
+                    32
+                  ],
+                  "material_instance": "lamp"
                 },
                 "down": {
                   "uv": [
-                    16,
-                    16
+                    0,
+                    0
                   ],
                   "uv_size": [
-                    4,
-                    4
-                  ]
+                    32,
+                    32
+                  ],
+                  "material_instance": "lamp"
                 }
               }
             }

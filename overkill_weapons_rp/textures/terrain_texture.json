@@ -6,6 +6,9 @@
     "texture_data": {
         "okw_charging_station": {
             "textures": "textures/blocks/okw_charging_station"
+        },
+        "okw_station_lamp": {
+            "textures": "textures/blocks/okw_station_lamp"
         }
     }
 }

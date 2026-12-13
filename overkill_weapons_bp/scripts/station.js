@@ -2,6 +2,8 @@
 // its chunk ticks. Rules are pure (station_rules.js); this file is the block's custom component.
 // Cost: nothing while empty or full (the minecraft:tick exists only in the charging permutations); 1 callback per 12 s
 // per charging station; use and break on demand.
+// Two components: okw:charging_station (use, break) on every state, okw:station_charger (onTick) only in the charging
+// states beside their minecraft:tick (an onTick component on a state without it logs a Content Log error).
 import { world, system, ItemStack } from "@minecraft/server";
 import { RAILGUN } from "./rail_rules.js";
 import { GUN, BAR, REST, interactAction, chargeStep, shotsOf, statesFor, damageFor, shotsFor, nameKey } from "./station_rules.js";
@@ -63,7 +65,7 @@ function remove(block, dimension, player, container, slot, shots) {
   sound(dimension, SOUND_REMOVE, block);
 }
 
-const component = {
+const station = {
   onPlayerInteract({ block, dimension, player }) {
     if (!player) return;
     const container = player.getComponent("minecraft:inventory")?.container;
@@ -74,15 +76,6 @@ const component = {
     const action = interactAction(shots, held?.typeId);
     if (action === "insert") insert(block, dimension, player, container, slot, held);
     else if (action === "remove") remove(block, dimension, player, container, slot, shots);
-  },
-  onTick({ block, dimension }) {
-    const step = chargeStep(storedShots(block.permutation));
-    if (!step) return;
-    block.setPermutation(withShots(block.permutation, step.shots));
-    if (step.full) {
-      sound(dimension, SOUND_FULL, block);
-      try { dimension.spawnParticle(PARTICLE_FULL, center(block)); } catch { /* cosmetic only */ }
-    }
   },
   // Any destruction (player, explosion, setblock destroy): the stored gun drops with its charge and name. Spawning is
   // deferred a tick (write privilege inside onBreak is not documented: bedrock-scripting performance.md).
@@ -97,6 +90,19 @@ const component = {
   },
 };
 
+const charger = {
+  onTick({ block, dimension }) {
+    const step = chargeStep(storedShots(block.permutation));
+    if (!step) return;
+    block.setPermutation(withShots(block.permutation, step.shots));
+    if (step.full) {
+      sound(dimension, SOUND_FULL, block);
+      try { dimension.spawnParticle(PARTICLE_FULL, center(block)); } catch { /* cosmetic only */ }
+    }
+  },
+};
+
 system.beforeEvents.startup.subscribe(({ blockComponentRegistry }) => {
-  blockComponentRegistry.registerCustomComponent("okw:charging_station", component);
+  blockComponentRegistry.registerCustomComponent("okw:charging_station", station);
+  blockComponentRegistry.registerCustomComponent("okw:station_charger", charger);
 });

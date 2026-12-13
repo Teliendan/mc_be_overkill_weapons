@@ -19,11 +19,15 @@ const gun = (damage, name) => {
   return s;
 };
 
-let component;
+let component, charger;
 async function scenario() {
   mock.reset();
   await import(`../overkill_weapons_bp/scripts/station.js?run=${Math.random()}`);
-  mock.fire("startup", { blockComponentRegistry: { registerCustomComponent: (id, c) => { assert.equal(id, "okw:charging_station"); component = c; } } }, "sysbefore");
+  const registered = {};
+  mock.fire("startup", { blockComponentRegistry: { registerCustomComponent: (id, c) => { registered[id] = c; } } }, "sysbefore");
+  assert.deepEqual(Object.keys(registered).sort(), ["okw:charging_station", "okw:station_charger"]);
+  ({ "okw:charging_station": component, "okw:station_charger": charger } = registered);
+  assert.ok(!component.onTick, "the use/break component never ticks: it sits on states without minecraft:tick");
   const dimension = mock.dimension();
   const log = { sounds: [], particles: [], items: [] };
   dimension.playSound = (id) => log.sounds.push(id);
@@ -42,7 +46,7 @@ async function scenario() {
 }
 const states = (block) => block.permutation.getAllStates();
 const use = (s) => component.onPlayerInteract({ block: s.block, dimension: s.dimension, player: s.player });
-const tick = (s) => component.onTick({ block: s.block, dimension: s.dimension });
+const tick = (s) => charger.onTick({ block: s.block, dimension: s.dimension });
 
 { // insert a named gun with 7 shots, it charges, chimes once at 20, and comes back named and full
   const s = await scenario();

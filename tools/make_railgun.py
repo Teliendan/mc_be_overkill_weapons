@@ -96,13 +96,14 @@ def held_grid(frame):
     charged = frame >= SEGMENTS
     for k, c in enumerate(BAR_COLS):
         on = k < lit
-        rows[BAR_ROWS[0]][c] = ('Q' if charged else 'P') if on else 'M'
-        rows[BAR_ROWS[1]][c] = 'O' if on else 'L'
+        # Owner 2026-12-13: glow from dark green to light green, never white (Q, the palest step, is not used).
+        rows[BAR_ROWS[0]][c] = ('P' if charged else 'O') if on else 'M'
+        rows[BAR_ROWS[1]][c] = ('O' if charged else 'N') if on else 'L'
     for c in BORE_COLS:  # two rows: one grid row alone is a dotted diagonal
-        rows[BORE_ROWS[0]][c] = 'Q' if charged else 'N'
-        rows[BORE_ROWS[1]][c] = 'P' if charged else 'M'
+        rows[BORE_ROWS[0]][c] = 'P' if charged else 'N'
+        rows[BORE_ROWS[1]][c] = 'O' if charged else 'M'
     for k, (r, c) in enumerate(EMITTER):
-        rows[r][c] = ('Q' if k == 0 else 'P') if charged else ('O' if k == 0 else 'N')
+        rows[r][c] = ('P' if k == 0 else 'O') if charged else ('N' if k == 0 else 'M')
     return [''.join(r) for r in rows]
 
 
@@ -222,7 +223,7 @@ def station_texture():
         for x in range(16):
             img.putpixel((x, y), _ramp('copper', 3) if y == 12 else _ramp('steel', 4 if y == 10 else 3))
     flat = {'wall': ('steel', 4), 'copper': ('copper', 4), 'gun': ('steel', 2), 'off': ('green', 1), 'dim': ('green', 2),
-            'bright': ('green', 4), 'lamp_off': ('steel', 1), 'gold': ('gold', 2), 'rail': ('steel', 5), 'bottom': ('steel', 1)}
+            'bright': ('green', 3), 'lamp_off': ('steel', 1), 'gold': ('gold', 2), 'rail': ('steel', 5), 'bottom': ('steel', 1)}
     for name, (u, v) in SW.items():
         ramp, step = flat[name]
         for y in range(4):
@@ -277,15 +278,86 @@ def station_geometry():
         visibility[f'seg{k}_on'] = f'{bar} >= {k + 1}'
         visibility[f'seg{k}_off'] = f'{gun} && {bar} < {k + 1}'
     lamp = [5, 14, 5.5]
-    for name, sw, cond in (('lamp_off', 'lamp_off', f'!{gun}'), ('lamp_charge', 'dim', f'{gun} && {bar} < 5'),
-                           ('lamp_full', 'bright', f'{bar} == 5')):
-        bones.append({'name': name, 'pivot': [0, 0, 0], 'cubes': [_cube(lamp, [2, 1, 2], _swatch(sw))]})
+    pulse = {f: {'uv': [0, 0], 'uv_size': [32, 32], 'material_instance': 'lamp'} for f in ('north', 'south', 'east', 'west', 'up', 'down')}
+    for name, faces, cond in (('lamp_off', _swatch('lamp_off'), f'!{gun}'), ('lamp_charge', pulse, f'{gun} && {bar} < 5'),
+                              ('lamp_full', _swatch('bright'), f'{bar} == 5')):
+        bones.append({'name': name, 'pivot': [0, 0, 0], 'cubes': [_cube(lamp, [2, 1, 2], faces)]})
         visibility[name] = cond
     geo = {'format_version': '1.21.0', 'minecraft:geometry': [{
         'description': {'identifier': 'geometry.okw_charging_station', 'texture_width': 32, 'texture_height': 32,
                         'visible_bounds_width': 2, 'visible_bounds_height': 2, 'visible_bounds_offset': [0, 0.5, 0]},
+        # the inventory icon (minecraft:item_visual): the engine's full-block pose
+        'item_display_transforms': {'gui': {'rotation': [30, 225, 0], 'translation': [0, 0, 0], 'scale': [0.625, 0.625, 0.625],
+                                            'fit_to_frame': False}},
         'bones': bones}]}
     return geo, visibility
+
+
+# The lamp while charging: a flipbook pulsing dark -> mid green and back (owner 2026-12-13: "the pulsing would help").
+LAMP_TEXTURE = 'blocks/okw_station_lamp'
+LAMP_STEPS = (1, 2, 3, 3)  # green ramp step of frames 0..3; the flipbook plays 0 1 2 3 2 1
+
+
+def lamp_texture():
+    img = Image.new('RGBA', (16, 16 * len(LAMP_STEPS)))
+    for k, step in enumerate(LAMP_STEPS):
+        for y in range(16):
+            for x in range(16):
+                rim = x in (0, 15) or y in (0, 15)
+                img.putpixel((x, 16 * k + y), _ramp('green', step - 1 if rim else step))
+    return img
+
+
+FLIPBOOK = [{'flipbook_texture': f'textures/{LAMP_TEXTURE}', 'atlas_tile': 'okw_station_lamp', 'ticks_per_frame': 4,
+             'frames': [0, 1, 2, 3, 2, 1], 'blend_frames': True}]
+TERRAIN = {'resource_pack_name': 'overkill_weapons_rp', 'texture_name': 'atlas.terrain', 'padding': 8, 'num_mip_levels': 4,
+           'texture_data': {'okw_charging_station': {'textures': f'textures/{STATION_TEXTURE}'},
+                            'okw_station_lamp': {'textures': f'textures/{LAMP_TEXTURE}'}}}
+
+
+def station_block():
+    """BP blocks/charging_station.json. Custom components: okw:charging_station (use, break) on every state;
+    okw:station_charger (onTick) only beside its minecraft:tick in the charging states, where the base one is repeated
+    (a permutation's custom components replace the base list)."""
+    _, visibility = station_geometry()
+    face, card = "q.block_state('minecraft:block_face')", "q.block_state('minecraft:cardinal_direction')"
+    gun, bar = "q.block_state('okw:gun')", "q.block_state('okw:bar')"
+    materials = {'*': {'texture': 'okw_charging_station', 'render_method': 'opaque'},
+                 'lamp': {'texture': 'okw_station_lamp', 'render_method': 'opaque'}}
+    perms = []
+    for cardinal, yaw in (('east', 0), ('north', 90), ('west', 180), ('south', -90)):
+        perms.append({'condition': f"{face} == 'up' && {card} == '{cardinal}'", 'components': {'minecraft:transformation': {'rotation': [0, yaw, 0]}}})
+        perms.append({'condition': f"{face} == 'down' && {card} == '{cardinal}'", 'components': {'minecraft:transformation': {'rotation': [180, yaw, 0]}}})
+    for side, rotation in (('south', [90, 0, 0]), ('north', [90, 180, 0]), ('east', [90, 90, 0]), ('west', [90, -90, 0])):
+        perms.append({'condition': f"{face} == '{side}'", 'components': {'minecraft:transformation': {'rotation': rotation}}})
+    perms.append({'condition': f'{gun} && {bar} < 5', 'components': {
+        'minecraft:tick': {'interval_range': [240, 240], 'looping': True}, 'okw:station_charger': {}, 'okw:charging_station': {},
+        'minecraft:light_emission': 3}})
+    perms.append({'condition': f'{bar} == 5', 'components': {'minecraft:light_emission': 7}})
+    shown = {bone: bone in ('gun', 'bore_full', 'lamp_full') or bone.endswith('_on') for bone in visibility}
+    return {'format_version': '1.26.70', 'minecraft:block': {
+        'description': {'identifier': 'okw:charging_station', 'menu_category': {'category': 'items'},
+                        'states': {'okw:gun': [False, True], 'okw:bar': [0, 1, 2, 3, 4, 5], 'okw:rest': [0, 1, 2, 3]},
+                        'traits': {'minecraft:placement_position': {'enabled_states': ['minecraft:block_face']},
+                                   'minecraft:placement_direction': {'enabled_states': ['minecraft:cardinal_direction']}}},
+        'components': {
+            'okw:charging_station': {},
+            'minecraft:tags': ['minecraft:is_pickaxe_item_destructible'],
+            'minecraft:destructible_by_mining': {'base_time_to_destroy': 5},
+            'minecraft:destructible_by_explosion': {'explosion_resistance': 6},
+            'minecraft:flammable': False,
+            'minecraft:movable': {'movement_type': 'immovable'},
+            'minecraft:liquid_detection': {'detection_rules': [{'liquid_type': 'water', 'can_contain_liquid': False, 'on_liquid_touches': 'blocking'}]},
+            'minecraft:map_color': '#4a535e',
+            'minecraft:sound': {'sound': 'iron'},
+            'minecraft:geometry': {'identifier': 'geometry.okw_charging_station', 'bone_visibility': visibility},
+            'minecraft:material_instances': materials,
+            'minecraft:light_dampening': 0,
+            # Inventory icon: upright (the placed default state is block_face 'down', upside down) and holding a full gun.
+            'minecraft:item_visual': {'geometry': {'identifier': 'geometry.okw_charging_station', 'bone_visibility': shown},
+                                      'material_instances': materials},
+        },
+        'permutations': perms}}
 
 
 # ----------------------------------------------------------------------------------------------------------- review
@@ -343,9 +415,12 @@ def main(argv=None):
     model = ROOT / 'overkill_weapons_rp/models/blocks/okw_charging_station.geo.json'
     model.parent.mkdir(parents=True, exist_ok=True)
     model.write_text(json.dumps(geo, indent=2) + '\n', encoding='utf-8', newline='\n')
+    lamp_texture().save(TEXTURES / f'{LAMP_TEXTURE}.png')
+    for path, data, indent in ((TEXTURES / 'flipbook_textures.json', FLIPBOOK, 2), (TEXTURES / 'terrain_texture.json', TERRAIN, 4),
+                               (ROOT / 'overkill_weapons_bp/blocks/charging_station.json', station_block(), 4)):
+        path.write_text(json.dumps(data, indent=indent) + '\n', encoding='utf-8', newline='\n')
     print('railgun.png, attachables/railgun_charge_0..8.png, particle/okw_rail.png, blocks/okw_charging_station.png and its model written; grip texel',
           held_grip())
-    print('The block JSON (BP blocks/charging_station.json) holds the bone_visibility of station_geometry(): keep them in step.')
     return 0
 
 

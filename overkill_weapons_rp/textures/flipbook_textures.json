@@ -1,0 +1,16 @@
+[
+  {
+    "flipbook_texture": "textures/blocks/okw_station_lamp",
+    "atlas_tile": "okw_station_lamp",
+    "ticks_per_frame": 4,
+    "frames": [
+      0,
+      1,
+      2,
+      3,
+      2,
+      1
+    ],
+    "blend_frames": true
+  }
+]

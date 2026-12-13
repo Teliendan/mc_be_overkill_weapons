@@ -792,7 +792,7 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/rail_rules.js",
-        "sha256": "f02dc92ba57123344b4c47cc3c5efc8660d53862fc3e124d7fee90301541790b"
+        "sha256": "bd2ffab00e6ae9f48b97247f668992703b2b49711649c62b554499c48aa645c4"
       },
       {
         "path": "overkill_weapons_bp/scripts/railgun.js",
@@ -807,7 +807,7 @@
     "evidence": [
       {
         "path": "overkill_weapons_bp/scripts/rail_rules.js",
-        "sha256": "f02dc92ba57123344b4c47cc3c5efc8660d53862fc3e124d7fee90301541790b"
+        "sha256": "bd2ffab00e6ae9f48b97247f668992703b2b49711649c62b554499c48aa645c4"
       },
       {
         "path": "overkill_weapons_bp/scripts/railgun.js",
@@ -822,7 +822,7 @@
     "evidence": [
       {
         "path": "overkill_weapons_bp/scripts/rail_rules.js",
-        "sha256": "f02dc92ba57123344b4c47cc3c5efc8660d53862fc3e124d7fee90301541790b"
+        "sha256": "bd2ffab00e6ae9f48b97247f668992703b2b49711649c62b554499c48aa645c4"
       },
       {
         "path": "overkill_weapons_bp/scripts/railgun.js",
@@ -833,11 +833,11 @@
   {
     "featureId": "okw:railgun",
     "id": "okw:railgun/fireballs",
-    "text": "The beam destroys Ghast and Blaze fireballs it crosses, so a well-aimed shot stops one in the air.",
+    "text": "The beam destroys Ghast and Blaze fireballs it crosses, so a well-aimed shot stops one in the air. An End Crystal it hits explodes.",
     "evidence": [
       {
         "path": "overkill_weapons_bp/scripts/rail_rules.js",
-        "sha256": "f02dc92ba57123344b4c47cc3c5efc8660d53862fc3e124d7fee90301541790b"
+        "sha256": "bd2ffab00e6ae9f48b97247f668992703b2b49711649c62b554499c48aa645c4"
       },
       {
         "path": "overkill_weapons_bp/scripts/railgun.js",
@@ -852,7 +852,7 @@
     "evidence": [
       {
         "path": "overkill_weapons_bp/scripts/rail_rules.js",
-        "sha256": "f02dc92ba57123344b4c47cc3c5efc8660d53862fc3e124d7fee90301541790b"
+        "sha256": "bd2ffab00e6ae9f48b97247f668992703b2b49711649c62b554499c48aa645c4"
       },
       {
         "path": "overkill_weapons_bp/scripts/railgun.js",
@@ -871,7 +871,7 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/rail_rules.js",
-        "sha256": "f02dc92ba57123344b4c47cc3c5efc8660d53862fc3e124d7fee90301541790b"
+        "sha256": "bd2ffab00e6ae9f48b97247f668992703b2b49711649c62b554499c48aa645c4"
       },
       {
         "path": "overkill_weapons_bp/scripts/railgun.js",
@@ -890,7 +890,7 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/rail_rules.js",
-        "sha256": "f02dc92ba57123344b4c47cc3c5efc8660d53862fc3e124d7fee90301541790b"
+        "sha256": "bd2ffab00e6ae9f48b97247f668992703b2b49711649c62b554499c48aa645c4"
       },
       {
         "path": "overkill_weapons_bp/scripts/railgun.js",
@@ -916,7 +916,7 @@
     "evidence": [
       {
         "path": "overkill_weapons_bp/blocks/charging_station.json",
-        "sha256": "15924c2a784f2a9366e13d7ff1274a8beff66c92df1669b8251ab6de1417cd76"
+        "sha256": "5e35b6a5251c3dc0d1611bee95472ea94df0d74c02c8bd53f4a614a04c6a4a4d"
       }
     ]
   },
@@ -927,7 +927,7 @@
     "evidence": [
       {
         "path": "overkill_weapons_bp/scripts/station.js",
-        "sha256": "5f719598d795f8ebc560b82ebc8db1af1d250382d01b6c06e82ea1516cd288f4"
+        "sha256": "7f54d38a3dc4f9b1ed94544b1bc299d2c1226d722499f0d855af79c409ea2ea0"
       },
       {
         "path": "overkill_weapons_bp/scripts/station_rules.js",
@@ -942,7 +942,7 @@
     "evidence": [
       {
         "path": "overkill_weapons_bp/blocks/charging_station.json",
-        "sha256": "15924c2a784f2a9366e13d7ff1274a8beff66c92df1669b8251ab6de1417cd76"
+        "sha256": "5e35b6a5251c3dc0d1611bee95472ea94df0d74c02c8bd53f4a614a04c6a4a4d"
       },
       {
         "path": "overkill_weapons_bp/scripts/station_rules.js",
@@ -953,15 +953,19 @@
   {
     "featureId": "okw:charging_station",
     "id": "okw:charging_station/display",
-    "text": "You see the gun lying in the cradle, its charge as five green segments (one per four shots) and a lamp: dark when empty, dim green while charging, bright green with a chime when full. It gives off a little light while it holds a gun.",
+    "text": "You see the gun lying in the cradle, its charge as five green segments (one per four shots) and a lamp: dark when empty, pulsing green while charging, bright green with a chime when full. It gives off a little light while it holds a gun.",
     "evidence": [
       {
         "path": "overkill_weapons_bp/blocks/charging_station.json",
-        "sha256": "15924c2a784f2a9366e13d7ff1274a8beff66c92df1669b8251ab6de1417cd76"
+        "sha256": "5e35b6a5251c3dc0d1611bee95472ea94df0d74c02c8bd53f4a614a04c6a4a4d"
       },
       {
         "path": "overkill_weapons_bp/scripts/station.js",
-        "sha256": "5f719598d795f8ebc560b82ebc8db1af1d250382d01b6c06e82ea1516cd288f4"
+        "sha256": "7f54d38a3dc4f9b1ed94544b1bc299d2c1226d722499f0d855af79c409ea2ea0"
+      },
+      {
+        "path": "overkill_weapons_rp/textures/flipbook_textures.json",
+        "sha256": "debbab8700c3d1abf7141d5c020d495e8eae0a6e41a137ae53ea0f4a1949b455"
       }
     ]
   },
@@ -972,11 +976,11 @@
     "evidence": [
       {
         "path": "overkill_weapons_bp/blocks/charging_station.json",
-        "sha256": "15924c2a784f2a9366e13d7ff1274a8beff66c92df1669b8251ab6de1417cd76"
+        "sha256": "5e35b6a5251c3dc0d1611bee95472ea94df0d74c02c8bd53f4a614a04c6a4a4d"
       },
       {
         "path": "overkill_weapons_bp/scripts/station.js",
-        "sha256": "5f719598d795f8ebc560b82ebc8db1af1d250382d01b6c06e82ea1516cd288f4"
+        "sha256": "7f54d38a3dc4f9b1ed94544b1bc299d2c1226d722499f0d855af79c409ea2ea0"
       }
     ]
   }

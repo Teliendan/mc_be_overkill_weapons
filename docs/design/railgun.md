@@ -93,8 +93,8 @@ Limits that keep it a sidegrade: the charge time, the slowdown while charging, 2
   full), so an empty or full station costs nothing. Timer starts with the insert, stops when full; removing the gun
   loses the partial interval.
 - **Display**: the gun model in the cradle when a gun is in; its charge bar shows the stored charge in 5 segments
-  (`floor(charge / 4)`, all 5 only at 20); a status lamp: dark (empty), dim green (charging; a pulse is a later polish),
-  bright green (full). Light 3 charging, 7 full. A chime and a spark puff when it fills.
+  (`floor(charge / 4)`, all 5 only at 20); a status lamp: dark (empty), pulsing green (charging, flipbook
+  `okw_station_lamp`), bright green (full). Light 3 charging, 7 full. A chime and a spark puff when it fills.
 - **Breaking** (any way: player, explosion, `setblock destroy`) drops the station and the gun with its charge and name.
 - Pistons cannot move it (`movement_type` immovable). Any player can take the gun out (like a chest).
 
@@ -194,16 +194,21 @@ Nothing grows with the world; the station tick is engine-scheduled per block and
 Milestones: R0 design (this file); R1 railgun item, charge cycle, zoom; R2 the shot, beam and particles; R3 the station;
 R4 art; R5 sounds (placeholders now, audition later); R6 wiki, README, release note, locales.
 
-Progress 2026-12-10: R0-R4 and R6 built and verified (`mods verify`, suite `rail`: rules and glue tests for the gun
+Progress 2026-12-10 (commit `7f519c9`): R0-R4 and R6 built and verified (`mods verify`, suite `rail`: rules and glue tests for the gun
 and the station on the mock server; `mods regen` clean). R5 is placeholders. Not yet seen in game. Art is the first
 pass, open to the owner's review (`temp/overkill_weapons/review/`), not a variant pick.
 
-Probe items for the first in-game test (not blocking the build):
+Owner's first game test (2026-12-13, Bedrock 1.26.70): the beam lies along the shot and ends where it hits; the held bar
+fills in step with the 2 s charge; endermen take the hit; an End Crystal explodes; station insert starts charging; the six
+placements and the floor/ceiling facing are right; charging continues after a chunk reload; the Vibrant Visuals glow
+shows. Found and fixed the same day: the Content Log error "custom component subscribed to onTick but the block is
+missing minecraft:tick" (the tick now lives in its own component, `okw:station_charger`, only in the charging states;
+the verifier's pairing check now also follows a component object passed by name); the inventory icon upside down
+(block_face defaults to `down`: `minecraft:item_visual` draws it upright, holding a charged gun); the creative tab
+(items, not equipment); the glow toned down (owner: "dark green -> light green instead of light green -> white":
+held glow tops out at the light green step, emissive about half); the lamp pulses while charging (flipbook); the
+muzzle sits just off the crosshair while charging (pose 10.9, 58.1, -120.9 from `tools/held_fp/rail_fp.py`, the beam
+starts 1.2 blocks ahead of the eye, just off the view axis).
 
-- [ ] The beam billboard (`lookat_direction`) lies along the shot, not across it (else swap its size axes).
-- [ ] Charge bar timing on the held model matches the 2 s script charge.
-- [ ] Endermen take the hit (no teleport dodge); end crystals explode; fireballs are hit by the entity ray.
-- [ ] The station's `minecraft:tick` permutation keeps ticking after a chunk reload.
-- [ ] Using the station while holding a railgun puts it in and does not also start a charge (block interaction wins).
-- [ ] The station's rotations on all six faces: cradle faces out, gun along the placer's facing on floor and ceiling.
-- [ ] The Vibrant Visuals glow of the green parts (MERS emissive) on the gun and the station.
+Open (owner, 2026-12-13): pick a gun variant (`temp/overkill_weapons/variants/railgun_variants.png`); choose how the
+station shows the real gun texture (`station_display_options.png`); audition our own sounds (R5).

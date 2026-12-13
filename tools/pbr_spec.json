@@ -328,7 +328,7 @@
             ]
           },
           "like": "items/emerald",
-          "E": 30
+          "E": 12
         },
         {
           "select": {
@@ -337,7 +337,7 @@
             ]
           },
           "like": "items/emerald",
-          "E": 60
+          "E": 30
         }
       ]
     },
@@ -384,16 +384,7 @@
             ]
           },
           "like": "items/emerald",
-          "E": 30
-        },
-        {
-          "select": {
-            "colors": [
-              "#3dc35a"
-            ]
-          },
-          "like": "items/emerald",
-          "E": 60
+          "E": 12
         }
       ]
     },
@@ -440,7 +431,7 @@
             ]
           },
           "like": "items/emerald",
-          "E": 30
+          "E": 12
         },
         {
           "select": {
@@ -449,16 +440,7 @@
             ]
           },
           "like": "items/emerald",
-          "E": 60
-        },
-        {
-          "select": {
-            "colors": [
-              "#7af58a"
-            ]
-          },
-          "like": "items/emerald",
-          "E": 110
+          "E": 30
         }
       ]
     },
@@ -505,7 +487,7 @@
             ]
           },
           "like": "items/emerald",
-          "E": 30
+          "E": 12
         },
         {
           "select": {
@@ -514,16 +496,7 @@
             ]
           },
           "like": "items/emerald",
-          "E": 60
-        },
-        {
-          "select": {
-            "colors": [
-              "#7af58a"
-            ]
-          },
-          "like": "items/emerald",
-          "E": 110
+          "E": 30
         }
       ]
     },
@@ -570,7 +543,7 @@
             ]
           },
           "like": "items/emerald",
-          "E": 30
+          "E": 12
         },
         {
           "select": {
@@ -579,16 +552,7 @@
             ]
           },
           "like": "items/emerald",
-          "E": 60
-        },
-        {
-          "select": {
-            "colors": [
-              "#7af58a"
-            ]
-          },
-          "like": "items/emerald",
-          "E": 110
+          "E": 30
         }
       ]
     },
@@ -635,7 +599,7 @@
             ]
           },
           "like": "items/emerald",
-          "E": 30
+          "E": 12
         },
         {
           "select": {
@@ -644,16 +608,7 @@
             ]
           },
           "like": "items/emerald",
-          "E": 60
-        },
-        {
-          "select": {
-            "colors": [
-              "#7af58a"
-            ]
-          },
-          "like": "items/emerald",
-          "E": 110
+          "E": 30
         }
       ]
     },
@@ -700,7 +655,7 @@
             ]
           },
           "like": "items/emerald",
-          "E": 30
+          "E": 12
         },
         {
           "select": {
@@ -709,16 +664,7 @@
             ]
           },
           "like": "items/emerald",
-          "E": 60
-        },
-        {
-          "select": {
-            "colors": [
-              "#7af58a"
-            ]
-          },
-          "like": "items/emerald",
-          "E": 110
+          "E": 30
         }
       ]
     },
@@ -765,7 +711,7 @@
             ]
           },
           "like": "items/emerald",
-          "E": 30
+          "E": 12
         },
         {
           "select": {
@@ -774,16 +720,7 @@
             ]
           },
           "like": "items/emerald",
-          "E": 60
-        },
-        {
-          "select": {
-            "colors": [
-              "#7af58a"
-            ]
-          },
-          "like": "items/emerald",
-          "E": 110
+          "E": 30
         }
       ]
     },
@@ -830,7 +767,7 @@
             ]
           },
           "like": "items/emerald",
-          "E": 30
+          "E": 12
         },
         {
           "select": {
@@ -839,16 +776,7 @@
             ]
           },
           "like": "items/emerald",
-          "E": 60
-        },
-        {
-          "select": {
-            "colors": [
-              "#7af58a"
-            ]
-          },
-          "like": "items/emerald",
-          "E": 110
+          "E": 30
         }
       ]
     },
@@ -885,7 +813,7 @@
             ]
           },
           "like": "items/emerald",
-          "E": 60
+          "E": 30
         },
         {
           "select": {
@@ -894,16 +822,7 @@
             ]
           },
           "like": "items/emerald",
-          "E": 110
-        },
-        {
-          "select": {
-            "colors": [
-              "#d4ffd9"
-            ]
-          },
-          "like": "items/emerald",
-          "E": 160
+          "E": 60
         }
       ]
     },
@@ -952,7 +871,7 @@
             ]
           },
           "like": "items/emerald",
-          "E": 30
+          "E": 12
         },
         {
           "select": {
@@ -961,7 +880,7 @@
             ]
           },
           "like": "items/emerald",
-          "E": 60
+          "E": 30
         },
         {
           "select": {
@@ -970,16 +889,40 @@
             ]
           },
           "like": "items/emerald",
-          "E": 110
+          "E": 60
+        }
+      ]
+    },
+    "blocks/okw_station_lamp": {
+      "light": 3,
+      "regions": [
+        {
+          "select": {
+            "colors": [
+              "#0d3319",
+              "#16502a"
+            ]
+          },
+          "like": "items/emerald",
+          "E": 0
         },
         {
           "select": {
             "colors": [
-              "#d4ffd9"
+              "#24873f"
             ]
           },
           "like": "items/emerald",
-          "E": 160
+          "E": 12
+        },
+        {
+          "select": {
+            "colors": [
+              "#3dc35a"
+            ]
+          },
+          "like": "items/emerald",
+          "E": 30
         }
       ]
     }
