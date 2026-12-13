@@ -204,41 +204,21 @@ Nothing grows with the world; the station tick is engine-scheduled per block and
   anything (chiseled bookshelf rule).
 - Recipes as section 5 (spyglass instead of a bare shard, no emeralds).
 
-## 11. Build status and checks
+## 11. Status
 
-Milestones: R0 design (this file); R1 railgun item, charge cycle, zoom; R2 the shot, beam and particles; R3 the station;
-R4 art; R5 sounds; R6 wiki, README, release note, locales.
+Accepted by the owner 2026-12-13 (Bedrock 1.26.70) at commit `5c1ba7c`, after five in-game rounds; the round-by-round
+history is in git (`7f519c9` first build .. `5c1ba7c`). Seen working in game: the 2 s charge with the bar and zoom, the
+beam along the shot and through mobs, endermen hit, End Crystals exploding, the station's charging across a chunk reload,
+its placements, the Vibrant Visuals glow, the aim, the station display, the sounds and the sparkles.
 
-Progress 2026-12-10 (commit `7f519c9`): R0-R4 and R6 built and verified (`mods verify`, suite `rail`: rules and glue tests for the gun
-and the station on the mock server; `mods regen` clean). R5 is placeholders. Not yet seen in game. Art is the first
-pass, open to the owner's review (`temp/overkill_weapons/review/`), not a variant pick.
-
-Owner's first game test (2026-12-13, Bedrock 1.26.70): the beam lies along the shot and ends where it hits; the held bar
-fills in step with the 2 s charge; endermen take the hit; an End Crystal explodes; station insert starts charging; the six
-placements and the floor/ceiling facing are right; charging continues after a chunk reload; the Vibrant Visuals glow
-shows. Found and fixed the same day: the Content Log error "custom component subscribed to onTick but the block is
-missing minecraft:tick" (the tick now lives in its own component, `okw:station_charger`, only in the charging states;
-the verifier's pairing check now also follows a component object passed by name); the inventory icon upside down
-(block_face defaults to `down`: `minecraft:item_visual` draws it upright, holding a charged gun); the creative tab
-(items, not equipment); the glow toned down (owner: "dark green -> light green instead of light green -> white":
-held glow tops out at the light green step, emissive about half); the lamp pulses while charging (flipbook); the
-muzzle sits just off the crosshair while charging (pose 10.9, 58.1, -120.9 from `tools/held_fp/rail_fp.py`, the beam
-starts 1.2 blocks ahead of the eye, just off the view axis).
-
-Second round (owner 2026-12-13): picked gun variant D (scope) and the item-frame station ("mechanism 4") at the gun's
-own resolution with the 5-segment panel kept; the station icon now shows it empty; the first-person muzzle moved right to
-about 3 deg (pose 9.4, 57.7, -120.9, `rail_fp.py`; "the height is good"); spark particles are dots, not plus signs; the
-MOSS sound takes were rejected, replaced by synthesized palettes (section 7), palette 1 shipped provisionally.
-
-Third round (owner 2026-12-13, screenshots): the muzzle sat about 4 deg above the crosshair in game where the model
-said 1 deg below (measured offset in `rail_fp.py`); now aimed at the crosshair's height about 5 deg right (pose 14.6,
-64.9, -120.3; beam start 0.105 right, 0 down). The station gun showed every strip reversed: up faces now take mirrored
-UVs. The station is placed like a Piston. Sounds: the heavy palette for the gun ("I prefer the heavy", the metallic shot
-liked); the ready sound "too metallic", now three takes announced by the gun's own voice; the station in/out got its own
-plain mechanical palette, three take pairs. Take 1 of each shipped provisionally.
-
-Fourth round (owner 2026-12-13): the aim "perfect now"; the station "shows the weapon perfectly now" (mirrored strip
-UVs); ready take "chord is good"; station in/out moved to the vanilla item frame sounds; the beam sparkles now sit on the
-beam.
-
-Open: in game, the sparkles next to the beam and the item frame sounds; then the owner's acceptance (scratch cleanup).
+What the rounds settled (owner, all 2026-12-13):
+- Content Log "custom component subscribed to onTick but the block is missing minecraft:tick": the tick lives in its own
+  component `okw:station_charger`, only in the charging states (the verifier now catches the named-object form).
+- Inventory icon: `minecraft:item_visual`, upright and empty; Creative tab items.
+- Glow: dark to light green, never white; emissive about half the first pass. Spark particles are round dots (plus
+  signs read as healing); the beam sparkles sit on the beam.
+- Art: variant D (scope) of four. Station: the item-frame display at the gun's own 32x32 resolution with the 5-segment
+  panel, strip UVs mirrored (section 4), placed like a Piston.
+- Aim: muzzle at the crosshair's height about 5 deg right (pose 14.6, 64.9, -120.3; "perfect"), solved with a measured
+  offset (`tools/held_fp/rail_fp.py`, `docs/HELD_WEAPONS.md`).
+- Sounds: synthesized, heavy palette, chord ready; vanilla item frame sounds for in/out (section 7, docs/AUDIO.md).

@@ -23,7 +23,7 @@ A grenade, a flamethrower and a chainsaw, with the Fuel Can that keeps them runn
 - **Crafting:** at a crafting table. Grenade: four Copper Nuggets in a plus shape around one Gunpowder (stacks to 16). Fuel Can: five Copper Ingots and a Blaze Powder. Flamethrower: two Iron Ingots, a Flint and Steel, a Copper Ingot and a Fuel Can. Chainsaw: two Iron Ingots, two Iron Chains and a Fuel Can. The fuel recipes unlock once you pick up Blaze Powder. Railgun: two Lightning Rods, a Spyglass, two Diamonds, a Block of Redstone and a Gold Ingot. Charging Station: four Diamonds, a Lightning Rod, two Blocks of Copper, a Block of Amethyst and a Block of Redstone. These two unlock once you pick up an Amethyst Shard.
 - **Dispensers:** dispensers fire grenades too. Their kills give no player-kill rewards.
 - **Vibrant Visuals:** with Vibrant Visuals on, the grenade has a painted-metal look, with a shiny steel pin and lever, and the Railgun's and the Charging Station's green parts glow.
-- **Languages:** English, Czech, German, French, Polish, Spanish (Spain and Mexico) and Portuguese (Portugal and Brazil). The translations are AI drafts; corrections are welcome.
+- **Languages:** English, Czech, German, French, Polish, Spanish (Spain and Mexico) and Portuguese (Portugal and Brazil). It follows your game's language.
 
 ## Install
 
@@ -54,6 +54,7 @@ Made by [Teliendan](https://teliendan.com/?utm_source=github&utm_medium=referral
 - Code written with AI coding agents, directed and tested by Teliendan.
 - The item sprites and the Charging Station are drawn by scripts written for this mod, using Minecraft's own iron and copper colours.
 - The chainsaw, flamethrower and grenade pin sounds were generated with the open MOSS-SoundEffect model (Apache-2.0) and picked by ear.
+- **Translations** into Czech, German, French, Polish, Spanish and Portuguese are made with AI and are not word for word. Anything Minecraft already names keeps the game's own word in your language: the Fuel Can is *Kanystr s palivem* in Czech, with the furnace's own word for fuel, *palivo*. The rest is written to read naturally. Corrections from native speakers are welcome through the [report form](https://teliendan.com/contact/?project=overkill-weapons&type=translation&utm_source=github&utm_medium=referral&utm_campaign=profile&utm_content=readme#report).
 - The Railgun sounds and the Charging Station's full sound are synthesized by a script written for this mod; putting a gun in and taking it out use Minecraft's item frame sounds.
 - The explosion, fire, pouring and breaking sounds and most particles are Minecraft's own.
 
