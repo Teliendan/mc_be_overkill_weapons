@@ -257,3 +257,57 @@ export function primeOnce(primed, id, tick) {
   return true;
 }
 
+
+// ---- projectiles (owner 2026-12-13): the flame burns what fire logically destroys ----
+// Snowballs, ice balls (26.70 Frostbite) and llama spit melt or boil away (steam + fizz); arrows burn up (smoke), in flight or
+// stuck in a block: vanilla fire leaves an arrow alone, but lava destroys it (arrow.json hurt_on_condition in_lava), and a
+// jet that burns an arrow in the air must burn the same arrow lying in the ground (owner 2026-12-13). Another add-on's arrow
+// counts when it has the `arrow` family (vanilla arrow.json: projectile, arrow). Left alone: glass (potions, XP bottle),
+// pearls, tridents, wind charges, shulker bullets, fireballs and skulls, eggs and fishing hooks (owner 2026-12-13). Our own
+// grenade goes off in the jet (main.js registers it with flame_weapon.js burnHandlers). Not gated by the fire setting or the
+// game mode: like the damage it changes no block.
+export const PROJECTILE_FAMILY = "projectile";
+export const ARROW_QUERY = { families: ["arrow"] };
+export const SMOKE_PUFF = "minecraft:basic_smoke_particle";
+const BURN_KINDS = {
+  "minecraft:snowball": "steam", "minecraft:ice_ball": "steam", "minecraft:llama_spit": "steam", "minecraft:arrow": "smoke",
+};
+// "steam", "smoke" or undefined (not burnt, or not known by id: the glue then asks for the `arrow` family).
+export const burnKind = (typeId) => BURN_KINDS[typeId];
+export const burnPuff = (kind) => (kind === "steam" ? DRY_PUFF : SMOKE_PUFF);
+// A projectile can cross the whole 4-block flame between two pulses (snowball 1.5 blocks a tick, a player's crossbow arrow
+// 3.15: vanilla arrow.json power), so the burn check runs every tick and tests the stretch each projectile flies before the
+// next one: from its position to position + velocity. The query catches anything that can reach the cone within a tick: the
+// cone lies within 2.7 blocks of its middle (origin + dir x 2; tip edge sqrt(2^2 + (4 sin 25)^2)), plus the fastest flight.
+export const MAX_PROJECTILE_SPEED = 3.5;
+export const BURN_QUERY_AHEAD = MAX_RANGE / 2;
+export const BURN_QUERY_RADIUS = 2.7 + MAX_PROJECTILE_SPEED;
+export const BURN_CAP = 8; // `closest`
+// Vanilla projectiles the flame leaves alone are left out of the query itself, so they never fill the cap ahead of something
+// that burns (a thrown trident lies in the ground until picked up). Another add-on's projectile that does not burn still
+// counts toward the cap: a limit.
+export const NOT_BURNT = [
+  "minecraft:thrown_trident", "minecraft:ender_pearl", "minecraft:egg", "minecraft:splash_potion", "minecraft:lingering_potion",
+  "minecraft:xp_bottle", "minecraft:wind_charge_projectile", "minecraft:breeze_wind_charge_projectile", "minecraft:shulker_bullet",
+  "minecraft:fireball", "minecraft:small_fireball", "minecraft:dragon_fireball", "minecraft:wither_skull",
+  "minecraft:wither_skull_dangerous", "minecraft:fishing_hook",
+];
+const PATH_STEP = 0.25; // sample spacing: the cone is 0.4 blocks across at 0.8 from the origin, the closest it is angle-tested
+const PATH_SAMPLES = 16;
+// The first point of the stretch `at` -> `at + velocity` inside the flame cone, or undefined. A stuck arrow (no velocity)
+// is tested where it lies.
+export function pathInCone(origin, dir, at, velocity) {
+  const length = Math.sqrt(velocity.x * velocity.x + velocity.y * velocity.y + velocity.z * velocity.z);
+  const steps = Math.min(PATH_SAMPLES, Math.ceil(length / PATH_STEP));
+  for (let i = 0; i <= steps; i++) {
+    const s = steps ? i / steps : 0;
+    const point = { x: at.x + velocity.x * s, y: at.y + velocity.y * s, z: at.z + velocity.z * s };
+    if (inCone(origin, dir, point)) return point;
+  }
+  return undefined;
+}
+// Line of sight to a projectile: a solid block hit at least this much before it hides it. A projectile behind a full block is
+// always more than a block past the face the ray hits, while an arrow stuck in a block sits on (or just in) the face it hit.
+// Thin blocks (panes, fences, slabs) can let the flame reach past them: a limit.
+export const SIGHT_MARGIN = 0.6;
+export const hiddenBehind = (hitDistance, distance) => hitDistance < distance - SIGHT_MARGIN;

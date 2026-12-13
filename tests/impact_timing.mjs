@@ -80,3 +80,30 @@ console.log('ok block impacts detonate outside all six solid faces');
   assert.equal(h.calls.some((c) => c.kind === "detonate"), false);
   console.log("ok a missing grenade and failed particles still deal the damage");
 }
+
+{ // the Flamethrower's jet sets a grenade off where it flies (owner 2026-12-13): the landing's blast, the thrower credited
+  const h = harness();
+  const burn = h.burnHandlers.get("okw:grenade_projectile");
+  assert.equal(typeof burn, "function", "main.js registers the grenade with the flame");
+  const thrower = h.mob("thrower", { x: 0, y: 64, z: 0 });
+  const victim = h.mob("z", { x: 11, y: 66, z: 20 });
+  h.dimension.nearby = [victim];
+  const p = h.projectile();
+  p.owner = thrower;
+  burn(p);
+  assert.deepEqual(h.calls.map((c) => c.kind), ["stop"], "stopped in the jet at once");
+  burn(p); // the next tick's check still sees it in the jet
+  h.hit("block", p); // and it lands while settling
+  h.advance(4);
+  assert.deepEqual(h.calls.map((c) => c.kind), ["stop", "stop", "land", "particle", "query", "ray", "ray", "ray", "damage", "detonate"], "one blast (3 exposure rays)");
+  assert.deepEqual(blastAt(h), { x: 10, y: 66, z: 20 }, "where it was in the jet");
+  const hit = h.calls.find((c) => c.kind === "damage");
+  assert.equal(hit.options.damagingEntity.id, "thrower");
+  const dispensed = harness();
+  dispensed.dimension.nearby = [dispensed.mob("z", { x: 11, y: 66, z: 20 })];
+  const lone = dispensed.projectile();
+  dispensed.burnHandlers.get("okw:grenade_projectile")(lone);
+  dispensed.advance(4);
+  assert.equal(dispensed.calls.find((c) => c.kind === "damage").options.damagingEntity, lone, "no thrower: the grenade names itself");
+  console.log("ok a grenade in the Flamethrower's jet goes off in the air");
+}

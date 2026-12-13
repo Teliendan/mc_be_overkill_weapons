@@ -12,6 +12,9 @@ const VANILLA_FAMILIES = {
   "minecraft:arrow": ["arrow", "projectile"],
   "minecraft:snowball": ["snowball", "projectile"],
   "minecraft:ice_ball": ["projectile", "ice_ball"],
+  "minecraft:llama_spit": ["projectile", "llama_spit"],
+  "minecraft:egg": ["projectile", "egg"],
+  "minecraft:splash_potion": ["projectile", "splash_potion"],
   "okw:grenade_projectile": ["projectile"],
 };
 const VANILLA_EVENTS = {
@@ -118,6 +121,7 @@ export function makeWorld() {
       log.queries.push(query);
       const c = query.location;
       let list = mobs.filter((m) => m.isValid && !(query.excludeTypes ?? []).includes(m.typeId)
+        && (query.families ?? []).every((f) => m.families.includes(f))
         && !(query.excludeFamilies ?? []).some((f) => m.families.includes(f))
         && Math.hypot(m.location.x - c.x, m.location.y - c.y, m.location.z - c.z) <= query.maxDistance);
       list.sort((a, b) => Math.hypot(a.location.x - c.x, a.location.y - c.y, a.location.z - c.z) - Math.hypot(b.location.x - c.x, b.location.y - c.y, b.location.z - c.z));
@@ -167,6 +171,9 @@ export function makeWorld() {
     const defined = extra.defined ?? VANILLA_EVENTS[typeId] ?? [];
     const mob = {
       id, typeId, isValid: true, location: { x, y, z }, damage: [], burn: [], events: [], families,
+      velocity: { x: 0, y: 0, z: 0 }, // projectiles: what getVelocity answers (a stuck arrow: none)
+      getVelocity: () => ({ ...mob.velocity }),
+      remove() { count("remove"); mob.isValid = false; },
       triggerEvent(name) {
         count("triggerEvent");
         mob.events.push(name);

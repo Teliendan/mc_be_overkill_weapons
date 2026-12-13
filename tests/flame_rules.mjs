@@ -222,3 +222,35 @@ console.log("ok flame rules");
   assert.equal(aimAt(moved, 2, 64, 2, PULSE_TICKS, MELT_TICKS), false, "another block restarts");
   assert.equal(MELT_TICKS, 5);
 }
+
+// ---- projectiles (owner 2026-12-13) ----
+{
+  const { burnKind, burnPuff, pathInCone, hiddenBehind, BURN_QUERY_RADIUS, BURN_QUERY_AHEAD, MAX_PROJECTILE_SPEED, NOT_BURNT, SMOKE_PUFF } =
+    await import("../overkill_weapons_bp/scripts/flame_rules.js");
+  const dir = { x: 0, y: 0, z: 1 };
+  for (const id of ["minecraft:snowball", "minecraft:ice_ball", "minecraft:llama_spit"]) assert.equal(burnKind(id), "steam", id);
+  assert.equal(burnKind("minecraft:arrow"), "smoke");
+  for (const id of ["minecraft:egg", "minecraft:fishing_hook", "minecraft:thrown_trident", "okw:grenade_projectile"]) assert.equal(burnKind(id), undefined, id);
+  for (const id of NOT_BURNT) assert.equal(burnKind(id), undefined, `${id} is never both burnt and left out of the query`);
+  assert.ok(NOT_BURNT.includes("minecraft:egg") && NOT_BURNT.includes("minecraft:fishing_hook"), "owner 2026-12-13: eggs and bobbers stay");
+  assert.equal(burnPuff("steam"), "minecraft:water_evaporation_bucket_emitter");
+  assert.equal(burnPuff("smoke"), SMOKE_PUFF);
+  // the query reaches anything that can enter the cone within one tick: the farthest cone point plus the fastest flight
+  const tipEdge = Math.hypot(MAX_RANGE * CONE_COS - BURN_QUERY_AHEAD, MAX_RANGE * Math.sin(Math.acos(CONE_COS)));
+  assert.ok(BURN_QUERY_RADIUS >= tipEdge + MAX_PROJECTILE_SPEED && BURN_QUERY_AHEAD <= 2, `radius ${BURN_QUERY_RADIUS} vs ${tipEdge}`);
+  assert.ok(MAX_PROJECTILE_SPEED >= 3.15, "a player's crossbow arrow (vanilla power 3.15)");
+  // standing still: tested where it is
+  assert.ok(pathInCone(origin, dir, { x: 0, y: 65.6, z: 2 }, { x: 0, y: 0, z: 0 }));
+  assert.equal(pathInCone(origin, dir, { x: 0, y: 65.6, z: 4.5 }, { x: 0, y: 0, z: 0 }), undefined);
+  // passing through between two ticks: from beside the cone to the other side
+  assert.ok(pathInCone(origin, dir, { x: -2, y: 65.6, z: 2 }, { x: 4, y: 0, z: 0 }));
+  // incoming at crossbow speed from outside the reach: caught on the stretch
+  const hit = pathInCone(origin, dir, { x: 0, y: 65.6, z: 6.5 }, { x: 0, y: 0, z: -3.15 });
+  assert.ok(hit && hit.z <= 4, "the first point inside");
+  // flying away: nothing
+  assert.equal(pathInCone(origin, dir, { x: 0, y: 65.6, z: 4.2 }, { x: 0, y: 0, z: 3 }), undefined);
+  // sight: a wall a block before it hides it, the face it is stuck in does not
+  assert.equal(hiddenBehind(2.9, 3.0), false, "stuck in the face it hit");
+  assert.equal(hiddenBehind(2.0, 3.2), true, "behind a full block");
+  console.log("ok projectile burn rules");
+}

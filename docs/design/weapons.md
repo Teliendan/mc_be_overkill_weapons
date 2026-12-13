@@ -136,6 +136,24 @@ Fiction: a stream of burning fuel splashes and keeps burning where it lands.
   the blast's block damage follows mobGriefing natively. Another add-on's creeper without the event is only hurt (the
   call is in try/catch). The flame kills a creeper in about 1 s, before the fuse ends; a short burst lets it explode.
 
+### Projectiles (owner 2026-12-13)
+
+- Burnt in the jet: `snowball`, `ice_ball`, `llama_spit` (steam: `water_evaporation_bucket_emitter` + one `random.fizz`
+  a tick) and `arrow` plus any projectile of family `arrow` (`basic_smoke_particle`), removed with `remove()`. Arrows stuck
+  in a block burn too (owner, option A: vanilla fire leaves arrows alone, lava destroys them via arrow.json
+  `hurt_on_condition in_lava`; burning a flying arrow but not the same arrow in the ground would look like a bug). Our
+  grenade goes off where it is (`main.js` registers `burnHandlers`: stopped at once, then the landing's blast, the
+  thrower credited, a dispensed grenade names itself). Left alone (owner): eggs, fishing hooks, potions, XP bottles,
+  pearls, tridents, wind charges, shulker bullets, fireballs, skulls; vanilla ones of these are `excludeTypes` in the query
+  so they never fill its cap. Not gated by the setting or the game mode (no block changes).
+- Every tick in fire mode, not on pulses (a snowball flies 1.5 blocks a tick, a player's crossbow arrow 3.15: it crosses
+  the 4-block flame between two pulses): the effect hook's optional `onTick` (`fuel_weapons.js`). One query: family
+  `projectile`, centre origin + 2 x view, radius 2.7 + 3.5 (farthest cone point + fastest flight), `closest` 8. Each
+  projectile's stretch `location` -> `location + velocity` is sampled every 0.25 blocks (<= 16 points) against the mob
+  cone, so one that would cross it before the next tick burns now. Then one solid-only line-of-sight ray: hidden only
+  when the hit is more than 0.6 before the projectile (an arrow stuck in a face is on that face; behind a full block a
+  projectile is > 1 past the hit face). An unknown id costs one `matches` (`arrow` family) only when it is in the cone.
+
 ## 3. Chainsaw (`saw_weapon.js` glue, `saw_rules.js` pure rules)
 
 - A pulse every 2 ticks per user. **Cuttable** = not Adventure, not air or liquid, and a runtime tag in `CUT_TAGS`:
@@ -231,6 +249,7 @@ tests pin the caps (`flame_budget.mjs`, `saw_budget.mjs`).
 | Every tick | slot index + item type; tank write every 20 ticks; head-block read every 5 ticks |
 | Flamethrower pulse (5 t) | <= 3 block rays + <= 3 behind fire + 1 jet ray; <= 4 cell reads (+ `getTopmostBlock` in rain); <= 1 placement; <= 1 melt; 1 particle; <= 1 sound |
 | Flamethrower damage pulse (10 t) | + 1 query (`closest` 8) + <= 8 line-of-sight rays + <= 8 `matches` + <= 8 damage/burn + <= 8 creeper primings |
+| Flamethrower, every tick firing | 1 projectile query (`closest` 8); per projectile in the cone 1 sight ray, <= 1 `matches`, 1 remove + 1 particle (or the grenade's blast); <= 1 fizz |
 | Chainsaw pulse (2 t) | <= 2 block rays, <= 1 `setblock` command, <= 1 particle, <= 1 sound |
 | Chainsaw mob pulse (10 t) | + 1 entity ray + 1 wall ray + 1 query (`closest` 4) + <= 4 rays + <= 4 damage |
 | Pouring | 2 `getItem` + 2 `setItem` every 5 ticks; one 36-slot scan at a reload start and per dry can |
@@ -240,6 +259,8 @@ tests pin the caps (`flame_budget.mjs`, `saw_budget.mjs`).
 - D1 2026-12-03: `doFireTick` false -> no fire placed (mobs still burn).
 - D1b 2026-12-04: the Flamethrower melts ice and snow; gated by the setting and game mode, not `doFireTick`.
 - D1d 2026-12-10 (26.70): icicle segments other than the base break under the flame; D2b: projectiles are excluded by family.
+- D1e 2026-12-13: the jet burns snowballs, ice balls, llama spit and arrows (stuck ones too) and sets off grenades; eggs
+  and fishing hooks dropped from the proposal; other projectiles unaffected.
 - D1c 2026-12-05: creepers primed like flint and steel, ungated; wet sponges dry. Cobweb burning, food cooking declined.
 - D2 2026-12-06 (reversed): real fire on any surface like flint and steel, no flammability table, no plant list; 0.15.
 - D3 2026-12-04/05: no refuel recipes; reload by holding an empty weapon; gradual pouring, cans do not stack, a dry can
@@ -281,12 +302,17 @@ no `enchantable`.
 - Rain already falling when the world loads counts as clear until the next weather change.
 - A creeper already swelling on its own may get its fuse restarted once by the forced event [A].
 - Hit counting of armour stands, boats and minecarts as for the grenade (not excluded).
+- Projectiles: thin blocks (panes, fences, slabs) do not hide a projectile from the flame (0.6 sight margin); more than 8
+  other add-ons' non-burning projectiles packed nearer the jet's middle fill the query's cap. A grenade set off in the jet
+  hurts its user like any blast within 6 blocks (owner accepted).
 - Touch: long-press use vs mining is unverified; no tablet available.
 
 ## 10. Remaining in-game checks (not blocking; the owner accepted the feature)
 
 - Tablet: DIAG performance with two users (TODO M5); touch use vs mining.
 - Multiplayer: a second player hears the 3D weapon sounds at the user's head and not the `.self` twins (TODO).
+- Projectiles (2026-12-13, mock-tested only): a Skeleton's and a fully drawn bow's arrows burn before they hit; a stuck
+  arrow burns (the 0.6 sight margin vs. its real position in the face); a grenade goes off in the air; Frostbite ice balls.
 - Not yet seen: fire-immune mobs and Fire Resistance ignore the flame (native [A]); leaves, cobwebs and vines drop what
   a bare hand gets via `setblock ... destroy` [D, medium]; the pour sound's volume 2.0 on an is3D:false sound is louder
   [U]; the wet-sponge steam puff's look.
@@ -294,7 +320,7 @@ no `enchantable`.
 ## 11. Tests
 
 Suites (`.\mods suites overkill_weapons`): `fuel` (session, pouring, reload, under water), `flame` (cone, damage,
-melting, creepers, jet, budget), `ignite` (chance, kinds, soul fire, gates, portal frame), `saw` (cuttable tags, cut timer,
+melting, creepers, projectiles, jet, budget), `ignite` (chance, kinds, soul fire, gates, portal frame), `saw` (cuttable tags, cut timer,
 reach table, aimed entity ray through grass, budget, reach shape); `impact`, `blast`, `budget`, `blocks` are the grenade's. `tests/reach_shape.mjs` sweeps a
 log-wall corner: the old `maxDistance` call gives the taxicab diamond, `blockInReach` the Euclidean shape. Each rule was
 broken once on purpose during the build and caught by a test (mutation checks, scratch scripts deleted on acceptance).

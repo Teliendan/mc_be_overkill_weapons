@@ -37,7 +37,7 @@ const noFire = { "okw:flamethrower_fire": false }; // keep these tests about cre
     assert.ok(v["variable.reach"] > 3.3 && v["variable.reach"] <= 3.5, `reach ${v["variable.reach"]}`);
   }
   assert.equal(world.log.particleAt.length, 3, "one emitter per pulse");
-  const query = world.log.queries[0];
+  const query = world.log.queries.find((q) => q.excludeFamilies); // the mob query (the others: the per-tick projectile check)
   assert.equal(query.closest, 8);
   assert.ok(query.excludeTypes.includes("minecraft:item") && query.excludeTypes.includes("minecraft:xp_orb"));
   assert.deepEqual(query.excludeFamilies, ["projectile"]);
@@ -166,7 +166,9 @@ const noFire = { "okw:flamethrower_fire": false }; // keep these tests about cre
   startUse(dry.player);
   await mock.advance(30);
   const queries = dry.world.counts.getEntities;
-  assert.ok(queries >= 1 && queries <= 5);
+  const mobQueries = dry.world.log.queries.filter((q) => q.excludeFamilies).length;
+  assert.ok(mobQueries >= 1 && mobQueries <= 5);
+  assert.equal(queries - mobQueries, 9, "a projectile check on each tick of fire (the 10th tick of fuel runs dry)");
   await mock.advance(20);
   assert.equal(dry.world.counts.getEntities, queries, "no flame after the tank ran dry");
 }
@@ -179,7 +181,7 @@ const noFire = { "okw:flamethrower_fire": false }; // keep these tests about cre
   startUse(second);
   const stamps = [];
   const original = world.dimension.getEntities;
-  world.dimension.getEntities = (q) => { stamps.push(mock.tick); return original.call(world.dimension, q); };
+  world.dimension.getEntities = (q) => { if (q.excludeFamilies) stamps.push(mock.tick); return original.call(world.dimension, q); }; // mob queries (pulses)
   await mock.advance(20);
   assert.equal(new Set(stamps).size, stamps.length, "pulses of two users land on different ticks");
   assert.ok(stamps.length >= 4);
@@ -290,14 +292,112 @@ const noFire = { "okw:flamethrower_fire": false }; // keep these tests about cre
   }
   console.log("ok creepers primed once like flint and steel");
 }
-{ // projectiles in the cone (our grenade, an arrow, Frostbite's ice ball) are left alone, a zombie beside them is hurt
+{ // projectiles are never hurt like mobs (the mob query skips the family); the burn check below removes the burnable ones
   const { world, player } = await scenario({ settings: noFire });
   const zombie = world.mob("z1", 0, 64, 2);
-  const shots = [world.mob("g", 0, 64, 1.5, "okw:grenade_projectile"), world.mob("a", 0, 64, 2.5, "minecraft:arrow"), world.mob("i", 0, 64, 3, "minecraft:ice_ball")];
+  const shots = [world.mob("g", 0.3, 65.6, 1.5, "okw:grenade_projectile"), world.mob("a", 0.3, 65.6, 2.5, "minecraft:arrow"), world.mob("i", 0.3, 65.6, 3, "minecraft:ice_ball")]; // at eye height, in the jet
   startUse(player);
   await mock.advance(5);
   assert.equal(zombie.damage.length, 1, "the zombie is hurt");
   for (const shot of shots) assert.deepEqual([shot.damage.length, shot.burn.length], [0, 0], shot.typeId);
-  console.log("ok projectiles by family are ignored");
+  assert.ok(shots[0].isValid, "no grenade handler registered here (main.js not loaded): the grenade is left alone");
+  assert.ok(!shots[1].isValid && !shots[2].isValid, "the arrow and the ice ball burn");
+  console.log("ok projectiles are not hurt as mobs");
+}
+
+// ---- projectiles (owner 2026-12-13): snowballs, ice balls, llama spit and arrows burn in the jet, every tick ----
+// The eye is at y 65.62, the flame origin 0.4 ahead along +z; the cone is 25 degrees wide and 4 blocks long.
+{ // what burns, what does not, with what puff and sound
+  const { world, player } = await scenario({ settings: noFire });
+  const burnt = [
+    world.mob("s", 0, 65.6, 2, "minecraft:snowball"),
+    world.mob("i", 0.2, 65.5, 3, "minecraft:ice_ball"),
+    world.mob("l", -0.2, 65.7, 2.5, "minecraft:llama_spit"),
+    world.mob("a", 0, 65.4, 3.5, "minecraft:arrow"),
+    world.mob("c", 0.1, 65.6, 1.2, "my:fire_arrow", { families: ["projectile", "arrow"] }), // another add-on's arrow
+  ];
+  const kept = [
+    world.mob("e", 0, 65.6, 2.2, "minecraft:egg"),
+    world.mob("p", 0, 65.6, 2.8, "minecraft:splash_potion"),
+    world.mob("x", 0, 65.6, 3.2, "my:magic_bolt", { families: ["projectile"] }),
+    world.mob("far", 0, 65.6, 4.8, "minecraft:snowball"), // beyond the 4-block flame, not flying
+    world.mob("side", 2.5, 65.6, 2, "minecraft:snowball"), // outside the cone
+  ];
+  startUse(player);
+  await mock.advance(1);
+  for (const shot of burnt) assert.equal(shot.isValid, false, `${shot.typeId} burns on the first tick`);
+  for (const shot of kept) assert.equal(shot.isValid, true, `${shot.id} (${shot.typeId}) stays`);
+  assert.equal(world.counts.remove, 5);
+  const steam = world.log.particles.filter((id) => id === "minecraft:water_evaporation_bucket_emitter").length;
+  const smoke = world.log.particles.filter((id) => id === "minecraft:basic_smoke_particle").length;
+  assert.deepEqual([steam, smoke], [3, 2], "steam for snow, ice and spit; smoke for arrows");
+  assert.equal(world.log.sounds.filter((id) => id === "random.fizz").length, 1, "one fizz a tick however many melt");
+  const q = world.log.queries[world.log.queries.length - 1];
+  assert.deepEqual([q.families, q.closest, q.maxDistance], [["projectile"], 8, 6.2], "capped, projectile family only");
+  assert.equal(world.counts.matches, 2, "the family check only for unknown ids in the cone: the add-on arrow and the bolt");
+  assert.ok(q.excludeTypes.includes("minecraft:egg") && q.excludeTypes.includes("minecraft:thrown_trident"), "vanilla projectiles that never burn are not queried");
+  assert.deepEqual(errors, []);
+  stopUse(player);
+  console.log("ok snowballs, ice balls, llama spit and arrows burn; eggs, potions and other projectiles stay");
+}
+{ // a fast arrow between two samples: the stretch it flies before the next tick is tested, not just where it is
+  const { world, player } = await scenario({ settings: noFire });
+  // 6 blocks ahead, flying at the user at 3 blocks a tick (a fully drawn bow): next tick it would be 3 ahead, inside
+  const arrow = world.mob("a", 0, 65.6, 6.5, "minecraft:arrow");
+  arrow.velocity = { x: 0, y: 0, z: -3 };
+  // flying across in front of the user, never inside at a sampled tick: from x -2 to x +2 at 2 blocks ahead
+  const across = world.mob("b", -2, 65.6, 2.4, "minecraft:snowball");
+  across.velocity = { x: 4, y: 0, z: 0 };
+  // flying away out of the jet's range: nothing on its stretch is in the cone
+  const away = world.mob("c", 0, 65.6, 4.6, "minecraft:snowball");
+  away.velocity = { x: 0, y: 0, z: 1.5 };
+  startUse(player);
+  await mock.advance(1);
+  assert.deepEqual([arrow.isValid, across.isValid, away.isValid], [false, false, true]);
+  stopUse(player);
+  console.log("ok fast projectiles are caught on the stretch they fly next");
+}
+{ // a stuck arrow burns (owner 2026-12-13, like lava): the user looks 30 degrees down at it, stuck in a dirt floor
+  const { world, player } = await scenario({ settings: noFire });
+  for (let z = 1; z <= 5; z++) world.set(0, 63, z, "minecraft:dirt");
+  const stuck = world.mob("a", 0.1, 63.98, 3, "minecraft:arrow"); // just in the floor's top face
+  const idle = world.mob("c", 0, 65, 1.5, "minecraft:snowball");
+  player.view = { x: 0, y: -0.5, z: Math.sqrt(0.75) };
+  await mock.advance(3);
+  assert.ok(stuck.isValid && idle.isValid, "the weapon is not in use");
+  startUse(player);
+  await mock.advance(1);
+  assert.equal(stuck.isValid, false, "the stuck arrow burns: the floor it sits in does not hide it");
+  assert.equal(idle.isValid, false);
+  stopUse(player);
+  console.log("ok stuck arrows burn, nothing when idle");
+}
+{ // a wall hides a projectile behind it; the same one in the open burns
+  const { world, player } = await scenario({ settings: noFire });
+  world.set(0, 65, 2, "minecraft:stone");
+  const behind = world.mob("b", 0, 65.6, 3.5, "minecraft:arrow");
+  startUse(player);
+  await mock.advance(2);
+  assert.equal(behind.isValid, true, "the wall hides it");
+  world.cells.clear();
+  await mock.advance(1);
+  assert.equal(behind.isValid, false, "wall gone: it burns");
+  stopUse(player);
+  console.log("ok walls shield projectiles");
+}
+{ // a grenade handler (main.js registers ours) is called instead of a removal, only for a grenade in the cone
+  const flame = await import("../overkill_weapons_bp/scripts/flame_weapon.js");
+  const { world, player } = await scenario({ settings: noFire });
+  const seen = [];
+  flame.burnHandlers.set("okw:grenade_projectile", (projectile) => seen.push(projectile.id));
+  const inJet = world.mob("g1", 0, 65.6, 2, "okw:grenade_projectile");
+  world.mob("g2", 3, 65.6, 2, "okw:grenade_projectile");
+  startUse(player);
+  await mock.advance(1);
+  flame.burnHandlers.delete("okw:grenade_projectile");
+  assert.deepEqual(seen, ["g1"]);
+  assert.ok(inJet.isValid, "the handler decides: the flame does not remove it");
+  stopUse(player);
+  console.log("ok the grenade's handler is called for a grenade in the jet");
 }
 console.log("ok flame glue");

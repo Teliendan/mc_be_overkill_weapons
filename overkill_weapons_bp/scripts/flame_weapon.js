@@ -8,6 +8,9 @@
 // every second pulse 1 capped entity query + <= 8 line-of-sight rays + <= 8 family checks (entity.matches) + <= 8 creeper
 // primings (one triggerEvent each, once per creeper per fuse: a Map of the creepers primed in the last 2 s, pruned when one
 // is added). Nothing grows with the world; no per-block memory (the primed-creeper Map only for the length of a fuse).
+// Every tick while firing (not only on pulses: a projectile can cross the flame between two): 1 capped projectile query
+// (family `projectile`, <= 8 back), per projectile a pure path test, <= 1 family check (entity.matches) for an unknown id, and
+// for each one in the cone 1 line-of-sight ray + 1 remove + 1 particle (+ <= 1 fizz a tick), or our grenade's detonation.
 // Under water the session loop stalls the weapon, so no pulse runs there.
 import * as server from "@minecraft/server";
 import {
@@ -15,6 +18,7 @@ import {
   damagePulse, canHurt, bodyInCone, flameRays, rollIgnite, fireAllowed, cellAllowsFire, cellTakesFire, hitKind, fireFor,
   faceTakesFire, isFireBlock, tooCloseToBody, needsRoll, jetShot, JET_REACH, meltAllowed, meltResult, meltPuff, MELT_TICKS, ICICLE, attachmentSide, icicleMelts,
   MELT_SOUND, CREEPER_QUERY, CREEPER_PRIME_EVENT, primeOnce,
+  PROJECTILE_FAMILY, ARROW_QUERY, BURN_QUERY_AHEAD, BURN_QUERY_RADIUS, BURN_CAP, NOT_BURNT, burnKind, burnPuff, pathInCone, hiddenBehind,
 } from "./flame_rules.js";
 import { playDef, runDue, okwDef } from "./weapon_sounds.js";
 import { newAim, clearAim, aimAt, aimOrigin } from "./saw_rules.js";
@@ -42,6 +46,10 @@ const FACE_STEP = {
   Up: [0, 1, 0], Down: [0, -1, 0], East: [1, 0, 0], West: [-1, 0, 0], North: [0, 0, -1], South: [0, 0, 1],
 };
 const QUERY = { location: { x: 0, y: 0, z: 0 }, maxDistance: QUERY_RADIUS, closest: QUERY_CAP, excludeTypes: EXCLUDED_TYPES, excludeFamilies: EXCLUDED_FAMILIES };
+const BURN_QUERY = { location: { x: 0, y: 0, z: 0 }, maxDistance: BURN_QUERY_RADIUS, closest: BURN_CAP, families: [PROJECTILE_FAMILY], excludeTypes: NOT_BURNT };
+// A projectile type that reacts to the flame its own way: type id -> handler(projectile), called instead of burning it (the
+// grenade goes off: main.js). Registered at load.
+export const burnHandlers = new Map();
 // Liquids are see-through for the flame (owner 2026-12-04): a water surface does not end a ray, so the flame reaches the
 // block beyond or below it, like the visible jet (JET_RAY_OPTIONS) and the crosshair. No fire is ever placed in a liquid
 // (cellAllowsFire); ice under a water surface melts. With liquids included, the water from the previous melt caught the
@@ -156,6 +164,53 @@ function hurtMobs(player, dimension, origin, dir) {
   }
 }
 
+// ---- projectiles (every tick) ----
+function onTick(session) {
+  const player = session.player;
+  const head = aimOrigin(player, AIM);
+  const dir = player.getViewDirection();
+  const origin = { x: head.x + dir.x * ORIGIN_OFFSET, y: head.y + dir.y * ORIGIN_OFFSET, z: head.z + dir.z * ORIGIN_OFFSET };
+  burnProjectiles(player, player.dimension, origin, dir);
+}
+
+function burnProjectiles(player, dimension, origin, dir) {
+  const center = BURN_QUERY.location;
+  center.x = origin.x + dir.x * BURN_QUERY_AHEAD;
+  center.y = origin.y + dir.y * BURN_QUERY_AHEAD;
+  center.z = origin.z + dir.z * BURN_QUERY_AHEAD;
+  let fizzed = false;
+  for (const projectile of dimension.getEntities(BURN_QUERY)) {
+    if (!projectile.isValid) continue;
+    const typeId = projectile.typeId;
+    const handler = burnHandlers.get(typeId);
+    const known = handler ? undefined : burnKind(typeId);
+    const at = projectile.location;
+    const point = pathInCone(origin, dir, at, projectile.getVelocity());
+    if (!point || hidden(dimension, origin, point)) continue;
+    if (handler) { handler(projectile); continue; }
+    const kind = known ?? (projectile.matches(ARROW_QUERY) ? "smoke" : undefined);
+    if (!kind) continue;
+    const where = { x: at.x, y: at.y, z: at.z };
+    projectile.remove();
+    try {
+      dimension.spawnParticle(burnPuff(kind), where);
+      if (kind === "steam" && !fizzed) { fizzed = true; playDef(player, MELT_SOUND); }
+    } catch { /* cosmetic only */ }
+  }
+}
+
+// Is a solid block in the way to `point`? (SIGHT_MARGIN in flame_rules.js: an arrow stuck in a block still counts.)
+function hidden(dimension, origin, point) {
+  const dx = point.x - origin.x;
+  const dy = point.y - origin.y;
+  const dz = point.z - origin.z;
+  const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
+  if (dist < 0.3) return false;
+  const ray = { x: dx / dist, y: dy / dist, z: dz / dist };
+  const hit = blockInReach(dimension, origin, ray, dist, LOS_OPTIONS);
+  return !!hit && hiddenBehind(hitDistance(hit, origin, ray), dist);
+}
+
 // ---- blocks ----
 // One block ray; a fire block does not end it: look behind it with a solid-only ray from the same origin.
 function castRay(dimension, origin, ray) {
@@ -266,4 +321,4 @@ function primeTnt(dimension, block) {
   return true;
 }
 
-export const flamethrower = { period: PULSE_TICKS, init, onStart, onPulse, onEnd };
+export const flamethrower = { period: PULSE_TICKS, init, onStart, onPulse, onTick, onEnd };

@@ -4,6 +4,7 @@ import { runInNewContext } from "node:vm";
 const source = readFileSync(new URL("../../overkill_weapons_bp/scripts/main.js", import.meta.url), "utf8")
   .replace(/^import \{ world, system, EntityDamageCause \} from "@minecraft\/server";\r?\n/, "")
   .replace(/^import \{ blockBefore \} from "\.\/ray_reach\.js";\r?\n/m, readFileSync(new URL("../../overkill_weapons_bp/scripts/ray_reach.js", import.meta.url), "utf8").replace(/^export /gm, "")) // the real ray helpers, inlined
+  .replace(/^import \{ burnHandlers \} from "\.\/flame_weapon\.js";\r?\n/m, "") // the Flamethrower's registry: a Map given below
   .replace(/^import "\.\/[a-z_]+\.js";\r?\n/gm, ""); // sibling modules have their own suites
 
 const NORMALS = {
@@ -33,7 +34,8 @@ export function harness(packSettings = {}) {
     afterEvents: {
     worldLoad: signal("load"), projectileHitBlock: signal("block"), projectileHitEntity: signal("entity"),
   } };
-  runInNewContext(source, { world, system: { run: schedule, runTimeout: schedule,
+  const burnHandlers = new Map();
+  runInNewContext(source, { world, burnHandlers, system: { run: schedule, runTimeout: schedule,
     // A job advances one step per tick (the engine may run more; one step is the unit the budget counts).
     runJob: (generator) => { const tickJob = () => { if (!generator.next().done) schedule(tickJob); }; schedule(tickJob); } },
     EntityDamageCause: { entityExplosion: "entityExplosion" } });
@@ -89,9 +91,12 @@ export function harness(packSettings = {}) {
     clearVelocity() { record("stop", {}); },
     teleport(location) { record("land", location); },
     triggerEvent(event) { record("detonate", {}); calls[calls.length - 1].event = event; },
+    // for the Flamethrower path (burnHandlers): where it flies, who threw it
+    location: { x: 10, y: 66, z: 20 }, dimension, owner: undefined,
+    getComponent(name) { return name === "minecraft:projectile" ? { owner: this.owner } : undefined; },
   });
   return {
-    calls, dimension, projectile, mob,
+    calls, dimension, projectile, mob, burnHandlers,
     // `face` is a face name (head-on hit, reported on the face) or { face, block, hitVector }.
     hit(kind, entity, location = { x: 10, y: 64, z: 20 }, source, face) {
       handlers[kind]({ projectile: entity, dimension, location, source,

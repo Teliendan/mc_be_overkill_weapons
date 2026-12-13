@@ -18,7 +18,7 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/main.js",
-        "sha256": "896237fdd710b967a12bf9a48d442fa22c95c0d4d3eb077ac5640a0572535bbf"
+        "sha256": "667c90b496acd6d07a178a67ec7156c18a1ccac560e3decd1dc369bdbb3cc193"
       },
       {
         "path": "overkill_weapons_rp/entity/grenade_projectile.entity.json",
@@ -49,7 +49,7 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/main.js",
-        "sha256": "896237fdd710b967a12bf9a48d442fa22c95c0d4d3eb077ac5640a0572535bbf"
+        "sha256": "667c90b496acd6d07a178a67ec7156c18a1ccac560e3decd1dc369bdbb3cc193"
       }
     ]
   },
@@ -72,7 +72,7 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/main.js",
-        "sha256": "896237fdd710b967a12bf9a48d442fa22c95c0d4d3eb077ac5640a0572535bbf"
+        "sha256": "667c90b496acd6d07a178a67ec7156c18a1ccac560e3decd1dc369bdbb3cc193"
       }
     ]
   },
@@ -95,7 +95,7 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/main.js",
-        "sha256": "896237fdd710b967a12bf9a48d442fa22c95c0d4d3eb077ac5640a0572535bbf"
+        "sha256": "667c90b496acd6d07a178a67ec7156c18a1ccac560e3decd1dc369bdbb3cc193"
       },
       {
         "path": "overkill_weapons_bp/manifest.json",
@@ -122,7 +122,7 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/main.js",
-        "sha256": "896237fdd710b967a12bf9a48d442fa22c95c0d4d3eb077ac5640a0572535bbf"
+        "sha256": "667c90b496acd6d07a178a67ec7156c18a1ccac560e3decd1dc369bdbb3cc193"
       },
       {
         "path": "overkill_weapons_bp/manifest.json",
@@ -149,7 +149,7 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/main.js",
-        "sha256": "896237fdd710b967a12bf9a48d442fa22c95c0d4d3eb077ac5640a0572535bbf"
+        "sha256": "667c90b496acd6d07a178a67ec7156c18a1ccac560e3decd1dc369bdbb3cc193"
       }
     ]
   },
@@ -172,7 +172,7 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/main.js",
-        "sha256": "896237fdd710b967a12bf9a48d442fa22c95c0d4d3eb077ac5640a0572535bbf"
+        "sha256": "667c90b496acd6d07a178a67ec7156c18a1ccac560e3decd1dc369bdbb3cc193"
       }
     ]
   },
@@ -187,11 +187,11 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/flame_rules.js",
-        "sha256": "0dacd159b4871986876f3b80b12682c43173be85ac1facd35490b999155f25ea"
+        "sha256": "9758662e5855e7a9c5faf9f0a0d3692747f3f2e5f209febd65b70503700cd6e7"
       },
       {
         "path": "overkill_weapons_bp/scripts/flame_weapon.js",
-        "sha256": "91effe29278ba068902a483664940ba5cd98407882889f8a0f2012208b508a17"
+        "sha256": "c4abcdf0ae2df70799793b7220472c58a11457186dfea2d9b66c9c053b982df6"
       },
       {
         "path": "overkill_weapons_bp/scripts/fuel_rules.js",
@@ -210,11 +210,11 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/flame_rules.js",
-        "sha256": "0dacd159b4871986876f3b80b12682c43173be85ac1facd35490b999155f25ea"
+        "sha256": "9758662e5855e7a9c5faf9f0a0d3692747f3f2e5f209febd65b70503700cd6e7"
       },
       {
         "path": "overkill_weapons_bp/scripts/flame_weapon.js",
-        "sha256": "91effe29278ba068902a483664940ba5cd98407882889f8a0f2012208b508a17"
+        "sha256": "c4abcdf0ae2df70799793b7220472c58a11457186dfea2d9b66c9c053b982df6"
       },
       {
         "path": "overkill_weapons_bp/scripts/fuel_rules.js",
@@ -233,15 +233,42 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/flame_rules.js",
-        "sha256": "0dacd159b4871986876f3b80b12682c43173be85ac1facd35490b999155f25ea"
+        "sha256": "9758662e5855e7a9c5faf9f0a0d3692747f3f2e5f209febd65b70503700cd6e7"
       },
       {
         "path": "overkill_weapons_bp/scripts/flame_weapon.js",
-        "sha256": "91effe29278ba068902a483664940ba5cd98407882889f8a0f2012208b508a17"
+        "sha256": "c4abcdf0ae2df70799793b7220472c58a11457186dfea2d9b66c9c053b982df6"
       },
       {
         "path": "overkill_weapons_bp/scripts/fuel_rules.js",
         "sha256": "0cb4d81bdccb716a68d42774f55d1705730d7ab1ddfe65c0b7c52c4b3bbec9a7"
+      }
+    ]
+  },
+  {
+    "featureId": "okw:flamethrower",
+    "id": "okw:flamethrower/projectiles",
+    "text": "Snowballs, a Frostbite's Ice Balls and Llama spit that fly into the jet boil away with a fizz, and arrows burn up, even arrows stuck in the ground, so the jet shields you from Skeletons and Snow Golems. A Grenade in the jet explodes right there, so keep your distance. Eggs, potions, tridents and other projectiles are not affected.",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/items/flamethrower.json",
+        "sha256": "1a12d2652358b2eaec0c5946e3051ae3f8fd31826564d816a6faf1fa28553109"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/flame_rules.js",
+        "sha256": "9758662e5855e7a9c5faf9f0a0d3692747f3f2e5f209febd65b70503700cd6e7"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/flame_weapon.js",
+        "sha256": "c4abcdf0ae2df70799793b7220472c58a11457186dfea2d9b66c9c053b982df6"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/fuel_weapons.js",
+        "sha256": "e4e1193fc0d026eb63b60150cced0f25bb7c9098270d95a58d83e2accfa59b6a"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/main.js",
+        "sha256": "667c90b496acd6d07a178a67ec7156c18a1ccac560e3decd1dc369bdbb3cc193"
       }
     ]
   },
@@ -256,11 +283,11 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/flame_rules.js",
-        "sha256": "0dacd159b4871986876f3b80b12682c43173be85ac1facd35490b999155f25ea"
+        "sha256": "9758662e5855e7a9c5faf9f0a0d3692747f3f2e5f209febd65b70503700cd6e7"
       },
       {
         "path": "overkill_weapons_bp/scripts/flame_weapon.js",
-        "sha256": "91effe29278ba068902a483664940ba5cd98407882889f8a0f2012208b508a17"
+        "sha256": "c4abcdf0ae2df70799793b7220472c58a11457186dfea2d9b66c9c053b982df6"
       },
       {
         "path": "overkill_weapons_bp/scripts/fuel_rules.js",
@@ -287,11 +314,11 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/flame_rules.js",
-        "sha256": "0dacd159b4871986876f3b80b12682c43173be85ac1facd35490b999155f25ea"
+        "sha256": "9758662e5855e7a9c5faf9f0a0d3692747f3f2e5f209febd65b70503700cd6e7"
       },
       {
         "path": "overkill_weapons_bp/scripts/flame_weapon.js",
-        "sha256": "91effe29278ba068902a483664940ba5cd98407882889f8a0f2012208b508a17"
+        "sha256": "c4abcdf0ae2df70799793b7220472c58a11457186dfea2d9b66c9c053b982df6"
       }
     ]
   },
@@ -314,11 +341,11 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/flame_rules.js",
-        "sha256": "0dacd159b4871986876f3b80b12682c43173be85ac1facd35490b999155f25ea"
+        "sha256": "9758662e5855e7a9c5faf9f0a0d3692747f3f2e5f209febd65b70503700cd6e7"
       },
       {
         "path": "overkill_weapons_bp/scripts/flame_weapon.js",
-        "sha256": "91effe29278ba068902a483664940ba5cd98407882889f8a0f2012208b508a17"
+        "sha256": "c4abcdf0ae2df70799793b7220472c58a11457186dfea2d9b66c9c053b982df6"
       }
     ]
   },
@@ -341,18 +368,18 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/flame_rules.js",
-        "sha256": "0dacd159b4871986876f3b80b12682c43173be85ac1facd35490b999155f25ea"
+        "sha256": "9758662e5855e7a9c5faf9f0a0d3692747f3f2e5f209febd65b70503700cd6e7"
       },
       {
         "path": "overkill_weapons_bp/scripts/flame_weapon.js",
-        "sha256": "91effe29278ba068902a483664940ba5cd98407882889f8a0f2012208b508a17"
+        "sha256": "c4abcdf0ae2df70799793b7220472c58a11457186dfea2d9b66c9c053b982df6"
       }
     ]
   },
   {
     "featureId": "okw:flamethrower",
     "id": "okw:flamethrower/setting",
-    "text": "Setting \"Flamethrower sets blocks on fire\": find it under edit world, then the add-on's settings. On (the default), the flame sets fire to any block it hits, like Flint and Steel. Off, the flame still hurts and burns creatures and lights Creepers, but leaves every block alone.",
+    "text": "Setting \"Flamethrower sets blocks on fire\": find it under edit world, then the add-on's settings. On (the default), the flame sets fire to any block it hits, like Flint and Steel. Off, the flame still hurts and burns creatures, lights Creepers and burns projectiles, but leaves every block alone.",
     "evidence": [
       {
         "path": "overkill_weapons_bp/items/flamethrower.json",
@@ -368,11 +395,11 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/flame_rules.js",
-        "sha256": "0dacd159b4871986876f3b80b12682c43173be85ac1facd35490b999155f25ea"
+        "sha256": "9758662e5855e7a9c5faf9f0a0d3692747f3f2e5f209febd65b70503700cd6e7"
       },
       {
         "path": "overkill_weapons_bp/scripts/flame_weapon.js",
-        "sha256": "91effe29278ba068902a483664940ba5cd98407882889f8a0f2012208b508a17"
+        "sha256": "c4abcdf0ae2df70799793b7220472c58a11457186dfea2d9b66c9c053b982df6"
       }
     ]
   },
@@ -387,11 +414,11 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/flame_rules.js",
-        "sha256": "0dacd159b4871986876f3b80b12682c43173be85ac1facd35490b999155f25ea"
+        "sha256": "9758662e5855e7a9c5faf9f0a0d3692747f3f2e5f209febd65b70503700cd6e7"
       },
       {
         "path": "overkill_weapons_bp/scripts/flame_weapon.js",
-        "sha256": "91effe29278ba068902a483664940ba5cd98407882889f8a0f2012208b508a17"
+        "sha256": "c4abcdf0ae2df70799793b7220472c58a11457186dfea2d9b66c9c053b982df6"
       },
       {
         "path": "overkill_weapons_bp/scripts/fuel_rules.js",
@@ -403,7 +430,7 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/fuel_weapons.js",
-        "sha256": "7258f6348f086e8fd63071bba8338d2d3f6544cbcc3c7c88244417ca773680de"
+        "sha256": "e4e1193fc0d026eb63b60150cced0f25bb7c9098270d95a58d83e2accfa59b6a"
       }
     ]
   },
@@ -418,11 +445,11 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/flame_rules.js",
-        "sha256": "0dacd159b4871986876f3b80b12682c43173be85ac1facd35490b999155f25ea"
+        "sha256": "9758662e5855e7a9c5faf9f0a0d3692747f3f2e5f209febd65b70503700cd6e7"
       },
       {
         "path": "overkill_weapons_bp/scripts/flame_weapon.js",
-        "sha256": "91effe29278ba068902a483664940ba5cd98407882889f8a0f2012208b508a17"
+        "sha256": "c4abcdf0ae2df70799793b7220472c58a11457186dfea2d9b66c9c053b982df6"
       },
       {
         "path": "overkill_weapons_bp/scripts/fuel_rules.js",
@@ -449,11 +476,11 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/flame_rules.js",
-        "sha256": "0dacd159b4871986876f3b80b12682c43173be85ac1facd35490b999155f25ea"
+        "sha256": "9758662e5855e7a9c5faf9f0a0d3692747f3f2e5f209febd65b70503700cd6e7"
       },
       {
         "path": "overkill_weapons_bp/scripts/flame_weapon.js",
-        "sha256": "91effe29278ba068902a483664940ba5cd98407882889f8a0f2012208b508a17"
+        "sha256": "c4abcdf0ae2df70799793b7220472c58a11457186dfea2d9b66c9c053b982df6"
       }
     ]
   },
@@ -468,11 +495,11 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/flame_rules.js",
-        "sha256": "0dacd159b4871986876f3b80b12682c43173be85ac1facd35490b999155f25ea"
+        "sha256": "9758662e5855e7a9c5faf9f0a0d3692747f3f2e5f209febd65b70503700cd6e7"
       },
       {
         "path": "overkill_weapons_bp/scripts/flame_weapon.js",
-        "sha256": "91effe29278ba068902a483664940ba5cd98407882889f8a0f2012208b508a17"
+        "sha256": "c4abcdf0ae2df70799793b7220472c58a11457186dfea2d9b66c9c053b982df6"
       },
       {
         "path": "overkill_weapons_bp/scripts/fuel_rules.js",
@@ -491,11 +518,11 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/flame_rules.js",
-        "sha256": "0dacd159b4871986876f3b80b12682c43173be85ac1facd35490b999155f25ea"
+        "sha256": "9758662e5855e7a9c5faf9f0a0d3692747f3f2e5f209febd65b70503700cd6e7"
       },
       {
         "path": "overkill_weapons_bp/scripts/flame_weapon.js",
-        "sha256": "91effe29278ba068902a483664940ba5cd98407882889f8a0f2012208b508a17"
+        "sha256": "c4abcdf0ae2df70799793b7220472c58a11457186dfea2d9b66c9c053b982df6"
       },
       {
         "path": "overkill_weapons_bp/scripts/fuel_rules.js",
@@ -644,7 +671,7 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/fuel_weapons.js",
-        "sha256": "7258f6348f086e8fd63071bba8338d2d3f6544cbcc3c7c88244417ca773680de"
+        "sha256": "e4e1193fc0d026eb63b60150cced0f25bb7c9098270d95a58d83e2accfa59b6a"
       }
     ]
   },
@@ -720,7 +747,7 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/fuel_weapons.js",
-        "sha256": "7258f6348f086e8fd63071bba8338d2d3f6544cbcc3c7c88244417ca773680de"
+        "sha256": "e4e1193fc0d026eb63b60150cced0f25bb7c9098270d95a58d83e2accfa59b6a"
       }
     ]
   },
@@ -739,7 +766,7 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/fuel_weapons.js",
-        "sha256": "7258f6348f086e8fd63071bba8338d2d3f6544cbcc3c7c88244417ca773680de"
+        "sha256": "e4e1193fc0d026eb63b60150cced0f25bb7c9098270d95a58d83e2accfa59b6a"
       }
     ]
   },
@@ -758,7 +785,7 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/fuel_weapons.js",
-        "sha256": "7258f6348f086e8fd63071bba8338d2d3f6544cbcc3c7c88244417ca773680de"
+        "sha256": "e4e1193fc0d026eb63b60150cced0f25bb7c9098270d95a58d83e2accfa59b6a"
       }
     ]
   },
@@ -777,7 +804,7 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/fuel_weapons.js",
-        "sha256": "7258f6348f086e8fd63071bba8338d2d3f6544cbcc3c7c88244417ca773680de"
+        "sha256": "e4e1193fc0d026eb63b60150cced0f25bb7c9098270d95a58d83e2accfa59b6a"
       }
     ]
   },

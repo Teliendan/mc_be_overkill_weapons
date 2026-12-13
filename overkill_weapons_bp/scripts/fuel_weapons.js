@@ -20,7 +20,8 @@ import { okwDef, playDef } from "./weapon_sounds.js";
 // Per-weapon effect hook: weapon id -> { period, onPulse(session), init?(), onStart?(session), onEnd?(session) } (init runs
 // once at load). onStart runs when a session opens in mode "fire", onEnd when it closes, except when the head goes under
 // water (the fizz is that moment's only sound: no stop sound; owner 2026-12-05). While a session is in mode "fire"
-// (in use, with fuel, head not under water) onPulse runs every `period` ticks, staggered per player by session.phase;
+// (in use, with fuel, head not under water) the optional onTick runs every tick (the flame's projectile check), then onPulse
+// every `period` ticks, staggered per player by session.phase;
 // `session.fx` is the effect's own scratch state. Sounds: see weapon_sounds.js.
 const EFFECTS = { "okw:flamethrower": flamethrower, "okw:chainsaw": saw };
 let nextPhase = 0;
@@ -194,7 +195,9 @@ function onTick() {
       } else if (action === "full") { play(player, SOUND_RELOAD_DONE); puff(player); }
     }
     const effect = EFFECTS[session.type];
-    if (effect && session.mode === "fire" && (session.held + session.phase) % effect.period === 0) runEffect(session, "onPulse");
+    if (!effect || session.mode !== "fire") continue;
+    runEffect(session, "onTick");
+    if ((session.held + session.phase) % effect.period === 0) runEffect(session, "onPulse");
   }
 }
 

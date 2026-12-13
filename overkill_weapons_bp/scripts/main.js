@@ -3,6 +3,7 @@ import "./fuel_weapons.js";
 import "./railgun.js";
 import "./station.js";
 import { blockBefore } from "./ray_reach.js";
+import { burnHandlers } from "./flame_weapon.js";
 
 const PROJECTILE_ID = "okw:grenade_projectile";
 // Adds the entity's harmless minecraft:explode group (vanilla fireball pattern): sound,
@@ -179,8 +180,12 @@ function onHit(event) {
     location.z += normal.z * BLOCK_IMPACT_OFFSET;
   }
   // Dispensers have no source: their blasts name the grenade.
-  const source = event.source;
+  explode(projectile, projectileId, dimension, location, event.source);
+}
 
+// The landing and blast of a grenade already in pendingImpacts: stop it at `location`, then the hit particle, the scripted
+// damage and the harmless native explosion.
+function explode(projectile, projectileId, dimension, location, source) {
   system.run(() => {
     try {
       if (projectile.isValid) {
@@ -217,6 +222,20 @@ function onHit(event) {
     }, IMPACT_SETTLE_TICKS);
   });
 }
+
+// A grenade in the Flamethrower's jet goes off where it is (owner 2026-12-13), through the same blast as a landing. The
+// thrower is the attacker (none from a dispenser: the grenade names itself); one already landing is left to its landing.
+function burnInFlight(projectile) {
+  const projectileId = projectile.id;
+  if (pendingImpacts.has(projectileId)) return;
+  pendingImpacts.add(projectileId);
+  const location = { ...projectile.location };
+  try { projectile.clearVelocity(); } catch { /* gone */ } // stop it in the jet now; explode() moves it back to `location`
+  let source;
+  try { source = projectile.getComponent("minecraft:projectile")?.owner; } catch { /* no owner */ }
+  explode(projectile, projectileId, projectile.dimension, location, source);
+}
+burnHandlers.set(PROJECTILE_ID, burnInFlight);
 
 world.afterEvents.worldLoad.subscribe(() => {
   world.afterEvents.projectileHitBlock.subscribe(onHit);
