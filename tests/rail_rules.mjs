@@ -1,7 +1,7 @@
 // Pure Railgun rules (rail_rules.js): refusal, the charge clock, release, spending, hit sorting, the beam segment.
 import assert from "node:assert/strict";
 import {
-  CHARGE_TICKS, HUM_EVERY, SPARK_EVERY, RANGE, TARGET_CAP, SPARK_MAX,
+  CHARGE_TICKS, CHARGE_STEP, CHARGE_SEGMENTS, HUM_EVERY, SPARK_EVERY, RANGE, TARGET_CAP, SPARK_MAX,
   refuseReason, openCharge, chargeTick, releaseAction, afterShot, sortHits, beamSegment,
 } from "../overkill_weapons_bp/scripts/rail_rules.js";
 
@@ -13,12 +13,16 @@ import {
   assert.equal(refuseReason({ damage: 19, max: 20, creative: false, submerged: false }), undefined);
   console.log("ok refusal");
 }
-{ // the charge: ready exactly at 2 s, then hum each second and sparks each half second; water checks every 5 ticks
+{ // the charge: spin-up clips 1..3 every 0.5 s (clip 0 is the use start), ready exactly at 2 s, then a hum and sparks every
+  // half second; water checks every 5 ticks
   const s = openCharge({ damage: 0, max: 20, creative: false });
   const log = [];
   for (let t = 1; t <= CHARGE_TICKS + 40; t++) for (const a of chargeTick(s)) log.push([t, a]);
   assert.deepEqual(log.filter(([, a]) => a === "ready"), [[CHARGE_TICKS, "ready"]]);
-  assert.deepEqual(log.filter(([, a]) => a === "hum").map(([t]) => t), [CHARGE_TICKS + HUM_EVERY, CHARGE_TICKS + 2 * HUM_EVERY]);
+  assert.deepEqual(log.filter(([, a]) => a === "charge").map(([t]) => t), [10, 20, 30]);
+  assert.equal(CHARGE_SEGMENTS, 4);
+  assert.equal(s.segment, CHARGE_SEGMENTS - 1, "the last clip played before ready");
+  assert.deepEqual(log.filter(([, a]) => a === "hum").map(([t]) => t), [1, 2, 3, 4].map((k) => CHARGE_TICKS + k * HUM_EVERY));
   assert.equal(log.filter(([, a]) => a === "spark").length, 40 / SPARK_EVERY);
   assert.equal(log.filter(([, a]) => a === "waterCheck").length, (CHARGE_TICKS + 40) / 5);
   console.log("ok charge clock");

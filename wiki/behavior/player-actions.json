@@ -784,7 +784,7 @@
   {
     "featureId": "okw:railgun",
     "id": "okw:railgun/charging",
-    "text": "Hold use to charge it: a green bar along the gun fills over {{okw:railgun/charge}} seconds while your view zooms in and you move slower. When it is full you hear a chime and see sparks, and it stays charged for as long as you hold. Release to fire.",
+    "text": "Hold use to charge it: a green bar along the gun fills over {{okw:railgun/charge}} seconds while your view zooms in and you move slower. When it is full it locks with a click and a deeper hum and you see green sparks, and it stays charged for as long as you hold. Release to fire.",
     "evidence": [
       {
         "path": "overkill_weapons_bp/items/railgun.json",
@@ -792,11 +792,11 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/rail_rules.js",
-        "sha256": "bd2ffab00e6ae9f48b97247f668992703b2b49711649c62b554499c48aa645c4"
+        "sha256": "6c43d2781bfa925568b2f02afe3b8a7a44c2bc40f55d994f1b39c0783894caa5"
       },
       {
         "path": "overkill_weapons_bp/scripts/railgun.js",
-        "sha256": "d927415bae9e39056db641ea196dd647285c637533e3dc75857b2c9c05c8c18c"
+        "sha256": "3ed2d6c6b701cbadf293264dfde749397530365ea16cfccf0fc4fa3d109b1e31"
       }
     ]
   },
@@ -807,11 +807,11 @@
     "evidence": [
       {
         "path": "overkill_weapons_bp/scripts/rail_rules.js",
-        "sha256": "bd2ffab00e6ae9f48b97247f668992703b2b49711649c62b554499c48aa645c4"
+        "sha256": "6c43d2781bfa925568b2f02afe3b8a7a44c2bc40f55d994f1b39c0783894caa5"
       },
       {
         "path": "overkill_weapons_bp/scripts/railgun.js",
-        "sha256": "d927415bae9e39056db641ea196dd647285c637533e3dc75857b2c9c05c8c18c"
+        "sha256": "3ed2d6c6b701cbadf293264dfde749397530365ea16cfccf0fc4fa3d109b1e31"
       }
     ]
   },
@@ -822,11 +822,11 @@
     "evidence": [
       {
         "path": "overkill_weapons_bp/scripts/rail_rules.js",
-        "sha256": "bd2ffab00e6ae9f48b97247f668992703b2b49711649c62b554499c48aa645c4"
+        "sha256": "6c43d2781bfa925568b2f02afe3b8a7a44c2bc40f55d994f1b39c0783894caa5"
       },
       {
         "path": "overkill_weapons_bp/scripts/railgun.js",
-        "sha256": "d927415bae9e39056db641ea196dd647285c637533e3dc75857b2c9c05c8c18c"
+        "sha256": "3ed2d6c6b701cbadf293264dfde749397530365ea16cfccf0fc4fa3d109b1e31"
       }
     ]
   },
@@ -837,11 +837,11 @@
     "evidence": [
       {
         "path": "overkill_weapons_bp/scripts/rail_rules.js",
-        "sha256": "bd2ffab00e6ae9f48b97247f668992703b2b49711649c62b554499c48aa645c4"
+        "sha256": "6c43d2781bfa925568b2f02afe3b8a7a44c2bc40f55d994f1b39c0783894caa5"
       },
       {
         "path": "overkill_weapons_bp/scripts/railgun.js",
-        "sha256": "d927415bae9e39056db641ea196dd647285c637533e3dc75857b2c9c05c8c18c"
+        "sha256": "3ed2d6c6b701cbadf293264dfde749397530365ea16cfccf0fc4fa3d109b1e31"
       }
     ]
   },
@@ -852,11 +852,11 @@
     "evidence": [
       {
         "path": "overkill_weapons_bp/scripts/rail_rules.js",
-        "sha256": "bd2ffab00e6ae9f48b97247f668992703b2b49711649c62b554499c48aa645c4"
+        "sha256": "6c43d2781bfa925568b2f02afe3b8a7a44c2bc40f55d994f1b39c0783894caa5"
       },
       {
         "path": "overkill_weapons_bp/scripts/railgun.js",
-        "sha256": "d927415bae9e39056db641ea196dd647285c637533e3dc75857b2c9c05c8c18c"
+        "sha256": "3ed2d6c6b701cbadf293264dfde749397530365ea16cfccf0fc4fa3d109b1e31"
       }
     ]
   },
@@ -871,11 +871,11 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/rail_rules.js",
-        "sha256": "bd2ffab00e6ae9f48b97247f668992703b2b49711649c62b554499c48aa645c4"
+        "sha256": "6c43d2781bfa925568b2f02afe3b8a7a44c2bc40f55d994f1b39c0783894caa5"
       },
       {
         "path": "overkill_weapons_bp/scripts/railgun.js",
-        "sha256": "d927415bae9e39056db641ea196dd647285c637533e3dc75857b2c9c05c8c18c"
+        "sha256": "3ed2d6c6b701cbadf293264dfde749397530365ea16cfccf0fc4fa3d109b1e31"
       }
     ]
   },
@@ -890,11 +890,11 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/rail_rules.js",
-        "sha256": "bd2ffab00e6ae9f48b97247f668992703b2b49711649c62b554499c48aa645c4"
+        "sha256": "6c43d2781bfa925568b2f02afe3b8a7a44c2bc40f55d994f1b39c0783894caa5"
       },
       {
         "path": "overkill_weapons_bp/scripts/railgun.js",
-        "sha256": "d927415bae9e39056db641ea196dd647285c637533e3dc75857b2c9c05c8c18c"
+        "sha256": "3ed2d6c6b701cbadf293264dfde749397530365ea16cfccf0fc4fa3d109b1e31"
       }
     ]
   },
@@ -912,11 +912,11 @@
   {
     "featureId": "okw:charging_station",
     "id": "okw:charging_station/place",
-    "text": "Place it on any side of a block, like an Item Frame: on a wall the cradle faces out, on the floor or ceiling the gun lines up with the way you face. Pistons cannot move it.",
+    "text": "Place it on any side of a block, like an Item Frame: on a wall the display faces out, on the floor or ceiling the gun lines up with the way you face. Pistons cannot move it.",
     "evidence": [
       {
         "path": "overkill_weapons_bp/blocks/charging_station.json",
-        "sha256": "5e35b6a5251c3dc0d1611bee95472ea94df0d74c02c8bd53f4a614a04c6a4a4d"
+        "sha256": "7a5d78c95d2c899ce6dbd10e25fc6f912aa4d603e8d560a7048efce6c64aa29f"
       }
     ]
   },
@@ -942,7 +942,7 @@
     "evidence": [
       {
         "path": "overkill_weapons_bp/blocks/charging_station.json",
-        "sha256": "5e35b6a5251c3dc0d1611bee95472ea94df0d74c02c8bd53f4a614a04c6a4a4d"
+        "sha256": "7a5d78c95d2c899ce6dbd10e25fc6f912aa4d603e8d560a7048efce6c64aa29f"
       },
       {
         "path": "overkill_weapons_bp/scripts/station_rules.js",
@@ -953,11 +953,11 @@
   {
     "featureId": "okw:charging_station",
     "id": "okw:charging_station/display",
-    "text": "You see the gun lying in the cradle, its charge as five green segments (one per four shots) and a lamp: dark when empty, pulsing green while charging, bright green with a chime when full. It gives off a little light while it holds a gun.",
+    "text": "You see the gun lying on its display the way an Item Frame shows an item, its charge as five green segments in one corner (one per four shots) and a lamp in the other: dark when empty, pulsing green while charging, bright green with a soft rising tone when full. It gives off a little light while it holds a gun.",
     "evidence": [
       {
         "path": "overkill_weapons_bp/blocks/charging_station.json",
-        "sha256": "5e35b6a5251c3dc0d1611bee95472ea94df0d74c02c8bd53f4a614a04c6a4a4d"
+        "sha256": "7a5d78c95d2c899ce6dbd10e25fc6f912aa4d603e8d560a7048efce6c64aa29f"
       },
       {
         "path": "overkill_weapons_bp/scripts/station.js",
@@ -976,7 +976,7 @@
     "evidence": [
       {
         "path": "overkill_weapons_bp/blocks/charging_station.json",
-        "sha256": "5e35b6a5251c3dc0d1611bee95472ea94df0d74c02c8bd53f4a614a04c6a4a4d"
+        "sha256": "7a5d78c95d2c899ce6dbd10e25fc6f912aa4d603e8d560a7048efce6c64aa29f"
       },
       {
         "path": "overkill_weapons_bp/scripts/station.js",

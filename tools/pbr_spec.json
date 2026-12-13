@@ -851,12 +851,6 @@
         },
         {
           "select": {
-            "palette": "GOLD"
-          },
-          "like": "blocks/gold_block"
-        },
-        {
-          "select": {
             "colors": [
               "#16502a"
             ]

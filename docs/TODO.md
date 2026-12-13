@@ -6,9 +6,8 @@ Flamethrower, Chainsaw and Fuel Can: accepted by the owner 2026-12-06 (commit `0
 
 ## Open
 
-- [ ] Railgun and Charging Station ([design/railgun.md](design/railgun.md)): built 2026-12-10, waiting for the owner's
-  first game test (probe list in section 11) and art review; then the sound audition (R5, placeholders now) and the
-  lamp pulse. Brand kit: `overkill_weapons` is missing from the player-readme `kit.json` (check_readme fails).
+- [ ] Railgun and Charging Station ([design/railgun.md](design/railgun.md)): built 2026-12-10, game-tested twice by the
+  owner 2026-12-13; open: the sound palette pick (synthesized, palette 1 shipped provisionally) and the third game check. Brand kit: `overkill_weapons` is missing from the player-readme `kit.json` (check_readme fails).
 - [ ] M5 tablet performance check (owner 2026-12-06: after the 0.10.0 release): DIAG build on the weakest device (a friend's tablet), two users holding the weapons,
   Flamethrower jet next to a Chainsaw cutting; expect no hitch and no frame drop from the particles. The mod needs a `diag`
   entry in `mods.json` first. Also try touch use vs mining there (design section 10).

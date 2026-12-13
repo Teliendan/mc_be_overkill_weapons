@@ -59,18 +59,18 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/railgun.js",
-        "sha256": "d927415bae9e39056db641ea196dd647285c637533e3dc75857b2c9c05c8c18c"
+        "sha256": "3ed2d6c6b701cbadf293264dfde749397530365ea16cfccf0fc4fa3d109b1e31"
       }
     ]
   },
   {
     "featureId": "okw:charging_station",
     "id": "okw:charging_station/attached_blocks",
-    "text": "A torch, button or other small block placed on the cradle side of the station overlaps the gun inside. Place it on another side of the station instead.",
+    "text": "A torch, button or other small block placed on the display side of the station overlaps the gun on it. Place it on another side of the station instead.",
     "evidence": [
       {
         "path": "overkill_weapons_bp/blocks/charging_station.json",
-        "sha256": "5e35b6a5251c3dc0d1611bee95472ea94df0d74c02c8bd53f4a614a04c6a4a4d"
+        "sha256": "7a5d78c95d2c899ce6dbd10e25fc6f912aa4d603e8d560a7048efce6c64aa29f"
       }
     ]
   }

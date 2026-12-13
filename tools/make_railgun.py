@@ -1,15 +1,16 @@
 """Generate the Railgun's art: the 16x16 icon, the nine 32x32 held charge frames, the particle sprite sheet and the
-Charging Station's texture and block model.
+Charging Station's texture, block model and block.
 
     python -B tools/make_railgun.py                 write the textures into the RP
     python -B tools/make_railgun.py --sheet [DIR]   review sheet instead (default temp/overkill_weapons/review): icon at
                                                     1x/2x/8x beside vanilla references, the held frames 0, 4, 8 at 6x and
                                                     a 2D in-hand mock, plus a GIF of the charge
 
-Design (docs/design/railgun.md, section 6): our own railgun, drawn in the side-view grid of make_weapon_icons.py (same
-light, same derived rim, same vanilla iron/copper ramps). A gunmetal capacitor housing at the rear with a copper coil band,
-a small copper spyglass on top, a pistol grip with a gold trigger; two long rails, copper on their inner faces, with a gap
-between them; copper coil bands round the rails. Glowing green (three groups): the 8-segment charge bar on the housing,
+Design (docs/design/railgun.md, section 6; owner picked variant D "scope" 2026-12-13): our own railgun, drawn in the
+side-view grid of make_weapon_icons.py (same light, same derived rim, same vanilla iron/copper ramps). A smooth gunmetal
+housing at the rear under a long slim scope with an amethyst lens, a pistol grip with a gold trigger; two long rails,
+copper on their inner faces, with a gap between them; one copper coil band round the rails and a copper shroud round
+the muzzle. Glowing green (three groups): the 8-segment charge bar on the housing,
 the bore line between the rails, the emitter at the muzzle. Held frame f lights f bar segments; frame 8 (charged) also
 brightens the bore and the emitter. After any change rebuild the PBR maps (tools/pbr_spec.json).
 """
@@ -60,19 +61,19 @@ HELD = [
     '................................',  # 5
     '................................',  # 6
     '................................',  # 7
-    '.....T45554v....................',  # 8  spyglass: eyepiece, copper tube, amethyst lens
-    '.....T23332A....................',  # 9
-    '.......V..V.....................',  # 10 mounts
-    '...YYYYYYYYY4..45....45.........',  # 11 housing top; coil bands stand proud of the top rail
-    '..XYYYYYYYYY4YY45YYYY45YYYYYYX..',  # 12 top rail: lit steel
-    '..WXXXXXXXXX3XX34XXXX34XXXXXXW..',  # 13
-    '..WWTTTTTTTT3222322223222222222.',  # 14 bar frame; rail inner face: copper
+    '......TUUUUUUUUv................',  # 8  long scope, amethyst lens
+    '......STTTTTTTTA................',  # 9
+    '........V.....V.................',  # 10 mounts
+    '..YYYYYYYYYYY.......4.......45..',  # 11 housing top, coil band, muzzle shroud
+    '..XYYYYYYYYYYYYYYYYY4YYYYYYY45..',  # 12 top rail: lit steel
+    '..WXXXXXXXXXXXXXXXXX3XXXXXXX34..',  # 13
+    '..WWTTTTTTTTT2222222322222223T..',  # 14 bar frame; rail inner face: copper
     '..VVT........3..................',  # 15 bar row 1 and bore (written)
     '..VVT........3..................',  # 16 bar row 2 and bore (written)
-    '..VVTTTTTTTT2222322223222222222.',  # 17 bar frame; rail inner face: copper
-    '..UUUUUUUUUU2UU32UUUU32UUUUUUT..',  # 18 bottom rail: shadowed steel
-    '..UUUUUUUUUU2TT21TTTT21TTTTTTS..',  # 19
-    '...TTTTTTTTT1..21....21.........',  # 20 housing bottom; coil bands below the bottom rail
+    '..VVTTTTTTTTT2222222322222223T..',  # 17 bar frame; rail inner face: copper
+    '..UUUUUUUUUUUUUUUUUU2UUUUUUU23..',  # 18 bottom rail: shadowed steel
+    '..UUUUUUUUUUTTTTTTTT1TTTTTTT21..',  # 19
+    '...TTTTTTTTT........1.......1...',  # 20 housing bottom; coil band and shroud below the bottom rail
     '.......UUUUUU...................',  # 21 grip top, trigger guard
     '.......VVU.j.U..................',  # 22 grip, gold trigger
     '.......VVU..UU..................',  # 23
@@ -84,8 +85,8 @@ HELD = [
 BAR_ROWS = (15, 16)
 BAR_COLS = range(5, 13)  # 8 segments, rear to front: fills from the player toward the muzzle
 BORE_ROWS = (15, 16)
-BORE_COLS = range(14, 30)
-EMITTER = [(15, 30), (16, 30)]
+BORE_COLS = range(14, 28)
+EMITTER = [(15, 28), (16, 28)]  # inside the copper muzzle shroud
 GRIP = (24, 7)
 
 
@@ -122,15 +123,15 @@ ICON = [
     #         111111
     #123456789012345
     '................',  # 0
-    '....T4v.........',  # 1  spyglass
-    '....T3A.........',  # 2
-    '..YYYYY4.5..5...',  # 3  housing top, coil bands
-    '..XXXXX3Y4YY4YX.',  # 4  top rail
+    '...TUUUUv.......',  # 1  scope
+    '....V..V........',  # 2  mounts
+    '..YYYYYYYY4..4..',  # 3  housing top, coil band, shroud
+    '..XXXXXXXX3XXX3.',  # 4  top rail
     '..WMMMM2222222..',  # 5  dark charge bar; rail inner face
     '..VLLLL3NNNNNNNO',  # 6  faint bore, emitter
     '..VTTTT2222222..',  # 7  rail inner face
-    '..UUUUU2U2UU2UT.',  # 8  bottom rail
-    '...TTTT1.1..1...',  # 9  housing bottom, coil bands
+    '..UUUUUUUU2UUU2.',  # 8  bottom rail
+    '...TTTT1..1...1.',  # 9  housing bottom, coil band, shroud
     '....Vj..........',  # 10 grip, trigger
     '...VU...........',  # 11
     '...UT...........',  # 12
@@ -149,7 +150,7 @@ def build_icon():
 
 # ------------------------------------------------------------------------------------------------- particle sprites
 # One 32x8 sheet, four 8x8 sprites (white, tinted by the particles): 0 soft beam core (a horizontal band, fading at the
-# top and bottom edge), 1 spark star, 2 soft dot, 3 ring (impact).
+# top and bottom edge), 1 spark dot (hard core), 2 soft dot, 3 ring (impact).
 PARTICLE = 'particle/okw_rail'
 
 
@@ -159,11 +160,13 @@ def particle_sheet():
     for y, a in enumerate(band):
         for x in range(8):
             img.putpixel((x, y), (255, 255, 255, a))
-    star = ['........', '...#....', '...#....', '.#####..', '...#....', '...#....', '........', '........']
-    for y, row in enumerate(star):
-        for x, ch in enumerate(row):
-            if ch == '#':
-                img.putpixel((8 + x, y), (255, 255, 255, 255 if (x, y) == (3, 3) else 200))
+    # 1: a small hard spark dot (round, bright core): plus-shaped stars read as healing (owner 2026-12-13)
+    for y in range(8):
+        for x in range(8):
+            d = ((x - 3.5) ** 2 + (y - 3.5) ** 2) ** 0.5
+            a = 255 if d <= 1.0 else 150 if d <= 1.9 else 0
+            if a:
+                img.putpixel((8 + x, y), (255, 255, 255, a))
     for y in range(8):
         for x in range(8):
             d = ((x - 3.5) ** 2 + (y - 3.5) ** 2) ** 0.5
@@ -177,14 +180,19 @@ def particle_sheet():
 
 
 # ------------------------------------------------------------------------------------------ Charging Station (block)
-# One 32x32 texture; the geometry (tools/make_railgun.py writes it too: models/blocks/okw_charging_station.geo.json) maps
-# its faces onto these regions. Built for the floor ("up"): a 10 px steel body, two 4 px cradle walls along the gun, the
-# gun lying in the cradle along +x (muzzle east), its 5-segment charge bar on the housing top, a status lamp on the front
-# wall. Other faces are the block's permutation rotations.
+# A display stand like an item frame (owner picked "mechanism 4" 2026-12-13): a 12 px gunmetal body with a 1 px raised
+# rim round its top, the gun's real held texture (railgun_charge_0, 32x32) laid flat and diagonal on the display face
+# as an extruded sprite (one thin cube per run of opaque texels in a row, the way an item frame draws an item), the
+# 5-segment charge panel in the free corner below the muzzle and the status lamp in the free corner above the stock.
+# Built for the floor ("up"); other faces are the block's permutation rotations. The body texture is 32x32: side
+# (0,0) 16x12, top (16,0) 16x16, 4x4 swatches in the lower half.
 STATION_TEXTURE = 'blocks/okw_charging_station'
+DISPLAY_TEXTURE = 'attachables/railgun_charge_0'  # the held texture at rest (bar dark): the gun as the player knows it
+BODY_H = 12          # body height, px; the display face
+DISPLAY = 14.0       # px across the 32-texel sprite (inside the rim)
 SW = {  # swatch name -> (u, v) of a 4x4 cell in the lower half
-    'wall': (0, 16), 'copper': (4, 16), 'gun': (8, 16), 'off': (12, 16), 'dim': (16, 16), 'bright': (20, 16),
-    'lamp_off': (24, 16), 'gold': (28, 16), 'rail': (0, 20), 'bottom': (4, 20),
+    'rim': (0, 16), 'rim_side': (4, 16), 'plate': (8, 16), 'off': (12, 16), 'bright': (20, 16),
+    'lamp_off': (24, 16), 'bottom': (4, 20),
 }
 
 
@@ -195,35 +203,32 @@ def _ramp(name, step):
 
 def station_texture():
     img = Image.new('RGBA', (32, 32), (0, 0, 0, 0))
-    # body side (0,0)-(16,10): gunmetal plate, lit top rim, copper coil band, rivets, dark base
-    for y in range(10):
+    # body side (0,0)-(16,12): gunmetal plate, lit top, copper coil band, rivets, dark base
+    for y in range(BODY_H):
         for x in range(16):
-            step = 5 if y == 0 else 4 if y < 3 else 3 if y < 7 else 2
-            if y == 9:
+            step = 5 if y == 0 else 4 if y < 3 else 3 if y < 9 else 2
+            if y == BODY_H - 1:
                 step = 1
             img.putpixel((x, y), _ramp('steel', step))
         for x in (3, 12):
             img.putpixel((x, 2), _ramp('steel', 6))
+            img.putpixel((x, 9), _ramp('steel', 5))
     for y in range(4, 8):
         for x in range(16):
             img.putpixel((x, y), _ramp('copper', 4 if y == 4 else 3 if y < 7 else 2))
     for x in range(1, 16, 3):
         img.putpixel((x, 5), _ramp('copper', 1))
-    # body top (16,0)-(32,16): plate with a darker cradle groove along x (rows 5..10) and corner bolts
+    # display face (16,0)-(32,16): a dark recessed plate (the rim covers the outer texel) with corner bolts and a faint
+    # inner border, so the gun reads against it
     for y in range(16):
         for x in range(16):
-            step = 4 if (x in (0, 15) or y in (0, 15)) else 3
-            if 5 <= y <= 10:
-                step = 1 if y in (5, 10) else 2
+            edge = min(x, y, 15 - x, 15 - y)
+            step = 4 if edge == 0 else 2 if edge == 1 else 1
             img.putpixel((16 + x, y), _ramp('steel', step))
-    for x, y in ((1, 1), (14, 1), (1, 14), (14, 14)):
-        img.putpixel((16 + x, y), _ramp('steel', 6))
-    # rows 10..16 of the left half: wall side band (steel with a copper stripe)
-    for y in range(10, 16):
-        for x in range(16):
-            img.putpixel((x, y), _ramp('copper', 3) if y == 12 else _ramp('steel', 4 if y == 10 else 3))
-    flat = {'wall': ('steel', 4), 'copper': ('copper', 4), 'gun': ('steel', 2), 'off': ('green', 1), 'dim': ('green', 2),
-            'bright': ('green', 3), 'lamp_off': ('steel', 1), 'gold': ('gold', 2), 'rail': ('steel', 5), 'bottom': ('steel', 1)}
+    for x, y in ((2, 2), (13, 2), (2, 13), (13, 13)):
+        img.putpixel((16 + x, y), _ramp('steel', 5))
+    flat = {'rim': ('steel', 5), 'rim_side': ('steel', 4), 'plate': ('steel', 2), 'off': ('green', 1),
+            'bright': ('green', 3), 'lamp_off': ('steel', 1), 'bottom': ('steel', 1)}
     for name, (u, v) in SW.items():
         ramp, step = flat[name]
         for y in range(4):
@@ -233,8 +238,11 @@ def station_texture():
     return img
 
 
-def _face(u, v, w=4, h=4):
-    return {'uv': [u, v], 'uv_size': [w, h]}
+def _face(u, v, w=4, h=4, instance=None):
+    f = {'uv': [u, v], 'uv_size': [w, h]}
+    if instance:
+        f['material_instance'] = instance
+    return f
 
 
 def _swatch(name):
@@ -246,42 +254,62 @@ def _cube(origin, size, faces):
     return {'origin': origin, 'size': size, 'uv': faces}
 
 
+def display_cubes(sprite=None):
+    """The gun's held texture as an extruded sprite on the display face: one cube per run of opaque texels in a texel
+    row, DISPLAY/32 px a texel, as thick as one texel. Faces carry the material instance 'gun' (the held texture through
+    the terrain atlas, texture size 32 = the geometry's). Geometry x is world -x while an up face's u runs along world +x
+    (tools/render/bedrock_model.py, verified in game), so texel u lies at geo x = -u: in the floor view the sprite reads as
+    drawn, muzzle top right (north-east), its free corners top left (the lamp) and bottom right (the charge panel)."""
+    img = sprite or held_frame(0).image()  # the pixels of DISPLAY_TEXTURE
+    n = img.size[0]
+    s = DISPLAY / n
+    cubes = []
+    for v in range(n):
+        u = 0
+        while u < n:
+            if img.getpixel((u, v))[3] == 0:
+                u += 1
+                continue
+            u0 = u
+            while u < n and img.getpixel((u, v))[3] > 0:
+                u += 1
+            w = u - u0
+            top = _face(u0, v, w, 1, 'gun')
+            cubes.append(_cube([round(DISPLAY / 2 - u * s, 4), BODY_H, round(-DISPLAY / 2 + v * s, 4)], [round(w * s, 4), s, s],
+                               {'up': top, 'north': top, 'south': top,
+                                'west': _face(u0, v, 1, 1, 'gun'), 'east': _face(u - 1, v, 1, 1, 'gun')}))
+    return cubes
+
+
+# charge panel in the bottom-right corner, filling left to right (world +x = geo -x); status lamp in the top-left corner
+SEGMENT_SIZE = [1.0, 0.25, 1.6]
+SEGMENT_BOX = [(-1.6 - 1.3 * k, BODY_H + 0.125, 4.6) for k in range(5)]
+LAMP_BOX, LAMP_SIZE = [4.25, BODY_H, -6.25], [2, 0.5, 2]
+
+
 def station_geometry():
     """The block model and its bone_visibility (Molang on the states okw:gun, okw:bar 0..5, see station_rules.js)."""
     gun, bar = "q.block_state('okw:gun')", "q.block_state('okw:bar')"
-    side = _face(0, 0, 16, 10)
-    body = _cube([-8, 0, -8], [16, 10, 16], {'north': side, 'south': side, 'east': side, 'west': side,
-                                               'up': _face(16, 0, 16, 16), 'down': _face(*SW['bottom'])})
-    wall_side = _face(0, 10, 16, 4)
-    wall_end = _face(0, 10, 3, 4)
-    wall_top = _face(0, 10, 16, 3)
-    walls = [_cube([-8, 10, z], [16, 4, 3], {'north': wall_side, 'south': wall_side, 'east': wall_end, 'west': wall_end,
-                                              'up': wall_top, 'down': wall_top}) for z in (-8, 5)]
-    bones = [{'name': 'station', 'pivot': [0, 0, 0], 'cubes': [body] + walls}]
-    gun_cubes = [
-        _cube([-7, 10, -2], [5, 3, 4], _swatch('gun')),        # housing
-        _cube([-2, 10, -2], [9, 2, 1], _swatch('rail')),       # rail
-        _cube([-2, 10, 1], [9, 2, 1], _swatch('rail')),        # rail
-        _cube([1, 10, -2.5], [1, 2.5, 5], _swatch('copper')),  # coil band
-        _cube([4, 10, -2.5], [1, 2.5, 5], _swatch('copper')),  # coil band
-        _cube([-6, 10, 2], [1.5, 1, 2.5], _swatch('gun')),     # grip, lying flat
-        _cube([-4.5, 10, 2], [1, 0.5, 1], _swatch('gold')),    # trigger
-    ]
-    bones.append({'name': 'gun', 'pivot': [0, 0, 0], 'cubes': gun_cubes})
-    bones.append({'name': 'bore_dim', 'pivot': [0, 0, 0], 'cubes': [_cube([-2, 10.25, -1], [9.5, 1, 2], _swatch('dim'))]})
-    bones.append({'name': 'bore_full', 'pivot': [0, 0, 0], 'cubes': [_cube([-2, 10.25, -1], [9.5, 1, 2], _swatch('bright'))]})
-    visibility = {'gun': gun, 'bore_dim': f'{gun} && {bar} < 5', 'bore_full': f'{bar} == 5'}
-    for k in range(5):
-        box = [-6.6 + 0.9 * k, 13, -1]
-        bones.append({'name': f'seg{k}_on', 'pivot': [0, 0, 0], 'cubes': [_cube(box, [0.8, 0.25, 2], _swatch('bright'))]})
-        bones.append({'name': f'seg{k}_off', 'pivot': [0, 0, 0], 'cubes': [_cube(box, [0.8, 0.25, 2], _swatch('off'))]})
+    side = _face(0, 0, 16, BODY_H)
+    body = _cube([-8, 0, -8], [16, BODY_H, 16], {'north': side, 'south': side, 'east': side, 'west': side,
+                                                  'up': _face(16, 0, 16, 16), 'down': _face(*SW['bottom'])})
+    rim_faces = {**_swatch('rim_side'), 'up': _face(*SW['rim'])}
+    rim = [_cube([-8, BODY_H, -8], [16, 1, 1], rim_faces), _cube([-8, BODY_H, 7], [16, 1, 1], rim_faces),
+           _cube([-8, BODY_H, -7], [1, 1, 14], rim_faces), _cube([7, BODY_H, -7], [1, 1, 14], rim_faces)]
+    panel = _cube([SEGMENT_BOX[-1][0] - 0.35, BODY_H, SEGMENT_BOX[0][2] - 0.35],
+                  [SEGMENT_BOX[0][0] - SEGMENT_BOX[-1][0] + SEGMENT_SIZE[0] + 0.7, 0.125, SEGMENT_SIZE[2] + 0.7], _swatch('plate'))
+    bones = [{'name': 'station', 'pivot': [0, 0, 0], 'cubes': [body] + rim + [panel]},
+             {'name': 'gun', 'pivot': [0, 0, 0], 'cubes': display_cubes()}]
+    visibility = {'gun': gun}
+    for k, box in enumerate(SEGMENT_BOX):
+        bones.append({'name': f'seg{k}_on', 'pivot': [0, 0, 0], 'cubes': [_cube(list(box), SEGMENT_SIZE, _swatch('bright'))]})
+        bones.append({'name': f'seg{k}_off', 'pivot': [0, 0, 0], 'cubes': [_cube(list(box), SEGMENT_SIZE, _swatch('off'))]})
         visibility[f'seg{k}_on'] = f'{bar} >= {k + 1}'
-        visibility[f'seg{k}_off'] = f'{gun} && {bar} < {k + 1}'
-    lamp = [5, 14, 5.5]
+        visibility[f'seg{k}_off'] = f'{bar} < {k + 1}'
     pulse = {f: {'uv': [0, 0], 'uv_size': [32, 32], 'material_instance': 'lamp'} for f in ('north', 'south', 'east', 'west', 'up', 'down')}
     for name, faces, cond in (('lamp_off', _swatch('lamp_off'), f'!{gun}'), ('lamp_charge', pulse, f'{gun} && {bar} < 5'),
                               ('lamp_full', _swatch('bright'), f'{bar} == 5')):
-        bones.append({'name': name, 'pivot': [0, 0, 0], 'cubes': [_cube(lamp, [2, 1, 2], faces)]})
+        bones.append({'name': name, 'pivot': [0, 0, 0], 'cubes': [_cube(LAMP_BOX, LAMP_SIZE, faces)]})
         visibility[name] = cond
     geo = {'format_version': '1.21.0', 'minecraft:geometry': [{
         'description': {'identifier': 'geometry.okw_charging_station', 'texture_width': 32, 'texture_height': 32,
@@ -312,7 +340,8 @@ FLIPBOOK = [{'flipbook_texture': f'textures/{LAMP_TEXTURE}', 'atlas_tile': 'okw_
              'frames': [0, 1, 2, 3, 2, 1], 'blend_frames': True}]
 TERRAIN = {'resource_pack_name': 'overkill_weapons_rp', 'texture_name': 'atlas.terrain', 'padding': 8, 'num_mip_levels': 4,
            'texture_data': {'okw_charging_station': {'textures': f'textures/{STATION_TEXTURE}'},
-                            'okw_station_lamp': {'textures': f'textures/{LAMP_TEXTURE}'}}}
+                            'okw_station_lamp': {'textures': f'textures/{LAMP_TEXTURE}'},
+                            'okw_railgun_display': {'textures': f'textures/{DISPLAY_TEXTURE}'}}}
 
 
 def station_block():
@@ -322,8 +351,10 @@ def station_block():
     _, visibility = station_geometry()
     face, card = "q.block_state('minecraft:block_face')", "q.block_state('minecraft:cardinal_direction')"
     gun, bar = "q.block_state('okw:gun')", "q.block_state('okw:bar')"
-    materials = {'*': {'texture': 'okw_charging_station', 'render_method': 'opaque'},
-                 'lamp': {'texture': 'okw_station_lamp', 'render_method': 'opaque'}}
+    # one render_method per block: the gun sprite needs alpha_test, so every instance uses it
+    materials = {'*': {'texture': 'okw_charging_station', 'render_method': 'alpha_test'},
+                 'lamp': {'texture': 'okw_station_lamp', 'render_method': 'alpha_test'},
+                 'gun': {'texture': 'okw_railgun_display', 'render_method': 'alpha_test'}}
     perms = []
     for cardinal, yaw in (('east', 0), ('north', 90), ('west', 180), ('south', -90)):
         perms.append({'condition': f"{face} == 'up' && {card} == '{cardinal}'", 'components': {'minecraft:transformation': {'rotation': [0, yaw, 0]}}})
@@ -334,7 +365,7 @@ def station_block():
         'minecraft:tick': {'interval_range': [240, 240], 'looping': True}, 'okw:station_charger': {}, 'okw:charging_station': {},
         'minecraft:light_emission': 3}})
     perms.append({'condition': f'{bar} == 5', 'components': {'minecraft:light_emission': 7}})
-    shown = {bone: bone in ('gun', 'bore_full', 'lamp_full') or bone.endswith('_on') for bone in visibility}
+    shown = {bone: bone == 'lamp_off' or bone.endswith('_off') for bone in visibility}  # placed empty: the icon is empty
     return {'format_version': '1.26.70', 'minecraft:block': {
         'description': {'identifier': 'okw:charging_station', 'menu_category': {'category': 'items'},
                         'states': {'okw:gun': [False, True], 'okw:bar': [0, 1, 2, 3, 4, 5], 'okw:rest': [0, 1, 2, 3]},
@@ -353,7 +384,7 @@ def station_block():
             'minecraft:geometry': {'identifier': 'geometry.okw_charging_station', 'bone_visibility': visibility},
             'minecraft:material_instances': materials,
             'minecraft:light_dampening': 0,
-            # Inventory icon: upright (the placed default state is block_face 'down', upside down) and holding a full gun.
+            # Inventory icon: upright (the placed default state is block_face 'down', upside down) and empty, as placed.
             'minecraft:item_visual': {'geometry': {'identifier': 'geometry.okw_charging_station', 'bone_visibility': shown},
                                       'material_instances': materials},
         },

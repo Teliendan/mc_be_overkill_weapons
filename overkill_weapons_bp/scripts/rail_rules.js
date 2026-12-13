@@ -8,8 +8,12 @@ export const CHARGE_TICKS = 40;
 // across the whole charge, cleared with setFov() (no argument = the player's own FOV) when the hold ends.
 export const ZOOM_FOV = 50;
 export const ZOOM_SECONDS = CHARGE_TICKS / 20;
-// Charged: a hum every HUM_EVERY ticks and muzzle sparks every SPARK_EVERY ticks while the button stays held.
-export const HUM_EVERY = 20;
+// Charging: the spin-up sound is CHARGE_SEGMENTS clips, the next one every CHARGE_STEP ticks (0.6 s clips with 0.1 s
+// crossfades; script cannot stop a sound, so an early release leaves at most one clip, not the whole 2 s rise).
+export const CHARGE_STEP = 10;
+export const CHARGE_SEGMENTS = CHARGE_TICKS / CHARGE_STEP;
+// Charged: a hum every HUM_EVERY ticks (0.6 s clips) and muzzle sparks every SPARK_EVERY ticks while the button stays held.
+export const HUM_EVERY = 10;
 export const SPARK_EVERY = 10;
 // The head block is read this often during a charge (as the fuel weapons, fuel_rules.js WATER_CHECK_EVERY).
 export const WATER_CHECK_EVERY = 5;
@@ -27,8 +31,9 @@ export const PROJECTILE_FAMILY = "projectile";
 
 // Cosmetic muzzle: right, down and forward of the eye in the view frame (the beam starts there and ends where the eye ray ends).
 // The first-person muzzle sits just right of and below the crosshair while charging (held pose solved with
-// tools/held_fp/rail_fp.py, about 1.2 deg right, 0.8 deg down): the beam starts there, 1.2 blocks ahead of the eye.
-export const MUZZLE_RIGHT = 0.04;
+// tools/held_fp/rail_fp.py, about 3 deg right, 0.8 deg down, owner 2026-12-13: clear of the crosshair): the beam starts
+// there, 1.2 blocks ahead of the eye.
+export const MUZZLE_RIGHT = 0.065;
 export const MUZZLE_DOWN = 0.03;
 export const MUZZLE_FORWARD = 1.2;
 // Sparkle particles along the beam: about one per SPARK_SPACING blocks, at most SPARK_MAX (the emitter reads the count).
@@ -43,11 +48,12 @@ export function refuseReason({ damage, max, creative, submerged }) {
 }
 
 export function openCharge({ damage, max, creative }) {
-  return { damage, max, creative, held: 0, ready: false };
+  return { damage, max, creative, held: 0, ready: false, segment: 0 };
 }
 
-// One tick of a held charge. Returns the actions for the glue: "waterCheck" (read the head block now), "ready" (the moment
-// the charge completes: chime and sparks), then while held charged "hum" and "spark" on their own rhythms.
+// One tick of a held charge. Returns the actions for the glue: "waterCheck" (read the head block now), "charge" (play
+// spin-up clip `session.segment`; clip 0 plays on the start of the use), "ready" (the moment the charge completes: latch
+// and sparks), then while held charged "hum" and "spark" on their own rhythms.
 export function chargeTick(session) {
   const actions = [];
   session.held++;
@@ -56,6 +62,9 @@ export function chargeTick(session) {
     if (session.held >= CHARGE_TICKS) {
       session.ready = true;
       actions.push("ready");
+    } else if (session.held % CHARGE_STEP === 0) {
+      session.segment = session.held / CHARGE_STEP;
+      actions.push("charge");
     }
     return actions;
   }

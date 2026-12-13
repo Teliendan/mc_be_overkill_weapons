@@ -71,18 +71,16 @@
                 "identifier": "geometry.okw_charging_station",
                 "bone_visibility": {
                     "gun": "q.block_state('okw:gun')",
-                    "bore_dim": "q.block_state('okw:gun') && q.block_state('okw:bar') < 5",
-                    "bore_full": "q.block_state('okw:bar') == 5",
                     "seg0_on": "q.block_state('okw:bar') >= 1",
-                    "seg0_off": "q.block_state('okw:gun') && q.block_state('okw:bar') < 1",
+                    "seg0_off": "q.block_state('okw:bar') < 1",
                     "seg1_on": "q.block_state('okw:bar') >= 2",
-                    "seg1_off": "q.block_state('okw:gun') && q.block_state('okw:bar') < 2",
+                    "seg1_off": "q.block_state('okw:bar') < 2",
                     "seg2_on": "q.block_state('okw:bar') >= 3",
-                    "seg2_off": "q.block_state('okw:gun') && q.block_state('okw:bar') < 3",
+                    "seg2_off": "q.block_state('okw:bar') < 3",
                     "seg3_on": "q.block_state('okw:bar') >= 4",
-                    "seg3_off": "q.block_state('okw:gun') && q.block_state('okw:bar') < 4",
+                    "seg3_off": "q.block_state('okw:bar') < 4",
                     "seg4_on": "q.block_state('okw:bar') >= 5",
-                    "seg4_off": "q.block_state('okw:gun') && q.block_state('okw:bar') < 5",
+                    "seg4_off": "q.block_state('okw:bar') < 5",
                     "lamp_off": "!q.block_state('okw:gun')",
                     "lamp_charge": "q.block_state('okw:gun') && q.block_state('okw:bar') < 5",
                     "lamp_full": "q.block_state('okw:bar') == 5"
@@ -91,11 +89,15 @@
             "minecraft:material_instances": {
                 "*": {
                     "texture": "okw_charging_station",
-                    "render_method": "opaque"
+                    "render_method": "alpha_test"
                 },
                 "lamp": {
                     "texture": "okw_station_lamp",
-                    "render_method": "opaque"
+                    "render_method": "alpha_test"
+                },
+                "gun": {
+                    "texture": "okw_railgun_display",
+                    "render_method": "alpha_test"
                 }
             },
             "minecraft:light_dampening": 0,
@@ -103,32 +105,34 @@
                 "geometry": {
                     "identifier": "geometry.okw_charging_station",
                     "bone_visibility": {
-                        "gun": true,
-                        "bore_dim": false,
-                        "bore_full": true,
-                        "seg0_on": true,
-                        "seg0_off": false,
-                        "seg1_on": true,
-                        "seg1_off": false,
-                        "seg2_on": true,
-                        "seg2_off": false,
-                        "seg3_on": true,
-                        "seg3_off": false,
-                        "seg4_on": true,
-                        "seg4_off": false,
-                        "lamp_off": false,
+                        "gun": false,
+                        "seg0_on": false,
+                        "seg0_off": true,
+                        "seg1_on": false,
+                        "seg1_off": true,
+                        "seg2_on": false,
+                        "seg2_off": true,
+                        "seg3_on": false,
+                        "seg3_off": true,
+                        "seg4_on": false,
+                        "seg4_off": true,
+                        "lamp_off": true,
                         "lamp_charge": false,
-                        "lamp_full": true
+                        "lamp_full": false
                     }
                 },
                 "material_instances": {
                     "*": {
                         "texture": "okw_charging_station",
-                        "render_method": "opaque"
+                        "render_method": "alpha_test"
                     },
                     "lamp": {
                         "texture": "okw_station_lamp",
-                        "render_method": "opaque"
+                        "render_method": "alpha_test"
+                    },
+                    "gun": {
+                        "texture": "okw_railgun_display",
+                        "render_method": "alpha_test"
                     }
                 }
             }

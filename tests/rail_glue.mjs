@@ -60,7 +60,7 @@ const mobAt = (world, id, z, typeId = "minecraft:zombie", families) => {
   use(player);
   assert.equal(player.fov[0].fov, 50, "zoom starts with the charge");
   assert.equal(player.fov[0].easeOptions.easeType, "Linear");
-  assert.ok(world.log.sounds.includes("okw.railgun.charge.self"));
+  assert.ok(world.log.sounds.includes("okw.railgun.charge_0.self"));
   await mock.advance(40);
   assert.ok(world.log.sounds.includes("okw.railgun.ready.self"), "ready chime at 2 s");
   assert.ok(world.log.particles.includes("okw:rail_ready"));

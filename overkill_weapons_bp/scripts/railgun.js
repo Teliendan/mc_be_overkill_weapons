@@ -16,7 +16,7 @@ const { world, system } = server;
 
 // Sounds (placeholders from vanilla files under mod ids, docs/design/railgun.md section 7); each has its `.self` twin.
 export const SOUNDS = {
-  charge: okwDef("okw.railgun.charge"),
+  charge: [0, 1, 2, 3].map((k) => okwDef(`okw.railgun.charge_${k}`)), // CHARGE_SEGMENTS spin-up clips
   ready: okwDef("okw.railgun.ready"),
   hum: okwDef("okw.railgun.hum"),
   shot: okwDef("okw.railgun.shot"),
@@ -141,7 +141,8 @@ function onTick() {
       } else if (action === "ready") {
         playDef(player, SOUNDS.ready);
         sparks(player);
-      } else if (action === "hum") playDef(player, SOUNDS.hum);
+      } else if (action === "charge") playDef(player, SOUNDS.charge[session.segment]);
+      else if (action === "hum") playDef(player, SOUNDS.hum);
       else if (action === "spark") sparks(player);
     }
   }
@@ -239,7 +240,7 @@ world.afterEvents.itemStartUse.subscribe(({ source: player, itemStack }) => {
   sessions.set(player.id, session);
   if (interval === undefined) interval = system.runInterval(onTick, 1);
   zoomIn(player);
-  playDef(player, SOUNDS.charge);
+  playDef(player, SOUNDS.charge[0]);
 });
 
 // An empty gun or a head under water: refuse the use (read-only callback), click or fizz one tick later.

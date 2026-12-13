@@ -35,7 +35,10 @@ Limits that keep it a sidegrade: the charge time, the slowdown while charging, 2
   linearly over the 2 s (Lothlorien's bow zoom, owner: "zooms well" [V 2026-12-09]); cleared with `setFov()` on any end.
 - The **charge bar** on the held model fills from the back of the gun to the muzzle; the client animates it from
   `query.main_hand_item_use_duration` (no script per tick), 8 segments.
-- **Fully charged**: ready chime, green sparks at the muzzle, a hum and sparks while held. Held as long as wanted (bow).
+- **Sound while charging**: the spin-up in four 0.6 s clips, the next every 0.5 s (`CHARGE_STEP` 10): script cannot stop
+  a sound, so an early release leaves at most one clip under the power-down, not the rest of a 2 s rise.
+- **Fully charged**: the ready latch, green spark dots at the muzzle, a hum clip and sparks every 0.5 s while held. Held
+  as long as wanted (bow). Spark dots, not plus-shaped stars (owner 2026-12-13: plus signs read as healing).
 - **Release when charged**: one shot, 1 charge spent. **Release early, switch slot, Q, death, leave**: no shot, nothing
   spent, a power-down sound (owner decision 2).
 - Release = `itemReleaseUse`; a slot switch or Q fires only `itemStopUse` (hold-use-items.md). Both fire on a release in
@@ -77,8 +80,11 @@ Limits that keep it a sidegrade: the charge time, the slowdown while charging, 2
 
 ## 4. Charging Station `okw:charging_station`
 
-- **Shape**: an almost full block (10 px body against the clicked face, two 4 px cradle walls, the gun lying between
-  them; model and texture from `tools/make_railgun.py`).
+- **Shape**: a display stand like an item frame (owner chose this 2026-12-13): a 12 px body against the clicked face
+  with a 1 px raised rim round its display face; the gun's real held texture (`railgun_charge_0`, 32x32, through the
+  terrain atlas as `okw_railgun_display`) lies flat and diagonal on it as an extruded sprite, one thin cube per run of
+  texels in a row (36 cubes), the way an item frame draws an item; model and texture from `tools/make_railgun.py`.
+  Every material instance is `alpha_test` (one render method per block).
   Collision and selection are a full cube. Placed on any face, like an item frame (`minecraft:block_face`); on the floor or
   ceiling the gun follows the placer's facing (`minecraft:cardinal_direction`).
 - **Support**: full on every face (owner 2026-12-09); a torch or button on the gun face overlaps the gun model
@@ -92,9 +98,10 @@ Limits that keep it a sidegrade: the charge time, the slowdown while charging, 2
   decision 1). The block's own `minecraft:tick` (interval 240) exists only in the "charging" permutations (gun in, not
   full), so an empty or full station costs nothing. Timer starts with the insert, stops when full; removing the gun
   loses the partial interval.
-- **Display**: the gun model in the cradle when a gun is in; its charge bar shows the stored charge in 5 segments
-  (`floor(charge / 4)`, all 5 only at 20); a status lamp: dark (empty), pulsing green (charging, flipbook
-  `okw_station_lamp`), bright green (full). Light 3 charging, 7 full. A chime and a spark puff when it fills.
+- **Display**: the gun on the display face when a gun is in; the charge panel in the free corner below the muzzle shows
+  the stored charge in 5 segments (`floor(charge / 4)`, all 5 only at 20; dark segments when empty); a status lamp in the
+  free corner above the stock: dark (empty), pulsing green (charging, flipbook `okw_station_lamp`), bright green (full).
+  Light 3 charging, 7 full. A chime and a spark puff when it fills. The inventory icon shows it empty, as it is placed.
 - **Breaking** (any way: player, explosion, `setblock destroy`) drops the station and the gun with its charge and name.
 - Pistons cannot move it (`movement_type` immovable). Any player can take the gun out (like a chest).
 
@@ -131,31 +138,35 @@ inside a spyglass (gun) and one block (station).
 Our own design, not modelled on any game's railgun. Palette: gunmetal grey, copper orange (the rails, kept apart from
 the green), a touch of gold, two greens (dark "off", bright "on").
 
-- **Gun**: two long parallel rails, copper on their inner faces, a gap between them; a chunky gunmetal capacitor housing
-  behind them with copper coil rings, a gold trigger, a small spyglass on top.
+- **Gun** (owner picked variant D "scope" of four, 2026-12-13): two long parallel rails, copper on their inner faces, a
+  gap between them; a smooth gunmetal housing at the rear under a long slim scope with an amethyst lens; one copper coil
+  band round the rails and a copper shroud round the muzzle; a gold trigger.
 - **Glowing green** (emissive in Vibrant Visuals via the MERS map; bright saturated pixels otherwise), three groups:
   1. the charge bar along the housing, 8 segments, dark green when off;
   2. the bore: a thin line between the rails, faint always, bright when charged;
   3. the muzzle emitter at the tip.
 - Held model: a 32x32 extruded sprite like the Chainsaw (`texture_meshes`), frames `railgun_charge_0..8` (0 = empty bar,
   8 = full, bore bright); the icon is a 16x16 sprite with a dark bar.
-- Station: gunmetal and copper body with coil details, the cradle, a status lamp, the gun model in cubes.
+- Station: gunmetal and copper body with a copper coil band, a dark display face with a lit rim, the real gun texture,
+  the charge panel and the status lamp.
 - Generator: `tools/make_railgun.py` (icon, held frames, station texture, particles; review sheet `--sheet`).
 
 ## 7. Sounds
 
-Placeholders built from vanilla files under mod ids (each with its `.self` twin, docs/AUDIO.md scheme), to be replaced by
-an audition round like the fuel weapons (D5):
+Synthesized, one palette for all (owner 2026-12-13, after the MOSS round: "too much static", "more like an error than a
+gun", the actions did not go together): every sound comes from one voice, the gun's coil (a low hum with a whine above it,
+the steel of the coils for latches and rings), almost no noise. Generator `tools/make_rail_sounds.py`, details and the
+audition in docs/AUDIO.md. Each id has its `.self` twin except the station's block sounds.
 
-| Id | Moment | Placeholder |
+| Id | Moment | Sound |
 |---|---|---|
-| `okw.railgun.charge` | use starts | beacon activate |
-| `okw.railgun.ready` | fully charged | amethyst chime |
-| `okw.railgun.hum` | every 1 s while charged | beacon ambient |
-| `okw.railgun.shot` | the shot | firework large blast + trident thunder |
-| `okw.railgun.cancel` | released early / switched | beacon deactivate |
-| `okw.station.insert` / `okw.station.remove` | gun in / out | piston out / in |
-| `okw.station.full` | station full | amethyst chime |
+| `okw.railgun.charge_0..3` | use start, then every 0.5 s while charging | the hum spinning up, rising to twice the root |
+| `okw.railgun.ready` | fully charged | steel latch, low thump, the hum drops to the deeper charged tone |
+| `okw.railgun.hum` | every 0.5 s while held charged | the charged hum, deep and slowly pulsing (0.6 s clip) |
+| `okw.railgun.shot` | the shot | snap, falling discharge zap, deep boom, coils ringing out |
+| `okw.railgun.cancel` | released early / switched | power-down: the hum falls and dies |
+| `okw.station.insert` / `okw.station.remove` | gun in / out | slide, clunk, latch, hum blip up / the same in reverse |
+| `okw.station.full` | station full | the hum swelling with two whine notes |
 
 ## 8. Numbers
 
@@ -173,7 +184,7 @@ an audition round like the fuel weapons (D5):
 
 | When | Calls |
 |---|---|
-| Charging (per user, per tick) | slot + item type read; head block every 5 ticks; a sound/particle once per 10-20 ticks |
+| Charging (per user, per tick) | slot + item type read; head block every 5 ticks; a sound or particle once per 10 ticks |
 | Shot | 1 block ray, 1 entity ray, <= 10 damage/remove, <= 13 particles, 1 sound, 1 item write |
 | Station | nothing while empty or full; 1 callback per 12 s while charging; interact/break on demand |
 
@@ -192,7 +203,7 @@ Nothing grows with the world; the station tick is engine-scheduled per block and
 ## 11. Build status and checks
 
 Milestones: R0 design (this file); R1 railgun item, charge cycle, zoom; R2 the shot, beam and particles; R3 the station;
-R4 art; R5 sounds (placeholders now, audition later); R6 wiki, README, release note, locales.
+R4 art; R5 sounds; R6 wiki, README, release note, locales.
 
 Progress 2026-12-10 (commit `7f519c9`): R0-R4 and R6 built and verified (`mods verify`, suite `rail`: rules and glue tests for the gun
 and the station on the mock server; `mods regen` clean). R5 is placeholders. Not yet seen in game. Art is the first
@@ -210,5 +221,10 @@ held glow tops out at the light green step, emissive about half); the lamp pulse
 muzzle sits just off the crosshair while charging (pose 10.9, 58.1, -120.9 from `tools/held_fp/rail_fp.py`, the beam
 starts 1.2 blocks ahead of the eye, just off the view axis).
 
-Open (owner, 2026-12-13): pick a gun variant (`temp/overkill_weapons/variants/railgun_variants.png`); choose how the
-station shows the real gun texture (`station_display_options.png`); audition our own sounds (R5).
+Second round (owner 2026-12-13): picked gun variant D (scope) and the item-frame station ("mechanism 4") at the gun's
+own resolution with the 5-segment panel kept; the station icon now shows it empty; the first-person muzzle moved right to
+about 3 deg (pose 9.4, 57.7, -120.9, `rail_fp.py`; "the height is good"); spark particles are dots, not plus signs; the
+MOSS sound takes were rejected, replaced by synthesized palettes (section 7), palette 1 shipped provisionally.
+
+Open: the owner's palette pick (`temp/overkill_weapons/rail_sounds/audition.html`, `make_rail_sounds.py` PICKS); in game:
+the station display (gun the right way round, panel and lamp clear of it), the muzzle position, the sounds.

@@ -7,7 +7,7 @@
     "evidence": [
       {
         "path": "overkill_weapons_bp/blocks/charging_station.json",
-        "sha256": "5e35b6a5251c3dc0d1611bee95472ea94df0d74c02c8bd53f4a614a04c6a4a4d"
+        "sha256": "7a5d78c95d2c899ce6dbd10e25fc6f912aa4d603e8d560a7048efce6c64aa29f"
       },
       {
         "path": "overkill_weapons_bp/scripts/station.js",

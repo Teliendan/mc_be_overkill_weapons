@@ -9,6 +9,9 @@
         },
         "okw_station_lamp": {
             "textures": "textures/blocks/okw_station_lamp"
+        },
+        "okw_railgun_display": {
+            "textures": "textures/attachables/railgun_charge_0"
         }
     }
 }
