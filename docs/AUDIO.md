@@ -86,3 +86,11 @@ Take: `pin_spoon_s302` (picked by measurement: two clean transients, short; acce
 Processing: 50 Hz high-pass, onset-trimmed 20 ms before the first frame above peak-30 dB, cut where it stays below
 peak-45 dB (cap 1 s), 20 ms fade-out, peak -6 dBFS (active RMS -33, quieter than everyday action sounds at about -24:
 level accepted as is). The other 11 takes were deleted on acceptance; regenerate them with the same seeds and prompts.
+
+## Railgun and Charging Station (candidates 2026-12-13, audition pending)
+
+Owner 2026-12-13: "our own would probably be better". 31 MOSS-SoundEffect v2.0 takes (50 steps; hum 9 s `--seed 400
+--count 3`, the rest 5 s `--seed 500 --count 4`), prompts in `tools/sound_candidates/run_moss_railgun.ps1`; cut by
+`process_rail.py` (the weapon pipeline: the hum is a 1.1 s run segment played every second, one-shots onset-trimmed),
+page `build_rail_page.py` -> `temp/overkill_weapons/rail_sounds/audition.html`. Until the pick the ids keep their vanilla
+placeholders (design railgun.md section 7). Generation took 21 minutes on this PC.
