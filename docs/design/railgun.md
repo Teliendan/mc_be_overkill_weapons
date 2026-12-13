@@ -72,8 +72,10 @@ Limits that keep it a sidegrade: the charge time, the slowdown while charging, 2
 
 - **Beam** `okw:rail_beam`: one long green billboard from the muzzle to the end point, fading over 1.5 s (alpha and
   thickness). Molang `variable.direction` (unit), `variable.length`. Spawned at the segment's midpoint.
-- **Sparkles** `okw:rail_sparks`: one emitter at the muzzle that scatters about 1 particle per 2 blocks of beam (cap 32)
-  along `variable.direction` x `variable.length`, drifting and fading.
+- **Sparkles** `okw:rail_sparks`: one emitter at the muzzle, about 1 particle per 2 blocks of beam (cap 32), each placed
+  on the beam by parametric motion (one per-particle random fraction of `variable.direction` x `variable.length`), then
+  drifting a little and fading. A per-axis random offset scattered them over the beam's bounding box (owner 2026-12-13:
+  "all over the place").
 - **Impact** `okw:rail_impact`: a short green burst where the beam ends on a block, and on each mob hit.
 - Muzzle point: cosmetic, right/down/forward of the eye like the flame nozzle; the logic uses the eye.
 - Particle cost per shot: 2 + at most 11 `spawnParticle` calls, all client-side after that.
@@ -163,11 +165,11 @@ audition in docs/AUDIO.md. Each id has its `.self` twin except the station's blo
 | Id | Moment | Sound |
 |---|---|---|
 | `okw.railgun.charge_0..3` | use start, then every 0.5 s while charging | the hum spinning up, rising to twice the root |
-| `okw.railgun.ready` | fully charged | the gun announces it in its own voice (no metal), the hum drops to the deeper charged tone |
+| `okw.railgun.ready` | fully charged | a rising three-note chord in the gun's own voice, the hum drops to the deeper charged tone |
 | `okw.railgun.hum` | every 0.5 s while held charged | the charged hum, deep and slowly pulsing (0.6 s clip) |
 | `okw.railgun.shot` | the shot | snap, falling discharge zap, deep boom, coils ringing out |
 | `okw.railgun.cancel` | released early / switched | power-down: the hum falls and dies |
-| `okw.station.insert` / `okw.station.remove` | gun in / out | own plain mechanical palette: slide, seat, click / the reverse |
+| `okw.station.insert` / `okw.station.remove` | gun in / out | vanilla item frame add / remove item (owner: our takes sounded "like some tube") |
 | `okw.station.full` | station full | the hum swelling with two whine notes |
 
 ## 8. Numbers
@@ -235,5 +237,8 @@ UVs. The station is placed like a Piston. Sounds: the heavy palette for the gun 
 liked); the ready sound "too metallic", now three takes announced by the gun's own voice; the station in/out got its own
 plain mechanical palette, three take pairs. Take 1 of each shipped provisionally.
 
-Open: the owner's pick of the ready take and the station pair (`temp/overkill_weapons/rail_sounds/audition.html`,
-`make_rail_sounds.py` PICKS); in game: the muzzle position, the station gun's texels, Piston placement from all sides.
+Fourth round (owner 2026-12-13): the aim "perfect now"; the station "shows the weapon perfectly now" (mirrored strip
+UVs); ready take "chord is good"; station in/out moved to the vanilla item frame sounds; the beam sparkles now sit on the
+beam.
+
+Open: in game, the sparkles next to the beam and the item frame sounds; then the owner's acceptance (scratch cleanup).

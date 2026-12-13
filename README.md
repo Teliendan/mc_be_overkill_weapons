@@ -54,7 +54,7 @@ Made by [Teliendan](https://teliendan.com/?utm_source=github&utm_medium=referral
 - Code written with AI coding agents, directed and tested by Teliendan.
 - The item sprites and the Charging Station are drawn by scripts written for this mod, using Minecraft's own iron and copper colours.
 - The chainsaw, flamethrower and grenade pin sounds were generated with the open MOSS-SoundEffect model (Apache-2.0) and picked by ear.
-- The Railgun and Charging Station sounds are synthesized by a script written for this mod.
+- The Railgun sounds and the Charging Station's full sound are synthesized by a script written for this mod; putting a gun in and taking it out use Minecraft's item frame sounds.
 - The explosion, fire, pouring and breaking sounds and most particles are Minecraft's own.
 
 ## Disclaimer
