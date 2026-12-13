@@ -184,7 +184,7 @@ def particle_sheet():
 # rim round its top, the gun's real held texture (railgun_charge_0, 32x32) laid flat and diagonal on the display face
 # as an extruded sprite (one thin cube per run of opaque texels in a row, the way an item frame draws an item), the
 # 5-segment charge panel in the free corner below the muzzle and the status lamp in the free corner above the stock.
-# Built for the floor ("up"); other faces are the block's permutation rotations. The body texture is 32x32: side
+# Built facing up; the other five facings are the block's permutation rotations (placed like a Piston). The body texture is 32x32: side
 # (0,0) 16x12, top (16,0) 16x16, 4x4 swatches in the lower half.
 STATION_TEXTURE = 'blocks/okw_charging_station'
 DISPLAY_TEXTURE = 'attachables/railgun_charge_0'  # the held texture at rest (bar dark): the gun as the player knows it
@@ -257,9 +257,11 @@ def _cube(origin, size, faces):
 def display_cubes(sprite=None):
     """The gun's held texture as an extruded sprite on the display face: one cube per run of opaque texels in a texel
     row, DISPLAY/32 px a texel, as thick as one texel. Faces carry the material instance 'gun' (the held texture through
-    the terrain atlas, texture size 32 = the geometry's). Geometry x is world -x while an up face's u runs along world +x
-    (tools/render/bedrock_model.py, verified in game), so texel u lies at geo x = -u: in the floor view the sprite reads as
-    drawn, muzzle top right (north-east), its free corners top left (the lamp) and bottom right (the charge panel)."""
+    the terrain atlas, texture size 32 = the geometry's). Texel u lies at geo x = -u (geometry x is world -x), so the
+    sprite reads as drawn, muzzle top right, its free corners top left (the lamp) and bottom right (the charge panel):
+    owner's screenshot 2026-12-13 confirmed the layout. The same screenshot showed every run's texels reversed with the
+    plain uv: in game an up (and north) face's u runs along geo +x, so those faces take the run mirrored (negative
+    uv_size). tools/render/bedrock_model.py draws up faces the other way and shows these runs reversed."""
     img = sprite or held_frame(0).image()  # the pixels of DISPLAY_TEXTURE
     n = img.size[0]
     s = DISPLAY / n
@@ -274,9 +276,9 @@ def display_cubes(sprite=None):
             while u < n and img.getpixel((u, v))[3] > 0:
                 u += 1
             w = u - u0
-            top = _face(u0, v, w, 1, 'gun')
+            top = _face(u, v, -w, 1, 'gun')  # u mirrored: in game the face's u runs along geo +x (see above)
             cubes.append(_cube([round(DISPLAY / 2 - u * s, 4), BODY_H, round(-DISPLAY / 2 + v * s, 4)], [round(w * s, 4), s, s],
-                               {'up': top, 'north': top, 'south': top,
+                               {'up': top, 'north': top, 'south': _face(u0, v, w, 1, 'gun'),
                                 'west': _face(u0, v, 1, 1, 'gun'), 'east': _face(u - 1, v, 1, 1, 'gun')}))
     return cubes
 
@@ -349,18 +351,21 @@ def station_block():
     okw:station_charger (onTick) only beside its minecraft:tick in the charging states, where the base one is repeated
     (a permutation's custom components replace the base list)."""
     _, visibility = station_geometry()
-    face, card = "q.block_state('minecraft:block_face')", "q.block_state('minecraft:cardinal_direction')"
+    face, card = "q.block_state('minecraft:facing_direction')", "q.block_state('minecraft:cardinal_direction')"
     gun, bar = "q.block_state('okw:gun')", "q.block_state('okw:bar')"
     # one render_method per block: the gun sprite needs alpha_test, so every instance uses it
     materials = {'*': {'texture': 'okw_charging_station', 'render_method': 'alpha_test'},
                  'lamp': {'texture': 'okw_station_lamp', 'render_method': 'alpha_test'},
                  'gun': {'texture': 'okw_railgun_display', 'render_method': 'alpha_test'}}
     perms = []
+    # Placed like a Piston (owner 2026-12-13): minecraft:facing_direction is the way the player looked, the display faces
+    # the opposite way, toward the player. Looking down puts the display up; there the gun lines up with the facing.
     for cardinal, yaw in (('east', 0), ('north', 90), ('west', 180), ('south', -90)):
-        perms.append({'condition': f"{face} == 'up' && {card} == '{cardinal}'", 'components': {'minecraft:transformation': {'rotation': [0, yaw, 0]}}})
-        perms.append({'condition': f"{face} == 'down' && {card} == '{cardinal}'", 'components': {'minecraft:transformation': {'rotation': [180, yaw, 0]}}})
-    for side, rotation in (('south', [90, 0, 0]), ('north', [90, 180, 0]), ('east', [90, 90, 0]), ('west', [90, -90, 0])):
-        perms.append({'condition': f"{face} == '{side}'", 'components': {'minecraft:transformation': {'rotation': rotation}}})
+        perms.append({'condition': f"{face} == 'down' && {card} == '{cardinal}'", 'components': {'minecraft:transformation': {'rotation': [0, yaw, 0]}}})
+        perms.append({'condition': f"{face} == 'up' && {card} == '{cardinal}'", 'components': {'minecraft:transformation': {'rotation': [180, yaw, 0]}}})
+    for display, rotation in (('south', [90, 0, 0]), ('north', [90, 180, 0]), ('east', [90, 90, 0]), ('west', [90, -90, 0])):
+        looked = {'south': 'north', 'north': 'south', 'east': 'west', 'west': 'east'}[display]
+        perms.append({'condition': f"{face} == '{looked}'", 'components': {'minecraft:transformation': {'rotation': rotation}}})
     perms.append({'condition': f'{gun} && {bar} < 5', 'components': {
         'minecraft:tick': {'interval_range': [240, 240], 'looping': True}, 'okw:station_charger': {}, 'okw:charging_station': {},
         'minecraft:light_emission': 3}})
@@ -369,8 +374,8 @@ def station_block():
     return {'format_version': '1.26.70', 'minecraft:block': {
         'description': {'identifier': 'okw:charging_station', 'menu_category': {'category': 'items'},
                         'states': {'okw:gun': [False, True], 'okw:bar': [0, 1, 2, 3, 4, 5], 'okw:rest': [0, 1, 2, 3]},
-                        'traits': {'minecraft:placement_position': {'enabled_states': ['minecraft:block_face']},
-                                   'minecraft:placement_direction': {'enabled_states': ['minecraft:cardinal_direction']}}},
+                        'traits': {'minecraft:placement_direction': {'enabled_states': ['minecraft:facing_direction',
+                                                                                         'minecraft:cardinal_direction']}}},
         'components': {
             'okw:charging_station': {},
             'minecraft:tags': ['minecraft:is_pickaxe_item_destructible'],
@@ -384,7 +389,7 @@ def station_block():
             'minecraft:geometry': {'identifier': 'geometry.okw_charging_station', 'bone_visibility': visibility},
             'minecraft:material_instances': materials,
             'minecraft:light_dampening': 0,
-            # Inventory icon: upright (the placed default state is block_face 'down', upside down) and empty, as placed.
+            # Inventory icon: upright and empty, as placed (the default state's transformation would decide it otherwise).
             'minecraft:item_visual': {'geometry': {'identifier': 'geometry.okw_charging_station', 'bone_visibility': shown},
                                       'material_instances': materials},
         },

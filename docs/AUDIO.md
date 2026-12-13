@@ -87,20 +87,25 @@ Processing: 50 Hz high-pass, onset-trimmed 20 ms before the first frame above pe
 peak-45 dB (cap 1 s), 20 ms fade-out, peak -6 dBFS (active RMS -33, quieter than everyday action sounds at about -24:
 level accepted as is). The other 11 takes were deleted on acceptance; regenerate them with the same seeds and prompts.
 
-## Railgun and Charging Station (synthesized, 2026-12-13, palette pick pending)
+## Railgun and Charging Station (synthesized, 2026-12-13, take pick pending)
 
 Round 1 (MOSS-SoundEffect, 31 takes) rejected by the owner 2026-12-13: "too much static noise", "sounds often more like
 error than like gun", and the actions did not match ("static, futuristic beep sound, humming"). The owner asked to
 describe the sounds first and keep one palette: humming when charging, a different (deeper) hum when charged, a quick
 "energy lowering" on cancel, a shot, similar mechanical sounds for putting in and taking out.
 
-Round 2: `tools/make_rail_sounds.py`, numpy synthesis from one voice (docstring: the sound list), no sampled audio.
-Three palettes: 1 warm (112 Hz root, soft tone), 2 electric (112 Hz, square tone, more whine), 3 heavy (84 Hz, saw
-tone, darker). Roots stay at 84-112 Hz with a quiet sub-octave: a tablet speaker plays nothing near 50 Hz (the first try
-at 56 Hz put 98 % of the hum's energy below 150 Hz). Roots are multiples of 4 Hz, so the root and its sub-octave repeat
-every 0.5 s and the 0.6 s hum and charge clips crossfade (0.1 s, linear) without a seam; the overlap-add of eight hum
-copies matched the continuous tone to 4e-5. Levels: the hum near -21 dBFS RMS, the shot peak -3 dBFS, station sounds
-peak -6/-8 dBFS. `--audition` writes every palette and `temp/overkill_weapons/rail_sounds/audition.html` (a game
-simulation: charge clips every 0.5 s, ready at 2 s, hum clips, shot or cancel; the station cycle); the default mode ships
-`PICKS` into `sounds/okw/` (11 files), `--check` is the regen row. Palette 1 is shipped provisionally until the pick.
-Unheard by anyone so far: only levels, loop seams and spectra were checked.
+Round 2: `tools/make_rail_sounds.py`, numpy synthesis from one voice (docstring: the sound list), no sampled audio,
+three palettes (warm, electric, heavy). Roots stay at 84-112 Hz with a quiet sub-octave: a tablet speaker plays nothing
+near 50 Hz (the first try at 56 Hz put 98 % of the hum's energy below 150 Hz). Roots are multiples of 4 Hz, so the root
+and its sub-octave repeat every 0.5 s and the 0.6 s hum and charge clips crossfade (0.1 s, linear) without a seam; the
+overlap-add of eight hum copies matched the continuous tone to 4e-5.
+
+Round 3 (owner, same day): "generally good", the heavy palette (84 Hz root, saw tone) for the gun, the metallic shot
+liked; the ready sound "too metallic: announced by the gun more than a mechanical sound" (three new takes from the gun's
+own voice: chord, surge, pulses); the in/out sounds get their own palette, "simple put in / take out sounds of an item
+inserted into the machine" (three pairs, no hum, no ringing: slot, clamp, socket). Warm and electric dropped. Take 1 of
+ready and of the pair shipped provisionally; seeds of take 1 equal round 2's heavy ones, so the shot is the one heard.
+Levels: the hum near -20 dBFS RMS, the shot peak -3 dBFS, station sounds peak -6/-8 dBFS. `--audition` writes every
+take and `temp/overkill_weapons/rail_sounds/audition.html` (game simulation: charge clips every 0.5 s, ready at 2 s,
+hum clips, shot or cancel; the station cycle); the default mode ships `PICKS` into `sounds/okw/` (11 files), `--check`
+is the regen row.

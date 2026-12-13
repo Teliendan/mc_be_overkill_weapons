@@ -792,7 +792,7 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/rail_rules.js",
-        "sha256": "6c43d2781bfa925568b2f02afe3b8a7a44c2bc40f55d994f1b39c0783894caa5"
+        "sha256": "12f2fa60911887390685fe612bc866504e8042f0e8ed46974550e550f273efac"
       },
       {
         "path": "overkill_weapons_bp/scripts/railgun.js",
@@ -807,7 +807,7 @@
     "evidence": [
       {
         "path": "overkill_weapons_bp/scripts/rail_rules.js",
-        "sha256": "6c43d2781bfa925568b2f02afe3b8a7a44c2bc40f55d994f1b39c0783894caa5"
+        "sha256": "12f2fa60911887390685fe612bc866504e8042f0e8ed46974550e550f273efac"
       },
       {
         "path": "overkill_weapons_bp/scripts/railgun.js",
@@ -822,7 +822,7 @@
     "evidence": [
       {
         "path": "overkill_weapons_bp/scripts/rail_rules.js",
-        "sha256": "6c43d2781bfa925568b2f02afe3b8a7a44c2bc40f55d994f1b39c0783894caa5"
+        "sha256": "12f2fa60911887390685fe612bc866504e8042f0e8ed46974550e550f273efac"
       },
       {
         "path": "overkill_weapons_bp/scripts/railgun.js",
@@ -837,7 +837,7 @@
     "evidence": [
       {
         "path": "overkill_weapons_bp/scripts/rail_rules.js",
-        "sha256": "6c43d2781bfa925568b2f02afe3b8a7a44c2bc40f55d994f1b39c0783894caa5"
+        "sha256": "12f2fa60911887390685fe612bc866504e8042f0e8ed46974550e550f273efac"
       },
       {
         "path": "overkill_weapons_bp/scripts/railgun.js",
@@ -852,7 +852,7 @@
     "evidence": [
       {
         "path": "overkill_weapons_bp/scripts/rail_rules.js",
-        "sha256": "6c43d2781bfa925568b2f02afe3b8a7a44c2bc40f55d994f1b39c0783894caa5"
+        "sha256": "12f2fa60911887390685fe612bc866504e8042f0e8ed46974550e550f273efac"
       },
       {
         "path": "overkill_weapons_bp/scripts/railgun.js",
@@ -871,7 +871,7 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/rail_rules.js",
-        "sha256": "6c43d2781bfa925568b2f02afe3b8a7a44c2bc40f55d994f1b39c0783894caa5"
+        "sha256": "12f2fa60911887390685fe612bc866504e8042f0e8ed46974550e550f273efac"
       },
       {
         "path": "overkill_weapons_bp/scripts/railgun.js",
@@ -890,7 +890,7 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/rail_rules.js",
-        "sha256": "6c43d2781bfa925568b2f02afe3b8a7a44c2bc40f55d994f1b39c0783894caa5"
+        "sha256": "12f2fa60911887390685fe612bc866504e8042f0e8ed46974550e550f273efac"
       },
       {
         "path": "overkill_weapons_bp/scripts/railgun.js",
@@ -912,11 +912,11 @@
   {
     "featureId": "okw:charging_station",
     "id": "okw:charging_station/place",
-    "text": "Place it on any side of a block, like an Item Frame: on a wall the display faces out, on the floor or ceiling the gun lines up with the way you face. Pistons cannot move it.",
+    "text": "Place it like a Piston: its display faces you, sideways, up or down. When it faces up or down, the gun on it lines up with the way you face. Pistons cannot move it.",
     "evidence": [
       {
         "path": "overkill_weapons_bp/blocks/charging_station.json",
-        "sha256": "7a5d78c95d2c899ce6dbd10e25fc6f912aa4d603e8d560a7048efce6c64aa29f"
+        "sha256": "fde3402c238bfc21acaec754dbb827e1052df936ab1ea015ca2c715ddd64effc"
       }
     ]
   },
@@ -942,7 +942,7 @@
     "evidence": [
       {
         "path": "overkill_weapons_bp/blocks/charging_station.json",
-        "sha256": "7a5d78c95d2c899ce6dbd10e25fc6f912aa4d603e8d560a7048efce6c64aa29f"
+        "sha256": "fde3402c238bfc21acaec754dbb827e1052df936ab1ea015ca2c715ddd64effc"
       },
       {
         "path": "overkill_weapons_bp/scripts/station_rules.js",
@@ -957,7 +957,7 @@
     "evidence": [
       {
         "path": "overkill_weapons_bp/blocks/charging_station.json",
-        "sha256": "7a5d78c95d2c899ce6dbd10e25fc6f912aa4d603e8d560a7048efce6c64aa29f"
+        "sha256": "fde3402c238bfc21acaec754dbb827e1052df936ab1ea015ca2c715ddd64effc"
       },
       {
         "path": "overkill_weapons_bp/scripts/station.js",
@@ -976,7 +976,7 @@
     "evidence": [
       {
         "path": "overkill_weapons_bp/blocks/charging_station.json",
-        "sha256": "7a5d78c95d2c899ce6dbd10e25fc6f912aa4d603e8d560a7048efce6c64aa29f"
+        "sha256": "fde3402c238bfc21acaec754dbb827e1052df936ab1ea015ca2c715ddd64effc"
       },
       {
         "path": "overkill_weapons_bp/scripts/station.js",

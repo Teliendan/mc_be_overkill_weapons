@@ -85,8 +85,10 @@ Limits that keep it a sidegrade: the charge time, the slowdown while charging, 2
   terrain atlas as `okw_railgun_display`) lies flat and diagonal on it as an extruded sprite, one thin cube per run of
   texels in a row (36 cubes), the way an item frame draws an item; model and texture from `tools/make_railgun.py`.
   Every material instance is `alpha_test` (one render method per block).
-  Collision and selection are a full cube. Placed on any face, like an item frame (`minecraft:block_face`); on the floor or
-  ceiling the gun follows the placer's facing (`minecraft:cardinal_direction`).
+  Each strip's up face takes its texels mirrored (negative `uv_size`): with plain UVs every strip showed reversed in game
+  (owner screenshot 2026-12-13). Collision and selection are a full cube. Placed like a Piston (owner 2026-12-13; it was
+  "any face like an item frame" before): `minecraft:facing_direction` from `placement_direction`, the display faces the
+  placer; facing up or down, the gun follows the placer's facing (`minecraft:cardinal_direction`).
 - **Support**: full on every face (owner 2026-12-09); a torch or button on the gun face overlaps the gun model
   (known limitation, wiki).
 - **Insert**: use the empty station while holding a railgun: the gun moves from the hand into the station.
@@ -110,7 +112,7 @@ Limits that keep it a sidegrade: the charge time, the slowdown while charging, 2
 - A block state holds at most 16 values (verifier), so the stored gun is three states: `okw:gun` (bool), `okw:bar` 0..5
   (lit segments, `floor(shots / 4)`, what the model reads) and `okw:rest` 0..3 (`shots % 4`); shots = bar * 4 + rest.
   The unused combinations (no gun with bar/rest set, bar 5 with rest > 0) are never written.
-- 48 x `block_face` (6) x `cardinal_direction` (4) = 1,152 permutations (the world warning is at 65,536 for all add-on
+- 48 x `facing_direction` (6) x `cardinal_direction` (4) = 1,152 permutations (the world warning is at 65,536 for all add-on
   blocks; Starstone has about 59,600).
 - The custom name lives in a world dynamic property keyed by dimension and position (`okw:station_name:<dim>:<x>,<y>,<z>`),
   written only for a named gun, deleted on take-out and break. A station copied by a structure keeps its charge, not the
@@ -161,11 +163,11 @@ audition in docs/AUDIO.md. Each id has its `.self` twin except the station's blo
 | Id | Moment | Sound |
 |---|---|---|
 | `okw.railgun.charge_0..3` | use start, then every 0.5 s while charging | the hum spinning up, rising to twice the root |
-| `okw.railgun.ready` | fully charged | steel latch, low thump, the hum drops to the deeper charged tone |
+| `okw.railgun.ready` | fully charged | the gun announces it in its own voice (no metal), the hum drops to the deeper charged tone |
 | `okw.railgun.hum` | every 0.5 s while held charged | the charged hum, deep and slowly pulsing (0.6 s clip) |
 | `okw.railgun.shot` | the shot | snap, falling discharge zap, deep boom, coils ringing out |
 | `okw.railgun.cancel` | released early / switched | power-down: the hum falls and dies |
-| `okw.station.insert` / `okw.station.remove` | gun in / out | slide, clunk, latch, hum blip up / the same in reverse |
+| `okw.station.insert` / `okw.station.remove` | gun in / out | own plain mechanical palette: slide, seat, click / the reverse |
 | `okw.station.full` | station full | the hum swelling with two whine notes |
 
 ## 8. Numbers
@@ -196,7 +198,7 @@ Nothing grows with the world; the station tick is engine-scheduled per block and
 - 1: furnace rule (charges only while loaded). 2: early release = no shot, no ammo. 3: no use with the head under water
   (fizz); a separate underwater weapon later. 4: 30 damage, breeze does not deflect. 5a fireballs destroyed, 5c end crystals pop;
   5b lightning charging agreed, then dropped 2026-12-10.
-- Station: any face like an item frame; full support, gun-face overlap is a known limitation; take-out by use with
+- Station: any face like an item frame (2026-12-13: placed like a Piston instead); full support, gun-face overlap is a known limitation; take-out by use with
   anything (chiseled bookshelf rule).
 - Recipes as section 5 (spyglass instead of a bare shard, no emeralds).
 
@@ -226,5 +228,12 @@ own resolution with the 5-segment panel kept; the station icon now shows it empt
 about 3 deg (pose 9.4, 57.7, -120.9, `rail_fp.py`; "the height is good"); spark particles are dots, not plus signs; the
 MOSS sound takes were rejected, replaced by synthesized palettes (section 7), palette 1 shipped provisionally.
 
-Open: the owner's palette pick (`temp/overkill_weapons/rail_sounds/audition.html`, `make_rail_sounds.py` PICKS); in game:
-the station display (gun the right way round, panel and lamp clear of it), the muzzle position, the sounds.
+Third round (owner 2026-12-13, screenshots): the muzzle sat about 4 deg above the crosshair in game where the model
+said 1 deg below (measured offset in `rail_fp.py`); now aimed at the crosshair's height about 5 deg right (pose 14.6,
+64.9, -120.3; beam start 0.105 right, 0 down). The station gun showed every strip reversed: up faces now take mirrored
+UVs. The station is placed like a Piston. Sounds: the heavy palette for the gun ("I prefer the heavy", the metallic shot
+liked); the ready sound "too metallic", now three takes announced by the gun's own voice; the station in/out got its own
+plain mechanical palette, three take pairs. Take 1 of each shipped provisionally.
+
+Open: the owner's pick of the ready take and the station pair (`temp/overkill_weapons/rail_sounds/audition.html`,
+`make_rail_sounds.py` PICKS); in game: the muzzle position, the station gun's texels, Piston placement from all sides.

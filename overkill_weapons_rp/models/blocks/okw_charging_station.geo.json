@@ -511,22 +511,22 @@
               "uv": {
                 "up": {
                   "uv": [
-                    26,
+                    29,
                     0
                   ],
                   "uv_size": [
-                    3,
+                    -3,
                     1
                   ],
                   "material_instance": "gun"
                 },
                 "north": {
                   "uv": [
-                    26,
+                    29,
                     0
                   ],
                   "uv_size": [
-                    3,
+                    -3,
                     1
                   ],
                   "material_instance": "gun"
@@ -580,22 +580,22 @@
               "uv": {
                 "up": {
                   "uv": [
-                    25,
+                    30,
                     1
                   ],
                   "uv_size": [
-                    5,
+                    -5,
                     1
                   ],
                   "material_instance": "gun"
                 },
                 "north": {
                   "uv": [
-                    25,
+                    30,
                     1
                   ],
                   "uv_size": [
-                    5,
+                    -5,
                     1
                   ],
                   "material_instance": "gun"
@@ -649,22 +649,22 @@
               "uv": {
                 "up": {
                   "uv": [
-                    25,
+                    31,
                     2
                   ],
                   "uv_size": [
-                    6,
+                    -6,
                     1
                   ],
                   "material_instance": "gun"
                 },
                 "north": {
                   "uv": [
-                    25,
+                    31,
                     2
                   ],
                   "uv_size": [
-                    6,
+                    -6,
                     1
                   ],
                   "material_instance": "gun"
@@ -718,22 +718,22 @@
               "uv": {
                 "up": {
                   "uv": [
-                    24,
+                    32,
                     3
                   ],
                   "uv_size": [
-                    8,
+                    -8,
                     1
                   ],
                   "material_instance": "gun"
                 },
                 "north": {
                   "uv": [
-                    24,
+                    32,
                     3
                   ],
                   "uv_size": [
-                    8,
+                    -8,
                     1
                   ],
                   "material_instance": "gun"
@@ -787,22 +787,22 @@
               "uv": {
                 "up": {
                   "uv": [
-                    23,
+                    32,
                     4
                   ],
                   "uv_size": [
-                    9,
+                    -9,
                     1
                   ],
                   "material_instance": "gun"
                 },
                 "north": {
                   "uv": [
-                    23,
+                    32,
                     4
                   ],
                   "uv_size": [
-                    9,
+                    -9,
                     1
                   ],
                   "material_instance": "gun"
@@ -856,22 +856,22 @@
               "uv": {
                 "up": {
                   "uv": [
-                    22,
+                    32,
                     5
                   ],
                   "uv_size": [
-                    10,
+                    -10,
                     1
                   ],
                   "material_instance": "gun"
                 },
                 "north": {
                   "uv": [
-                    22,
+                    32,
                     5
                   ],
                   "uv_size": [
-                    10,
+                    -10,
                     1
                   ],
                   "material_instance": "gun"
@@ -925,22 +925,22 @@
               "uv": {
                 "up": {
                   "uv": [
-                    21,
+                    32,
                     6
                   ],
                   "uv_size": [
-                    11,
+                    -11,
                     1
                   ],
                   "material_instance": "gun"
                 },
                 "north": {
                   "uv": [
-                    21,
+                    32,
                     6
                   ],
                   "uv_size": [
-                    11,
+                    -11,
                     1
                   ],
                   "material_instance": "gun"
@@ -994,22 +994,22 @@
               "uv": {
                 "up": {
                   "uv": [
-                    20,
+                    31,
                     7
                   ],
                   "uv_size": [
-                    11,
+                    -11,
                     1
                   ],
                   "material_instance": "gun"
                 },
                 "north": {
                   "uv": [
-                    20,
+                    31,
                     7
                   ],
                   "uv_size": [
-                    11,
+                    -11,
                     1
                   ],
                   "material_instance": "gun"
@@ -1063,22 +1063,22 @@
               "uv": {
                 "up": {
                   "uv": [
-                    18,
+                    29,
                     8
                   ],
                   "uv_size": [
-                    11,
+                    -11,
                     1
                   ],
                   "material_instance": "gun"
                 },
                 "north": {
                   "uv": [
-                    18,
+                    29,
                     8
                   ],
                   "uv_size": [
-                    11,
+                    -11,
                     1
                   ],
                   "material_instance": "gun"
@@ -1132,22 +1132,22 @@
               "uv": {
                 "up": {
                   "uv": [
-                    17,
+                    28,
                     9
                   ],
                   "uv_size": [
-                    11,
+                    -11,
                     1
                   ],
                   "material_instance": "gun"
                 },
                 "north": {
                   "uv": [
-                    17,
+                    28,
                     9
                   ],
                   "uv_size": [
-                    11,
+                    -11,
                     1
                   ],
                   "material_instance": "gun"
@@ -1201,22 +1201,22 @@
               "uv": {
                 "up": {
                   "uv": [
-                    17,
+                    27,
                     10
                   ],
                   "uv_size": [
-                    10,
+                    -10,
                     1
                   ],
                   "material_instance": "gun"
                 },
                 "north": {
                   "uv": [
-                    17,
+                    27,
                     10
                   ],
                   "uv_size": [
-                    10,
+                    -10,
                     1
                   ],
                   "material_instance": "gun"
@@ -1270,22 +1270,22 @@
               "uv": {
                 "up": {
                   "uv": [
-                    16,
+                    26,
                     11
                   ],
                   "uv_size": [
-                    10,
+                    -10,
                     1
                   ],
                   "material_instance": "gun"
                 },
                 "north": {
                   "uv": [
-                    16,
+                    26,
                     11
                   ],
                   "uv_size": [
-                    10,
+                    -10,
                     1
                   ],
                   "material_instance": "gun"
@@ -1339,22 +1339,22 @@
               "uv": {
                 "up": {
                   "uv": [
-                    15,
+                    25,
                     12
                   ],
                   "uv_size": [
-                    10,
+                    -10,
                     1
                   ],
                   "material_instance": "gun"
                 },
                 "north": {
                   "uv": [
-                    15,
+                    25,
                     12
                   ],
                   "uv_size": [
-                    10,
+                    -10,
                     1
                   ],
                   "material_instance": "gun"
@@ -1408,22 +1408,22 @@
               "uv": {
                 "up": {
                   "uv": [
-                    10,
+                    13,
                     13
                   ],
                   "uv_size": [
-                    3,
+                    -3,
                     1
                   ],
                   "material_instance": "gun"
                 },
                 "north": {
                   "uv": [
-                    10,
+                    13,
                     13
                   ],
                   "uv_size": [
-                    3,
+                    -3,
                     1
                   ],
                   "material_instance": "gun"
@@ -1477,22 +1477,22 @@
               "uv": {
                 "up": {
                   "uv": [
-                    14,
+                    24,
                     13
                   ],
                   "uv_size": [
-                    10,
+                    -10,
                     1
                   ],
                   "material_instance": "gun"
                 },
                 "north": {
                   "uv": [
-                    14,
+                    24,
                     13
                   ],
                   "uv_size": [
-                    10,
+                    -10,
                     1
                   ],
                   "material_instance": "gun"
@@ -1546,22 +1546,22 @@
               "uv": {
                 "up": {
                   "uv": [
-                    9,
+                    24,
                     14
                   ],
                   "uv_size": [
-                    15,
+                    -15,
                     1
                   ],
                   "material_instance": "gun"
                 },
                 "north": {
                   "uv": [
-                    9,
+                    24,
                     14
                   ],
                   "uv_size": [
-                    15,
+                    -15,
                     1
                   ],
                   "material_instance": "gun"
@@ -1615,22 +1615,22 @@
               "uv": {
                 "up": {
                   "uv": [
-                    8,
+                    23,
                     15
                   ],
                   "uv_size": [
-                    15,
+                    -15,
                     1
                   ],
                   "material_instance": "gun"
                 },
                 "north": {
                   "uv": [
-                    8,
+                    23,
                     15
                   ],
                   "uv_size": [
-                    15,
+                    -15,
                     1
                   ],
                   "material_instance": "gun"
@@ -1684,22 +1684,22 @@
               "uv": {
                 "up": {
                   "uv": [
-                    7,
+                    21,
                     16
                   ],
                   "uv_size": [
-                    14,
+                    -14,
                     1
                   ],
                   "material_instance": "gun"
                 },
                 "north": {
                   "uv": [
-                    7,
+                    21,
                     16
                   ],
                   "uv_size": [
-                    14,
+                    -14,
                     1
                   ],
                   "material_instance": "gun"
@@ -1753,22 +1753,22 @@
               "uv": {
                 "up": {
                   "uv": [
-                    6,
+                    20,
                     17
                   ],
                   "uv_size": [
-                    14,
+                    -14,
                     1
                   ],
                   "material_instance": "gun"
                 },
                 "north": {
                   "uv": [
-                    6,
+                    20,
                     17
                   ],
                   "uv_size": [
-                    14,
+                    -14,
                     1
                   ],
                   "material_instance": "gun"
@@ -1822,22 +1822,22 @@
               "uv": {
                 "up": {
                   "uv": [
-                    5,
+                    19,
                     18
                   ],
                   "uv_size": [
-                    14,
+                    -14,
                     1
                   ],
                   "material_instance": "gun"
                 },
                 "north": {
                   "uv": [
-                    5,
+                    19,
                     18
                   ],
                   "uv_size": [
-                    14,
+                    -14,
                     1
                   ],
                   "material_instance": "gun"
@@ -1891,22 +1891,22 @@
               "uv": {
                 "up": {
                   "uv": [
-                    4,
+                    18,
                     19
                   ],
                   "uv_size": [
-                    14,
+                    -14,
                     1
                   ],
                   "material_instance": "gun"
                 },
                 "north": {
                   "uv": [
-                    4,
+                    18,
                     19
                   ],
                   "uv_size": [
-                    14,
+                    -14,
                     1
                   ],
                   "material_instance": "gun"
@@ -1960,22 +1960,22 @@
               "uv": {
                 "up": {
                   "uv": [
-                    3,
+                    17,
                     20
                   ],
                   "uv_size": [
-                    14,
+                    -14,
                     1
                   ],
                   "material_instance": "gun"
                 },
                 "north": {
                   "uv": [
-                    3,
+                    17,
                     20
                   ],
                   "uv_size": [
-                    14,
+                    -14,
                     1
                   ],
                   "material_instance": "gun"
@@ -2029,22 +2029,22 @@
               "uv": {
                 "up": {
                   "uv": [
-                    2,
+                    18,
                     21
                   ],
                   "uv_size": [
-                    16,
+                    -16,
                     1
                   ],
                   "material_instance": "gun"
                 },
                 "north": {
                   "uv": [
-                    2,
+                    18,
                     21
                   ],
                   "uv_size": [
-                    16,
+                    -16,
                     1
                   ],
                   "material_instance": "gun"
@@ -2098,22 +2098,22 @@
               "uv": {
                 "up": {
                   "uv": [
-                    1,
+                    19,
                     22
                   ],
                   "uv_size": [
-                    18,
+                    -18,
                     1
                   ],
                   "material_instance": "gun"
                 },
                 "north": {
                   "uv": [
-                    1,
+                    19,
                     22
                   ],
                   "uv_size": [
-                    18,
+                    -18,
                     1
                   ],
                   "material_instance": "gun"
@@ -2167,22 +2167,22 @@
               "uv": {
                 "up": {
                   "uv": [
-                    2,
+                    18,
                     23
                   ],
                   "uv_size": [
-                    16,
+                    -16,
                     1
                   ],
                   "material_instance": "gun"
                 },
                 "north": {
                   "uv": [
-                    2,
+                    18,
                     23
                   ],
                   "uv_size": [
-                    16,
+                    -16,
                     1
                   ],
                   "material_instance": "gun"
@@ -2236,22 +2236,22 @@
               "uv": {
                 "up": {
                   "uv": [
-                    2,
+                    17,
                     24
                   ],
                   "uv_size": [
-                    15,
+                    -15,
                     1
                   ],
                   "material_instance": "gun"
                 },
                 "north": {
                   "uv": [
-                    2,
+                    17,
                     24
                   ],
                   "uv_size": [
-                    15,
+                    -15,
                     1
                   ],
                   "material_instance": "gun"
@@ -2305,22 +2305,22 @@
               "uv": {
                 "up": {
                   "uv": [
-                    1,
+                    15,
                     25
                   ],
                   "uv_size": [
-                    14,
+                    -14,
                     1
                   ],
                   "material_instance": "gun"
                 },
                 "north": {
                   "uv": [
-                    1,
+                    15,
                     25
                   ],
                   "uv_size": [
-                    14,
+                    -14,
                     1
                   ],
                   "material_instance": "gun"
@@ -2374,22 +2374,22 @@
               "uv": {
                 "up": {
                   "uv": [
-                    0,
+                    15,
                     26
                   ],
                   "uv_size": [
-                    15,
+                    -15,
                     1
                   ],
                   "material_instance": "gun"
                 },
                 "north": {
                   "uv": [
-                    0,
+                    15,
                     26
                   ],
                   "uv_size": [
-                    15,
+                    -15,
                     1
                   ],
                   "material_instance": "gun"
@@ -2443,22 +2443,22 @@
               "uv": {
                 "up": {
                   "uv": [
-                    0,
+                    14,
                     27
                   ],
                   "uv_size": [
-                    14,
+                    -14,
                     1
                   ],
                   "material_instance": "gun"
                 },
                 "north": {
                   "uv": [
-                    0,
+                    14,
                     27
                   ],
                   "uv_size": [
-                    14,
+                    -14,
                     1
                   ],
                   "material_instance": "gun"
@@ -2512,22 +2512,22 @@
               "uv": {
                 "up": {
                   "uv": [
-                    0,
+                    15,
                     28
                   ],
                   "uv_size": [
-                    15,
+                    -15,
                     1
                   ],
                   "material_instance": "gun"
                 },
                 "north": {
                   "uv": [
-                    0,
+                    15,
                     28
                   ],
                   "uv_size": [
-                    15,
+                    -15,
                     1
                   ],
                   "material_instance": "gun"
@@ -2581,22 +2581,22 @@
               "uv": {
                 "up": {
                   "uv": [
-                    0,
+                    9,
                     29
                   ],
                   "uv_size": [
-                    9,
+                    -9,
                     1
                   ],
                   "material_instance": "gun"
                 },
                 "north": {
                   "uv": [
-                    0,
+                    9,
                     29
                   ],
                   "uv_size": [
-                    9,
+                    -9,
                     1
                   ],
                   "material_instance": "gun"
@@ -2650,22 +2650,22 @@
               "uv": {
                 "up": {
                   "uv": [
-                    10,
+                    16,
                     29
                   ],
                   "uv_size": [
-                    6,
+                    -6,
                     1
                   ],
                   "material_instance": "gun"
                 },
                 "north": {
                   "uv": [
-                    10,
+                    16,
                     29
                   ],
                   "uv_size": [
-                    6,
+                    -6,
                     1
                   ],
                   "material_instance": "gun"
@@ -2719,22 +2719,22 @@
               "uv": {
                 "up": {
                   "uv": [
-                    1,
+                    8,
                     30
                   ],
                   "uv_size": [
-                    7,
+                    -7,
                     1
                   ],
                   "material_instance": "gun"
                 },
                 "north": {
                   "uv": [
-                    1,
+                    8,
                     30
                   ],
                   "uv_size": [
-                    7,
+                    -7,
                     1
                   ],
                   "material_instance": "gun"
@@ -2788,22 +2788,22 @@
               "uv": {
                 "up": {
                   "uv": [
-                    9,
+                    15,
                     30
                   ],
                   "uv_size": [
-                    6,
+                    -6,
                     1
                   ],
                   "material_instance": "gun"
                 },
                 "north": {
                   "uv": [
-                    9,
+                    15,
                     30
                   ],
                   "uv_size": [
-                    6,
+                    -6,
                     1
                   ],
                   "material_instance": "gun"
@@ -2857,22 +2857,22 @@
               "uv": {
                 "up": {
                   "uv": [
-                    2,
+                    7,
                     31
                   ],
                   "uv_size": [
-                    5,
+                    -5,
                     1
                   ],
                   "material_instance": "gun"
                 },
                 "north": {
                   "uv": [
-                    2,
+                    7,
                     31
                   ],
                   "uv_size": [
-                    5,
+                    -5,
                     1
                   ],
                   "material_instance": "gun"
@@ -2926,22 +2926,22 @@
               "uv": {
                 "up": {
                   "uv": [
-                    10,
+                    14,
                     31
                   ],
                   "uv_size": [
-                    4,
+                    -4,
                     1
                   ],
                   "material_instance": "gun"
                 },
                 "north": {
                   "uv": [
-                    10,
+                    14,
                     31
                   ],
                   "uv_size": [
-                    4,
+                    -4,
                     1
                   ],
                   "material_instance": "gun"

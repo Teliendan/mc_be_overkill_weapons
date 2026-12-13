@@ -30,11 +30,11 @@ export const EXCLUDED_TYPES = ["minecraft:item", "minecraft:xp_orb", "minecraft:
 export const PROJECTILE_FAMILY = "projectile";
 
 // Cosmetic muzzle: right, down and forward of the eye in the view frame (the beam starts there and ends where the eye ray ends).
-// The first-person muzzle sits just right of and below the crosshair while charging (held pose solved with
-// tools/held_fp/rail_fp.py, about 3 deg right, 0.8 deg down, owner 2026-12-13: clear of the crosshair): the beam starts
-// there, 1.2 blocks ahead of the eye.
-export const MUZZLE_RIGHT = 0.065;
-export const MUZZLE_DOWN = 0.03;
+// The first-person muzzle sits right of the crosshair at its height while charging (owner 2026-12-13: the line at the
+// crosshair's height, space between the nozzle and the crosshair; held pose from tools/held_fp/rail_fp.py, about 5 deg
+// right in game): the beam starts there, 1.2 blocks ahead of the eye.
+export const MUZZLE_RIGHT = 0.105;
+export const MUZZLE_DOWN = 0;
 export const MUZZLE_FORWARD = 1.2;
 // Sparkle particles along the beam: about one per SPARK_SPACING blocks, at most SPARK_MAX (the emitter reads the count).
 export const SPARK_SPACING = 2;
