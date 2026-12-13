@@ -311,8 +311,8 @@ no `enchantable`.
 
 - Tablet: DIAG performance with two users (TODO M5); touch use vs mining.
 - Multiplayer: a second player hears the 3D weapon sounds at the user's head and not the `.self` twins (TODO).
-- Projectiles (2026-12-13, mock-tested only): a Skeleton's and a fully drawn bow's arrows burn before they hit; a stuck
-  arrow burns (the 0.6 sight margin vs. its real position in the face); a grenade goes off in the air; Frostbite ice balls.
+- Projectiles: arrows burn in flight and stuck in blocks [V, owner, 1.26.70, 2026-12-13; accepted, commit `dbf7490`].
+  Not yet seen: a grenade going off in the jet, Frostbite ice balls, llama spit.
 - Not yet seen: fire-immune mobs and Fire Resistance ignore the flame (native [A]); leaves, cobwebs and vines drop what
   a bare hand gets via `setblock ... destroy` [D, medium]; the pour sound's volume 2.0 on an is3D:false sound is louder
   [U]; the wet-sponge steam puff's look.
