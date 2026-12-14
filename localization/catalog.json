@@ -71,9 +71,9 @@
           }
         },
         "pack.description": {
-          "source": "Overkill Weapon Pack behavior pack: grenades, a flamethrower, a chainsaw, fuel cans and a railgun.",
+          "source": "Updates & wiki: teliendan.com · Overkill Weapon Pack behavior pack: grenades, a flamethrower, a chainsaw, fuel cans and a railgun.",
           "context": {
-            "meaning": "Pack title or description for overkill_weapons_bp. BP means behavior pack; RP means resource pack. Keep mod brands unchanged.",
+            "meaning": "Pack title or description for overkill_weapons_bp. BP means behavior pack; RP means resource pack. Keep mod brands unchanged. Starts with where to find updates and the wiki: keep the domain teliendan.com exactly as written, translate only the words before it.",
             "location": "overkill_weapons_bp: pack selection screen",
             "trigger": "Shown when the player views or uses this content.",
             "tone": "Clear Minecraft UI",
@@ -83,43 +83,43 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Balíček chování Overkill Weapon Pack: granáty, plamenomet, motorová pila, kanystry s palivem a railgun.",
-              "based_on": "26b3e83ce48d8b30b11155d9fdca0bf9ad25da013cf7f9b7e588c12dc8d53746",
+              "text": "Aktualizace a wiki: teliendan.com · Balíček chování Overkill Weapon Pack: granáty, plamenomet, motorová pila, kanystry s palivem a railgun.",
+              "based_on": "9d6b22c81ef68e017d22461731c777f3c34bbc912336dabba358a8627a9af7e2",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Pack de comportamientos de Overkill Weapon Pack: granadas, un lanzallamas, una motosierra, bidones de combustible y un cañón de riel.",
-              "based_on": "26b3e83ce48d8b30b11155d9fdca0bf9ad25da013cf7f9b7e588c12dc8d53746",
+              "text": "Actualizaciones y wiki: teliendan.com · Pack de comportamientos de Overkill Weapon Pack: granadas, un lanzallamas, una motosierra, bidones de combustible y un cañón de riel.",
+              "based_on": "9d6b22c81ef68e017d22461731c777f3c34bbc912336dabba358a8627a9af7e2",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Pack de comportamiento de Overkill Weapon Pack: granadas, un lanzallamas, una motosierra, bidones de combustible y un cañón de riel.",
-              "based_on": "26b3e83ce48d8b30b11155d9fdca0bf9ad25da013cf7f9b7e588c12dc8d53746",
+              "text": "Actualizaciones y wiki: teliendan.com · Pack de comportamiento de Overkill Weapon Pack: granadas, un lanzallamas, una motosierra, bidones de combustible y un cañón de riel.",
+              "based_on": "9d6b22c81ef68e017d22461731c777f3c34bbc912336dabba358a8627a9af7e2",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Pack de comportamento do Overkill Weapon Pack: granadas, um lança-chamas, uma motosserra, jerricãs de combustível e um canhão de trilho.",
-              "based_on": "26b3e83ce48d8b30b11155d9fdca0bf9ad25da013cf7f9b7e588c12dc8d53746",
+              "text": "Atualizações e wiki: teliendan.com · Pack de comportamento do Overkill Weapon Pack: granadas, um lança-chamas, uma motosserra, jerricãs de combustível e um canhão de trilho.",
+              "based_on": "9d6b22c81ef68e017d22461731c777f3c34bbc912336dabba358a8627a9af7e2",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Pacote de comportamento do Overkill Weapon Pack: granadas, um lança-chamas, uma motosserra, galões de combustível e um canhão de trilho.",
-              "based_on": "26b3e83ce48d8b30b11155d9fdca0bf9ad25da013cf7f9b7e588c12dc8d53746",
+              "text": "Atualizações e wiki: teliendan.com · Pacote de comportamento do Overkill Weapon Pack: granadas, um lança-chamas, uma motosserra, galões de combustível e um canhão de trilho.",
+              "based_on": "9d6b22c81ef68e017d22461731c777f3c34bbc912336dabba358a8627a9af7e2",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Verhaltenspaket für Overkill Weapon Pack: Granaten, ein Flammenwerfer, eine Kettensäge, Kraftstoffkanister und eine Railgun.",
-              "based_on": "26b3e83ce48d8b30b11155d9fdca0bf9ad25da013cf7f9b7e588c12dc8d53746",
+              "text": "Updates und Wiki: teliendan.com · Verhaltenspaket für Overkill Weapon Pack: Granaten, ein Flammenwerfer, eine Kettensäge, Kraftstoffkanister und eine Railgun.",
+              "based_on": "9d6b22c81ef68e017d22461731c777f3c34bbc912336dabba358a8627a9af7e2",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Pack de comportement d'Overkill Weapon Pack : des grenades, un lance-flammes, une tronçonneuse, des jerricans de carburant et un canon électrique.",
-              "based_on": "26b3e83ce48d8b30b11155d9fdca0bf9ad25da013cf7f9b7e588c12dc8d53746",
+              "text": "Mises à jour et wiki : teliendan.com · Pack de comportement d'Overkill Weapon Pack : des grenades, un lance-flammes, une tronçonneuse, des jerricans de carburant et un canon électrique.",
+              "based_on": "9d6b22c81ef68e017d22461731c777f3c34bbc912336dabba358a8627a9af7e2",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Paczka zachowań Overkill Weapon Pack: granaty, miotacz ognia, piła łańcuchowa, kanistry z paliwem i działo szynowe.",
-              "based_on": "26b3e83ce48d8b30b11155d9fdca0bf9ad25da013cf7f9b7e588c12dc8d53746",
+              "text": "Aktualizacje i wiki: teliendan.com · Paczka zachowań Overkill Weapon Pack: granaty, miotacz ognia, piła łańcuchowa, kanistry z paliwem i działo szynowe.",
+              "based_on": "9d6b22c81ef68e017d22461731c777f3c34bbc912336dabba358a8627a9af7e2",
               "status": "ai-draft"
             }
           }
@@ -346,9 +346,9 @@
           }
         },
         "pack.description": {
-          "source": "Overkill Weapon Pack resource pack: textures, models and text for the weapons.",
+          "source": "Updates & wiki: teliendan.com · Overkill Weapon Pack resource pack: textures, models and text for the weapons.",
           "context": {
-            "meaning": "Pack title or description for overkill_weapons_rp. BP means behavior pack; RP means resource pack. Keep mod brands unchanged.",
+            "meaning": "Pack title or description for overkill_weapons_rp. BP means behavior pack; RP means resource pack. Keep mod brands unchanged. Starts with where to find updates and the wiki: keep the domain teliendan.com exactly as written, translate only the words before it.",
             "location": "overkill_weapons_rp: pack selection screen",
             "trigger": "Shown when the player views or uses this content.",
             "tone": "Clear Minecraft UI",
@@ -358,43 +358,43 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Balíček zdrojů Overkill Weapon Pack: textury, modely a texty zbraní.",
-              "based_on": "007044693749d6875b8d0821c663435389cd973ac062e93e4d69669803765363",
+              "text": "Aktualizace a wiki: teliendan.com · Balíček zdrojů Overkill Weapon Pack: textury, modely a texty zbraní.",
+              "based_on": "c857e1ab6e0391ef86bbf847f41dff4cb5adb9c6683c752dfb3608188efb12fd",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Paquete de recursos de Overkill Weapon Pack: texturas, modelos y textos de las armas.",
-              "based_on": "007044693749d6875b8d0821c663435389cd973ac062e93e4d69669803765363",
+              "text": "Actualizaciones y wiki: teliendan.com · Paquete de recursos de Overkill Weapon Pack: texturas, modelos y textos de las armas.",
+              "based_on": "c857e1ab6e0391ef86bbf847f41dff4cb5adb9c6683c752dfb3608188efb12fd",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Pack de recursos de Overkill Weapon Pack: texturas, modelos y textos de las armas.",
-              "based_on": "007044693749d6875b8d0821c663435389cd973ac062e93e4d69669803765363",
+              "text": "Actualizaciones y wiki: teliendan.com · Pack de recursos de Overkill Weapon Pack: texturas, modelos y textos de las armas.",
+              "based_on": "c857e1ab6e0391ef86bbf847f41dff4cb5adb9c6683c752dfb3608188efb12fd",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Pack de recursos do Overkill Weapon Pack: texturas, modelos e textos das armas.",
-              "based_on": "007044693749d6875b8d0821c663435389cd973ac062e93e4d69669803765363",
+              "text": "Atualizações e wiki: teliendan.com · Pack de recursos do Overkill Weapon Pack: texturas, modelos e textos das armas.",
+              "based_on": "c857e1ab6e0391ef86bbf847f41dff4cb5adb9c6683c752dfb3608188efb12fd",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Pacote de recursos do Overkill Weapon Pack: texturas, modelos e textos das armas.",
-              "based_on": "007044693749d6875b8d0821c663435389cd973ac062e93e4d69669803765363",
+              "text": "Atualizações e wiki: teliendan.com · Pacote de recursos do Overkill Weapon Pack: texturas, modelos e textos das armas.",
+              "based_on": "c857e1ab6e0391ef86bbf847f41dff4cb5adb9c6683c752dfb3608188efb12fd",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Ressourcenpaket für Overkill Weapon Pack: Texturen, Modelle und Texte der Waffen.",
-              "based_on": "007044693749d6875b8d0821c663435389cd973ac062e93e4d69669803765363",
+              "text": "Updates und Wiki: teliendan.com · Ressourcenpaket für Overkill Weapon Pack: Texturen, Modelle und Texte der Waffen.",
+              "based_on": "c857e1ab6e0391ef86bbf847f41dff4cb5adb9c6683c752dfb3608188efb12fd",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Pack de ressources d'Overkill Weapon Pack : textures, modèles et textes des armes.",
-              "based_on": "007044693749d6875b8d0821c663435389cd973ac062e93e4d69669803765363",
+              "text": "Mises à jour et wiki : teliendan.com · Pack de ressources d'Overkill Weapon Pack : textures, modèles et textes des armes.",
+              "based_on": "c857e1ab6e0391ef86bbf847f41dff4cb5adb9c6683c752dfb3608188efb12fd",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Paczka zasobów Overkill Weapon Pack: tekstury, modele i teksty broni.",
-              "based_on": "007044693749d6875b8d0821c663435389cd973ac062e93e4d69669803765363",
+              "text": "Aktualizacje i wiki: teliendan.com · Paczka zasobów Overkill Weapon Pack: tekstury, modele i teksty broni.",
+              "based_on": "c857e1ab6e0391ef86bbf847f41dff4cb5adb9c6683c752dfb3608188efb12fd",
               "status": "ai-draft"
             }
           }
