@@ -63,6 +63,9 @@
             "minecraft:sound": {
                 "sound": "iron"
             },
+            "minecraft:instrument_sound": {
+                "up": "note.iron_xylophone"
+            },
             "minecraft:geometry": {
                 "identifier": "geometry.okw_charging_station",
                 "bone_visibility": {

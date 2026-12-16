@@ -4,7 +4,16 @@
     "okw:charging_station": {
       "profile": "metal_machine",
       "reason": "Steel and copper machine; counterpart Block of Iron as the vending machines. Pistons cannot move it (immovable): it stores a gun.",
-      "harvest": "Native self-drop; pickaxe is efficient, any tool or hand collects (owner standard). A stored gun drops by script on any break (station.js onBreak)."
+      "harvest": "Native self-drop; pickaxe is efficient, any tool or hand collects (owner standard). A stored gun drops by script on any break (station.js onBreak).",
+      "property_checks": {
+        "minecraft:instrument_sound": {
+          "counterpart": "minecraft:iron_block",
+          "expected": {
+            "up": "note.iron_xylophone"
+          },
+          "source": "Block of Iron: a note block placed on it plays iron xylophone, as on the vending machines."
+        }
+      }
     }
   }
 }

@@ -386,6 +386,7 @@ def station_block():
             'minecraft:liquid_detection': {'detection_rules': [{'liquid_type': 'water', 'can_contain_liquid': False, 'on_liquid_touches': 'blocking'}]},
             'minecraft:map_color': '#575c5c',
             'minecraft:sound': {'sound': 'iron'},
+            'minecraft:instrument_sound': {'up': 'note.iron_xylophone'},
             'minecraft:geometry': {'identifier': 'geometry.okw_charging_station', 'bone_visibility': visibility},
             'minecraft:material_instances': materials,
             'minecraft:light_dampening': 0,

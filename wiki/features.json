@@ -22,7 +22,7 @@
       "evidence": [
         {
           "path": "docs/VANILLA_PARITY.md",
-          "sha256": "6b25bf4655482446ed206eb7f94401b5a0b367a66276be6519141279834834a3"
+          "sha256": "3a2ac6e7eb157c6ad1fd32b999d6f42755e3c53b0977da0b812892bdc29244ea"
         },
         {
           "path": "overkill_weapons_bp/entities/grenade_projectile.json",
@@ -215,7 +215,7 @@
       "evidence": [
         {
           "path": "overkill_weapons_bp/blocks/charging_station.json",
-          "sha256": "fde3402c238bfc21acaec754dbb827e1052df936ab1ea015ca2c715ddd64effc"
+          "sha256": "e78a790d1a5332577a4e61eb7c5a7b9feae0d2275912883c4e3be5ed9049a28c"
         },
         {
           "path": "overkill_weapons_bp/recipes/charging_station.json",

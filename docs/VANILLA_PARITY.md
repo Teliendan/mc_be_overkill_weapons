@@ -39,3 +39,8 @@ Source review against the 26.60 changelog and API 2.11.0 / 2.12.0-beta declarati
 - `ExplosionOptions` still has no attacker field in 2.11.0, so the scripted `applyDamage` blast (`BLAST.md`) stays.
 - Deferred idea: a custom throw sound needs an RP sound plus an item format bump to 1.26.50 or later; a feature request, not a fix. Owner may check the throw subtitle (cosmetic, unverified).
 - Owner regression checks on 26.60: the checks listed above under owner regression checks, plus the flight arc (`FLIGHT.md`).
+
+## Charging Station: note block instrument (2026-12-16)
+
+`minecraft:instrument_sound` up = `note.iron_xylophone`, as on its counterpart Block of Iron and on the vending machines. Recorded in
+`block_materials.json`; generator `tools/make_railgun.py`. Not heard in game yet.
