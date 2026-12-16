@@ -980,7 +980,7 @@
   {
     "featureId": "okw:charging_station",
     "id": "okw:charging_station/display",
-    "text": "You see the gun lying on its display the way an Item Frame shows an item, its charge as five green segments in one corner (one per four shots) and a lamp in the other: dark when empty, pulsing green while charging, bright green with a soft rising tone when full. It gives off a little light while it holds a gun.",
+    "text": "You see the gun lying on its display the way an Item Frame shows an item, its charge as five green segments in one corner (one per four shots) and a lamp in the other: dark when empty, pulsing green while charging, bright green with a soft rising tone when full. It gives off a little light while it holds a gun. With Vibrant Visuals on, that light is green.",
     "evidence": [
       {
         "path": "overkill_weapons_bp/blocks/charging_station.json",
@@ -993,6 +993,10 @@
       {
         "path": "overkill_weapons_rp/textures/flipbook_textures.json",
         "sha256": "debbab8700c3d1abf7141d5c020d495e8eae0a6e41a137ae53ea0f4a1949b455"
+      },
+      {
+        "path": "overkill_weapons_rp/local_lighting/local_lighting.json",
+        "sha256": "9ab415ddc709fecc3c86b8fb1f26b2b08a4aee170445464aad5b2efce9cdb555"
       }
     ]
   },
