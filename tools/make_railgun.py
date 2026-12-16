@@ -384,7 +384,7 @@ def station_block():
             'minecraft:flammable': False,
             'minecraft:movable': {'movement_type': 'immovable'},
             'minecraft:liquid_detection': {'detection_rules': [{'liquid_type': 'water', 'can_contain_liquid': False, 'on_liquid_touches': 'blocking'}]},
-            'minecraft:map_color': '#4a535e',
+            'minecraft:map_color': '#575c5c',
             'minecraft:sound': {'sound': 'iron'},
             'minecraft:geometry': {'identifier': 'geometry.okw_charging_station', 'bone_visibility': visibility},
             'minecraft:material_instances': materials,

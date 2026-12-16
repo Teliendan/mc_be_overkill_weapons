@@ -59,7 +59,7 @@
                     }
                 ]
             },
-            "minecraft:map_color": "#4a535e",
+            "minecraft:map_color": "#575c5c",
             "minecraft:sound": {
                 "sound": "iron"
             },
