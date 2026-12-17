@@ -2,7 +2,7 @@
 
 A grenade, a flamethrower, a chainsaw and a railgun, with a Fuel Can and a Charging Station to keep them running. The grenade hurts every creature around the blast, the flamethrower's burning fuel sets fire like Flint and Steel, the chainsaw cuts a log in a third of a second and the railgun's charged beam strikes distant enemies, down a long hall up to 64 blocks away. They follow the game's own rules, so fire spreads, cut blocks drop and kills count the way vanilla does.
 
-> **Status: Test version.** Things may still change before the public release, so back up any world you care about. Download: [Releases page](https://github.com/Teliendan/mc_be_overkill_weapons/releases).
+> **Status: Stable, in development.** Safe to play in your worlds, and new features are still on the way. Download: [Releases page](https://github.com/Teliendan/mc_be_overkill_weapons/releases).
 
 **Project page:** [teliendan.com](https://teliendan.com/mods/overkill-weapons/?utm_source=github&utm_medium=referral&utm_campaign=profile&utm_content=readme) · **Wiki:** [the weapons in detail](https://teliendan.com/wiki/overkill-weapons/?utm_source=github&utm_medium=referral&utm_campaign=profile&utm_content=readme)
 
@@ -30,6 +30,8 @@ A grenade, a flamethrower, a chainsaw and a railgun, with a Fuel Can and a Charg
 1. Download the `.mcaddon` from the [Releases page](https://github.com/Teliendan/mc_be_overkill_weapons/releases).
 2. Open the file with Minecraft on Windows, Android or iPhone/iPad; it imports both packs.
 3. In the world settings, turn on the Overkill Weapon Pack **behavior pack** (its resource pack comes with it). New and existing worlds both work.
+
+**Updating a world from before the December 2026 update?** The add-on's internal names changed then, so convert the world with the [world converter](https://teliendan.com/world-converter/?utm_source=github&utm_medium=referral&utm_campaign=profile&utm_content=readme) before you update; otherwise what the add-on added to it disappears.
 
 Xbox, PlayStation and Switch can't import add-on files directly, but console players can join a world that already has it.
 
