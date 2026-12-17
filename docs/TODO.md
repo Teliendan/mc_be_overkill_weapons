@@ -1,19 +1,25 @@
-# Backlog
+# Overkill Weapons status
 
-Grenade: no open items (flight and blast accepted, [flight](FLIGHT.md), [blast](BLAST.md)).
-Flamethrower, Chainsaw and Fuel Can: accepted by the owner 2026-12-06 (commit `0e3798f`; final design
-[design/weapons.md](design/weapons.md)). Milestones M0-M4, the art, the sounds and the held models are done; history in git.
+Release blockers: none known. No open build work except the owner's deferred enchantment decision.
 
-## Open
+## Open in-game checks (only the game can settle them)
 
-- [x] Railgun and Charging Station ([design/railgun.md](design/railgun.md)): accepted by the owner 2026-12-13 (commit `5c1ba7c`).
-- [ ] M5 tablet performance check (owner 2026-12-06: after the 0.10.0 release): DIAG build on the weakest device (a friend's tablet), two users holding the weapons,
-  Flamethrower jet next to a Chainsaw cutting; expect no hitch and no frame drop from the particles. The mod needs a `diag`
-  entry in `mods.json` first. Also try touch use vs mining there (design section 10).
-- [ ] Multiplayer sound check with the owner's friend: the second player hears the weapon sounds at the user's head
-  (3D ids), never the user's in-ear `.self` twins (docs/AUDIO.md).
-- [x] M6 release texts: README and wiki summaries for the Flamethrower, Chainsaw and Fuel Can (2026-12-06, for 0.10.0)
-- [ ] Owner decision: enchantments (D4, design section 8). Until decided the weapons are not enchantable.
-  Owner 2026-12-06: skipped for now ("they look already quite powerful").
-- [x] Two partial Fuel Cans combine in the grid or grindstone with the vanilla 5 % bonus: owner tried it (2026-12-06), kept
-- [ ] Brand repo: refresh the Overkill Weapon Pack wiki pages after commit `0e3798f` (and this cleanup).
+| Check | How | Why open |
+|---|---|---|
+| Grenade on 1.26.70 (owner will test again) | Throw: arc, contact with a mob, dispenser launch, one blast | The entity moved to format 1.26.70; `multiple_targets`, `impact_damage`, `should_bounce` are not set, so defaults changed unseen ([FLIGHT.md](FLIGHT.md)) |
+| Tablet performance | Diag build on the weakest device, two users, Flamethrower jet beside a Chainsaw cutting; no hitch from the particles. `mods.json` has no `diag` entry for this mod yet | Never measured |
+| Touch use vs mining | Long-press use of the weapons on a touch device | No touch device yet |
+| Multiplayer sounds | A second player hears the weapon sounds at the user's head (3D ids), not the user's `.self` twins ([AUDIO.md](AUDIO.md)) | One player only so far |
+| Not yet seen | Grenade going off in the jet; Frostbite ice balls and llama spit burning; fire-immune mobs ignoring the flame; leaves, cobwebs, vines dropping what a bare hand gets; the wet-sponge steam puff; the pour sound at definition volume 2.0 | Offline or by-ear only |
+| Charging Station note block | Place a note block on top: iron xylophone | Not heard yet ([railgun.md](design/railgun.md)) |
+
+## Known issues and limits
+
+- Under water the hotbar selection flickers (the use is ended by a slot blink); a weapon recipe ignores the can's fuel; a torch or button on
+  the Charging Station's gun face overlaps the gun ([weapons.md](design/weapons.md), [railgun.md](design/railgun.md)).
+- The chain spins and the weapon tilts on an empty tank (the client cannot know).
+
+## Later
+
+- Enchantments (D4): owner deferred ("they look already quite powerful"); proposal in [weapons.md](design/weapons.md) section 5.
+- An underwater weapon; a custom grenade throw sound ([FLIGHT.md](FLIGHT.md)).

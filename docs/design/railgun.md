@@ -1,224 +1,117 @@
 # Railgun and Charging Station: design
 
-Agreed with the owner 2026-12-09 (design conversation, game 1.26.70, Script API @minecraft/server 2.12.0). Build status
-and open checks: section 11. Evidence labels as in [weapons.md](weapons.md): **[V]** seen in game by the owner,
-**[D]** documented, **[A]** assumed, not checked.
+Accepted by the owner. Game and API as in [weapons.md](weapons.md); labels **[in game]**, **[D]** documented, **[A]** assumed. Accepted
+and seen working on 1.26.70 [in game]: the 2 s charge with bar and zoom, beam through mobs, endermen, End Crystals exploding, the station
+charging across a chunk reload, its placements, the Vibrant Visuals glow, aim, display, sounds, sparkles. Open: [TODO.md](../TODO.md).
 
 ## 1. Role (owner: "an alternative to existing weapons, not a clean upgrade of any")
 
-A long-range, single-line, slow weapon with a limited charge, for the Nether: ghasts, blazes, phantoms, long halls, shots
-across lava lakes. Strong where the other weapons are weak, weak where they are strong:
+A long-range, single-line, slow weapon with a limited charge, for the Nether (ghasts, blazes, phantoms, shots across lava).
 
 | | Railgun | Bow | Flamethrower / Chainsaw |
 |---|---|---|---|
-| Range | 64 blocks, instant hit, no arrow drop | long, arrow drop and flight time | 4 blocks / melee reach |
+| Range | 64 blocks, instant hit, no drop | long, drop and flight time | 4 blocks / melee reach |
 | Targets | every mob on the line | one | a cone / up to 4 |
 | Rate | at most 1 shot per 2 s | about 1 per second | continuous |
-| Ammo | 20, recharged only at a Charging Station | arrows (Infinity) | 60 s tank, Fuel Cans |
-| Close fights | bad: a 2 s charge, slowed | fair | best |
+| Ammo | 20, recharged only at a Charging Station | arrows | 60 s tank, Fuel Cans |
+| Close fights | bad: 2 s charge, slowed | fair | best |
 
-Limits that keep it a sidegrade: the charge time, the slowdown while charging, 20 shots per gun, the station, 30 damage
-(the 40+ HP "tanks" need two shots = 4 s), no fire, no block effects, nothing under water.
+Limits that keep it a sidegrade: charge time, slowdown, 20 shots, the station, 30 damage (40+ HP mobs need two shots), no fire, no block
+effects, nothing under water.
 
-## 2. Railgun item `okw:railgun`
+## 2. Railgun `okw:railgun` (`railgun.js`, `rail_rules.js`)
 
-- Stack 1, `durability` 20 = its charge (1 point = 1 shot, `damage == max` is empty, the item never breaks),
-  `use_modifiers` {3600 s, movement 0.35, the bow's draw slowdown}, `hand_equipped`, custom component `okw:railgun`
-  zeroing `onBeforeDurabilityDamage` (a punch must not cost a shot), as the fuel weapons (weapons.md section 1).
-- No `enchantable` (open D4 for all weapons), no `repairable`. A crafted gun is full (owner, like the Flamethrower).
-- Grindstone/grid merge of two damaged guns adds their charge (vanilla durability merge; costs a gun): accepted known
-  limit, as for the fuel weapons.
-
-### Shot cycle (owner 2026-12-09)
-
-- **Hold use: charge 2 s** (`CHARGE_TICKS` 40). Slowdown 0.35 (native), zoom by script: `camera.setFov` to 50 eased
-  linearly over the 2 s (Lothlorien's bow zoom, owner: "zooms well" [V 2026-12-09]); cleared with `setFov()` on any end.
-- The **charge bar** on the held model fills from the back of the gun to the muzzle; the client animates it from
-  `query.main_hand_item_use_duration` (no script per tick), 8 segments.
-- **Sound while charging**: the spin-up in four 0.6 s clips, the next every 0.5 s (`CHARGE_STEP` 10): script cannot stop
-  a sound, so an early release leaves at most one clip under the power-down, not the rest of a 2 s rise.
-- **Fully charged**: the ready latch, green spark dots at the muzzle, a hum clip and sparks every 0.5 s while held. Held
-  as long as wanted (bow). Spark dots, not plus-shaped stars (owner 2026-12-13: plus signs read as healing).
-- **Release when charged**: one shot, 1 charge spent. **Release early, switch slot, Q, death, leave**: no shot, nothing
-  spent, a power-down sound (owner decision 2).
-- Release = `itemReleaseUse`; a slot switch or Q fires only `itemStopUse` (hold-use-items.md). Both fire on a release in
-  one tick, order not documented: a stop closes the session one tick later unless the release fired the shot first.
-- **Empty gun**: the use is refused up front (no slowdown, no zoom) with the click, rate-limited like the fuel weapons.
-  Creative fires without spending.
-- **Head under water**: refused with the fizz (`okw.weapon.water_fizz.self`), Creative too; a charge in progress is
-  cancelled the same way the fuel weapons stop (fizz, hotbar blink to end the use; weapons.md "Under water"). Shooting
-  from above the water into it works: only the shooter's head counts. An underwater weapon comes later (owner).
+- Stack 1, `durability` 20 = charge (1 shot, `damage == max` empty, never breaks), `use_modifiers` {3600 s, movement 0.35 = the bow's
+  draw slowdown}, `hand_equipped`, custom `okw:railgun` zeroing `onBeforeDurabilityDamage`. No `enchantable` (open, D4), no `repairable`.
+  A crafted gun is full. Two damaged guns merge in the grindstone/grid (adds charge, costs a gun): accepted, as for the fuel weapons.
+- **Hold use: charge** `CHARGE_TICKS` 40 (2 s). Zoom by script: `camera.setFov` 50 eased linearly over 2 s (owner: "zooms well" [in game]),
+  cleared with `setFov()` on any end. The charge bar on the held model fills from the client's `query.main_hand_item_use_duration` (8 segments,
+  no script per tick). Sound: spin-up in four 0.6 s clips, the next every 0.5 s (script cannot stop a sound; an early release leaves at
+  most one clip under the power-down).
+- **Fully charged**: ready latch, green spark dots at the muzzle (owner: plus-shaped stars read as healing), a hum clip and sparks every
+  0.5 s while held, as long as wanted.
+- **Release charged**: one shot, 1 charge. **Release early, slot switch, Q, death, leave**: no shot, nothing spent, power-down sound (owner).
+  `itemReleaseUse` fires the shot; a slot switch or Q fires only `itemStopUse`; both fire on a release in one tick, order undocumented:
+  a stop closes the session one tick later unless the release fired first.
+- **Empty gun**: refused up front (no slowdown, no zoom) with the click. Creative fires without spending.
+- **Head under water**: refused with the fizz, Creative too; a charge in progress is cancelled like the fuel weapons (hotbar blink,
+  weapons.md "Under water"). Shooting from above the water into it works. An underwater weapon comes later (owner).
 
 ## 3. The shot
 
-- **Hitscan line** from the eye along the view, `RANGE` 64 blocks. Solid blocks stop it (one block ray, passable and
-  liquid blocks skipped: grass, flowers, water and lava surfaces do not stop it); exact distance via `ray_reach.js`.
-- **Pierce**: one entity ray (`ignoreBlockCollision`, budget `reachBudget(64)`), hits closer than the wall count, at most
-  `TARGET_CAP` 10 entities hurt per shot.
-- **Damage 30** `entityAttack` naming the shooter (kill credit, XP, Looting; owner decision 4, 2026-12-09). One shot kills
-  every vanilla mob up to 30 HP (ghast 10, piglin 16, blaze/skeleton/wither skeleton/zombie/phantom 20, vindicator 24,
-  witch 26, breeze/guardian 30); 40+ HP mobs (enderman, hoglin, zoglin, piglin brute, iron golem, ravager) need two.
-  Armour reduces it natively (full iron: still a kill on 20 HP; full diamond: survives). Bosses: dragon about 7 shots,
-  Wither 20.
-- Players only while the `pvp` gamerule is not false; the shooter is never hit.
-- **Breeze**: hit normally, no deflection (owner); the beam is not a projectile.
-- **Fireballs** (owner 5a): a ghast `minecraft:fireball` or blaze `minecraft:small_fireball` on the line is destroyed with
-  a puff; it does not stop the beam and does not count to the cap.
-- **End crystals** (owner 5c): hurt like any entity, so they explode as when an arrow hits them [A, probe].
-- Items, XP orbs and other projectiles (arrows, tridents, pearls, wind charges, the grenade) are ignored.
-- No fire, no knockback beyond the native hurt, no block changes.
+- **Hitscan** from the eye along the view, `RANGE` 64. Solid blocks stop it (one block ray; grass, flowers, water, lava do not), exact
+  distance via `ray_reach.js`. **Pierce**: one entity ray (`ignoreBlockCollision`, budget `reachBudget(64)`), hits closer than the wall
+  count, at most `TARGET_CAP` 10.
+- **Damage 30** `entityAttack` naming the shooter (kill credit, XP, Looting; owner): kills every vanilla mob up to 30 HP (ghast 10, piglin 16,
+  blaze/skeleton/wither skeleton/zombie/phantom 20, vindicator 24, witch 26, breeze/guardian 30); enderman, hoglin, zoglin, piglin brute,
+  iron golem, ravager need two. Armour reduces it natively. Players only while `pvp` is not false; the shooter is never hit.
+- Breeze: hit normally, no deflection (owner). Fireballs (`minecraft:fireball`, `small_fireball`) on the line are destroyed with a puff, no
+  cap count, the beam goes on (owner). End crystals: hurt like any entity, they explode [A]. Items, XP orbs, other projectiles ignored.
+  No fire, no knockback beyond the hurt, no block changes.
+- **Beam** `okw:rail_beam`: one green billboard from the muzzle to the end point, fading over 1.5 s, spawned at the midpoint
+  (`variable.direction` unit, `variable.length`). **Sparkles** `okw:rail_sparks`: one emitter, about 1 particle per 2 blocks (cap 32),
+  placed by parametric motion along the beam; a per-axis random offset scattered them over the bounding box (owner: "all over the place").
+  **Impact** `okw:rail_impact`: green burst where the beam ends on a block and on each mob hit. The muzzle point is cosmetic; logic uses the
+  eye. Cost per shot: 2 + <= 11 `spawnParticle`, 1 block ray, 1 entity ray, <= 10 damage calls, 1 sound.
 
-### Look
+## 4. Charging Station `okw:charging_station` (`station.js`, `station_rules.js`)
 
-- **Beam** `okw:rail_beam`: one long green billboard from the muzzle to the end point, fading over 1.5 s (alpha and
-  thickness). Molang `variable.direction` (unit), `variable.length`. Spawned at the segment's midpoint.
-- **Sparkles** `okw:rail_sparks`: one emitter at the muzzle, about 1 particle per 2 blocks of beam (cap 32), each placed
-  on the beam by parametric motion (one per-particle random fraction of `variable.direction` x `variable.length`), then
-  drifting a little and fading. A per-axis random offset scattered them over the beam's bounding box (owner 2026-12-13:
-  "all over the place").
-- **Impact** `okw:rail_impact`: a short green burst where the beam ends on a block, and on each mob hit.
-- Muzzle point: cosmetic, right/down/forward of the eye like the flame nozzle; the logic uses the eye.
-- Particle cost per shot: 2 + at most 11 `spawnParticle` calls, all client-side after that.
+- **Shape**: a display stand like an item frame (owner): 12 px body against the clicked face, 1 px rim; the gun's real held texture
+  (`railgun_charge_0`, 32x32, terrain atlas `okw_railgun_display`) lies flat and diagonal as an extruded sprite, one cube per run of texels
+  (36 cubes). Every material instance is `alpha_test`. Each strip's up face takes mirrored texels (negative `uv_size`): plain UVs showed them
+  reversed [in game]. Collision and selection: a full cube. Placed like a Piston: `facing_direction` from `placement_direction`, the display
+  faces the placer; up/down, the gun follows the placer (`cardinal_direction`). Model and texture: `tools/make_railgun.py`.
+- Support full on every face (a torch or button on the gun face overlaps the model: wiki limitation). Pistons cannot move it. Any player can
+  take the gun out. Breaking it any way drops station and gun with charge and name.
+- **Insert**: use the empty station holding a railgun. **Take out**: use with anything in hand (chiseled bookshelf rule): into the hand if
+  empty, else inventory, else dropped. Sneak + use places a block against it. Kept: charge and custom name (enchantments too, if D4 comes).
+- **Charging**: 1 shot per 240 ticks (`TICKS_PER_SHOT`; 4 min full), only while the chunk ticks (furnace rule, owner). The block's own
+  `minecraft:tick` (custom component `okw:station_charger`) exists only in the "charging" permutations (gun in, not full), so an empty or full
+  station costs nothing; a block with a custom component that subscribes to `onTick` must carry `minecraft:tick`. `tests/station_rules.mjs`
+  checks the block JSON's `interval_range` against `TICKS_PER_SHOT`. Removing the gun loses the partial interval.
+- **Display**: charge panel in 5 segments (`floor(charge / 4)`, all 5 only at 20), a status lamp (dark empty, pulsing green charging,
+  bright green full; flipbook `okw_station_lamp`); light 3 charging, 7 full (Vibrant Visuals light: green static). A chime and a spark puff
+  when it fills; a note block placed on top plays the iron xylophone (as on the Block of Iron; `block_materials.json`). Inventory icon: `minecraft:item_visual`,
+  upright and empty.
+- **State**: a block state holds at most 16 values, so the gun is `okw:gun` (bool), `okw:bar` 0..5 (`floor(shots / 4)`, what the model
+  reads) and `okw:rest` 0..3 (`shots % 4`); unused combinations are never written. 48 x `facing_direction` x `cardinal_direction` =
+  1,152 permutations (the world warning is at 65,536 for all add-on blocks). The custom name lives in a world dynamic property
+  `okw:station_name:<dim>:<x>,<y>,<z>` (never rename: saved worlds), written only for a named gun, deleted on take-out and break; a
+  structure copy keeps the charge, not the name.
+- **Lightning charging: dropped** (owner: "the most complex mechanic for the least significant stuff"): a rod cable filling stations. Do
+  not propose again.
 
-## 4. Charging Station `okw:charging_station`
-
-- **Shape**: a display stand like an item frame (owner chose this 2026-12-13): a 12 px body against the clicked face
-  with a 1 px raised rim round its display face; the gun's real held texture (`railgun_charge_0`, 32x32, through the
-  terrain atlas as `okw_railgun_display`) lies flat and diagonal on it as an extruded sprite, one thin cube per run of
-  texels in a row (36 cubes), the way an item frame draws an item; model and texture from `tools/make_railgun.py`.
-  Every material instance is `alpha_test` (one render method per block).
-  Each strip's up face takes its texels mirrored (negative `uv_size`): with plain UVs every strip showed reversed in game
-  (owner screenshot 2026-12-13). Collision and selection are a full cube. Placed like a Piston (owner 2026-12-13; it was
-  "any face like an item frame" before): `minecraft:facing_direction` from `placement_direction`, the display faces the
-  placer; facing up or down, the gun follows the placer's facing (`minecraft:cardinal_direction`).
-- **Support**: full on every face (owner 2026-12-09); a torch or button on the gun face overlaps the gun model
-  (known limitation, wiki).
-- **Insert**: use the empty station while holding a railgun: the gun moves from the hand into the station.
-  **Take out**: use a station that holds a gun, with anything in hand (chiseled bookshelf rule): into the hand if it is
-  empty, else into the inventory, else dropped on the station. Sneak + use places a block against it (vanilla).
-- **Kept**: the gun's charge and custom name (all a railgun carries today; anvil repair cost is lost, harmless). If
-  enchantments ever come (D4), the station must keep them too.
-- **Charging**: 1 shot per 12 s (`CHARGE_TICKS_PER_SHOT` 240), counted only while the chunk ticks (furnace rule, owner
-  decision 1). The block's own `minecraft:tick` (interval 240) exists only in the "charging" permutations (gun in, not
-  full), so an empty or full station costs nothing. Timer starts with the insert, stops when full; removing the gun
-  loses the partial interval.
-- **Display**: the gun on the display face when a gun is in; the charge panel in the free corner below the muzzle shows
-  the stored charge in 5 segments (`floor(charge / 4)`, all 5 only at 20; dark segments when empty); a status lamp in the
-  free corner above the stock: dark (empty), pulsing green (charging, flipbook `okw_station_lamp`), bright green (full).
-  Light 3 charging, 7 full. A chime and a spark puff when it fills. The inventory icon shows it empty, as it is placed.
-- **Breaking** (any way: player, explosion, `setblock destroy`) drops the station and the gun with its charge and name.
-- Pistons cannot move it (`movement_type` immovable). Any player can take the gun out (like a chest).
-
-### State (permutation budget)
-
-- A block state holds at most 16 values (verifier), so the stored gun is three states: `okw:gun` (bool), `okw:bar` 0..5
-  (lit segments, `floor(shots / 4)`, what the model reads) and `okw:rest` 0..3 (`shots % 4`); shots = bar * 4 + rest.
-  The unused combinations (no gun with bar/rest set, bar 5 with rest > 0) are never written.
-- 48 x `facing_direction` (6) x `cardinal_direction` (4) = 1,152 permutations (the world warning is at 65,536 for all add-on
-  blocks; Starstone has about 59,600).
-- The custom name lives in a world dynamic property keyed by dimension and position (`okw:station_name:<dim>:<x>,<y>,<z>`),
-  written only for a named gun, deleted on take-out and break. A station copied by a structure keeps its charge, not the
-  name.
-
-### Lightning charging: dropped (owner 2026-12-10)
-
-Agreed on 2026-12-09 (a rod cable filling connected stations), dropped the next day: "the most complex mechanic for the
-least significant stuff. It would only distract players." Kept here so it is not proposed again.
-
-## 5. Recipes (owner 2026-12-09), unlocked by an amethyst shard
+## 5. Recipes (owner), unlocked by an amethyst shard
 
 | Item | Pattern | Key |
 |---|---|---|
-| Railgun | `LLS` / `DB ` / `GD ` | L lightning rod, S spyglass, D diamond, B block of redstone, G gold ingot |
-| Charging Station | `DLD` / `CAC` / `DBD` | D diamond, L lightning rod, C block of copper, A block of amethyst, B block of redstone |
+| Railgun | `LLS` / `DB ` / `GD ` | L lightning rod, S spyglass, D diamond, B redstone block, G gold ingot |
+| Charging Station | `DLD` / `CAC` / `DBD` | D diamond, L lightning rod, C copper block, A amethyst block, B redstone block |
 
-The empty slot right of the redstone block is the spyglass's view (owner). Costs: gun 2 diamonds, about 8 copper,
-1 amethyst shard (in the spyglass), 9 redstone, 1 gold; station 4 diamonds, about 21 copper, 4 amethyst shards, 9 redstone.
-Amethyst: a geode is found once and regrows (budding amethyst); the owner found geodes hard to find, so it appears only
-inside a spyglass (gun) and one block (station).
+The empty slot right of the redstone block is the spyglass's view. Amethyst appears only inside the spyglass (gun) and one block
+(station): the owner found geodes hard to find.
 
-## 6. Art (owner: "I need your art help")
+## 6. Art and sound
 
-Our own design, not modelled on any game's railgun. Palette: gunmetal grey, copper orange (the rails, kept apart from
-the green), a touch of gold, two greens (dark "off", bright "on").
+- Our own design, not modelled on any game's railgun. Palette: gunmetal, copper (rails and coil bands), a touch of gold, two greens
+  (dark "off", bright "on"). Owner picked variant D "scope" of four: two parallel copper-faced rails, a smooth housing under a slim scope with
+  an amethyst lens, a coil band and muzzle shroud, a gold trigger. Glow (Vibrant Visuals MERS), dark to light green, never white: the charge
+  bar (8 segments), the bore between the rails (faint, bright when charged), the muzzle. Held: 32x32 extruded sprite (`texture_meshes`),
+  frames `railgun_charge_0..8`; icon 16x16. Generator `tools/make_railgun.py` (`--sheet` review).
+- Sounds: [AUDIO.md](../AUDIO.md). Ids: `okw.railgun.charge_0..3` (the hum rising to twice the root), `ready` (rising three-note chord),
+  `hum` (charged, 0.6 s clip), `shot` (snap, zap, boom, ringing coils), `cancel` (power-down), `okw.station.insert/remove` (vanilla item
+  frame add/remove item), `okw.station.full`. Each has a `.self` twin except the station's block sounds. Pose numbers: [HELD_WEAPONS.md](../HELD_WEAPONS.md).
 
-- **Gun** (owner picked variant D "scope" of four, 2026-12-13): two long parallel rails, copper on their inner faces, a
-  gap between them; a smooth gunmetal housing at the rear under a long slim scope with an amethyst lens; one copper coil
-  band round the rails and a copper shroud round the muzzle; a gold trigger.
-- **Glowing green** (emissive in Vibrant Visuals via the MERS map; bright saturated pixels otherwise), three groups:
-  1. the charge bar along the housing, 8 segments, dark green when off;
-  2. the bore: a thin line between the rails, faint always, bright when charged;
-  3. the muzzle emitter at the tip.
-- Held model: a 32x32 extruded sprite like the Chainsaw (`texture_meshes`), frames `railgun_charge_0..8` (0 = empty bar,
-  8 = full, bore bright); the icon is a 16x16 sprite with a dark bar.
-- Station: gunmetal and copper body with a copper coil band, a dark display face with a lit rim, the real gun texture,
-  the charge panel and the status lamp.
-- Generator: `tools/make_railgun.py` (icon, held frames, station texture, particles; review sheet `--sheet`).
-
-## 7. Sounds
-
-Synthesized, one palette for all (owner 2026-12-13, after the MOSS round: "too much static", "more like an error than a
-gun", the actions did not go together): every sound comes from one voice, the gun's coil (a low hum with a whine above it,
-the steel of the coils for latches and rings), almost no noise. Generator `tools/make_rail_sounds.py`, details and the
-audition in docs/AUDIO.md. Each id has its `.self` twin except the station's block sounds.
-
-| Id | Moment | Sound |
-|---|---|---|
-| `okw.railgun.charge_0..3` | use start, then every 0.5 s while charging | the hum spinning up, rising to twice the root |
-| `okw.railgun.ready` | fully charged | a rising three-note chord in the gun's own voice, the hum drops to the deeper charged tone |
-| `okw.railgun.hum` | every 0.5 s while held charged | the charged hum, deep and slowly pulsing (0.6 s clip) |
-| `okw.railgun.shot` | the shot | snap, falling discharge zap, deep boom, coils ringing out |
-| `okw.railgun.cancel` | released early / switched | power-down: the hum falls and dies |
-| `okw.station.insert` / `okw.station.remove` | gun in / out | vanilla item frame add / remove item (owner: our takes sounded "like some tube") |
-| `okw.station.full` | station full | the hum swelling with two whine notes |
-
-## 8. Numbers
+## 7. Numbers
 
 | Quantity | Value | Reasoning |
 |---|---|---|
-| Charge | 40 ticks (2 s) | twice the bow's full draw |
-| Slowdown | 0.35 | the bow's draw |
+| Charge | 40 ticks | twice the bow's full draw |
 | Zoom | FOV 50 over 2 s | Lothlorien bow 60 over 0.6 s; a stronger scope |
-| Range | 64 blocks | ghasts attack from far; hitscan |
-| Damage | 30 per target, up to 10 targets | the vanilla HP gap between 30 and 40 |
+| Range | 64 blocks | ghasts attack from far |
+| Damage | 30 per target, <= 10 targets | the vanilla HP gap between 30 and 40 |
 | Charge per gun | 20 shots | owner's starting point |
-| Station rate | 12 s per shot (240 ticks), 4 min full | owner |
+| Station | 12 s per shot | owner |
 
-## 9. Performance (target: the tablet)
-
-| When | Calls |
-|---|---|
-| Charging (per user, per tick) | slot + item type read; head block every 5 ticks; a sound or particle once per 10 ticks |
-| Shot | 1 block ray, 1 entity ray, <= 10 damage/remove, <= 13 particles, 1 sound, 1 item write |
-| Station | nothing while empty or full; 1 callback per 12 s while charging; interact/break on demand |
-
-Nothing grows with the world; the station tick is engine-scheduled per block and only exists while charging.
-
-## 10. Owner decisions (2026-12-09)
-
-- Role: an alternative to the existing weapons, not an upgrade.
-- 1: furnace rule (charges only while loaded). 2: early release = no shot, no ammo. 3: no use with the head under water
-  (fizz); a separate underwater weapon later. 4: 30 damage, breeze does not deflect. 5a fireballs destroyed, 5c end crystals pop;
-  5b lightning charging agreed, then dropped 2026-12-10.
-- Station: any face like an item frame (2026-12-13: placed like a Piston instead); full support, gun-face overlap is a known limitation; take-out by use with
-  anything (chiseled bookshelf rule).
-- Recipes as section 5 (spyglass instead of a bare shard, no emeralds).
-
-## 11. Status
-
-Accepted by the owner 2026-12-13 (Bedrock 1.26.70) at commit `5c1ba7c`, after five in-game rounds; the round-by-round
-history is in git (`7f519c9` first build .. `5c1ba7c`). Seen working in game: the 2 s charge with the bar and zoom, the
-beam along the shot and through mobs, endermen hit, End Crystals exploding, the station's charging across a chunk reload,
-its placements, the Vibrant Visuals glow, the aim, the station display, the sounds and the sparkles.
-
-What the rounds settled (owner, all 2026-12-13):
-- Content Log "custom component subscribed to onTick but the block is missing minecraft:tick": the tick lives in its own
-  component `okw:station_charger`, only in the charging states (the verifier now catches the named-object form).
-- Inventory icon: `minecraft:item_visual`, upright and empty; Creative tab items.
-- Glow: dark to light green, never white; emissive about half the first pass. Spark particles are round dots (plus
-  signs read as healing); the beam sparkles sit on the beam.
-- Art: variant D (scope) of four. Station: the item-frame display at the gun's own 32x32 resolution with the 5-segment
-  panel, strip UVs mirrored (section 4), placed like a Piston.
-- Aim: muzzle at the crosshair's height about 5 deg right (pose 14.6, 64.9, -120.3; "perfect"), solved with a measured
-  offset (`tools/held_fp/rail_fp.py`, `docs/HELD_WEAPONS.md`).
-- Sounds: synthesized, heavy palette, chord ready; vanilla item frame sounds for in/out (section 7, docs/AUDIO.md).
+Performance (tablet): charging per user per tick a slot and item read, head block every 5 ticks, a sound or particle every 10 ticks; the
+station costs nothing while empty or full and one engine-scheduled callback per 12 s while charging. Nothing grows with the world.
