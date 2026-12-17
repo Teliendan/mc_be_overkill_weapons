@@ -5,10 +5,6 @@
     "text": "Throw it like a snowball (right-click on PC). As it leaves your hand you hear the pin pulled and the spoon spring off. It flies in a slow, visible arc trailing sparks and smoke, so you can see where it will land, and explodes a moment after landing, with a green puff. Each throw in Survival uses up one grenade.",
     "evidence": [
       {
-        "path": "docs/VANILLA_PARITY.md",
-        "sha256": "3a2ac6e7eb157c6ad1fd32b999d6f42755e3c53b0977da0b812892bdc29244ea"
-      },
-      {
         "path": "overkill_weapons_bp/entities/grenade_projectile.json",
         "sha256": "1f2955d1c1e765202243b276b6b728da11e5e71559e3ef8fead39d8c58d8bbdf"
       },
@@ -25,6 +21,10 @@
         "sha256": "4b7e2ea660cf414225e5d023bea76993d0b3b7ddbde9464c34517f65893c95b2"
       },
       {
+        "path": "overkill_weapons_rp/particles/grenade_poof.json",
+        "sha256": "a2a07a9d213e365c282dbebdafe9f8c0a89ce5a29719868546724c3a53b4f8cc"
+      },
+      {
         "path": "overkill_weapons_rp/particles/grenade_trail.json",
         "sha256": "8f4939e363932dba069f90de1c9c6026491ac9452ce5d8753c010336af793f64"
       }
@@ -36,16 +36,16 @@
     "text": "The blast hurts everything alive within {{okw:grenade/damage-range}} blocks. Damage is highest at the centre, up to 43 (more than a full health bar), and less with distance and behind cover. Creatures within about 4 blocks are also pushed back. It works underwater and does not start fires or destroy items lying on the ground. It breaks no blocks unless the world setting \"Grenade explosions break blocks\" is on.",
     "evidence": [
       {
-        "path": "docs/VANILLA_PARITY.md",
-        "sha256": "3a2ac6e7eb157c6ad1fd32b999d6f42755e3c53b0977da0b812892bdc29244ea"
-      },
-      {
         "path": "overkill_weapons_bp/entities/grenade_projectile.json",
         "sha256": "1f2955d1c1e765202243b276b6b728da11e5e71559e3ef8fead39d8c58d8bbdf"
       },
       {
         "path": "overkill_weapons_bp/items/grenade.json",
         "sha256": "65dc2bffb3dcd9eef932b9d2221a07afbcb49da6419af5ce7f48dffa52e2d9d9"
+      },
+      {
+        "path": "overkill_weapons_bp/manifest.json",
+        "sha256": "f7692fd3f26220794361420e05cf591d58320e3df25f27eed65f3f346614c08a"
       },
       {
         "path": "overkill_weapons_bp/scripts/main.js",
@@ -58,10 +58,6 @@
     "id": "okw:grenade/friendly-fire",
     "text": "Friendly fire: the blast does not pick targets. It hurts you, other players, pets and villagers as well as hostile mobs, so throw it well away from yourself and your friends.",
     "evidence": [
-      {
-        "path": "docs/VANILLA_PARITY.md",
-        "sha256": "3a2ac6e7eb157c6ad1fd32b999d6f42755e3c53b0977da0b812892bdc29244ea"
-      },
       {
         "path": "overkill_weapons_bp/entities/grenade_projectile.json",
         "sha256": "1f2955d1c1e765202243b276b6b728da11e5e71559e3ef8fead39d8c58d8bbdf"
@@ -82,10 +78,6 @@
     "text": "Setting \"Grenade explosions break blocks\": find it under edit world, then the add-on's settings. Off (the default), grenades leave every block intact. On, the blast also breaks blocks near where it lands.",
     "evidence": [
       {
-        "path": "docs/VANILLA_PARITY.md",
-        "sha256": "3a2ac6e7eb157c6ad1fd32b999d6f42755e3c53b0977da0b812892bdc29244ea"
-      },
-      {
         "path": "overkill_weapons_bp/entities/grenade_projectile.json",
         "sha256": "1f2955d1c1e765202243b276b6b728da11e5e71559e3ef8fead39d8c58d8bbdf"
       },
@@ -94,12 +86,12 @@
         "sha256": "65dc2bffb3dcd9eef932b9d2221a07afbcb49da6419af5ce7f48dffa52e2d9d9"
       },
       {
-        "path": "overkill_weapons_bp/scripts/main.js",
-        "sha256": "21f2c8bec457bf0dc205884c6b0cc132fe87867ea961a435303ff463675cd891"
-      },
-      {
         "path": "overkill_weapons_bp/manifest.json",
         "sha256": "f7692fd3f26220794361420e05cf591d58320e3df25f27eed65f3f346614c08a"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/main.js",
+        "sha256": "21f2c8bec457bf0dc205884c6b0cc132fe87867ea961a435303ff463675cd891"
       }
     ]
   },
@@ -109,10 +101,6 @@
     "text": "With the setting on, the blast is weaker and smaller than TNT's: it breaks soft blocks such as dirt, sand, glass and wood close to the blast and hardly scratches stone. Like TNT, it breaks no blocks underwater, and only some of the broken blocks drop as items. The damage to creatures and how far the blast pushes them stay the same.",
     "evidence": [
       {
-        "path": "docs/VANILLA_PARITY.md",
-        "sha256": "3a2ac6e7eb157c6ad1fd32b999d6f42755e3c53b0977da0b812892bdc29244ea"
-      },
-      {
         "path": "overkill_weapons_bp/entities/grenade_projectile.json",
         "sha256": "1f2955d1c1e765202243b276b6b728da11e5e71559e3ef8fead39d8c58d8bbdf"
       },
@@ -121,12 +109,12 @@
         "sha256": "65dc2bffb3dcd9eef932b9d2221a07afbcb49da6419af5ce7f48dffa52e2d9d9"
       },
       {
-        "path": "overkill_weapons_bp/scripts/main.js",
-        "sha256": "21f2c8bec457bf0dc205884c6b0cc132fe87867ea961a435303ff463675cd891"
-      },
-      {
         "path": "overkill_weapons_bp/manifest.json",
         "sha256": "f7692fd3f26220794361420e05cf591d58320e3df25f27eed65f3f346614c08a"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/main.js",
+        "sha256": "21f2c8bec457bf0dc205884c6b0cc132fe87867ea961a435303ff463675cd891"
       }
     ]
   },
@@ -135,10 +123,6 @@
     "id": "okw:grenade/kills",
     "text": "A kill by your grenade counts as yours, so you get the XP and the drops that only a player kill gives.",
     "evidence": [
-      {
-        "path": "docs/VANILLA_PARITY.md",
-        "sha256": "3a2ac6e7eb157c6ad1fd32b999d6f42755e3c53b0977da0b812892bdc29244ea"
-      },
       {
         "path": "overkill_weapons_bp/entities/grenade_projectile.json",
         "sha256": "1f2955d1c1e765202243b276b6b728da11e5e71559e3ef8fead39d8c58d8bbdf"
@@ -158,10 +142,6 @@
     "id": "okw:grenade/dispenser",
     "text": "A dispenser fires grenades too. Its kills are not yours: they give no XP and none of the drops that only a player kill gives.",
     "evidence": [
-      {
-        "path": "docs/VANILLA_PARITY.md",
-        "sha256": "3a2ac6e7eb157c6ad1fd32b999d6f42755e3c53b0977da0b812892bdc29244ea"
-      },
       {
         "path": "overkill_weapons_bp/entities/grenade_projectile.json",
         "sha256": "1f2955d1c1e765202243b276b6b728da11e5e71559e3ef8fead39d8c58d8bbdf"

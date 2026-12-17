@@ -6,10 +6,6 @@
     },
     "evidence": [
       {
-        "path": "docs/VANILLA_PARITY.md",
-        "sha256": "3a2ac6e7eb157c6ad1fd32b999d6f42755e3c53b0977da0b812892bdc29244ea"
-      },
-      {
         "path": "overkill_weapons_bp/entities/grenade_projectile.json",
         "sha256": "1f2955d1c1e765202243b276b6b728da11e5e71559e3ef8fead39d8c58d8bbdf"
       },

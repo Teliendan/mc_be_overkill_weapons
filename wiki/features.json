@@ -21,16 +21,16 @@
       "relations": [],
       "evidence": [
         {
-          "path": "docs/VANILLA_PARITY.md",
-          "sha256": "3a2ac6e7eb157c6ad1fd32b999d6f42755e3c53b0977da0b812892bdc29244ea"
-        },
-        {
           "path": "overkill_weapons_bp/entities/grenade_projectile.json",
           "sha256": "1f2955d1c1e765202243b276b6b728da11e5e71559e3ef8fead39d8c58d8bbdf"
         },
         {
           "path": "overkill_weapons_bp/items/grenade.json",
           "sha256": "65dc2bffb3dcd9eef932b9d2221a07afbcb49da6419af5ce7f48dffa52e2d9d9"
+        },
+        {
+          "path": "overkill_weapons_bp/recipes/grenade.json",
+          "sha256": "84f4a608b66e31da5ab775e6d778c96ebc5a92e1654dff6f6d8aae0d32284c7e"
         },
         {
           "path": "overkill_weapons_bp/scripts/main.js",
