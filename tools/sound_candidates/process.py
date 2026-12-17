@@ -2,7 +2,7 @@
 Run with the `moss` venv python (numpy, scipy, soundfile; ffmpeg on PATH) from anywhere:
     python -B mods/overkill_weapons/tools/sound_candidates/process.py
 Inputs: MOSS takes from run_moss.ps1 in temp/overkill_weapons/sounds/raw/{long,short}/ (procedural raw/proc/ optional).
-Accepted 2026-12-04 (commit 370e424); the shipped takes and windows are in docs/AUDIO.md."""
+Accepted; the shipped takes and windows are in docs/AUDIO.md."""
 import json
 import re
 import subprocess
