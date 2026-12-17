@@ -1,4 +1,4 @@
-> **Test build.** This is a pre-release for testing. Things may still change before the public release, so back up any world you care about. Feedback is welcome.
+> **Stable, in active development.** Safe to play in your worlds, and new features are still on the way. Feedback is welcome.
 
 The Overkill Weapon Pack brings a Grenade, a Flamethrower and a Chainsaw with the Fuel Can that keeps them running, and a Railgun that recharges at its Charging Station.
 
