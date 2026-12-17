@@ -151,7 +151,7 @@ def build_icon():
 # ------------------------------------------------------------------------------------------------- particle sprites
 # One 32x8 sheet, four 8x8 sprites (white, tinted by the particles): 0 soft beam core (a horizontal band, fading at the
 # top and bottom edge), 1 spark dot (hard core), 2 soft dot, 3 ring (impact).
-PARTICLE = 'teliendan/overkill_weapons/particle/okw_rail'
+PARTICLE = 'tel/overkill/particle/okw_rail'
 
 
 def particle_sheet():
@@ -186,8 +186,8 @@ def particle_sheet():
 # 5-segment charge panel in the free corner below the muzzle and the status lamp in the free corner above the stock.
 # Built facing up; the other five facings are the block's permutation rotations (placed like a Piston). The body texture is 32x32: side
 # (0,0) 16x12, top (16,0) 16x16, 4x4 swatches in the lower half.
-STATION_TEXTURE = 'teliendan/overkill_weapons/blocks/okw_charging_station'
-DISPLAY_TEXTURE = 'teliendan/overkill_weapons/attachables/railgun_charge_0'  # the held texture at rest (bar dark): the gun as the player knows it
+STATION_TEXTURE = 'tel/overkill/blocks/okw_charging_station'
+DISPLAY_TEXTURE = 'tel/overkill/attachables/railgun_charge_0'  # the held texture at rest (bar dark): the gun as the player knows it
 BODY_H = 12          # body height, px; the display face
 DISPLAY = 14.0       # px across the 32-texel sprite (inside the rim)
 SW = {  # swatch name -> (u, v) of a 4x4 cell in the lower half
@@ -324,7 +324,7 @@ def station_geometry():
 
 
 # The lamp while charging: a flipbook pulsing dark -> mid green and back (owner 2026-12-13: "the pulsing would help").
-LAMP_TEXTURE = 'teliendan/overkill_weapons/blocks/okw_station_lamp'
+LAMP_TEXTURE = 'tel/overkill/blocks/okw_station_lamp'
 LAMP_STEPS = (1, 2, 3, 3)  # green ramp step of frames 0..3; the flipbook plays 0 1 2 3 2 1
 
 
@@ -440,10 +440,10 @@ def main(argv=None):
         out_dir.mkdir(parents=True, exist_ok=True)
         print(review(out_dir))
         return 0
-    build_icon().save(TEXTURES / 'teliendan/overkill_weapons/railgun.png')
-    (TEXTURES / 'teliendan/overkill_weapons/attachables').mkdir(exist_ok=True)
+    build_icon().save(TEXTURES / 'tel/overkill/railgun.png')
+    (TEXTURES / 'tel/overkill/attachables').mkdir(exist_ok=True)
     for f in range(FRAMES):
-        held_frame(f).image().save(TEXTURES / f'teliendan/overkill_weapons/attachables/railgun_charge_{f}.png')
+        held_frame(f).image().save(TEXTURES / f'tel/overkill/attachables/railgun_charge_{f}.png')
     (TEXTURES / 'particle').mkdir(exist_ok=True)
     particle_sheet().save(TEXTURES / f'{PARTICLE}.png')
     (TEXTURES / 'blocks').mkdir(exist_ok=True)

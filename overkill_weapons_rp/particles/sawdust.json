@@ -5,7 +5,7 @@
             "identifier": "tel_overkill:sawdust",
             "basic_render_parameters": {
                 "material": "particles_alpha",
-                "texture": "textures/teliendan/overkill_weapons/particle/okw_sawdust"
+                "texture": "textures/tel/overkill/particle/okw_sawdust"
             }
         },
         "components": {

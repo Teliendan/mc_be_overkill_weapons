@@ -2,7 +2,7 @@
   {
     "id": "tel_overkill:grenade/icon",
     "featureId": "tel_overkill:grenade",
-    "source": "overkill_weapons_rp/textures/teliendan/overkill_weapons/grenade.png",
+    "source": "overkill_weapons_rp/textures/tel/overkill/grenade.png",
     "kind": "item",
     "alt": "Grenade"
   }

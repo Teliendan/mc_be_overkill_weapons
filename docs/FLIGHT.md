@@ -16,7 +16,7 @@ Owner: drop snowball parity; the grenade flies well past the thrower's feet but 
   `gravity` 0.035, `angle_offset` -10 (10 degrees above the crosshair; vanilla potions -20), `isolated_physics: true`.
 - Entity and item formats are 1.26.70. `multiple_targets`, `impact_damage` and `should_bounce` are not set, so they take the
   1.26.70 defaults; flight and contact on 1.26.70 were not seen yet (`bedrock-modding` 07-projectiles asks for a retest after a bump).
-- Look (owner): the flying sprite is `textures/teliendan/overkill_weapons/grenade_thrown` (pin, ring and spoon gone), drawn 1.5x (`scripts.scale`), own
+- Look (owner): the flying sprite is `textures/tel/overkill/grenade_thrown` (pin, ring and spoon gone), drawn 1.5x (`scripts.scale`), own
   billboard `animation.tel_overkill.grenade_projectile.billboard` = camera rotation minus `query.body_y_rotation`. Pin-pull sound
   `tel_overkill.grenade.pin` on launch ([AUDIO.md](AUDIO.md)).
 - Trail `tel_overkill:grenade_trail`: a looping emitter started by a one-state animation controller; world-space particles stay behind

@@ -5,7 +5,7 @@
             "identifier": "tel_overkill:flame_jet",
             "basic_render_parameters": {
                 "material": "particles_blend",
-                "texture": "textures/teliendan/overkill_weapons/particle/okw_flame"
+                "texture": "textures/tel/overkill/particle/okw_flame"
             }
         },
         "components": {

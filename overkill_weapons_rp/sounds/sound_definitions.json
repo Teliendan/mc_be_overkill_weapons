@@ -6,7 +6,7 @@
       "min_distance": 4.0,
       "max_distance": 24.0,
       "sounds": [
-        "sounds/teliendan/overkill_weapons/chainsaw_start"
+        "sounds/tel/overkill/chainsaw_start"
       ]
     },
     "tel_overkill.chainsaw.run": {
@@ -14,7 +14,7 @@
       "min_distance": 4.0,
       "max_distance": 24.0,
       "sounds": [
-        "sounds/teliendan/overkill_weapons/chainsaw_run"
+        "sounds/tel/overkill/chainsaw_run"
       ]
     },
     "tel_overkill.chainsaw.cut": {
@@ -22,7 +22,7 @@
       "min_distance": 4.0,
       "max_distance": 24.0,
       "sounds": [
-        "sounds/teliendan/overkill_weapons/chainsaw_cut"
+        "sounds/tel/overkill/chainsaw_cut"
       ]
     },
     "tel_overkill.chainsaw.stop": {
@@ -30,7 +30,7 @@
       "min_distance": 4.0,
       "max_distance": 24.0,
       "sounds": [
-        "sounds/teliendan/overkill_weapons/chainsaw_stop"
+        "sounds/tel/overkill/chainsaw_stop"
       ]
     },
     "tel_overkill.flamethrower.start": {
@@ -38,7 +38,7 @@
       "min_distance": 4.0,
       "max_distance": 24.0,
       "sounds": [
-        "sounds/teliendan/overkill_weapons/flame_start"
+        "sounds/tel/overkill/flame_start"
       ]
     },
     "tel_overkill.flamethrower.run": {
@@ -46,7 +46,7 @@
       "min_distance": 4.0,
       "max_distance": 24.0,
       "sounds": [
-        "sounds/teliendan/overkill_weapons/flame_run"
+        "sounds/tel/overkill/flame_run"
       ]
     },
     "tel_overkill.flamethrower.stop": {
@@ -54,7 +54,7 @@
       "min_distance": 4.0,
       "max_distance": 24.0,
       "sounds": [
-        "sounds/teliendan/overkill_weapons/flame_stop"
+        "sounds/tel/overkill/flame_stop"
       ]
     },
     "tel_overkill.weapon.water_fizz": {
@@ -62,7 +62,7 @@
       "min_distance": 4.0,
       "max_distance": 24.0,
       "sounds": [
-        "sounds/teliendan/overkill_weapons/water_fizz"
+        "sounds/tel/overkill/water_fizz"
       ]
     },
     "tel_overkill.fuel.pour": {
@@ -90,7 +90,7 @@
       "max_distance": 24.0,
       "sounds": [
         {
-          "name": "sounds/teliendan/overkill_weapons/chainsaw_start",
+          "name": "sounds/tel/overkill/chainsaw_start",
           "is3D": false
         }
       ]
@@ -101,7 +101,7 @@
       "max_distance": 24.0,
       "sounds": [
         {
-          "name": "sounds/teliendan/overkill_weapons/chainsaw_run",
+          "name": "sounds/tel/overkill/chainsaw_run",
           "is3D": false
         }
       ]
@@ -112,7 +112,7 @@
       "max_distance": 24.0,
       "sounds": [
         {
-          "name": "sounds/teliendan/overkill_weapons/chainsaw_cut",
+          "name": "sounds/tel/overkill/chainsaw_cut",
           "is3D": false
         }
       ]
@@ -123,7 +123,7 @@
       "max_distance": 24.0,
       "sounds": [
         {
-          "name": "sounds/teliendan/overkill_weapons/chainsaw_stop",
+          "name": "sounds/tel/overkill/chainsaw_stop",
           "is3D": false
         }
       ]
@@ -134,7 +134,7 @@
       "max_distance": 24.0,
       "sounds": [
         {
-          "name": "sounds/teliendan/overkill_weapons/flame_start",
+          "name": "sounds/tel/overkill/flame_start",
           "is3D": false
         }
       ]
@@ -145,7 +145,7 @@
       "max_distance": 24.0,
       "sounds": [
         {
-          "name": "sounds/teliendan/overkill_weapons/flame_run",
+          "name": "sounds/tel/overkill/flame_run",
           "is3D": false
         }
       ]
@@ -156,7 +156,7 @@
       "max_distance": 24.0,
       "sounds": [
         {
-          "name": "sounds/teliendan/overkill_weapons/flame_stop",
+          "name": "sounds/tel/overkill/flame_stop",
           "is3D": false
         }
       ]
@@ -167,7 +167,7 @@
       "max_distance": 24.0,
       "sounds": [
         {
-          "name": "sounds/teliendan/overkill_weapons/water_fizz",
+          "name": "sounds/tel/overkill/water_fizz",
           "is3D": false
         }
       ]
@@ -199,7 +199,7 @@
       "min_distance": 2.0,
       "max_distance": 12.0,
       "sounds": [
-        "sounds/teliendan/overkill_weapons/grenade_pin"
+        "sounds/tel/overkill/grenade_pin"
       ]
     },
     "tel_overkill.railgun.charge_0": {
@@ -207,7 +207,7 @@
       "min_distance": 4.0,
       "max_distance": 24.0,
       "sounds": [
-        "sounds/teliendan/overkill_weapons/railgun_charge_0"
+        "sounds/tel/overkill/railgun_charge_0"
       ]
     },
     "tel_overkill.railgun.charge_0.self": {
@@ -216,7 +216,7 @@
       "max_distance": 24.0,
       "sounds": [
         {
-          "name": "sounds/teliendan/overkill_weapons/railgun_charge_0",
+          "name": "sounds/tel/overkill/railgun_charge_0",
           "is3D": false
         }
       ]
@@ -226,7 +226,7 @@
       "min_distance": 4.0,
       "max_distance": 24.0,
       "sounds": [
-        "sounds/teliendan/overkill_weapons/railgun_charge_1"
+        "sounds/tel/overkill/railgun_charge_1"
       ]
     },
     "tel_overkill.railgun.charge_1.self": {
@@ -235,7 +235,7 @@
       "max_distance": 24.0,
       "sounds": [
         {
-          "name": "sounds/teliendan/overkill_weapons/railgun_charge_1",
+          "name": "sounds/tel/overkill/railgun_charge_1",
           "is3D": false
         }
       ]
@@ -245,7 +245,7 @@
       "min_distance": 4.0,
       "max_distance": 24.0,
       "sounds": [
-        "sounds/teliendan/overkill_weapons/railgun_charge_2"
+        "sounds/tel/overkill/railgun_charge_2"
       ]
     },
     "tel_overkill.railgun.charge_2.self": {
@@ -254,7 +254,7 @@
       "max_distance": 24.0,
       "sounds": [
         {
-          "name": "sounds/teliendan/overkill_weapons/railgun_charge_2",
+          "name": "sounds/tel/overkill/railgun_charge_2",
           "is3D": false
         }
       ]
@@ -264,7 +264,7 @@
       "min_distance": 4.0,
       "max_distance": 24.0,
       "sounds": [
-        "sounds/teliendan/overkill_weapons/railgun_charge_3"
+        "sounds/tel/overkill/railgun_charge_3"
       ]
     },
     "tel_overkill.railgun.charge_3.self": {
@@ -273,7 +273,7 @@
       "max_distance": 24.0,
       "sounds": [
         {
-          "name": "sounds/teliendan/overkill_weapons/railgun_charge_3",
+          "name": "sounds/tel/overkill/railgun_charge_3",
           "is3D": false
         }
       ]
@@ -283,7 +283,7 @@
       "min_distance": 4.0,
       "max_distance": 24.0,
       "sounds": [
-        "sounds/teliendan/overkill_weapons/railgun_ready"
+        "sounds/tel/overkill/railgun_ready"
       ]
     },
     "tel_overkill.railgun.ready.self": {
@@ -292,7 +292,7 @@
       "max_distance": 24.0,
       "sounds": [
         {
-          "name": "sounds/teliendan/overkill_weapons/railgun_ready",
+          "name": "sounds/tel/overkill/railgun_ready",
           "is3D": false
         }
       ]
@@ -302,7 +302,7 @@
       "min_distance": 4.0,
       "max_distance": 24.0,
       "sounds": [
-        "sounds/teliendan/overkill_weapons/railgun_hum"
+        "sounds/tel/overkill/railgun_hum"
       ]
     },
     "tel_overkill.railgun.hum.self": {
@@ -311,7 +311,7 @@
       "max_distance": 24.0,
       "sounds": [
         {
-          "name": "sounds/teliendan/overkill_weapons/railgun_hum",
+          "name": "sounds/tel/overkill/railgun_hum",
           "is3D": false
         }
       ]
@@ -321,7 +321,7 @@
       "min_distance": 4.0,
       "max_distance": 24.0,
       "sounds": [
-        "sounds/teliendan/overkill_weapons/railgun_shot"
+        "sounds/tel/overkill/railgun_shot"
       ]
     },
     "tel_overkill.railgun.shot.self": {
@@ -330,7 +330,7 @@
       "max_distance": 24.0,
       "sounds": [
         {
-          "name": "sounds/teliendan/overkill_weapons/railgun_shot",
+          "name": "sounds/tel/overkill/railgun_shot",
           "is3D": false
         }
       ]
@@ -340,7 +340,7 @@
       "min_distance": 4.0,
       "max_distance": 24.0,
       "sounds": [
-        "sounds/teliendan/overkill_weapons/railgun_cancel"
+        "sounds/tel/overkill/railgun_cancel"
       ]
     },
     "tel_overkill.railgun.cancel.self": {
@@ -349,7 +349,7 @@
       "max_distance": 24.0,
       "sounds": [
         {
-          "name": "sounds/teliendan/overkill_weapons/railgun_cancel",
+          "name": "sounds/tel/overkill/railgun_cancel",
           "is3D": false
         }
       ]
@@ -381,7 +381,7 @@
       "min_distance": 2.0,
       "max_distance": 16.0,
       "sounds": [
-        "sounds/teliendan/overkill_weapons/station_full"
+        "sounds/tel/overkill/station_full"
       ]
     }
   }

@@ -1,6 +1,6 @@
 """Generate the particle textures of the Flamethrower and the Chainsaw. Run from any directory:
     python -B tools/make_particles.py
-Writes overkill_weapons_rp/textures/teliendan/overkill_weapons/particle/okw_flame.png and okw_sawdust.png (then the PBR sets, see
+Writes overkill_weapons_rp/textures/tel/overkill/particle/okw_flame.png and okw_sawdust.png (then the PBR sets, see
 docs/GRAPHICS_TASKS.md). Edit this script, never the PNGs.
 
 okw_flame.png: 16 x 64, a flipbook of 4 frames of 16 x 16 stacked top to bottom (particles/flame_jet.json,
@@ -17,7 +17,7 @@ from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'overkill_weapons_rp' / 'textures' / 'teliendan' / 'overkill_weapons' / 'particle'
+OUT = ROOT / 'overkill_weapons_rp' / 'textures' / 'tel' / 'overkill' / 'particle'
 
 FRAME = 16
 FRAMES = 4

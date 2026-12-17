@@ -1,7 +1,7 @@
 # Weapon sounds
 
 Owner picks (listening page with a game simulation), accepted [in game] with the weapons. Shipped files are the audition Ogg bytes
-(mono 48 kHz Vorbis) in `overkill_weapons_rp/sounds/teliendan/overkill_weapons/`; ids in `overkill_weapons_rp/sounds/sound_definitions.json` (category
+(mono 48 kHz Vorbis) in `overkill_weapons_rp/sounds/tel/overkill/`; ids in `overkill_weapons_rp/sounds/sound_definitions.json` (category
 `player`, distance 4-24). Playback rule and the `.self` twins: [weapons.md](design/weapons.md) "Shared rules"; engine facts:
 `bedrock-modding` 19-ambient-audio, workspace `docs/local-audio.md` (MOSS, loop segments, crossfade).
 

@@ -1,6 +1,6 @@
 """Railgun and Charging Station sounds: original synthesis (docs/AUDIO.md).
 
-    python -I mods/overkill_weapons/tools/make_rail_sounds.py           write them into overkill_weapons_rp/sounds/teliendan/overkill_weapons/
+    python -I mods/overkill_weapons/tools/make_rail_sounds.py           write them into overkill_weapons_rp/sounds/tel/overkill/
     python -I mods/overkill_weapons/tools/make_rail_sounds.py --check   rebuild in scratch, exit 1 if a shipped file differs
 
 Owner 2026-12-13, round 2: the MOSS takes had "too much static", sounded "more like an error than a gun", and the actions
@@ -36,7 +36,7 @@ import numpy as np
 SR = 48000
 WORKSPACE = Path(__file__).resolve().parents[3]
 MOD = WORKSPACE / 'mods' / 'overkill_weapons'
-TARGET = MOD / 'overkill_weapons_rp' / 'sounds' / 'teliendan' / 'overkill_weapons'
+TARGET = MOD / 'overkill_weapons_rp' / 'sounds' / 'tel' / 'overkill'
 SCRATCH = WORKSPACE / 'temp' / 'overkill_weapons' / 'rail_sound_build'
 
 STEP = 0.5   # s between charge and hum segments (rail_rules.js CHARGE_STEP, HUM_EVERY: 10 ticks)

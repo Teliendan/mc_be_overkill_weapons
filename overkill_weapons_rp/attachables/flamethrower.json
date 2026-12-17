@@ -8,7 +8,7 @@
         "enchanted": "entity_alphatest_glint"
       },
       "textures": {
-        "default": "textures/teliendan/overkill_weapons/flamethrower",
+        "default": "textures/tel/overkill/flamethrower",
         "enchanted": "textures/misc/enchanted_item_glint"
       },
       "geometry": {

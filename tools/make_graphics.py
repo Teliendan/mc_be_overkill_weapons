@@ -135,6 +135,6 @@ def sprite(rows=PARTS):
 
 
 if __name__ == '__main__':
-    sprite().save(ROOT / 'overkill_weapons_rp/textures/teliendan/overkill_weapons/grenade.png')
-    sprite(THROWN_PARTS).save(ROOT / 'overkill_weapons_rp/textures/teliendan/overkill_weapons/grenade_thrown.png')
+    sprite().save(ROOT / 'overkill_weapons_rp/textures/tel/overkill/grenade.png')
+    sprite(THROWN_PARTS).save(ROOT / 'overkill_weapons_rp/textures/tel/overkill/grenade_thrown.png')
     print('Generated the 16x16 item and thrown-projectile textures. Pack icons: tools/make_pack_icon.py')

@@ -3,19 +3,19 @@
     "texture_name": "atlas.items",
     "texture_data": {
         "tel_overkill:grenade": {
-            "textures": "textures/teliendan/overkill_weapons/grenade"
+            "textures": "textures/tel/overkill/grenade"
         },
         "tel_overkill:fuel_can": {
-            "textures": "textures/teliendan/overkill_weapons/fuel_can"
+            "textures": "textures/tel/overkill/fuel_can"
         },
         "tel_overkill:flamethrower": {
-            "textures": "textures/teliendan/overkill_weapons/flamethrower"
+            "textures": "textures/tel/overkill/flamethrower"
         },
         "tel_overkill:chainsaw": {
-            "textures": "textures/teliendan/overkill_weapons/chainsaw"
+            "textures": "textures/tel/overkill/chainsaw"
         },
         "tel_overkill:railgun": {
-            "textures": "textures/teliendan/overkill_weapons/railgun"
+            "textures": "textures/tel/overkill/railgun"
         }
     }
 }

@@ -4,7 +4,7 @@
         "description": {
             "identifier": "tel_overkill:grenade_projectile",
             "materials": { "default": "entity_alphatest" },
-            "textures": { "default": "textures/teliendan/overkill_weapons/grenade_thrown" },
+            "textures": { "default": "textures/tel/overkill/grenade_thrown" },
             "geometry": { "default": "geometry.item_sprite" },
             "render_controllers": [ "controller.render.item_sprite" ],
             "particle_effects": { "trail": "tel_overkill:grenade_trail" },

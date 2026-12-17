@@ -5,7 +5,7 @@
             "identifier": "tel_overkill:rail_ready",
             "basic_render_parameters": {
                 "material": "particles_add",
-                "texture": "textures/teliendan/overkill_weapons/particle/okw_rail"
+                "texture": "textures/tel/overkill/particle/okw_rail"
             }
         },
         "components": {

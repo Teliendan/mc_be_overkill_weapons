@@ -23,8 +23,8 @@ import pack_icon as pi  # noqa: E402
 
 PACKS = ('overkill_weapons_bp', 'overkill_weapons_rp')
 RP = MOD / 'overkill_weapons_rp'
-SPRITE = RP / 'textures/teliendan/overkill_weapons/flamethrower.png'
-FLAME = RP / 'textures/teliendan/overkill_weapons/particle/okw_flame.png'   # 16 x 64: four 16 x 16 flipbook frames, young to old
+SPRITE = RP / 'textures/tel/overkill/flamethrower.png'
+FLAME = RP / 'textures/tel/overkill/particle/okw_flame.png'   # 16 x 64: four 16 x 16 flipbook frames, young to old
 NOZZLE = (14.0, 1.5)   # sprite texel at the igniter tip (x right, y down)
 YAW = -28              # front turned to the lit (left) side; the right edge shows the item's thickness
 SCALE = 10             # pixels per texel
