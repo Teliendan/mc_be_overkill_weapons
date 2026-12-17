@@ -2,16 +2,16 @@
 // its chunk ticks. Rules are pure (station_rules.js); this file is the block's custom component.
 // Cost: nothing while empty or full (the minecraft:tick exists only in the charging permutations); 1 callback per 12 s
 // per charging station; use and break on demand.
-// Two components: okw:charging_station (use, break) on every state, okw:station_charger (onTick) only in the charging
+// Two components: tel_overkill:charging_station (use, break) on every state, tel_overkill:station_charger (onTick) only in the charging
 // states beside their minecraft:tick (an onTick component on a state without it logs a Content Log error).
 import { world, system, ItemStack } from "@minecraft/server";
 import { RAILGUN } from "./rail_rules.js";
 import { GUN, BAR, REST, interactAction, chargeStep, shotsOf, statesFor, damageFor, shotsFor, nameKey } from "./station_rules.js";
 
-const SOUND_INSERT = "okw.station.insert";
-const SOUND_REMOVE = "okw.station.remove";
-const SOUND_FULL = "okw.station.full";
-const PARTICLE_FULL = "okw:rail_ready";
+const SOUND_INSERT = "tel_overkill.station.insert";
+const SOUND_REMOVE = "tel_overkill.station.remove";
+const SOUND_FULL = "tel_overkill.station.full";
+const PARTICLE_FULL = "tel_overkill:rail_ready";
 
 const center = (block) => ({ x: block.x + 0.5, y: block.y + 0.5, z: block.z + 0.5 });
 
@@ -85,7 +85,7 @@ const station = {
     const name = takeName(dimension, block);
     if (shots === undefined) return;
     system.run(() => {
-      try { dimension.spawnItem(gunFor(shots, name), location); } catch (error) { console.error(`okw station drop failed: ${error}`); }
+      try { dimension.spawnItem(gunFor(shots, name), location); } catch (error) { console.error(`overkill station drop failed: ${error}`); }
     });
   },
 };
@@ -103,6 +103,6 @@ const charger = {
 };
 
 system.beforeEvents.startup.subscribe(({ blockComponentRegistry }) => {
-  blockComponentRegistry.registerCustomComponent("okw:charging_station", station);
-  blockComponentRegistry.registerCustomComponent("okw:station_charger", charger);
+  blockComponentRegistry.registerCustomComponent("tel_overkill:charging_station", station);
+  blockComponentRegistry.registerCustomComponent("tel_overkill:station_charger", charger);
 });

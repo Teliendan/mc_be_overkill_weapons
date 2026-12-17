@@ -1,71 +1,71 @@
 {
   "format_version": "1.14.0",
   "sound_definitions": {
-    "okw.chainsaw.start": {
+    "tel_overkill.chainsaw.start": {
       "category": "player",
       "min_distance": 4.0,
       "max_distance": 24.0,
       "sounds": [
-        "sounds/okw/chainsaw_start"
+        "sounds/teliendan/overkill_weapons/chainsaw_start"
       ]
     },
-    "okw.chainsaw.run": {
+    "tel_overkill.chainsaw.run": {
       "category": "player",
       "min_distance": 4.0,
       "max_distance": 24.0,
       "sounds": [
-        "sounds/okw/chainsaw_run"
+        "sounds/teliendan/overkill_weapons/chainsaw_run"
       ]
     },
-    "okw.chainsaw.cut": {
+    "tel_overkill.chainsaw.cut": {
       "category": "player",
       "min_distance": 4.0,
       "max_distance": 24.0,
       "sounds": [
-        "sounds/okw/chainsaw_cut"
+        "sounds/teliendan/overkill_weapons/chainsaw_cut"
       ]
     },
-    "okw.chainsaw.stop": {
+    "tel_overkill.chainsaw.stop": {
       "category": "player",
       "min_distance": 4.0,
       "max_distance": 24.0,
       "sounds": [
-        "sounds/okw/chainsaw_stop"
+        "sounds/teliendan/overkill_weapons/chainsaw_stop"
       ]
     },
-    "okw.flamethrower.start": {
+    "tel_overkill.flamethrower.start": {
       "category": "player",
       "min_distance": 4.0,
       "max_distance": 24.0,
       "sounds": [
-        "sounds/okw/flame_start"
+        "sounds/teliendan/overkill_weapons/flame_start"
       ]
     },
-    "okw.flamethrower.run": {
+    "tel_overkill.flamethrower.run": {
       "category": "player",
       "min_distance": 4.0,
       "max_distance": 24.0,
       "sounds": [
-        "sounds/okw/flame_run"
+        "sounds/teliendan/overkill_weapons/flame_run"
       ]
     },
-    "okw.flamethrower.stop": {
+    "tel_overkill.flamethrower.stop": {
       "category": "player",
       "min_distance": 4.0,
       "max_distance": 24.0,
       "sounds": [
-        "sounds/okw/flame_stop"
+        "sounds/teliendan/overkill_weapons/flame_stop"
       ]
     },
-    "okw.weapon.water_fizz": {
+    "tel_overkill.weapon.water_fizz": {
       "category": "player",
       "min_distance": 4.0,
       "max_distance": 24.0,
       "sounds": [
-        "sounds/okw/water_fizz"
+        "sounds/teliendan/overkill_weapons/water_fizz"
       ]
     },
-    "okw.fuel.pour": {
+    "tel_overkill.fuel.pour": {
       "category": "player",
       "min_distance": 4.0,
       "max_distance": 24.0,
@@ -84,95 +84,95 @@
         }
       ]
     },
-    "okw.chainsaw.start.self": {
+    "tel_overkill.chainsaw.start.self": {
       "category": "player",
       "min_distance": 4.0,
       "max_distance": 24.0,
       "sounds": [
         {
-          "name": "sounds/okw/chainsaw_start",
+          "name": "sounds/teliendan/overkill_weapons/chainsaw_start",
           "is3D": false
         }
       ]
     },
-    "okw.chainsaw.run.self": {
+    "tel_overkill.chainsaw.run.self": {
       "category": "player",
       "min_distance": 4.0,
       "max_distance": 24.0,
       "sounds": [
         {
-          "name": "sounds/okw/chainsaw_run",
+          "name": "sounds/teliendan/overkill_weapons/chainsaw_run",
           "is3D": false
         }
       ]
     },
-    "okw.chainsaw.cut.self": {
+    "tel_overkill.chainsaw.cut.self": {
       "category": "player",
       "min_distance": 4.0,
       "max_distance": 24.0,
       "sounds": [
         {
-          "name": "sounds/okw/chainsaw_cut",
+          "name": "sounds/teliendan/overkill_weapons/chainsaw_cut",
           "is3D": false
         }
       ]
     },
-    "okw.chainsaw.stop.self": {
+    "tel_overkill.chainsaw.stop.self": {
       "category": "player",
       "min_distance": 4.0,
       "max_distance": 24.0,
       "sounds": [
         {
-          "name": "sounds/okw/chainsaw_stop",
+          "name": "sounds/teliendan/overkill_weapons/chainsaw_stop",
           "is3D": false
         }
       ]
     },
-    "okw.flamethrower.start.self": {
+    "tel_overkill.flamethrower.start.self": {
       "category": "player",
       "min_distance": 4.0,
       "max_distance": 24.0,
       "sounds": [
         {
-          "name": "sounds/okw/flame_start",
+          "name": "sounds/teliendan/overkill_weapons/flame_start",
           "is3D": false
         }
       ]
     },
-    "okw.flamethrower.run.self": {
+    "tel_overkill.flamethrower.run.self": {
       "category": "player",
       "min_distance": 4.0,
       "max_distance": 24.0,
       "sounds": [
         {
-          "name": "sounds/okw/flame_run",
+          "name": "sounds/teliendan/overkill_weapons/flame_run",
           "is3D": false
         }
       ]
     },
-    "okw.flamethrower.stop.self": {
+    "tel_overkill.flamethrower.stop.self": {
       "category": "player",
       "min_distance": 4.0,
       "max_distance": 24.0,
       "sounds": [
         {
-          "name": "sounds/okw/flame_stop",
+          "name": "sounds/teliendan/overkill_weapons/flame_stop",
           "is3D": false
         }
       ]
     },
-    "okw.weapon.water_fizz.self": {
+    "tel_overkill.weapon.water_fizz.self": {
       "category": "player",
       "min_distance": 4.0,
       "max_distance": 24.0,
       "sounds": [
         {
-          "name": "sounds/okw/water_fizz",
+          "name": "sounds/teliendan/overkill_weapons/water_fizz",
           "is3D": false
         }
       ]
     },
-    "okw.fuel.pour.self": {
+    "tel_overkill.fuel.pour.self": {
       "category": "player",
       "min_distance": 4.0,
       "max_distance": 24.0,
@@ -194,167 +194,167 @@
         }
       ]
     },
-    "okw.grenade.pin": {
+    "tel_overkill.grenade.pin": {
       "category": "player",
       "min_distance": 2.0,
       "max_distance": 12.0,
       "sounds": [
-        "sounds/okw/grenade_pin"
+        "sounds/teliendan/overkill_weapons/grenade_pin"
       ]
     },
-    "okw.railgun.charge_0": {
+    "tel_overkill.railgun.charge_0": {
       "category": "player",
       "min_distance": 4.0,
       "max_distance": 24.0,
       "sounds": [
-        "sounds/okw/railgun_charge_0"
+        "sounds/teliendan/overkill_weapons/railgun_charge_0"
       ]
     },
-    "okw.railgun.charge_0.self": {
-      "category": "player",
-      "min_distance": 4.0,
-      "max_distance": 24.0,
-      "sounds": [
-        {
-          "name": "sounds/okw/railgun_charge_0",
-          "is3D": false
-        }
-      ]
-    },
-    "okw.railgun.charge_1": {
-      "category": "player",
-      "min_distance": 4.0,
-      "max_distance": 24.0,
-      "sounds": [
-        "sounds/okw/railgun_charge_1"
-      ]
-    },
-    "okw.railgun.charge_1.self": {
+    "tel_overkill.railgun.charge_0.self": {
       "category": "player",
       "min_distance": 4.0,
       "max_distance": 24.0,
       "sounds": [
         {
-          "name": "sounds/okw/railgun_charge_1",
+          "name": "sounds/teliendan/overkill_weapons/railgun_charge_0",
           "is3D": false
         }
       ]
     },
-    "okw.railgun.charge_2": {
+    "tel_overkill.railgun.charge_1": {
       "category": "player",
       "min_distance": 4.0,
       "max_distance": 24.0,
       "sounds": [
-        "sounds/okw/railgun_charge_2"
+        "sounds/teliendan/overkill_weapons/railgun_charge_1"
       ]
     },
-    "okw.railgun.charge_2.self": {
+    "tel_overkill.railgun.charge_1.self": {
       "category": "player",
       "min_distance": 4.0,
       "max_distance": 24.0,
       "sounds": [
         {
-          "name": "sounds/okw/railgun_charge_2",
+          "name": "sounds/teliendan/overkill_weapons/railgun_charge_1",
           "is3D": false
         }
       ]
     },
-    "okw.railgun.charge_3": {
+    "tel_overkill.railgun.charge_2": {
       "category": "player",
       "min_distance": 4.0,
       "max_distance": 24.0,
       "sounds": [
-        "sounds/okw/railgun_charge_3"
+        "sounds/teliendan/overkill_weapons/railgun_charge_2"
       ]
     },
-    "okw.railgun.charge_3.self": {
+    "tel_overkill.railgun.charge_2.self": {
       "category": "player",
       "min_distance": 4.0,
       "max_distance": 24.0,
       "sounds": [
         {
-          "name": "sounds/okw/railgun_charge_3",
+          "name": "sounds/teliendan/overkill_weapons/railgun_charge_2",
           "is3D": false
         }
       ]
     },
-    "okw.railgun.ready": {
+    "tel_overkill.railgun.charge_3": {
       "category": "player",
       "min_distance": 4.0,
       "max_distance": 24.0,
       "sounds": [
-        "sounds/okw/railgun_ready"
+        "sounds/teliendan/overkill_weapons/railgun_charge_3"
       ]
     },
-    "okw.railgun.ready.self": {
+    "tel_overkill.railgun.charge_3.self": {
       "category": "player",
       "min_distance": 4.0,
       "max_distance": 24.0,
       "sounds": [
         {
-          "name": "sounds/okw/railgun_ready",
+          "name": "sounds/teliendan/overkill_weapons/railgun_charge_3",
           "is3D": false
         }
       ]
     },
-    "okw.railgun.hum": {
+    "tel_overkill.railgun.ready": {
       "category": "player",
       "min_distance": 4.0,
       "max_distance": 24.0,
       "sounds": [
-        "sounds/okw/railgun_hum"
+        "sounds/teliendan/overkill_weapons/railgun_ready"
       ]
     },
-    "okw.railgun.hum.self": {
+    "tel_overkill.railgun.ready.self": {
       "category": "player",
       "min_distance": 4.0,
       "max_distance": 24.0,
       "sounds": [
         {
-          "name": "sounds/okw/railgun_hum",
+          "name": "sounds/teliendan/overkill_weapons/railgun_ready",
           "is3D": false
         }
       ]
     },
-    "okw.railgun.shot": {
+    "tel_overkill.railgun.hum": {
       "category": "player",
       "min_distance": 4.0,
       "max_distance": 24.0,
       "sounds": [
-        "sounds/okw/railgun_shot"
+        "sounds/teliendan/overkill_weapons/railgun_hum"
       ]
     },
-    "okw.railgun.shot.self": {
+    "tel_overkill.railgun.hum.self": {
       "category": "player",
       "min_distance": 4.0,
       "max_distance": 24.0,
       "sounds": [
         {
-          "name": "sounds/okw/railgun_shot",
+          "name": "sounds/teliendan/overkill_weapons/railgun_hum",
           "is3D": false
         }
       ]
     },
-    "okw.railgun.cancel": {
+    "tel_overkill.railgun.shot": {
       "category": "player",
       "min_distance": 4.0,
       "max_distance": 24.0,
       "sounds": [
-        "sounds/okw/railgun_cancel"
+        "sounds/teliendan/overkill_weapons/railgun_shot"
       ]
     },
-    "okw.railgun.cancel.self": {
+    "tel_overkill.railgun.shot.self": {
       "category": "player",
       "min_distance": 4.0,
       "max_distance": 24.0,
       "sounds": [
         {
-          "name": "sounds/okw/railgun_cancel",
+          "name": "sounds/teliendan/overkill_weapons/railgun_shot",
           "is3D": false
         }
       ]
     },
-    "okw.station.insert": {
+    "tel_overkill.railgun.cancel": {
+      "category": "player",
+      "min_distance": 4.0,
+      "max_distance": 24.0,
+      "sounds": [
+        "sounds/teliendan/overkill_weapons/railgun_cancel"
+      ]
+    },
+    "tel_overkill.railgun.cancel.self": {
+      "category": "player",
+      "min_distance": 4.0,
+      "max_distance": 24.0,
+      "sounds": [
+        {
+          "name": "sounds/teliendan/overkill_weapons/railgun_cancel",
+          "is3D": false
+        }
+      ]
+    },
+    "tel_overkill.station.insert": {
       "category": "block",
       "min_distance": 2.0,
       "max_distance": 16.0,
@@ -365,7 +365,7 @@
         "sounds/block/itemframe/add_item4"
       ]
     },
-    "okw.station.remove": {
+    "tel_overkill.station.remove": {
       "category": "block",
       "min_distance": 2.0,
       "max_distance": 16.0,
@@ -376,12 +376,12 @@
         "sounds/block/itemframe/remove_item4"
       ]
     },
-    "okw.station.full": {
+    "tel_overkill.station.full": {
       "category": "block",
       "min_distance": 2.0,
       "max_distance": 16.0,
       "sounds": [
-        "sounds/okw/station_full"
+        "sounds/teliendan/overkill_weapons/station_full"
       ]
     }
   }

@@ -40,13 +40,13 @@
         {
             "type": "toggle",
             "text": "grenade.settings.block_damage",
-            "name": "okw:block_damage",
+            "name": "tel_overkill:block_damage",
             "default": false
         },
         {
             "type": "toggle",
             "text": "flamethrower.settings.fire",
-            "name": "okw:flamethrower_fire",
+            "name": "tel_overkill:flamethrower_fire",
             "default": true
         }
     ]

@@ -1,7 +1,7 @@
 [
   {
-    "flipbook_texture": "textures/blocks/okw_station_lamp",
-    "atlas_tile": "okw_station_lamp",
+    "flipbook_texture": "textures/teliendan/overkill_weapons/blocks/okw_station_lamp",
+    "atlas_tile": "tel_overkill:station_lamp",
     "ticks_per_frame": 4,
     "frames": [
       0,

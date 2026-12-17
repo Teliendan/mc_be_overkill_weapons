@@ -236,7 +236,7 @@ async function onFloor(typeId, options = {}) {
 }
 { // gating: setting off, Adventure, doFireTick false (blocks and extras); mobs still burn; Creative and setting on light
   for (const [name, options, tweak] of [
-    ["setting off", { settings: { "okw:flamethrower_fire": false } }, () => {}],
+    ["setting off", { settings: { "tel_overkill:flamethrower_fire": false } }, () => {}],
     ["doFireTick false", { rules: { doFireTick: false, pvp: true } }, () => {}],
     ["Adventure", {}, (s) => { s.player.gameMode = "Adventure"; }],
   ]) {
@@ -255,7 +255,7 @@ async function onFloor(typeId, options = {}) {
   wall(creative.world, "minecraft:stone");
   await pulses(creative.player);
   assert.equal(creative.world.counts.setType, 1, "Creative lights blocks");
-  const on = await scenario({ settings: { "okw:flamethrower_fire": true } });
+  const on = await scenario({ settings: { "tel_overkill:flamethrower_fire": true } });
   wall(on.world, "minecraft:stone");
   await pulses(on.player);
   assert.equal(on.world.counts.setType, 1, "setting on");

@@ -15,7 +15,7 @@ const N = 8; // the wall fills the quadrant x, z in 0..N-1 (the user's own cell 
 // Cut everything reachable from EYE, standing still, level view: sweep the yaw finely and cast until nothing is hit.
 // `cast(dimension, origin, dir)` is the block ray under test. Returns the set of cut cells "x,z".
 async function sweep(cast) {
-  const { world } = await scenario({ weapon: "okw:chainsaw" });
+  const { world } = await scenario({ weapon: "tel_overkill:chainsaw" });
   for (let x = 0; x < N; x++) for (let z = 0; z < N; z++) if (x || z) world.set(x, 65, z, "minecraft:oak_log", { tags: [AXE] });
   const cut = new Set();
   for (let yaw = 0; yaw <= 90; yaw += 0.1) {
@@ -68,7 +68,7 @@ const newCut = await sweep(newCast);
   // (MCPE-223452: fractional part of the world point, wrong at negative coordinates; here all zeros, the worst case)
   const cases = [["x", 1], ["x", -1], ["y", 1], ["y", -1], ["z", 1], ["z", -1]];
   for (const [axis, sign] of cases) for (const [d, expected] of [[5.1, true], [5.3, false]]) {
-    const { world } = await scenario({ weapon: "okw:chainsaw" });
+    const { world } = await scenario({ weapon: "tel_overkill:chainsaw" });
     world.badFaceLocation = true;
     const block = { x: -7, y: -3, z: -9 };
     world.set(block.x, block.y, block.z, "minecraft:oak_log", { tags: [AXE] });
@@ -81,7 +81,7 @@ const newCut = await sweep(newCast);
     if (hit) assert.ok(Math.abs(hitDistance(hit, origin, dir) - d) < 1e-9, `exact distance ${d}, face ${hit.face}`);
   }
   // an oblique ray: exact distance to the plane, not to the corner
-  const { world } = await scenario({ weapon: "okw:chainsaw" });
+  const { world } = await scenario({ weapon: "tel_overkill:chainsaw" });
   world.badFaceLocation = true;
   world.set(-5, -2, -5, "minecraft:oak_log", { tags: [AXE] });
   const origin = { x: -9.5, y: -1.5, z: -8.5 };
@@ -100,7 +100,7 @@ const newCut = await sweep(newCast);
 }
 { // the budget covers the worst 3D diagonal and the helper keeps the one-ray cost
   assert.ok(reachBudget(REACH) >= Math.ceil(REACH * Math.sqrt(3)));
-  const { world } = await scenario({ weapon: "okw:chainsaw" });
+  const { world } = await scenario({ weapon: "tel_overkill:chainsaw" });
   world.set(3, 66, 3, "minecraft:oak_log", { tags: [AXE] }); // up-diagonal block
   const dir = { x: 2.5, y: 1.0, z: 2.5 };
   const len = Math.hypot(dir.x, dir.y, dir.z);
@@ -109,7 +109,7 @@ const newCut = await sweep(newCast);
   assert.equal(world.counts.getBlockFromRay, 1, "one native ray per call");
 }
 { // through the real saw: the diagonal cell (3,3) is cut standing still (the old code never cut it)
-  const { world, player } = await scenario({ weapon: "okw:chainsaw" });
+  const { world, player } = await scenario({ weapon: "tel_overkill:chainsaw" });
   player.location = { x: 0.5, y: 64, z: 0.5 };
   player.view = { x: Math.SQRT1_2, y: 0, z: Math.SQRT1_2 };
   for (let x = 0; x < N; x++) for (let z = 0; z < N; z++) if (x || z) world.set(x, 65, z, "minecraft:oak_log", { tags: [AXE] });
@@ -122,7 +122,7 @@ const newCut = await sweep(newCast);
 }
 { // line of sight to a mob across a diagonal: a wall block that only the diagonal path meets still blocks the saw's cone hit
   const hurtBy = async (wall) => {
-    const { world, player } = await scenario({ weapon: "okw:chainsaw" });
+    const { world, player } = await scenario({ weapon: "tel_overkill:chainsaw" });
     player.location = { x: 0.3, y: 64, z: 0.5 };
     const feet = { x: 1.7, y: 64, z: 1.7 }; // mid-body 2.0 from the eye, inside the cone range
     const d = { x: feet.x - 0.3, y: 64.8 - 65.62, z: feet.z - 0.5 };

@@ -2,20 +2,20 @@
     "resource_pack_name": "overkill_weapons_rp",
     "texture_name": "atlas.items",
     "texture_data": {
-        "okw:grenade": {
-            "textures": "textures/grenade"
+        "tel_overkill:grenade": {
+            "textures": "textures/teliendan/overkill_weapons/grenade"
         },
-        "okw:fuel_can": {
-            "textures": "textures/fuel_can"
+        "tel_overkill:fuel_can": {
+            "textures": "textures/teliendan/overkill_weapons/fuel_can"
         },
-        "okw:flamethrower": {
-            "textures": "textures/flamethrower"
+        "tel_overkill:flamethrower": {
+            "textures": "textures/teliendan/overkill_weapons/flamethrower"
         },
-        "okw:chainsaw": {
-            "textures": "textures/chainsaw"
+        "tel_overkill:chainsaw": {
+            "textures": "textures/teliendan/overkill_weapons/chainsaw"
         },
-        "okw:railgun": {
-            "textures": "textures/railgun"
+        "tel_overkill:railgun": {
+            "textures": "textures/teliendan/overkill_weapons/railgun"
         }
     }
 }

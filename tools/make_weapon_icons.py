@@ -440,14 +440,14 @@ def chainsaw_review(out_dir):
     return out_dir / 'chainsaw_review.png'
 
 
-ICONS = {'fuel_can': fuel_can, 'flamethrower': flamethrower, 'chainsaw': chainsaw_icon}
+ICONS = {'teliendan/overkill_weapons/fuel_can': fuel_can, 'teliendan/overkill_weapons/flamethrower': flamethrower, 'teliendan/overkill_weapons/chainsaw': chainsaw_icon}
 
 VANILLA = WORKSPACE / 'reference/vanilla/current/resource_packs'
 REFS = {
-    'fuel_can': ['vanilla_1.21.90/textures/items/bucket_empty.png', 'vanilla_1.21.90/textures/items/copper_ingot.png'],
-    'flamethrower': ['vanilla_1.21.90/textures/items/flint_and_steel.png', 'vanilla_1.21.90/textures/items/crossbow_standby.png',
+    'teliendan/overkill_weapons/fuel_can': ['vanilla_1.21.90/textures/items/bucket_empty.png', 'vanilla_1.21.90/textures/items/copper_ingot.png'],
+    'teliendan/overkill_weapons/flamethrower': ['vanilla_1.21.90/textures/items/flint_and_steel.png', 'vanilla_1.21.90/textures/items/crossbow_standby.png',
                      'vanilla_1.21.90/textures/items/spyglass.png'],
-    'chainsaw': ['vanilla_1.21.90/textures/items/iron_axe.png', 'vanilla_1.21.90/textures/items/shears.png'],
+    'teliendan/overkill_weapons/chainsaw': ['vanilla_1.21.90/textures/items/iron_axe.png', 'vanilla_1.21.90/textures/items/shears.png'],
 }
 
 
@@ -515,9 +515,9 @@ def main(argv=None):
     for item in ICONS:
         build(item).save(TEXTURES / f'{item}.png')
         print(f'{item}.png written')
-    (TEXTURES / 'attachables').mkdir(exist_ok=True)
+    (TEXTURES / 'teliendan/overkill_weapons/attachables').mkdir(exist_ok=True)
     for f in range(CHAIN_FRAMES):
-        chainsaw_frame(f).image().save(TEXTURES / f'attachables/chainsaw_run_{f}.png')
+        chainsaw_frame(f).image().save(TEXTURES / f'teliendan/overkill_weapons/attachables/chainsaw_run_{f}.png')
     print(f'attachables/chainsaw_run_0..{CHAIN_FRAMES - 1}.png written (held chainsaw frames)')
     print('Now rebuild the PBR maps: python -I .claude/skills/bedrock-art/scripts/pbr_mers.py build mods/overkill_weapons/tools/pbr_spec.json')
     return 0

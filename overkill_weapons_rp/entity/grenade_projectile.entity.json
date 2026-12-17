@@ -2,16 +2,16 @@
     "format_version": "1.10.0",
     "minecraft:client_entity": {
         "description": {
-            "identifier": "okw:grenade_projectile",
+            "identifier": "tel_overkill:grenade_projectile",
             "materials": { "default": "entity_alphatest" },
-            "textures": { "default": "textures/grenade_thrown" },
+            "textures": { "default": "textures/teliendan/overkill_weapons/grenade_thrown" },
             "geometry": { "default": "geometry.item_sprite" },
             "render_controllers": [ "controller.render.item_sprite" ],
-            "particle_effects": { "trail": "okw:grenade_trail" },
-            "sound_effects": { "pin": "okw.grenade.pin" },
+            "particle_effects": { "trail": "tel_overkill:grenade_trail" },
+            "sound_effects": { "pin": "tel_overkill.grenade.pin" },
             "animations": {
-                "flying": "animation.okw.grenade_projectile.billboard",
-                "trail": "controller.animation.okw.grenade_projectile.trail"
+                "flying": "animation.tel_overkill.grenade_projectile.billboard",
+                "trail": "controller.animation.tel_overkill.grenade_projectile.trail"
             },
             "scripts": {
                 "scale": "1.5",

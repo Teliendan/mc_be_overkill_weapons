@@ -26,17 +26,17 @@ import { blockInReach, hitDistance } from "./ray_reach.js"; // the chainsaw's on
 
 const { world, system } = server;
 
-export const FIRE_SETTING = "okw:flamethrower_fire";
+export const FIRE_SETTING = "tel_overkill:flamethrower_fire";
 // Sounds (owner picks, docs/AUDIO.md): see weapon_sounds.js. A pulse is 5 ticks, so a segment every 2 pulses
 // = 0.5 s; the first segment starts at pulse 2 (0.5 s), over the tail of the 0.7 s ignition.
 export const SOUNDS = {
-  start: okwDef("okw.flamethrower.start"),
-  run: okwDef("okw.flamethrower.run", { everyPulses: 2, firstPulse: 2 }),
-  stop: okwDef("okw.flamethrower.stop"),
+  start: okwDef("tel_overkill.flamethrower.start"),
+  run: okwDef("tel_overkill.flamethrower.run", { everyPulses: 2, firstPulse: 2 }),
+  stop: okwDef("tel_overkill.flamethrower.stop"),
 };
 // The jet: custom particle (RP particles/flame_jet.json). Molang variables: variable.direction (unit view vector) and
 // variable.reach (blocks, shortened to the first solid block on the centre ray). One emitter per pulse.
-const PARTICLE_JET = "okw:flame_jet";
+const PARTICLE_JET = "tel_overkill:flame_jet";
 const JET_SHOT = { x: 0, y: 0, z: 0, dx: 0, dy: 0, dz: 1, reach: 0 }; // reused: nozzle point, aim direction, reach
 const JET_DIRECTION = { x: 0, y: 0, z: 1 }; // reused Molang vector
 const JET_AT = { x: 0, y: 0, z: 0 }; // reused spawn location
@@ -117,7 +117,7 @@ function onPulse(session) {
   try {
     if (runDue(SOUNDS.run, n)) playDef(player, SOUNDS.run);
     spawnJet(dimension, head, origin, dir);
-  } catch (error) { console.error(`okw flame cosmetics failed: ${error}`); }
+  } catch (error) { console.error(`overkill flame cosmetics failed: ${error}`); }
 }
 
 // ---- the visible jet ----

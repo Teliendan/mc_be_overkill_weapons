@@ -1,7 +1,7 @@
 {
   "format_version": "1.21.120",
   "minecraft:local_light_settings": {
-    "okw:charging_station": {
+    "tel_overkill:charging_station": {
       "light_color": "#50EE71",
       "light_type": "static_light"
     }

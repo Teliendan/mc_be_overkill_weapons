@@ -1,7 +1,7 @@
 // Pure Railgun rules (no engine API; tested in tests/rail_rules.mjs). Design: docs/design/railgun.md.
 // The gun's durability bar is its charge: 1 point = 1 shot, damage === max is empty (the item never breaks).
 
-export const RAILGUN = "okw:railgun";
+export const RAILGUN = "tel_overkill:railgun";
 // Hold to charge: the shot is ready after CHARGE_TICKS (2 s); released earlier = no shot, nothing spent.
 export const CHARGE_TICKS = 40;
 // Script zoom while charging (Lothlorien bow: 60 over 0.6 s, owner "zooms well"): absolute FOV, eased linearly

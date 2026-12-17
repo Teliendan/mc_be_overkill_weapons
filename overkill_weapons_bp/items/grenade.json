@@ -2,7 +2,7 @@
     "format_version": "1.26.70",
     "minecraft:item": {
         "description": {
-            "identifier": "okw:grenade",
+            "identifier": "tel_overkill:grenade",
             "menu_category": {
                 "category": "equipment"
             }
@@ -10,7 +10,7 @@
         "components": {
             "minecraft:icon": {
                 "textures": {
-                    "default": "okw:grenade"
+                    "default": "tel_overkill:grenade"
                 }
             },
             "minecraft:max_stack_size": 16,
@@ -18,11 +18,11 @@
                 "do_swing_animation": true
             },
             "minecraft:cooldown": {
-                "category": "okw:grenade",
+                "category": "tel_overkill:grenade",
                 "duration": 0.5
             },
             "minecraft:projectile": {
-                "projectile_entity": "okw:grenade_projectile"
+                "projectile_entity": "tel_overkill:grenade_projectile"
             }
         }
     }

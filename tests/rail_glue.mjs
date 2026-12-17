@@ -26,7 +26,7 @@ async function scenario({ damage = 0, gameMode = "Survival", pvp = true } = {}) 
   mock.fire("startup", { itemComponentRegistry: { registerCustomComponent: () => {} } }, "sysbefore");
   const world = makeWorld();
   const player = makePlayer(world, "p1", { gameMode });
-  player.slots[0] = new Stack("okw:railgun", 1, damage, 20);
+  player.slots[0] = new Stack("tel_overkill:railgun", 1, damage, 20);
   const props = new Map();
   player.getDynamicProperty = (k) => props.get(k);
   player.setDynamicProperty = (k, v) => (v === undefined ? props.delete(k) : props.set(k, v));
@@ -60,21 +60,21 @@ const mobAt = (world, id, z, typeId = "minecraft:zombie", families) => {
   use(player);
   assert.equal(player.fov[0].fov, 50, "zoom starts with the charge");
   assert.equal(player.fov[0].easeOptions.easeType, "Linear");
-  assert.ok(world.log.sounds.includes("okw.railgun.charge_0.self"));
+  assert.ok(world.log.sounds.includes("tel_overkill.railgun.charge_0.self"));
   await mock.advance(40);
-  assert.ok(world.log.sounds.includes("okw.railgun.ready.self"), "ready chime at 2 s");
-  assert.ok(world.log.particles.includes("okw:rail_ready"));
+  assert.ok(world.log.sounds.includes("tel_overkill.railgun.ready.self"), "ready chime at 2 s");
+  assert.ok(world.log.particles.includes("tel_overkill:rail_ready"));
   release(player);
   assert.deepEqual(a.damage.map((d) => d.amount), [30]);
   assert.deepEqual(b.damage.map((d) => d.amount), [30]);
   assert.equal(a.damage[0].options.damagingEntity, player, "the shooter is the attacker");
   assert.equal(off.damage.length, 0);
   assert.equal(player.slots[0].damage, 1, "one shot spent");
-  assert.ok(world.log.particles.includes("okw:rail_beam") && world.log.particles.includes("okw:rail_sparks"));
-  const beamVars = world.log.particleVars[world.log.particles.indexOf("okw:rail_beam")];
+  assert.ok(world.log.particles.includes("tel_overkill:rail_beam") && world.log.particles.includes("tel_overkill:rail_sparks"));
+  const beamVars = world.log.particleVars[world.log.particles.indexOf("tel_overkill:rail_beam")];
   assert.ok(beamVars["variable.length"] > 60, "nothing solid: the beam runs the full range");
   assert.equal(player.fov.at(-1), null, "zoom cleared");
-  assert.equal(world.log.sounds.at(-1), "okw.railgun.shot.self");
+  assert.equal(world.log.sounds.at(-1), "tel_overkill.railgun.shot.self");
   await mock.advance(5);
   assert.deepEqual(errors, []);
   console.log("ok charged shot through two mobs");
@@ -90,9 +90,9 @@ const mobAt = (world, id, z, typeId = "minecraft:zombie", families) => {
   release(player);
   assert.equal(front.damage.length, 1);
   assert.equal(back.damage.length, 0, "behind stone");
-  const beamVars = world.log.particleVars[world.log.particles.indexOf("okw:rail_beam")];
+  const beamVars = world.log.particleVars[world.log.particles.indexOf("tel_overkill:rail_beam")];
   assert.ok(beamVars["variable.length"] < 8, "the beam ends on the wall");
-  assert.equal(world.log.particles.filter((p) => p === "okw:rail_impact").length, 2, "the mob and the wall");
+  assert.equal(world.log.particles.filter((p) => p === "tel_overkill:rail_impact").length, 2, "the mob and the wall");
   console.log("ok wall");
 }
 { // tall grass does not stop it (passable), water does not either
@@ -115,14 +115,14 @@ const mobAt = (world, id, z, typeId = "minecraft:zombie", families) => {
   await mock.advance(2);
   assert.equal(m.damage.length, 0);
   assert.equal(player.slots[0].damage, 0);
-  assert.equal(world.log.sounds.filter((s) => s === "okw.railgun.cancel.self").length, 1, "one power-down, not two");
+  assert.equal(world.log.sounds.filter((s) => s === "tel_overkill.railgun.cancel.self").length, 1, "one power-down, not two");
   use(player);
   await mock.advance(45);
   player.selectedSlotIndex = 1;
   mock.fire("itemStopUse", { source: player, itemStack: undefined, useDuration: 1 });
   await mock.advance(2);
   assert.equal(m.damage.length, 0, "a switch never fires");
-  assert.equal(world.log.sounds.filter((s) => s === "okw.railgun.cancel.self").length, 2);
+  assert.equal(world.log.sounds.filter((s) => s === "tel_overkill.railgun.cancel.self").length, 2);
   assert.equal(player.fov.at(-1), null);
   console.log("ok early release and slot switch");
 }
@@ -135,7 +135,7 @@ const mobAt = (world, id, z, typeId = "minecraft:zombie", families) => {
   mock.fire("itemReleaseUse", { source: player, itemStack: player.slots[0], useDuration: 1 });
   await mock.advance(2);
   assert.equal(m.damage.length, 1);
-  assert.ok(!world.log.sounds.includes("okw.railgun.cancel.self"));
+  assert.ok(!world.log.sounds.includes("tel_overkill.railgun.cancel.self"));
   console.log("ok stop then release");
 }
 { // empty: refused with a click; Creative fires an empty gun without spending
@@ -159,13 +159,13 @@ const mobAt = (world, id, z, typeId = "minecraft:zombie", families) => {
   world.set(0, 65, 0, "minecraft:water");
   assert.equal(use(player).cancel, true);
   await mock.advance(1);
-  assert.ok(world.log.sounds.includes("okw.weapon.water_fizz.self"));
+  assert.ok(world.log.sounds.includes("tel_overkill.weapon.water_fizz.self"));
   const w = await scenario();
   use(w.player);
   await mock.advance(10);
   w.world.set(0, 65, 0, "minecraft:water");
   await mock.advance(5);
-  assert.ok(w.world.log.sounds.includes("okw.weapon.water_fizz.self"));
+  assert.ok(w.world.log.sounds.includes("tel_overkill.weapon.water_fizz.self"));
   assert.notEqual(w.player.selectedSlotIndex, 0, "blinked away");
   await mock.advance(1);
   assert.equal(w.player.selectedSlotIndex, 0, "and back");

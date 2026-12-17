@@ -1,7 +1,7 @@
 [
   {
-    "featureId": "okw:grenade",
-    "id": "okw:grenade/throw",
+    "featureId": "tel_overkill:grenade",
+    "id": "tel_overkill:grenade/throw",
     "text": "Throw it like a snowball (right-click on PC). As it leaves your hand you hear the pin pulled and the spoon spring off. It flies in a slow, visible arc trailing sparks and smoke, so you can see where it will land, and explodes a moment after landing, with a green puff. Each throw in Survival uses up one grenade.",
     "evidence": [
       {
@@ -31,9 +31,9 @@
     ]
   },
   {
-    "featureId": "okw:grenade",
-    "id": "okw:grenade/blast",
-    "text": "The blast hurts everything alive within {{okw:grenade/damage-range}} blocks. Damage is highest at the centre, up to 43 (more than a full health bar), and less with distance and behind cover. Creatures within about 4 blocks are also pushed back. It works underwater and does not start fires or destroy items lying on the ground. It breaks no blocks unless the world setting \"Grenade explosions break blocks\" is on.",
+    "featureId": "tel_overkill:grenade",
+    "id": "tel_overkill:grenade/blast",
+    "text": "The blast hurts everything alive within {{tel_overkill:grenade/damage-range}} blocks. Damage is highest at the centre, up to 43 (more than a full health bar), and less with distance and behind cover. Creatures within about 4 blocks are also pushed back. It works underwater and does not start fires or destroy items lying on the ground. It breaks no blocks unless the world setting \"Grenade explosions break blocks\" is on.",
     "evidence": [
       {
         "path": "overkill_weapons_bp/entities/grenade_projectile.json",
@@ -54,8 +54,8 @@
     ]
   },
   {
-    "featureId": "okw:grenade",
-    "id": "okw:grenade/friendly-fire",
+    "featureId": "tel_overkill:grenade",
+    "id": "tel_overkill:grenade/friendly-fire",
     "text": "Friendly fire: the blast does not pick targets. It hurts you, other players, pets and villagers as well as hostile mobs, so throw it well away from yourself and your friends.",
     "evidence": [
       {
@@ -73,8 +73,8 @@
     ]
   },
   {
-    "featureId": "okw:grenade",
-    "id": "okw:grenade/setting",
+    "featureId": "tel_overkill:grenade",
+    "id": "tel_overkill:grenade/setting",
     "text": "Setting \"Grenade explosions break blocks\": find it under edit world, then the add-on's settings. Off (the default), grenades leave every block intact. On, the blast also breaks blocks near where it lands.",
     "evidence": [
       {
@@ -96,8 +96,8 @@
     ]
   },
   {
-    "featureId": "okw:grenade",
-    "id": "okw:grenade/breaking",
+    "featureId": "tel_overkill:grenade",
+    "id": "tel_overkill:grenade/breaking",
     "text": "With the setting on, the blast is weaker and smaller than TNT's: it breaks soft blocks such as dirt, sand, glass and wood close to the blast and hardly scratches stone. Like TNT, it breaks no blocks underwater, and only some of the broken blocks drop as items. The damage to creatures and how far the blast pushes them stay the same.",
     "evidence": [
       {
@@ -119,8 +119,8 @@
     ]
   },
   {
-    "featureId": "okw:grenade",
-    "id": "okw:grenade/kills",
+    "featureId": "tel_overkill:grenade",
+    "id": "tel_overkill:grenade/kills",
     "text": "A kill by your grenade counts as yours, so you get the XP and the drops that only a player kill gives.",
     "evidence": [
       {
@@ -138,8 +138,8 @@
     ]
   },
   {
-    "featureId": "okw:grenade",
-    "id": "okw:grenade/dispenser",
+    "featureId": "tel_overkill:grenade",
+    "id": "tel_overkill:grenade/dispenser",
     "text": "A dispenser fires grenades too. Its kills are not yours: they give no XP and none of the drops that only a player kill gives.",
     "evidence": [
       {
@@ -157,8 +157,8 @@
     ]
   },
   {
-    "featureId": "okw:flamethrower",
-    "id": "okw:flamethrower/use",
+    "featureId": "tel_overkill:flamethrower",
+    "id": "tel_overkill:flamethrower/use",
     "text": "Hold use for a 4-block jet of burning fuel. Creatures in front of you, up to eight at a time, take 7 fire damage twice a second and catch fire. Mobs that cannot burn, such as blazes and striders, and anyone with Fire Resistance are unharmed.",
     "evidence": [
       {
@@ -180,8 +180,8 @@
     ]
   },
   {
-    "featureId": "okw:flamethrower",
-    "id": "okw:flamethrower/friendly-fire",
+    "featureId": "tel_overkill:flamethrower",
+    "id": "tel_overkill:flamethrower/friendly-fire",
     "text": "Friendly fire: the flame also hurts pets and villagers, and other players while Friendly fire is on in the world settings. Your kills count as yours, with the XP and the drops only a player kill gives.",
     "evidence": [
       {
@@ -203,8 +203,8 @@
     ]
   },
   {
-    "featureId": "okw:flamethrower",
-    "id": "okw:flamethrower/creepers",
+    "featureId": "tel_overkill:flamethrower",
+    "id": "tel_overkill:flamethrower/creepers",
     "text": "A Creeper it hits is lit like with Flint and Steel: it hisses, swells and explodes after its usual fuse unless it dies first, so step back.",
     "evidence": [
       {
@@ -226,8 +226,8 @@
     ]
   },
   {
-    "featureId": "okw:flamethrower",
-    "id": "okw:flamethrower/projectiles",
+    "featureId": "tel_overkill:flamethrower",
+    "id": "tel_overkill:flamethrower/projectiles",
     "text": "Snowballs, a Frostbite's Ice Balls and Llama spit that fly into the jet boil away with a fizz, and arrows burn up, even arrows stuck in the ground, so the jet shields you from Skeletons and Snow Golems. A Grenade in the jet explodes right there, so keep your distance. Eggs, potions, tridents and other projectiles are not affected.",
     "evidence": [
       {
@@ -253,8 +253,8 @@
     ]
   },
   {
-    "featureId": "okw:flamethrower",
-    "id": "okw:flamethrower/fire",
+    "featureId": "tel_overkill:flamethrower",
+    "id": "tel_overkill:flamethrower/fire",
     "text": "The burning fuel sets fire where it lands, on stone as well as on wood, like Flint and Steel, and that fire spreads to flammable blocks nearby. It never lights the space within about one and a half blocks of you, even when you aim at something just beyond it. The world setting \"Flamethrower sets blocks on fire\" turns all of this off.",
     "evidence": [
       {
@@ -276,8 +276,8 @@
     ]
   },
   {
-    "featureId": "okw:flamethrower",
-    "id": "okw:flamethrower/burning",
+    "featureId": "tel_overkill:flamethrower",
+    "id": "tel_overkill:flamethrower/burning",
     "text": "With the setting on, steady aim on one spot starts a fire within a second or two, a short burst now and then. On stone and other blocks that do not burn it goes out by itself. On Netherrack and Magma Blocks it keeps burning, and on top of Soul Sand and Soul Soil it is soul fire.",
     "evidence": [
       {
@@ -303,8 +303,8 @@
     ]
   },
   {
-    "featureId": "okw:flamethrower",
-    "id": "okw:flamethrower/lighting",
+    "featureId": "tel_overkill:flamethrower",
+    "id": "tel_overkill:flamethrower/lighting",
     "text": "Grass, flowers and other flammable plants catch from the fire beside them and burn away. The flame also lights campfires and candles, sets off TNT, and lights a Nether Portal when you aim into a finished Obsidian frame.",
     "evidence": [
       {
@@ -330,8 +330,8 @@
     ]
   },
   {
-    "featureId": "okw:flamethrower",
-    "id": "okw:flamethrower/no-fire",
+    "featureId": "tel_overkill:flamethrower",
+    "id": "tel_overkill:flamethrower/no-fire",
     "text": "It changes no blocks in Adventure mode. It starts no fires underwater, in rain that falls on the spot, or while the fire spread game rule is off.",
     "evidence": [
       {
@@ -357,8 +357,8 @@
     ]
   },
   {
-    "featureId": "okw:flamethrower",
-    "id": "okw:flamethrower/setting",
+    "featureId": "tel_overkill:flamethrower",
+    "id": "tel_overkill:flamethrower/setting",
     "text": "Setting \"Flamethrower sets blocks on fire\": find it under edit world, then the add-on's settings. On (the default), the flame sets fire to any block it hits, like Flint and Steel. Off, the flame still hurts and burns creatures, lights Creepers and burns projectiles, but leaves every block alone.",
     "evidence": [
       {
@@ -384,8 +384,8 @@
     ]
   },
   {
-    "featureId": "okw:flamethrower",
-    "id": "okw:flamethrower/fuel",
+    "featureId": "tel_overkill:flamethrower",
+    "id": "tel_overkill:flamethrower/fuel",
     "text": "It burns fuel from its durability bar while it runs, even when it hits nothing, and a full tank lasts one minute. To refuel, hold use on the empty Flamethrower with Fuel Cans in your inventory; a full tank takes two seconds. In Creative it uses no fuel.",
     "evidence": [
       {
@@ -415,8 +415,8 @@
     ]
   },
   {
-    "featureId": "okw:flamethrower",
-    "id": "okw:flamethrower/slowdown",
+    "featureId": "tel_overkill:flamethrower",
+    "id": "tel_overkill:flamethrower/slowdown",
     "text": "While it runs you move at 70% of your normal speed.",
     "evidence": [
       {
@@ -438,8 +438,8 @@
     ]
   },
   {
-    "featureId": "okw:flamethrower",
-    "id": "okw:flamethrower/melting",
+    "featureId": "tel_overkill:flamethrower",
+    "id": "tel_overkill:flamethrower/melting",
     "text": "The block the flame hits melts after a quarter of a second of steady aim. Ice and Frost Walker ice become water (nothing in the Nether); snow layers, Snow Blocks and Powder Snow vanish. Icicles break, except their top segment, and what hangs below falls. Packed Ice, Blue Ice, Brittle Ice and the new snow and ice bricks never melt. A Wet Sponge dries the same way, with steam. This works with fire spread off.",
     "evidence": [
       {
@@ -465,8 +465,8 @@
     ]
   },
   {
-    "featureId": "okw:flamethrower",
-    "id": "okw:flamethrower/water",
+    "featureId": "tel_overkill:flamethrower",
+    "id": "tel_overkill:flamethrower/water",
     "text": "The flame stops at walls but passes through water: it melts ice below the surface yet lights nothing under water. With your head under water it does not run at all: you cannot start it there, and diving while it runs switches it off with a fizz. Press again after surfacing.",
     "evidence": [
       {
@@ -488,8 +488,8 @@
     ]
   },
   {
-    "featureId": "okw:flamethrower",
-    "id": "okw:flamethrower/tool",
+    "featureId": "tel_overkill:flamethrower",
+    "id": "tel_overkill:flamethrower/tool",
     "text": "Left-click is a plain punch that never wears it down. It cannot be enchanted or repaired on an anvil.",
     "evidence": [
       {
@@ -511,8 +511,8 @@
     ]
   },
   {
-    "featureId": "okw:chainsaw",
-    "id": "okw:chainsaw/use",
+    "featureId": "tel_overkill:chainsaw",
+    "id": "tel_overkill:chainsaw/use",
     "text": "Hold use and aim at a block an axe breaks quickly, such as wood, planks, doors, fences, chests, vines or glow lichen, or at leaves, weeping, twisting or cave vines, or a cobweb. Keep it there for about a third of a second and the block breaks.",
     "evidence": [
       {
@@ -530,8 +530,8 @@
     ]
   },
   {
-    "featureId": "okw:chainsaw",
-    "id": "okw:chainsaw/drops",
+    "featureId": "tel_overkill:chainsaw",
+    "id": "tel_overkill:chainsaw/drops",
     "text": "It drops what the block drops with the right tool: leaves sometimes give a sapling, sticks or an apple but never themselves, and a cobweb gives string, as with a sword.",
     "evidence": [
       {
@@ -549,8 +549,8 @@
     ]
   },
   {
-    "featureId": "okw:chainsaw",
-    "id": "okw:chainsaw/aim",
+    "featureId": "tel_overkill:chainsaw",
+    "id": "tel_overkill:chainsaw/aim",
     "text": "It cuts one block at a time and does not fell whole trees. It aims past tall grass, flowers and torches at the block behind them. It cuts your house as readily as a tree, so mind where you aim. It cuts nothing in Adventure mode.",
     "evidence": [
       {
@@ -568,8 +568,8 @@
     ]
   },
   {
-    "featureId": "okw:chainsaw",
-    "id": "okw:chainsaw/creatures",
+    "featureId": "tel_overkill:chainsaw",
+    "id": "tel_overkill:chainsaw/creatures",
     "text": "Creatures take 8 damage twice a second: every creature in front of you within the saw's reach, up to four at once, a whole line of them included. Tall grass and flowers do not shield them; walls do.",
     "evidence": [
       {
@@ -587,8 +587,8 @@
     ]
   },
   {
-    "featureId": "okw:chainsaw",
-    "id": "okw:chainsaw/friendly-fire",
+    "featureId": "tel_overkill:chainsaw",
+    "id": "tel_overkill:chainsaw/friendly-fire",
     "text": "Friendly fire: the saw also hurts pets and villagers, and other players while Friendly fire is on in the world settings. Your kills count as yours, with the XP and the drops only a player kill gives.",
     "evidence": [
       {
@@ -606,8 +606,8 @@
     ]
   },
   {
-    "featureId": "okw:chainsaw",
-    "id": "okw:chainsaw/reach",
+    "featureId": "tel_overkill:chainsaw",
+    "id": "tel_overkill:chainsaw/reach",
     "text": "It cuts blocks as far as an axe reaches and hits creatures as far as a sword reaches, so its reach depends on your game mode and screen.",
     "evidence": [
       {
@@ -625,8 +625,8 @@
     ]
   },
   {
-    "featureId": "okw:chainsaw",
-    "id": "okw:chainsaw/fuel",
+    "featureId": "tel_overkill:chainsaw",
+    "id": "tel_overkill:chainsaw/fuel",
     "text": "It burns fuel from its durability bar while it runs, even when it hits nothing, and a full tank lasts one minute. To refuel, hold use on the empty Chainsaw with Fuel Cans in your inventory; a full tank takes two seconds. In Creative it uses no fuel.",
     "evidence": [
       {
@@ -656,8 +656,8 @@
     ]
   },
   {
-    "featureId": "okw:chainsaw",
-    "id": "okw:chainsaw/slowdown",
+    "featureId": "tel_overkill:chainsaw",
+    "id": "tel_overkill:chainsaw/slowdown",
     "text": "While it runs you move at 60% of your normal speed, slower than with the Flamethrower.",
     "evidence": [
       {
@@ -675,8 +675,8 @@
     ]
   },
   {
-    "featureId": "okw:chainsaw",
-    "id": "okw:chainsaw/water",
+    "featureId": "tel_overkill:chainsaw",
+    "id": "tel_overkill:chainsaw/water",
     "text": "With your head under water it does not run at all: you cannot start it there, and diving while it runs switches it off with a fizz. Press again after surfacing.",
     "evidence": [
       {
@@ -694,8 +694,8 @@
     ]
   },
   {
-    "featureId": "okw:chainsaw",
-    "id": "okw:chainsaw/tool",
+    "featureId": "tel_overkill:chainsaw",
+    "id": "tel_overkill:chainsaw/tool",
     "text": "Left-click is a plain punch that never wears it down. It cannot be enchanted or repaired on an anvil.",
     "evidence": [
       {
@@ -713,8 +713,8 @@
     ]
   },
   {
-    "featureId": "okw:fuel_can",
-    "id": "okw:fuel_can/refill",
+    "featureId": "tel_overkill:fuel_can",
+    "id": "tel_overkill:fuel_can/refill",
     "text": "A Fuel Can holds one full tank for a Flamethrower or a Chainsaw; its durability bar shows the fuel left.",
     "evidence": [
       {
@@ -732,8 +732,8 @@
     ]
   },
   {
-    "featureId": "okw:fuel_can",
-    "id": "okw:fuel_can/from-inventory",
+    "featureId": "tel_overkill:fuel_can",
+    "id": "tel_overkill:fuel_can/from-inventory",
     "text": "The easiest way to refuel: hold use on an empty weapon with Fuel Cans in your inventory. Fuel flows from your emptiest can first, on to the next one if that runs out, and the weapon's bar fills; a full tank takes two seconds.",
     "evidence": [
       {
@@ -751,8 +751,8 @@
     ]
   },
   {
-    "featureId": "okw:fuel_can",
-    "id": "okw:fuel_can/pour",
+    "featureId": "tel_overkill:fuel_can",
+    "id": "tel_overkill:fuel_can/pour",
     "text": "You can also hold use with a Fuel Can in your hand to pour it into the emptiest weapon in your hotbar: both bars move as the fuel flows. A pour stops when the weapon is full, when the can is empty or when you let go, and the weapon keeps what it got. One press is one pour: release and press again for the next weapon. With nothing to refuel it only clicks.",
     "evidence": [
       {
@@ -770,8 +770,8 @@
     ]
   },
   {
-    "featureId": "okw:fuel_can",
-    "id": "okw:fuel_can/empty",
+    "featureId": "tel_overkill:fuel_can",
+    "id": "tel_overkill:fuel_can/empty",
     "text": "A can poured dry breaks and is gone. Fuel Cans do not stack and are never refilled. While you pour, you move at half your normal speed.",
     "evidence": [
       {
@@ -789,9 +789,9 @@
     ]
   },
   {
-    "featureId": "okw:railgun",
-    "id": "okw:railgun/charging",
-    "text": "Hold use to charge it: a green bar along the gun fills over {{okw:railgun/charge}} seconds while your view zooms in and you move slower. When it is full it locks with a click and a deeper hum and you see green sparks, and it stays charged for as long as you hold. Release to fire.",
+    "featureId": "tel_overkill:railgun",
+    "id": "tel_overkill:railgun/charging",
+    "text": "Hold use to charge it: a green bar along the gun fills over {{tel_overkill:railgun/charge}} seconds while your view zooms in and you move slower. When it is full it locks with a click and a deeper hum and you see green sparks, and it stays charged for as long as you hold. Release to fire.",
     "evidence": [
       {
         "path": "overkill_weapons_bp/items/railgun.json",
@@ -808,9 +808,9 @@
     ]
   },
   {
-    "featureId": "okw:railgun",
-    "id": "okw:railgun/shot",
-    "text": "The shot is an instant green beam up to {{okw:railgun/range}} blocks long. It passes through creatures and hurts each one in its line, up to ten, for {{okw:railgun/damage}} damage: enough to kill a Ghast, Blaze, Skeleton or Wither Skeleton in one hit. Solid blocks stop it; tall grass, flowers and water do not.",
+    "featureId": "tel_overkill:railgun",
+    "id": "tel_overkill:railgun/shot",
+    "text": "The shot is an instant green beam up to {{tel_overkill:railgun/range}} blocks long. It passes through creatures and hurts each one in its line, up to ten, for {{tel_overkill:railgun/damage}} damage: enough to kill a Ghast, Blaze, Skeleton or Wither Skeleton in one hit. Solid blocks stop it; tall grass, flowers and water do not.",
     "evidence": [
       {
         "path": "overkill_weapons_bp/scripts/rail_rules.js",
@@ -823,8 +823,8 @@
     ]
   },
   {
-    "featureId": "okw:railgun",
-    "id": "okw:railgun/friendly-fire",
+    "featureId": "tel_overkill:railgun",
+    "id": "tel_overkill:railgun/friendly-fire",
     "text": "Friendly fire: the beam also hurts pets and villagers in its line, and other players while Friendly fire is on in the world settings. Your kills count as yours, with the XP and the drops only a player kill gives.",
     "evidence": [
       {
@@ -838,8 +838,8 @@
     ]
   },
   {
-    "featureId": "okw:railgun",
-    "id": "okw:railgun/fireballs",
+    "featureId": "tel_overkill:railgun",
+    "id": "tel_overkill:railgun/fireballs",
     "text": "The beam destroys Ghast and Blaze fireballs it crosses, so a well-aimed shot stops one in the air. An End Crystal it hits explodes.",
     "evidence": [
       {
@@ -853,8 +853,8 @@
     ]
   },
   {
-    "featureId": "okw:railgun",
-    "id": "okw:railgun/cancel",
+    "featureId": "tel_overkill:railgun",
+    "id": "tel_overkill:railgun/cancel",
     "text": "Let go before the bar is full, switch slots or drop the gun, and nothing fires: the charge winds down and no shot is spent.",
     "evidence": [
       {
@@ -868,9 +868,9 @@
     ]
   },
   {
-    "featureId": "okw:railgun",
-    "id": "okw:railgun/ammo",
-    "text": "Each shot uses one of its {{okw:railgun/shots}} charges from its durability bar. Empty, it only clicks. Recharge it in a Charging Station; nothing else refills it. In Creative it uses no charge.",
+    "featureId": "tel_overkill:railgun",
+    "id": "tel_overkill:railgun/ammo",
+    "text": "Each shot uses one of its {{tel_overkill:railgun/shots}} charges from its durability bar. Empty, it only clicks. Recharge it in a Charging Station; nothing else refills it. In Creative it uses no charge.",
     "evidence": [
       {
         "path": "overkill_weapons_bp/items/railgun.json",
@@ -887,8 +887,8 @@
     ]
   },
   {
-    "featureId": "okw:railgun",
-    "id": "okw:railgun/water",
+    "featureId": "tel_overkill:railgun",
+    "id": "tel_overkill:railgun/water",
     "text": "With your head under water it does not charge: you cannot start it there, and diving while charging stops it with a fizz. Shooting into water from above works.",
     "evidence": [
       {
@@ -906,8 +906,8 @@
     ]
   },
   {
-    "featureId": "okw:railgun",
-    "id": "okw:railgun/tool",
+    "featureId": "tel_overkill:railgun",
+    "id": "tel_overkill:railgun/tool",
     "text": "Left-click is a plain punch that never wears it down. It cannot be enchanted or repaired on an anvil.",
     "evidence": [
       {
@@ -917,8 +917,8 @@
     ]
   },
   {
-    "featureId": "okw:charging_station",
-    "id": "okw:charging_station/place",
+    "featureId": "tel_overkill:charging_station",
+    "id": "tel_overkill:charging_station/place",
     "text": "Place it like a Piston: its display faces you, sideways, up or down. When it faces up or down, the gun on it lines up with the way you face. Pistons cannot move it.",
     "evidence": [
       {
@@ -928,8 +928,8 @@
     ]
   },
   {
-    "featureId": "okw:charging_station",
-    "id": "okw:charging_station/use",
+    "featureId": "tel_overkill:charging_station",
+    "id": "tel_overkill:charging_station/use",
     "text": "Use it while holding a Railgun to put the gun in. Use it again, with anything in your hand, to take the gun out: it goes to your empty hand, else into your inventory, else drops on top. The gun keeps its charge and its name.",
     "evidence": [
       {
@@ -943,9 +943,9 @@
     ]
   },
   {
-    "featureId": "okw:charging_station",
-    "id": "okw:charging_station/charge",
-    "text": "A gun inside gains one shot every {{okw:charging_station/per-shot}} seconds, so an empty Railgun is full in four minutes. Like a furnace, it charges only while you are nearby and its area is loaded; it pauses while you are away.",
+    "featureId": "tel_overkill:charging_station",
+    "id": "tel_overkill:charging_station/charge",
+    "text": "A gun inside gains one shot every {{tel_overkill:charging_station/per-shot}} seconds, so an empty Railgun is full in four minutes. Like a furnace, it charges only while you are nearby and its area is loaded; it pauses while you are away.",
     "evidence": [
       {
         "path": "overkill_weapons_bp/blocks/charging_station.json",
@@ -958,8 +958,8 @@
     ]
   },
   {
-    "featureId": "okw:charging_station",
-    "id": "okw:charging_station/display",
+    "featureId": "tel_overkill:charging_station",
+    "id": "tel_overkill:charging_station/display",
     "text": "You see the gun lying on its display the way an Item Frame shows an item, its charge as five green segments in one corner (one per four shots) and a lamp in the other: dark when empty, pulsing green while charging, bright green with a soft rising tone when full. It gives off a little light while it holds a gun. With Vibrant Visuals on, that light is green.",
     "evidence": [
       {
@@ -981,8 +981,8 @@
     ]
   },
   {
-    "featureId": "okw:charging_station",
-    "id": "okw:charging_station/break",
+    "featureId": "tel_overkill:charging_station",
+    "id": "tel_overkill:charging_station/break",
     "text": "Breaking the station drops it and the gun inside, with the gun's charge and name.",
     "evidence": [
       {
@@ -996,8 +996,8 @@
     ]
   },
   {
-    "featureId": "okw:charging_station",
-    "id": "okw:charging_station/note-block",
+    "featureId": "tel_overkill:charging_station",
+    "id": "tel_overkill:charging_station/note-block",
     "text": "A note block on top of the station plays the iron xylophone, as it does on a Block of Iron.",
     "evidence": [
       {

@@ -1,7 +1,7 @@
 {
     "format_version": "1.10.0",
     "animation_controllers": {
-        "controller.animation.okw.grenade_projectile.trail": {
+        "controller.animation.tel_overkill.grenade_projectile.trail": {
             "states": {
                 "default": {
                     "particle_effects": [ { "effect": "trail" } ],

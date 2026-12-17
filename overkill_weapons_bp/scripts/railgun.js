@@ -16,24 +16,24 @@ const { world, system } = server;
 
 // Sounds (placeholders from vanilla files under mod ids, docs/design/railgun.md section 7); each has its `.self` twin.
 export const SOUNDS = {
-  charge: [0, 1, 2, 3].map((k) => okwDef(`okw.railgun.charge_${k}`)), // CHARGE_SEGMENTS spin-up clips
-  ready: okwDef("okw.railgun.ready"),
-  hum: okwDef("okw.railgun.hum"),
-  shot: okwDef("okw.railgun.shot"),
-  cancel: okwDef("okw.railgun.cancel"),
+  charge: [0, 1, 2, 3].map((k) => okwDef(`tel_overkill.railgun.charge_${k}`)), // CHARGE_SEGMENTS spin-up clips
+  ready: okwDef("tel_overkill.railgun.ready"),
+  hum: okwDef("tel_overkill.railgun.hum"),
+  shot: okwDef("tel_overkill.railgun.shot"),
+  cancel: okwDef("tel_overkill.railgun.cancel"),
 };
 const SOUND_EMPTY_CLICK = "random.click";
-const SOUND_WATER = "okw.weapon.water_fizz.self"; // the shared under-water refusal (docs/AUDIO.md)
+const SOUND_WATER = "tel_overkill.weapon.water_fizz.self"; // the shared under-water refusal (docs/AUDIO.md)
 const CLICK_GAP_TICKS = 10; // a refused press repeats while the button is held
 
 // Particles (RP particles/rail_*.json). Molang: variable.direction (unit), variable.length, variable.count.
-const PARTICLE_BEAM = "okw:rail_beam";
-const PARTICLE_SPARKS = "okw:rail_sparks";
-const PARTICLE_IMPACT = "okw:rail_impact";
-const PARTICLE_READY = "okw:rail_ready";
+const PARTICLE_BEAM = "tel_overkill:rail_beam";
+const PARTICLE_SPARKS = "tel_overkill:rail_sparks";
+const PARTICLE_IMPACT = "tel_overkill:rail_impact";
+const PARTICLE_READY = "tel_overkill:rail_ready";
 
 // The zoom is an FOV override that outlives the script (a reload mid-charge): a player marker says one is set.
-const ZOOM_PROPERTY = "okw:rail_zoom";
+const ZOOM_PROPERTY = "tel_overkill:rail_zoom";
 
 // The wall: solid blocks only, passable blocks and liquids skipped (grass, flowers, water and lava surfaces do not stop the
 // beam). maxDistance is the step budget set by blockInReach.
@@ -51,7 +51,7 @@ const lastClick = new Map(); // player id -> tick
 let interval;
 
 system.beforeEvents.startup.subscribe(({ itemComponentRegistry }) => {
-  itemComponentRegistry.registerCustomComponent("okw:railgun", {
+  itemComponentRegistry.registerCustomComponent("tel_overkill:railgun", {
     // A punch must never cost a shot (the engine takes 2 durability per hit with an item that has no damage component).
     onBeforeDurabilityDamage(event) { event.durabilityDamage = 0; },
   });
@@ -89,7 +89,7 @@ function zoomIn(player) {
     player.setDynamicProperty(ZOOM_PROPERTY, true);
     // EaseOptions.easeType is the EasingType enum; its Linear member serializes as "Linear" (custom-bow-polish.md).
     player.camera.setFov({ fov: ZOOM_FOV, easeOptions: { easeTime: ZOOM_SECONDS, easeType: "Linear" } });
-  } catch (error) { console.warn(`okw railgun zoom failed: ${error}`); }
+  } catch (error) { console.warn(`overkill railgun zoom failed: ${error}`); }
 }
 
 function zoomOut(player) {
@@ -194,7 +194,7 @@ function fire(session) {
   }
   spendCharge(session);
   // cosmetics last and guarded: a failed particle or sound never undoes the shot
-  try { beam(dimension, eye, dir, wall, !!wallHit, impacts); } catch (error) { console.error(`okw railgun beam failed: ${error}`); }
+  try { beam(dimension, eye, dir, wall, !!wallHit, impacts); } catch (error) { console.error(`overkill railgun beam failed: ${error}`); }
   playDef(player, SOUNDS.shot);
 }
 

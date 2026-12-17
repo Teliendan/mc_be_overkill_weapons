@@ -2,10 +2,10 @@
     "format_version": "1.10.0",
     "particle_effect": {
         "description": {
-            "identifier": "okw:sawdust",
+            "identifier": "tel_overkill:sawdust",
             "basic_render_parameters": {
                 "material": "particles_alpha",
-                "texture": "textures/particle/okw_sawdust"
+                "texture": "textures/teliendan/overkill_weapons/particle/okw_sawdust"
             }
         },
         "components": {

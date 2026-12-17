@@ -2,7 +2,7 @@
     "format_version": "1.26.70",
     "minecraft:item": {
         "description": {
-            "identifier": "okw:chainsaw",
+            "identifier": "tel_overkill:chainsaw",
             "menu_category": {
                 "category": "equipment"
             }
@@ -10,7 +10,7 @@
         "components": {
             "minecraft:icon": {
                 "textures": {
-                    "default": "okw:chainsaw"
+                    "default": "tel_overkill:chainsaw"
                 }
             },
             "minecraft:max_stack_size": 1,
@@ -22,7 +22,7 @@
                 "movement_modifier": 0.6
             },
             "minecraft:hand_equipped": true,
-            "okw:fuel_weapon": {}
+            "tel_overkill:fuel_weapon": {}
         }
     }
 }

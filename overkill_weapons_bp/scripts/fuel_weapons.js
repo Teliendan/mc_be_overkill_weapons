@@ -23,20 +23,20 @@ import { okwDef, playDef } from "./weapon_sounds.js";
 // (in use, with fuel, head not under water) the optional onTick runs every tick (the flame's projectile check), then onPulse
 // every `period` ticks, staggered per player by session.phase;
 // `session.fx` is the effect's own scratch state. Sounds: see weapon_sounds.js.
-const EFFECTS = { "okw:flamethrower": flamethrower, "okw:chainsaw": saw };
+const EFFECTS = { "tel_overkill:flamethrower": flamethrower, "tel_overkill:chainsaw": saw };
 let nextPhase = 0;
 for (const effect of Object.values(EFFECTS)) effect.init?.();
 
 // A pour starts (Fuel Can or reload): vanilla's lava-bucket files as a mod sound at volume 2.0 with its is3D:false twin for
 // the user, through playDef so players nearby hear it at the head (owner: plain bucket.fill_lava too quiet;
 // docs/AUDIO.md, Pouring).
-const SOUND_POUR = okwDef("okw.fuel.pour");
+const SOUND_POUR = okwDef("tel_overkill.fuel.pour");
 // Placeholder sounds, vanilla ids played to the user only (final audio comes with the art).
 const SOUND_RELOAD_DONE = "fire.ignite"; // a pour filled the tank
 const SOUND_CAN_EMPTY = "random.break"; // a Fuel Can poured dry is used up: vanilla's sound of a tool breaking at the end of its durability
 const SOUND_EMPTY_CLICK = "random.click";
 const SOUND_SPUTTER = "random.fizz"; // ran dry mid-hold
-const SOUND_WATER = "okw.weapon.water_fizz.self"; // the user's is3D:false twin (docs/AUDIO.md); a use refused or stalled with the head under water (owner pick F-fizz-1)
+const SOUND_WATER = "tel_overkill.weapon.water_fizz.self"; // the user's is3D:false twin (docs/AUDIO.md); a use refused or stalled with the head under water (owner pick F-fizz-1)
 // Done signal: a short vanilla puff at hand height.
 const PARTICLE_DONE = "minecraft:basic_smoke_particle";
 // A refused press repeats while the button is held: click at most this often per player.
@@ -47,12 +47,12 @@ const lastClick = new Map(); // player id -> tick
 let interval;
 
 system.beforeEvents.startup.subscribe(({ itemComponentRegistry }) => {
-  itemComponentRegistry.registerCustomComponent("okw:fuel_weapon", {
+  itemComponentRegistry.registerCustomComponent("tel_overkill:fuel_weapon", {
     // Punching must never wear or break the weapon (the engine would take 2 durability per hit).
     onBeforeDurabilityDamage(event) { event.durabilityDamage = 0; },
   });
   // Fuel Can: its durability bar is its fuel, so a punch must not cost any either.
-  itemComponentRegistry.registerCustomComponent("okw:fuel_can", {
+  itemComponentRegistry.registerCustomComponent("tel_overkill:fuel_can", {
     onBeforeDurabilityDamage(event) { event.durabilityDamage = 0; },
   });
 });
@@ -168,7 +168,7 @@ function endUse(player, slot) {
 function runEffect(session, hook) {
   const effect = EFFECTS[session.type];
   if (!effect?.[hook]) return;
-  try { effect[hook](session); } catch (error) { console.error(`okw effect ${hook} failed: ${error}`); }
+  try { effect[hook](session); } catch (error) { console.error(`overkill effect ${hook} failed: ${error}`); }
 }
 
 function onTick() {

@@ -11,14 +11,14 @@ Fuel, session loop, pouring, under-water stop, block-ray reach and numbers: [wea
   the user. Players only while `pvp` is not false; the user is skipped.
 - **Block rays**: a centre ray plus two at 8 degrees rotating 60 degrees per pulse, reach 4, passable blocks included, liquids skipped
   (water left by a melt stopped the next ray). A ray that hits fire is cast again solid-only so a burning cell does not shield what is behind.
-- **Jet** `okw:flame_jet`: once per pulse from a cosmetic nozzle (0.35 right, 0.3 down, 0.5 forward of the eye) to the centre ray's end,
+- **Jet** `tel_overkill:flame_jet`: once per pulse from a cosmetic nozzle (0.35 right, 0.3 down, 0.5 forward of the eye) to the centre ray's end,
   shortened by `JET_TIP` 0.5. Logic first; particles and sounds in a `try`.
 - **Ignition = real fire like flint and steel** (owner reversed an earlier burn table): the engine decides what burns, spreads and dies
   by each block's `minecraft:flammable`, so add-on blocks work without a list (the API cannot read flammability). Each distinct block hit
   rolls `IGNITE_CHANCE` 0.15 per pulse (owner lowered it from 0.25 after testing). Kinds by id string: `tnt`, `campfire`, `candle` (extras:
   lit or primed at once, no roll, D8), `surface` (everything else). A surface hit puts `minecraft:fire` into the cell the ray came through
   (the hit block is never replaced); soul fire on top of soul sand and soul soil. One placement per pulse. Gates: setting
-  `okw:flamethrower_fire` (default on), not Adventure/Spectator, `doFireTick` not false (D1), the cell is air, not liquid, not waterlogged, no
+  `tel_overkill:flamethrower_fire` (default on), not Adventure/Spectator, `doFireTick` not false (D1), the cell is air, not liquid, not waterlogged, no
   rain on it, not within 1.5 of the user (`tooCloseToBody`). [in game]: a stone wall's side fire vanishes, a stone floor burns out,
   Lothlorien flowers and elven rope catch, soul sand gives soul fire, netherrack keeps burning; fire in an obsidian frame lights a Nether
   portal natively.

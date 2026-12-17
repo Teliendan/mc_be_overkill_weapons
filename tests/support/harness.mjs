@@ -86,7 +86,7 @@ export function harness(packSettings = {}) {
       return true;
     },
   });
-  const projectile = (id = "grenade-1", typeId = "okw:grenade_projectile") => ({
+  const projectile = (id = "grenade-1", typeId = "tel_overkill:grenade_projectile") => ({
     id, typeId, isValid: true,
     clearVelocity() { record("stop", {}); },
     teleport(location) { record("land", location); },

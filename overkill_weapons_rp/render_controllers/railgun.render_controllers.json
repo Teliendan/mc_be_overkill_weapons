@@ -1,7 +1,7 @@
 {
     "format_version": "1.10.0",
     "render_controllers": {
-        "controller.render.okw.railgun": {
+        "controller.render.tel_overkill.railgun": {
             "arrays": {
                 "textures": {
                     "array.okw_charge_frames": [

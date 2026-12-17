@@ -3,7 +3,7 @@
   "minecraft:geometry": [
     {
       "description": {
-        "identifier": "geometry.okw_flamethrower",
+        "identifier": "geometry.tel_overkill.flamethrower",
         "texture_width": 16.0,
         "texture_height": 16.0
       },

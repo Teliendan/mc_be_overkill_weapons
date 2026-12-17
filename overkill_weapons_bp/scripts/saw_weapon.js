@@ -17,14 +17,14 @@ const { world } = server;
 // = 0.5 s; the first segment waits for the 1.0 s rev-up (pulse 5 = 0.5 s in, overlapping its tail). While the saw is on a
 // cuttable block the segment is `cut` (the engine under load) instead of `run`.
 export const SOUNDS = {
-  start: okwDef("okw.chainsaw.start"),
-  run: okwDef("okw.chainsaw.run", { everyPulses: 5, firstPulse: 5 }),
-  cut: okwDef("okw.chainsaw.cut", { everyPulses: 5, firstPulse: 5 }),
-  stop: okwDef("okw.chainsaw.stop"),
+  start: okwDef("tel_overkill.chainsaw.start"),
+  run: okwDef("tel_overkill.chainsaw.run", { everyPulses: 5, firstPulse: 5 }),
+  cut: okwDef("tel_overkill.chainsaw.cut", { everyPulses: 5, firstPulse: 5 }),
+  stop: okwDef("tel_overkill.chainsaw.stop"),
 };
 // Sawdust: custom particle (RP particles/sawdust.json), a short spray of wood bits and a few sparks from the cut point.
 // Molang variable.normal = the outward normal of the face being cut (the spray leaves along it).
-const PARTICLE_DUST = "okw:sawdust";
+const PARTICLE_DUST = "tel_overkill:sawdust";
 const FACE_NORMAL = {
   Up: [0, 1, 0], Down: [0, -1, 0], East: [1, 0, 0], West: [-1, 0, 0], North: [0, 0, -1], South: [0, 0, 1],
 };
@@ -111,7 +111,7 @@ function cutBlock(player, dimension, fx, gameMode, reach) {
     const variables = hooks.newMolangMap();
     variables.setVector3("variable.normal", { x: normal[0], y: normal[1], z: normal[2] });
     dimension.spawnParticle(PARTICLE_DUST, DUST, variables);
-  } catch (error) { console.error(`okw saw cosmetics failed: ${error}`); }
+  } catch (error) { console.error(`overkill saw cosmetics failed: ${error}`); }
 }
 
 // ---- mobs ----

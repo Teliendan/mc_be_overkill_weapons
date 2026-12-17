@@ -2,7 +2,7 @@
     "format_version": "1.20.10",
     "minecraft:recipe_shaped": {
         "description": {
-            "identifier": "okw:railgun_recipe"
+            "identifier": "tel_overkill:railgun_recipe"
         },
         "tags": [
             "crafting_table"
@@ -35,7 +35,7 @@
             }
         ],
         "result": {
-            "item": "okw:railgun",
+            "item": "tel_overkill:railgun",
             "count": 1
         }
     }

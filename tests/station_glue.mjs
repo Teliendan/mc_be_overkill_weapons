@@ -13,7 +13,7 @@ server.ItemStack.prototype.getComponent = function (id) {
   return this.durability;
 };
 const gun = (damage, name) => {
-  const s = new server.ItemStack("okw:railgun");
+  const s = new server.ItemStack("tel_overkill:railgun");
   s.getComponent("minecraft:durability").damage = damage;
   if (name) s.nameTag = name;
   return s;
@@ -25,8 +25,8 @@ async function scenario() {
   await import(`../overkill_weapons_bp/scripts/station.js?run=${Math.random()}`);
   const registered = {};
   mock.fire("startup", { blockComponentRegistry: { registerCustomComponent: (id, c) => { registered[id] = c; } } }, "sysbefore");
-  assert.deepEqual(Object.keys(registered).sort(), ["okw:charging_station", "okw:station_charger"]);
-  ({ "okw:charging_station": component, "okw:station_charger": charger } = registered);
+  assert.deepEqual(Object.keys(registered).sort(), ["tel_overkill:charging_station", "tel_overkill:station_charger"]);
+  ({ "tel_overkill:charging_station": component, "tel_overkill:station_charger": charger } = registered);
   assert.ok(!component.onTick, "the use/break component never ticks: it sits on states without minecraft:tick");
   const dimension = mock.dimension();
   const log = { sounds: [], particles: [], items: [] };
@@ -34,7 +34,7 @@ async function scenario() {
   dimension.spawnParticle = (id) => log.particles.push(id);
   dimension.spawnItem = (item, at) => log.items.push({ item, at });
   const block = dimension.getBlock({ x: 4, y: 64, z: -2 });
-  block.setPermutation(server.BlockPermutation.resolve("okw:charging_station", { "okw:gun": false, "okw:bar": 0, "okw:rest": 0 }));
+  block.setPermutation(server.BlockPermutation.resolve("tel_overkill:charging_station", { "tel_overkill:gun": false, "tel_overkill:bar": 0, "tel_overkill:rest": 0 }));
   const slots = Array(36).fill(undefined);
   const container = {
     getItem: (i) => slots[i],
@@ -53,23 +53,23 @@ const tick = (s) => charger.onTick({ block: s.block, dimension: s.dimension });
   s.slots[0] = gun(13, "Ghast Bane");
   use(s);
   assert.equal(s.slots[0], undefined, "the gun left the hand");
-  assert.deepEqual(states(s.block), { "okw:gun": true, "okw:bar": 1, "okw:rest": 3 });
-  assert.deepEqual(s.log.sounds, ["okw.station.insert"]);
+  assert.deepEqual(states(s.block), { "tel_overkill:gun": true, "tel_overkill:bar": 1, "tel_overkill:rest": 3 });
+  assert.deepEqual(s.log.sounds, ["tel_overkill.station.insert"]);
   for (let i = 0; i < 12; i++) tick(s);
-  assert.deepEqual(states(s.block), { "okw:gun": true, "okw:bar": 4, "okw:rest": 3 }, "19 shots");
-  assert.ok(!s.log.sounds.includes("okw.station.full"));
+  assert.deepEqual(states(s.block), { "tel_overkill:gun": true, "tel_overkill:bar": 4, "tel_overkill:rest": 3 }, "19 shots");
+  assert.ok(!s.log.sounds.includes("tel_overkill.station.full"));
   tick(s);
-  assert.deepEqual(states(s.block), { "okw:gun": true, "okw:bar": 5, "okw:rest": 0 });
-  assert.deepEqual(s.log.sounds.filter((x) => x === "okw.station.full"), ["okw.station.full"]);
-  assert.deepEqual(s.log.particles, ["okw:rail_ready"]);
+  assert.deepEqual(states(s.block), { "tel_overkill:gun": true, "tel_overkill:bar": 5, "tel_overkill:rest": 0 });
+  assert.deepEqual(s.log.sounds.filter((x) => x === "tel_overkill.station.full"), ["tel_overkill.station.full"]);
+  assert.deepEqual(s.log.particles, ["tel_overkill:rail_ready"]);
   tick(s); // a stray tick on a full station does nothing
-  assert.equal(s.log.sounds.filter((x) => x === "okw.station.full").length, 1);
+  assert.equal(s.log.sounds.filter((x) => x === "tel_overkill.station.full").length, 1);
   use(s);
   const back = s.slots[0];
-  assert.equal(back.typeId, "okw:railgun");
+  assert.equal(back.typeId, "tel_overkill:railgun");
   assert.equal(back.getComponent("minecraft:durability").damage, 0, "full");
   assert.equal(back.nameTag, "Ghast Bane");
-  assert.deepEqual(states(s.block), { "okw:gun": false, "okw:bar": 0, "okw:rest": 0 });
+  assert.deepEqual(states(s.block), { "tel_overkill:gun": false, "tel_overkill:bar": 0, "tel_overkill:rest": 0 });
   assert.equal(server.world.getDynamicPropertyIds().length, 0, "the name property is cleaned up");
   console.log("ok insert, charge, take out");
 }
@@ -77,12 +77,12 @@ const tick = (s) => charger.onTick({ block: s.block, dimension: s.dimension });
   const s = await scenario();
   s.slots[0] = new server.ItemStack("minecraft:stick");
   use(s);
-  assert.equal(states(s.block)["okw:gun"], false);
+  assert.equal(states(s.block)["tel_overkill:gun"], false);
   assert.equal(s.slots[0].typeId, "minecraft:stick");
   s.slots[0] = gun(20);
   use(s);
   assert.equal(server.world.getDynamicPropertyIds().length, 0);
-  assert.deepEqual(states(s.block), { "okw:gun": true, "okw:bar": 0, "okw:rest": 0 }, "an empty gun goes in");
+  assert.deepEqual(states(s.block), { "tel_overkill:gun": true, "tel_overkill:bar": 0, "tel_overkill:rest": 0 }, "an empty gun goes in");
   console.log("ok stick and unnamed empty gun");
 }
 { // taking out with something in the hand: into the inventory; a full inventory: dropped
@@ -92,7 +92,7 @@ const tick = (s) => charger.onTick({ block: s.block, dimension: s.dimension });
   s.slots[0] = new server.ItemStack("minecraft:stick");
   use(s);
   assert.equal(s.slots[0].typeId, "minecraft:stick");
-  assert.equal(s.slots[1].typeId, "okw:railgun");
+  assert.equal(s.slots[1].typeId, "tel_overkill:railgun");
   assert.equal(s.slots[1].getComponent("minecraft:durability").damage, 4);
   s.slots[1] = undefined;
   s.slots[0] = gun(0);
@@ -100,7 +100,7 @@ const tick = (s) => charger.onTick({ block: s.block, dimension: s.dimension });
   for (let i = 0; i < 36; i++) s.slots[i] = new server.ItemStack("minecraft:dirt");
   use(s);
   assert.equal(s.log.items.length, 1, "no room: dropped");
-  assert.equal(s.log.items[0].item.typeId, "okw:railgun");
+  assert.equal(s.log.items[0].item.typeId, "tel_overkill:railgun");
   console.log("ok inventory and drop");
 }
 { // breaking a station with a gun drops it next tick with charge and name; an empty one drops nothing extra

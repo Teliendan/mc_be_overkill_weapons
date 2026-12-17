@@ -138,13 +138,13 @@ async function melt(typeId, { settings, rules, gameMode, nether = false, ticks =
   assert.equal((await melt("minecraft:wet_sponge", { nether: true })).now, "minecraft:sponge", "Nether too");
   assert.equal((await melt("minecraft:sponge", { ticks: 30 })).now, "minecraft:sponge", "a dry sponge stays");
   assert.equal((await melt("minecraft:wet_sponge", { gameMode: "Adventure" })).now, "minecraft:wet_sponge", "not in Adventure");
-  assert.equal((await melt("minecraft:wet_sponge", { settings: { "okw:flamethrower_fire": false } })).now, "minecraft:wet_sponge", "not with the setting off");
+  assert.equal((await melt("minecraft:wet_sponge", { settings: { "tel_overkill:flamethrower_fire": false } })).now, "minecraft:wet_sponge", "not with the setting off");
   assert.equal((await melt("minecraft:wet_sponge", { rules: { doFireTick: false, pvp: true } })).now, "minecraft:sponge", "doFireTick does not matter");
   assert.deepEqual(errors, []);
   console.log("ok wet sponge dries after the heating time");
 }
 { // gating: the setting off or Adventure/Spectator -> nothing; doFireTick false still melts
-  assert.equal((await melt("minecraft:ice", { settings: { "okw:flamethrower_fire": false } })).now, "minecraft:ice", "setting off");
+  assert.equal((await melt("minecraft:ice", { settings: { "tel_overkill:flamethrower_fire": false } })).now, "minecraft:ice", "setting off");
   assert.equal((await melt("minecraft:ice", { gameMode: "Adventure" })).now, "minecraft:ice", "adventure");
   assert.equal((await melt("minecraft:ice", { gameMode: "Spectator" })).now, "minecraft:ice", "spectator");
   assert.equal((await melt("minecraft:ice", { gameMode: "Creative" })).now, "minecraft:water", "creative");
@@ -220,7 +220,7 @@ async function melt(typeId, { settings, rules, gameMode, nether = false, ticks =
     console.log("ok standing icicles use the segment below");
   }
   { // gating: setting off and Adventure mode break nothing (same gate as the other melts)
-    const off = await scenario({ settings: { "okw:flamethrower_fire": false }, random: NO_FIRE });
+    const off = await scenario({ settings: { "tel_overkill:flamethrower_fire": false }, random: NO_FIRE });
     column(off.world);
     startUse(off.player);
     await mock.advance(30);

@@ -4,6 +4,7 @@
         "name": "pack.name",
         "description": "pack.description",
         "uuid": "f4c9023e-8ef0-4b6e-982f-f587a5bc9587",
+        "pack_scope": "world",
         "version": [
             0,
             11,
@@ -22,6 +23,16 @@
             "version": [
                 1,
                 0,
+                0
+            ]
+        }
+    ],
+    "dependencies": [
+        {
+            "uuid": "b80702b8-9267-47f9-813f-1a759bd64e09",
+            "version": [
+                0,
+                11,
                 0
             ]
         }

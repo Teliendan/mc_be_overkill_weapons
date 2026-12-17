@@ -2,7 +2,7 @@
     "format_version": "1.26.70",
     "minecraft:item": {
         "description": {
-            "identifier": "okw:fuel_can",
+            "identifier": "tel_overkill:fuel_can",
             "menu_category": {
                 "category": "items"
             }
@@ -10,7 +10,7 @@
         "components": {
             "minecraft:icon": {
                 "textures": {
-                    "default": "okw:fuel_can"
+                    "default": "tel_overkill:fuel_can"
                 }
             },
             "minecraft:max_stack_size": 1,
@@ -21,7 +21,7 @@
                 "use_duration": 3600,
                 "movement_modifier": 0.5
             },
-            "okw:fuel_can": {}
+            "tel_overkill:fuel_can": {}
         }
     }
 }

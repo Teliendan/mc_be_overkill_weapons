@@ -4,14 +4,14 @@
     "padding": 8,
     "num_mip_levels": 4,
     "texture_data": {
-        "okw_charging_station": {
-            "textures": "textures/blocks/okw_charging_station"
+        "tel_overkill:charging_station": {
+            "textures": "textures/teliendan/overkill_weapons/blocks/okw_charging_station"
         },
-        "okw_station_lamp": {
-            "textures": "textures/blocks/okw_station_lamp"
+        "tel_overkill:station_lamp": {
+            "textures": "textures/teliendan/overkill_weapons/blocks/okw_station_lamp"
         },
-        "okw_railgun_display": {
-            "textures": "textures/attachables/railgun_charge_0"
+        "tel_overkill:railgun_display": {
+            "textures": "textures/teliendan/overkill_weapons/attachables/railgun_charge_0"
         }
     }
 }

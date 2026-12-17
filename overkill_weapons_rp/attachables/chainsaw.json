@@ -2,23 +2,23 @@
   "format_version": "1.10.0",
   "minecraft:attachable": {
     "description": {
-      "identifier": "okw:chainsaw",
+      "identifier": "tel_overkill:chainsaw",
       "materials": {
         "default": "entity_alphatest",
         "enchanted": "entity_alphatest_glint"
       },
       "textures": {
-        "default": "textures/attachables/chainsaw_run_0",
-        "run_1": "textures/attachables/chainsaw_run_1",
-        "run_2": "textures/attachables/chainsaw_run_2",
-        "run_3": "textures/attachables/chainsaw_run_3",
+        "default": "textures/teliendan/overkill_weapons/attachables/chainsaw_run_0",
+        "run_1": "textures/teliendan/overkill_weapons/attachables/chainsaw_run_1",
+        "run_2": "textures/teliendan/overkill_weapons/attachables/chainsaw_run_2",
+        "run_3": "textures/teliendan/overkill_weapons/attachables/chainsaw_run_3",
         "enchanted": "textures/misc/enchanted_item_glint"
       },
       "geometry": {
-        "default": "geometry.okw_chainsaw"
+        "default": "geometry.tel_overkill.chainsaw"
       },
       "animations": {
-        "hold": "animation.okw.chainsaw.hold"
+        "hold": "animation.tel_overkill.chainsaw.hold"
       },
       "scripts": {
         "pre_animation": [
@@ -31,7 +31,7 @@
         ]
       },
       "render_controllers": [
-        "controller.render.okw.chainsaw"
+        "controller.render.tel_overkill.chainsaw"
       ]
     }
   }

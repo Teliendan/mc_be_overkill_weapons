@@ -1,17 +1,17 @@
 // Pure Charging Station rules (no engine API; tested in tests/station_rules.mjs). Design: docs/design/railgun.md, section 4.
-// The stored gun is three block states (a state holds at most 16 values): okw:gun (a gun is in), okw:bar (lit charge-bar
-// segments, 0..5 = floor(shots / 4), what the model shows) and okw:rest (shots % 4). shots = bar * 4 + rest, 0..20.
+// The stored gun is three block states (a state holds at most 16 values): tel_overkill:gun (a gun is in), tel_overkill:bar (lit charge-bar
+// segments, 0..5 = floor(shots / 4), what the model shows) and tel_overkill:rest (shots % 4). shots = bar * 4 + rest, 0..20.
 import { RAILGUN } from "./rail_rules.js";
 
-export const GUN = "okw:gun";
-export const BAR = "okw:bar";
-export const REST = "okw:rest";
+export const GUN = "tel_overkill:gun";
+export const BAR = "tel_overkill:bar";
+export const REST = "tel_overkill:rest";
 export const MAX_SHOTS = 20;
 export const PER_SEGMENT = 4;
 // The station's minecraft:tick interval (block JSON, charging permutations only): 1 shot per 12 s.
 export const TICKS_PER_SHOT = 240;
 // The custom name of a stored gun lives in a world dynamic property under this prefix (only for a named gun).
-export const NAME_PREFIX = "okw:station_name:";
+export const NAME_PREFIX = "tel_overkill:station_name:";
 
 // Shots of the stored gun from the three state values, or undefined when the station is empty.
 export function shotsOf({ gun, bar, rest }) {

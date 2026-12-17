@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { scenario, startUse, stopUse, mock, errors } from "./support/flame_scenario.mjs";
 
 const AXE = "minecraft:is_axe_item_destructible";
-const saw = (options = {}) => scenario({ weapon: "okw:chainsaw", ...options });
+const saw = (options = {}) => scenario({ weapon: "tel_overkill:chainsaw", ...options });
 const planks = (world, x = 0, y = 65, z = 2) => world.set(x, y, z, "minecraft:oak_planks", { tags: [AXE, "wood"] });
 
 { // a plank block in reach: first pulse at tick 2 sees it, the cut comes 6 ticks later (tick 8), via setblock destroy
@@ -15,23 +15,23 @@ const planks = (world, x = 0, y = 65, z = 2) => world.set(x, y, z, "minecraft:oa
   await mock.advance(1);
   assert.deepEqual(world.log.commands, ["setblock 0 65 2 air destroy"]);
   assert.equal(world.cells.get("0,65,2").typeId, "minecraft:air");
-  assert.ok(world.log.particles.includes("okw:sawdust"), "sawdust while cutting");
+  assert.ok(world.log.particles.includes("tel_overkill:sawdust"), "sawdust while cutting");
   assert.ok(!world.log.particles.some((id) => id.startsWith("minecraft:")), "no vanilla stand-in particles any more");
   assert.deepEqual(world.log.particleVars[0]["variable.normal"], { x: 0, y: 0, z: -1 }, "the spray leaves along the normal of the cut face");
-  assert.deepEqual(world.log.sounds, ["okw.chainsaw.start.self"], "the rev-up first; no engine segment before pulse 5");
+  assert.deepEqual(world.log.sounds, ["tel_overkill.chainsaw.start.self"], "the rev-up first; no engine segment before pulse 5");
   assert.ok(!world.log.sounds.includes("mob.bee.loop"), "the lingering bee loop is gone");
   planks(world); // a fresh plank in the sights: the saw keeps cutting through pulse 5
   await mock.advance(4);
-  assert.deepEqual(world.log.sounds, ["okw.chainsaw.start.self", "okw.chainsaw.cut.self"], "pulse 5 on a cuttable block: the engine under load");
+  assert.deepEqual(world.log.sounds, ["tel_overkill.chainsaw.start.self", "tel_overkill.chainsaw.cut.self"], "pulse 5 on a cuttable block: the engine under load");
   await mock.advance(4); // the second plank is cut, nothing left in the sights
   await mock.advance(10);
-  assert.equal(world.log.sounds.at(-1), "okw.chainsaw.run.self", "nothing to cut any more: the plain running engine");
+  assert.equal(world.log.sounds.at(-1), "tel_overkill.chainsaw.run.self", "nothing to cut any more: the plain running engine");
   assert.equal(world.log.commands.length, 2, "two planks cut");
   assert.equal(world.log.commands.length, 2, "nothing more to cut");
   assert.deepEqual(errors, []);
   assert.equal(mock.errors.length, 0);
   stopUse(player);
-  assert.equal(world.log.sounds.at(-1), "okw.chainsaw.stop.self", "the rev-down on release");
+  assert.equal(world.log.sounds.at(-1), "tel_overkill.chainsaw.stop.self", "the rev-down on release");
   const calls = world.counts.getBlockFromRay;
   await mock.advance(10);
   assert.equal(world.counts.getBlockFromRay, calls, "no pulses after release");
@@ -43,7 +43,7 @@ const planks = (world, x = 0, y = 65, z = 2) => world.set(x, y, z, "minecraft:oa
   startUse(player);
   await mock.advance(30);
   assert.equal(world.log.commands?.length ?? 0, 0);
-  assert.ok(!world.log.particles.includes("okw:sawdust"), "no sawdust on dirt");
+  assert.ok(!world.log.particles.includes("tel_overkill:sawdust"), "no sawdust on dirt");
   assert.equal(world.counts.getBlockFromRay, 30, "dirt is not cuttable: the solid-only second ray, two rays per pulse, no more");
   world.set(0, 65, 2, "minecraft:water", { tags: [AXE], liquid: true });
   await mock.advance(20);
@@ -279,7 +279,7 @@ const planks = (world, x = 0, y = 65, z = 2) => world.set(x, y, z, "minecraft:oa
     assert.equal(world.log.commands?.length ?? 0, 0, `${typeId}: not before 6 ticks of aim`);
     await mock.advance(1);
     assert.deepEqual(world.log.commands, ["setblock 0 65 2 air destroy"], `${typeId} is cut, not the planks behind it`);
-    assert.ok(world.log.particles.includes("okw:sawdust"));
+    assert.ok(world.log.particles.includes("tel_overkill:sawdust"));
     stopUse(player);
   }
   const litter = await saw();
@@ -395,7 +395,7 @@ const planks = (world, x = 0, y = 65, z = 2) => world.set(x, y, z, "minecraft:oa
   mock.fire("itemUse", refused, "before");
   assert.equal(refused.cancel, true, "a use with the head under water is refused");
   await mock.advance(1);
-  assert.deepEqual(player.sounds, ["okw.weapon.water_fizz.self"], "a fizz, not the empty click");
+  assert.deepEqual(player.sounds, ["tel_overkill.weapon.water_fizz.self"], "a fizz, not the empty click");
   startUse(player); // even if the engine started it anyway: the first loop check stalls it
   await mock.advance(20);
   assert.equal(world.log.commands?.length ?? 0, 0, "no cut under water");
@@ -413,10 +413,10 @@ const planks = (world, x = 0, y = 65, z = 2) => world.set(x, y, z, "minecraft:oa
   const rays = dive.world.counts.getBlockFromRay;
   await mock.advance(30);
   assert.equal(dive.world.counts.getBlockFromRay, rays, "no pulses after the stall");
-  assert.equal(dive.player.sounds.filter((x) => x === "okw.weapon.water_fizz.self").length, 1, "one fizz");
+  assert.equal(dive.player.sounds.filter((x) => x === "tel_overkill.weapon.water_fizz.self").length, 1, "one fizz");
   assert.equal(dive.player.selectedSlotIndex, 0, "the use was ended by a hotbar blink, and the weapon's slot is selected again");
   stopUse(dive.player); // the engine's itemStopUse for that blink
-  assert.ok(!dive.world.log.sounds.includes("okw.chainsaw.stop.self"), "no rev-down under water: the fizz replaces it");
+  assert.ok(!dive.world.log.sounds.includes("tel_overkill.chainsaw.stop.self"), "no rev-down under water: the fizz replaces it");
   dive.world.cells.delete("0,65,0"); // surfacing does not restart it
   await mock.advance(20);
   assert.equal(dive.world.counts.getBlockFromRay, rays, "stalled until released and pressed again");
@@ -429,7 +429,7 @@ const planks = (world, x = 0, y = 65, z = 2) => world.set(x, y, z, "minecraft:oa
   stopUse(dive.player);
   const dry = await saw();
   planks(dry.world);
-  dry.player.slots[0] = new dry.player.slots[0].constructor("okw:chainsaw", 1, 1190, 1200);
+  dry.player.slots[0] = new dry.player.slots[0].constructor("tel_overkill:chainsaw", 1, 1190, 1200);
   startUse(dry.player);
   await mock.advance(40);
   const rays2 = dry.world.counts.getBlockFromRay;

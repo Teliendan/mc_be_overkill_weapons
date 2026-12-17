@@ -20,7 +20,7 @@ for (const kind of ["block", "entity"]) {
   assert.deepEqual(h.calls.map((c) => c.kind), ["stop", "land", "particle", "query", "detonate"]);
   for (const c of h.calls.slice(2)) assert.equal(c.tick, 4);
   assert.deepEqual(blastAt(h), { x: 10, y: 64, z: 20 });
-  assert.equal(h.calls[4].event, "okw:detonate");
+  assert.equal(h.calls[4].event, "tel_overkill:detonate");
   h.advance(10);
   assert.equal(h.calls.length, 5, "the engine explodes and removes the grenade");
   console.log(`ok ${kind} hit: landing, then poof, damage and the grenade's harmless explosion`);
@@ -83,7 +83,7 @@ console.log('ok block impacts detonate outside all six solid faces');
 
 { // the Flamethrower's jet sets a grenade off where it flies (owner): the landing's blast, the thrower credited
   const h = harness();
-  const burn = h.burnHandlers.get("okw:grenade_projectile");
+  const burn = h.burnHandlers.get("tel_overkill:grenade_projectile");
   assert.equal(typeof burn, "function", "main.js registers the grenade with the flame");
   const thrower = h.mob("thrower", { x: 0, y: 64, z: 0 });
   const victim = h.mob("z", { x: 11, y: 66, z: 20 });
@@ -102,7 +102,7 @@ console.log('ok block impacts detonate outside all six solid faces');
   const dispensed = harness();
   dispensed.dimension.nearby = [dispensed.mob("z", { x: 11, y: 66, z: 20 })];
   const lone = dispensed.projectile();
-  dispensed.burnHandlers.get("okw:grenade_projectile")(lone);
+  dispensed.burnHandlers.get("tel_overkill:grenade_projectile")(lone);
   dispensed.advance(4);
   assert.equal(dispensed.calls.find((c) => c.kind === "damage").options.damagingEntity, lone, "no thrower: the grenade names itself");
   console.log("ok a grenade in the Flamethrower's jet goes off in the air");

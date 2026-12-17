@@ -1,7 +1,7 @@
 [
   {
-    "featureId": "okw:flamethrower",
-    "id": "okw:flamethrower/dive_flicker",
+    "featureId": "tel_overkill:flamethrower",
+    "id": "tel_overkill:flamethrower/dive_flicker",
     "text": "When you dive while the Flamethrower runs, your hotbar selection jumps to another slot and back for a moment as it switches off. It comes back by itself; surface and hold use again.",
     "evidence": [
       {
@@ -15,8 +15,8 @@
     ]
   },
   {
-    "featureId": "okw:chainsaw",
-    "id": "okw:chainsaw/dive_flicker",
+    "featureId": "tel_overkill:chainsaw",
+    "id": "tel_overkill:chainsaw/dive_flicker",
     "text": "When you dive while the Chainsaw runs, your hotbar selection jumps to another slot and back for a moment as it switches off. It comes back by itself; surface and hold use again.",
     "evidence": [
       {
@@ -30,8 +30,8 @@
     ]
   },
   {
-    "featureId": "okw:fuel_can",
-    "id": "okw:fuel_can/recipe_ignores_fuel",
+    "featureId": "tel_overkill:fuel_can",
+    "id": "tel_overkill:fuel_can/recipe_ignores_fuel",
     "text": "A Flamethrower or Chainsaw always comes out of the crafting table with a full tank, however much fuel the Fuel Can in the recipe had left.",
     "evidence": [
       {
@@ -49,8 +49,8 @@
     ]
   },
   {
-    "featureId": "okw:railgun",
-    "id": "okw:railgun/dive_flicker",
+    "featureId": "tel_overkill:railgun",
+    "id": "tel_overkill:railgun/dive_flicker",
     "text": "When you dive while charging the Railgun, your hotbar selection jumps to another slot and back for a moment as it stops. It comes back by itself; surface and hold use again.",
     "evidence": [
       {
@@ -64,8 +64,8 @@
     ]
   },
   {
-    "featureId": "okw:charging_station",
-    "id": "okw:charging_station/attached_blocks",
+    "featureId": "tel_overkill:charging_station",
+    "id": "tel_overkill:charging_station/attached_blocks",
     "text": "A torch, button or other small block placed on the display side of the station overlaps the gun on it. Place it on another side of the station instead.",
     "evidence": [
       {

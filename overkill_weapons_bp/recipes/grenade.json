@@ -1,7 +1,7 @@
 {
     "format_version": "1.20.10",
     "minecraft:recipe_shaped": {
-        "description": { "identifier": "okw:grenade_recipe" },
+        "description": { "identifier": "tel_overkill:grenade_recipe" },
         "tags": ["crafting_table"],
         "pattern": [" C ", "CGC", " C "],
         "key": {
@@ -9,6 +9,6 @@
             "C": { "item": "minecraft:copper_nugget" }
         },
         "unlock": [ { "item": "minecraft:gunpowder" } ],
-        "result": { "item": "okw:grenade", "count": 1 }
+        "result": { "item": "tel_overkill:grenade", "count": 1 }
     }
 }

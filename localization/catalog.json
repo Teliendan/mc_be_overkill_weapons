@@ -237,7 +237,7 @@
     "overkill_weapons_rp": {
       "kind": "resource",
       "entries": {
-        "item.okw:grenade": {
+        "item.tel_overkill:grenade": {
           "source": "Grenade",
           "context": {
             "meaning": "Grenade.",
@@ -399,7 +399,7 @@
             }
           }
         },
-        "item.okw:fuel_can": {
+        "item.tel_overkill:fuel_can": {
           "source": "Fuel Can",
           "context": {
             "meaning": "Craftable canister of blaze fuel that refills the Flamethrower and the Chainsaw; one can refills one weapon fully.",
@@ -453,7 +453,7 @@
             }
           }
         },
-        "item.okw:flamethrower": {
+        "item.tel_overkill:flamethrower": {
           "source": "Flamethrower",
           "context": {
             "meaning": "Hold-to-use fire weapon whose fuel tank is shown as its durability bar (Flamethrower).",
@@ -507,7 +507,7 @@
             }
           }
         },
-        "item.okw:chainsaw": {
+        "item.tel_overkill:chainsaw": {
           "source": "Chainsaw",
           "context": {
             "meaning": "Hold-to-use motorised saw whose fuel tank is shown as its durability bar; not a vanilla axe (Chainsaw).",
@@ -561,7 +561,7 @@
             }
           }
         },
-        "item.okw:railgun": {
+        "item.tel_overkill:railgun": {
           "source": "Railgun",
           "context": {
             "meaning": "Hold-to-charge electromagnetic rail weapon that fires an instant piercing beam; its charge (shots left) is shown as its durability bar. A science-fiction railgun, not a minecart rail or a vanilla item.",
@@ -615,7 +615,7 @@
             }
           }
         },
-        "tile.okw:charging_station.name": {
+        "tile.tel_overkill:charging_station.name": {
           "source": "Charging Station",
           "context": {
             "meaning": "Placeable block that holds one Railgun and recharges it one shot at a time; the gun is shown lying in it.",

@@ -1,6 +1,6 @@
 [
   {
-    "featureId": "okw:grenade",
+    "featureId": "tel_overkill:grenade",
     "details": {
       "summary": "A throwable explosive: it hurts every creature near the blast, you and your friends included, and leaves blocks alone unless a world setting lets it break them."
     },

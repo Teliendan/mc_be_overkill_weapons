@@ -3,9 +3,9 @@
 // start plays once when a session begins in mode "fire" (effect hook onStart), run plays every `everyPulses` pulses from
 // pulse `firstPulse` on (a pulse is the module's `period` ticks), stop plays when the session closes (hook onEnd).
 // A missing entry is silent. Script cannot loop or stop a sound: a run segment is a 0.6 s clip with 0.1 s fades, played
-// every 0.5 s so the copies overlap; after release the last one dies out within 0.6 s (RP sounds/okw/, docs/AUDIO.md).
+// every 0.5 s so the copies overlap; after release the last one dies out within 0.6 s (RP sounds/teliendan/overkill_weapons/, docs/AUDIO.md).
 //
-// Self-id scheme: every mod sound `okw.x` has a twin `okw.x.self` in sound_definitions.json whose entries are is3D:false
+// Self-id scheme: every mod sound `tel_overkill.x` has a twin `tel_overkill.x.self` in sound_definitions.json whose entries are is3D:false
 // (non-directional stereo at the listener). `okwDef` builds a def with `selfId`; a vanilla def (e.g. MELT_SOUND) has no
 // `selfId`, so the user hears its plain id. A `.self` id must NEVER go to another player: it would play at full level
 // everywhere instead of at the user's head.

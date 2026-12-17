@@ -1,7 +1,7 @@
 # Weapon sounds
 
 Owner picks (listening page with a game simulation), accepted [in game] with the weapons. Shipped files are the audition Ogg bytes
-(mono 48 kHz Vorbis) in `overkill_weapons_rp/sounds/okw/`; ids in `overkill_weapons_rp/sounds/sound_definitions.json` (category
+(mono 48 kHz Vorbis) in `overkill_weapons_rp/sounds/teliendan/overkill_weapons/`; ids in `overkill_weapons_rp/sounds/sound_definitions.json` (category
 `player`, distance 4-24). Playback rule and the `.self` twins: [weapons.md](design/weapons.md) "Shared rules"; engine facts:
 `bedrock-modding` 19-ambient-audio, workspace `docs/local-audio.md` (MOSS, loop segments, crossfade).
 
@@ -9,14 +9,14 @@ Owner picks (listening page with a game simulation), accepted [in game] with the
 
 | Id | File | Take | Source |
 | --- | --- | --- | --- |
-| `okw.chainsaw.start` | `chainsaw_start.ogg` 1.0 s | C-start-1 | seed 200, 0.03-1.03 s |
-| `okw.chainsaw.run` | `chainsaw_run.ogg` 0.6 s | C-run-2 | seed 101, 4.30-4.90 s |
-| `okw.chainsaw.cut` | `chainsaw_cut.ogg` 0.6 s | C-cut-3 | seed 102, 6.90-7.50 s |
-| `okw.chainsaw.stop` | `chainsaw_stop.ogg` 1.0 s | C-stop-1 | seed 200, 4.00-5.00 s |
-| `okw.flamethrower.start` | `flame_start.ogg` 0.7 s | F-start-2 | seed 201, 0.85-1.55 s |
-| `okw.flamethrower.run` | `flame_run.ogg` 0.6 s | F-run-4 | seed 103, 5.60-6.20 s |
-| `okw.flamethrower.stop` | `flame_stop.ogg` 0.6 s | F-stop-2 | seed 201, 3.63-4.23 s |
-| `okw.weapon.water_fizz` | `water_fizz.ogg` 0.35 s | F-fizz-1 | seed 200, 2.94-3.29 s |
+| `tel_overkill.chainsaw.start` | `chainsaw_start.ogg` 1.0 s | C-start-1 | seed 200, 0.03-1.03 s |
+| `tel_overkill.chainsaw.run` | `chainsaw_run.ogg` 0.6 s | C-run-2 | seed 101, 4.30-4.90 s |
+| `tel_overkill.chainsaw.cut` | `chainsaw_cut.ogg` 0.6 s | C-cut-3 | seed 102, 6.90-7.50 s |
+| `tel_overkill.chainsaw.stop` | `chainsaw_stop.ogg` 1.0 s | C-stop-1 | seed 200, 4.00-5.00 s |
+| `tel_overkill.flamethrower.start` | `flame_start.ogg` 0.7 s | F-start-2 | seed 201, 0.85-1.55 s |
+| `tel_overkill.flamethrower.run` | `flame_run.ogg` 0.6 s | F-run-4 | seed 103, 5.60-6.20 s |
+| `tel_overkill.flamethrower.stop` | `flame_stop.ogg` 0.6 s | F-stop-2 | seed 201, 3.63-4.23 s |
+| `tel_overkill.weapon.water_fizz` | `water_fizz.ogg` 0.35 s | F-fizz-1 | seed 200, 2.94-3.29 s |
 
 Prompts:
 - chainsaw_run: "A small petrol two-stroke chainsaw running at steady high throttle in open air, constant buzzing engine with high chain whine, no starting, no cutting, continuous steady loop-like sound"
@@ -41,14 +41,14 @@ never goes to others. `tests/saw_rules.mjs` checks every `.self` id has an `is3D
 
 ## Pouring
 
-A pour start plays `okw.fuel.pour` through `playDef`, using vanilla's lava-bucket files (`sounds/bucket/fill_lava1-3`) at definition volume 2.0,
+A pour start plays `tel_overkill.fuel.pour` through `playDef`, using vanilla's lava-bucket files (`sounds/bucket/fill_lava1-3`) at definition volume 2.0,
 category `player`, distance 4-24: the plain `bucket.fill_lava` was "kind of quiet" (owner; a 3D sound at a fixed point). Whether volume above 1.0
 makes an `is3D:false` sound louder is undocumented (open check). Fallback: a louder baked clip from a licensed source (vanilla `.fsb` is not
 decodable). Played to the user only: `fire.ignite` + smoke when a pour fills the tank; `random.break` when a Fuel Can poured dry is removed.
 
 ## Grenade pin
 
-`okw.grenade.pin` = `grenade_pin.ogg` (0.39 s: a click, a ping 0.13 s later), category `player`, distance 2-12; owner kept it [in game]. Played
+`tel_overkill.grenade.pin` = `grenade_pin.ogg` (0.39 s: a click, a ping 0.13 s later), category `player`, distance 2-12; owner kept it [in game]. Played
 by the client entity, no script: `sound_effects` `pin` in `grenade_projectile.entity.json`, on entry of the trail controller's only state.
 No `.self` twin (`tests/saw_rules.mjs` exempts it). A player entering render range of a flying grenade hears it there (harmless). Take
 `pin_spoon_s302` (two clean transients): MOSS 3 s, `--seed 300 --count 4`, prompt: "A hand grenade pin pulled with a crisp metallic click,
@@ -59,7 +59,7 @@ before the first frame above peak-30 dB, cut below peak-45 dB (cap 1 s), 20 ms f
 
 `tools/make_rail_sounds.py` (regen row `make_rail_sounds`), one voice (the gun's coil: a low hum with a whine above it, coil steel for latches
 and rings), almost no noise, no sampled audio: `railgun_charge_0..3`, `ready`, `hum`, `shot` (seed 3003), `cancel`, `station_full`;
-`okw.station.insert/remove` play the vanilla item frame add/remove item files. Id table: [railgun.md](design/railgun.md) section 6.
+`tel_overkill.station.insert/remove` play the vanilla item frame add/remove item files. Id table: [railgun.md](design/railgun.md) section 6.
 
 - Rejected: MOSS for the railgun ("too much static", "more like an error than a gun", the actions did not go together); our own in/out takes
   (slot, clamp, socket) "sound like some tube": vanilla item frame sounds are "more natural for players".

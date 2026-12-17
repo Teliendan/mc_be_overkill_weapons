@@ -2,10 +2,10 @@
     "format_version": "1.10.0",
     "particle_effect": {
         "description": {
-            "identifier": "okw:rail_beam",
+            "identifier": "tel_overkill:rail_beam",
             "basic_render_parameters": {
                 "material": "particles_add",
-                "texture": "textures/particle/okw_rail"
+                "texture": "textures/teliendan/overkill_weapons/particle/okw_rail"
             }
         },
         "components": {

@@ -63,7 +63,7 @@ assert.ok(maxPlain <= 12, `a plain pulse makes ${maxPlain} counted native calls`
 console.log(`ok budget: damage pulse <= ${maxDamage} native calls, plain pulse <= ${maxPlain}, 8 of 200 mobs hurt`);
 
 { // the projectile check: a skeleton farm's worth of arrows stuck in the jet, snowballs and other add-ons' projectiles in it
-  const { world, player } = await scenario({ settings: { "okw:flamethrower_fire": false } });
+  const { world, player } = await scenario({ settings: { "tel_overkill:flamethrower_fire": false } });
   for (let i = 0; i < 200; i++) world.mob(`a${i}`, (i % 5) * 0.05 - 0.1, 65.6, 1 + (i % 25) * 0.1, "minecraft:arrow");
   for (let i = 0; i < 200; i++) world.mob(`x${i}`, (i % 5) * 0.05 - 0.1, 65.5, 1 + (i % 25) * 0.1, "my:bolt", { families: ["projectile"] });
   for (let i = 0; i < 200; i++) world.mob(`s${i}`, (i % 5) * 0.05 - 0.1, 65.7, 1 + (i % 25) * 0.1, "minecraft:snowball");

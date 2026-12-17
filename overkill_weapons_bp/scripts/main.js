@@ -5,16 +5,16 @@ import "./station.js";
 import { blockBefore } from "./ray_reach.js";
 import { burnHandlers } from "./flame_weapon.js";
 
-const PROJECTILE_ID = "okw:grenade_projectile";
+const PROJECTILE_ID = "tel_overkill:grenade_projectile";
 // Adds the entity's harmless minecraft:explode group (vanilla fireball pattern): sound,
 // particles and knockback; damageAround() deals the damage.
-const DETONATE_EVENT = "okw:detonate";
+const DETONATE_EVENT = "tel_overkill:detonate";
 // World setting (owner), off by default. On: the native blast breaks blocks (power 2,
 // weaker and shorter than TNT's 4), still harmless. Both blasts are power 2, so knockback reaches
 // 4 blocks with the setting on or off (owner: the push must not change with the setting).
 // In water it breaks nothing, like TNT, so the harmless underwater-proof blast stays there.
-const BLOCK_DAMAGE_SETTING = "okw:block_damage";
-const BLOCK_DETONATE_EVENT = "okw:detonate_blocks";
+const BLOCK_DAMAGE_SETTING = "tel_overkill:block_damage";
+const BLOCK_DETONATE_EVENT = "tel_overkill:detonate_blocks";
 
 function detonateEvent(dimension, location) {
   try {
@@ -42,7 +42,7 @@ const FACE_AXES = { Up: "y", Down: "y", East: "x", West: "x", North: "z", South:
 // Green replacement for the vanilla snowballpoof, which is a hardcoded level event and
 // cannot be recoloured. Shards are cut from the grenade's own sprite, so it matches the
 // item by construction rather than by picking a green.
-const HIT_PARTICLE = "okw:grenade_poof";
+const HIT_PARTICLE = "tel_overkill:grenade_poof";
 
 // The client renders the projectile a little behind its real position, else it
 // winks out in mid-air. Snap it onto the impact point and give the client time to

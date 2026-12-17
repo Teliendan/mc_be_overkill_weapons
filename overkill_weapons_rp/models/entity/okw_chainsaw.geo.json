@@ -3,7 +3,7 @@
   "minecraft:geometry": [
     {
       "description": {
-        "identifier": "geometry.okw_chainsaw",
+        "identifier": "geometry.tel_overkill.chainsaw",
         "texture_width": 32.0,
         "texture_height": 32.0
       },

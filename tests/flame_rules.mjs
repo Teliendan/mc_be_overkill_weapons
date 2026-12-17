@@ -227,7 +227,7 @@ console.log("ok flame rules");
   const dir = { x: 0, y: 0, z: 1 };
   for (const id of ["minecraft:snowball", "minecraft:ice_ball", "minecraft:llama_spit"]) assert.equal(burnKind(id), "steam", id);
   assert.equal(burnKind("minecraft:arrow"), "smoke");
-  for (const id of ["minecraft:egg", "minecraft:fishing_hook", "minecraft:thrown_trident", "okw:grenade_projectile"]) assert.equal(burnKind(id), undefined, id);
+  for (const id of ["minecraft:egg", "minecraft:fishing_hook", "minecraft:thrown_trident", "tel_overkill:grenade_projectile"]) assert.equal(burnKind(id), undefined, id);
   for (const id of NOT_BURNT) assert.equal(burnKind(id), undefined, `${id} is never both burnt and left out of the query`);
   assert.ok(NOT_BURNT.includes("minecraft:egg") && NOT_BURNT.includes("minecraft:fishing_hook"), "owner: eggs and bobbers stay");
   assert.equal(burnPuff("steam"), "minecraft:water_evaporation_bucket_emitter");

@@ -216,7 +216,7 @@ const can = (damage, max = 1200) => ({ damage, max });
 }
 { // the slot blink that ends a use: an empty slot first, then another fuel weapon, else the neighbour; never the weapon's own slot
   assert.equal(BLINK_TICKS, 1);
-  const F = "okw:flamethrower", C = "okw:chainsaw", B = "minecraft:dirt";
+  const F = "tel_overkill:flamethrower", C = "tel_overkill:chainsaw", B = "minecraft:dirt";
   assert.equal(blinkSlot([F, B, undefined, B, B, B, B, B, B], 0), 2, "the first empty slot");
   assert.equal(blinkSlot([undefined, B, B, F, B, B, B, B, B], 3), 0, "an empty slot before the weapon's slot");
   assert.equal(blinkSlot([F, B, B, B, B, B, C, B, B], 0), 6, "no empty slot: another fuel weapon");

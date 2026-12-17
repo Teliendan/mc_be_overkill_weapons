@@ -13,11 +13,11 @@ assert.deepEqual(R.statesFor(undefined), { gun: false, bar: 0, rest: 0 });
 assert.equal(R.shotsOf({ gun: false, bar: 3, rest: 1 }), undefined, "no gun: empty, whatever else is set");
 console.log("ok state packing");
 
-assert.equal(R.interactAction(undefined, "okw:railgun"), "insert");
+assert.equal(R.interactAction(undefined, "tel_overkill:railgun"), "insert");
 assert.equal(R.interactAction(undefined, "minecraft:stick"), "none");
 assert.equal(R.interactAction(undefined, undefined), "none");
 assert.equal(R.interactAction(0, undefined), "remove", "an empty gun is still a gun");
-assert.equal(R.interactAction(20, "okw:railgun"), "remove", "holding another railgun takes the stored one out");
+assert.equal(R.interactAction(20, "tel_overkill:railgun"), "remove", "holding another railgun takes the stored one out");
 console.log("ok use");
 
 assert.equal(R.chargeStep(undefined), undefined);
@@ -38,5 +38,5 @@ console.log("ok charging step");
 assert.equal(R.damageFor(20), 0);
 assert.equal(R.damageFor(0), 20);
 assert.equal(R.shotsFor(7), 13);
-assert.equal(R.nameKey("minecraft:overworld", { x: -3, y: 64, z: 12 }), "okw:station_name:minecraft:overworld:-3,64,12");
+assert.equal(R.nameKey("minecraft:overworld", { x: -3, y: 64, z: 12 }), "tel_overkill:station_name:minecraft:overworld:-3,64,12");
 console.log("ok conversions");

@@ -2,8 +2,8 @@
 // A weapon's durability bar is its tank: damage counts ticks of use, damage === max is empty. The Fuel Can's durability bar
 // is its fuel in the same unit: a full can (1200) fills a full tank of either weapon (both 1200 = 60 s of use).
 
-export const WEAPON_IDS = ["okw:flamethrower", "okw:chainsaw"];
-export const FUEL_CAN = "okw:fuel_can";
+export const WEAPON_IDS = ["tel_overkill:flamethrower", "tel_overkill:chainsaw"];
+export const FUEL_CAN = "tel_overkill:fuel_can";
 // The tank is written back to the item this often while the weapon is in use (verified not to interrupt the use).
 export const WRITE_EVERY = 20;
 // Pouring (Fuel Can into a weapon, or a reload from the inventory's cans): fuel points moved per tick. A full tank of 1200

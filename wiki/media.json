@@ -1,8 +1,8 @@
 [
   {
-    "id": "okw:grenade/icon",
-    "featureId": "okw:grenade",
-    "source": "overkill_weapons_rp/textures/grenade.png",
+    "id": "tel_overkill:grenade/icon",
+    "featureId": "tel_overkill:grenade",
+    "source": "overkill_weapons_rp/textures/teliendan/overkill_weapons/grenade.png",
     "kind": "item",
     "alt": "Grenade"
   }

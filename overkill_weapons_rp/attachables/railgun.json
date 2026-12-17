@@ -2,28 +2,28 @@
     "format_version": "1.10.0",
     "minecraft:attachable": {
         "description": {
-            "identifier": "okw:railgun",
+            "identifier": "tel_overkill:railgun",
             "materials": {
                 "default": "entity_alphatest",
                 "enchanted": "entity_alphatest_glint"
             },
             "textures": {
-                "default": "textures/attachables/railgun_charge_0",
-                "charge_1": "textures/attachables/railgun_charge_1",
-                "charge_2": "textures/attachables/railgun_charge_2",
-                "charge_3": "textures/attachables/railgun_charge_3",
-                "charge_4": "textures/attachables/railgun_charge_4",
-                "charge_5": "textures/attachables/railgun_charge_5",
-                "charge_6": "textures/attachables/railgun_charge_6",
-                "charge_7": "textures/attachables/railgun_charge_7",
-                "charge_8": "textures/attachables/railgun_charge_8",
+                "default": "textures/teliendan/overkill_weapons/attachables/railgun_charge_0",
+                "charge_1": "textures/teliendan/overkill_weapons/attachables/railgun_charge_1",
+                "charge_2": "textures/teliendan/overkill_weapons/attachables/railgun_charge_2",
+                "charge_3": "textures/teliendan/overkill_weapons/attachables/railgun_charge_3",
+                "charge_4": "textures/teliendan/overkill_weapons/attachables/railgun_charge_4",
+                "charge_5": "textures/teliendan/overkill_weapons/attachables/railgun_charge_5",
+                "charge_6": "textures/teliendan/overkill_weapons/attachables/railgun_charge_6",
+                "charge_7": "textures/teliendan/overkill_weapons/attachables/railgun_charge_7",
+                "charge_8": "textures/teliendan/overkill_weapons/attachables/railgun_charge_8",
                 "enchanted": "textures/misc/enchanted_item_glint"
             },
             "geometry": {
-                "default": "geometry.okw_railgun"
+                "default": "geometry.tel_overkill.railgun"
             },
             "animations": {
-                "hold": "animation.okw.railgun.hold"
+                "hold": "animation.tel_overkill.railgun.hold"
             },
             "scripts": {
                 "pre_animation": [
@@ -36,7 +36,7 @@
                 ]
             },
             "render_controllers": [
-                "controller.render.okw.railgun"
+                "controller.render.tel_overkill.railgun"
             ]
         }
     }

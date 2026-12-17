@@ -1,6 +1,6 @@
 [
   {
-    "featureId": "okw:fuel_can",
+    "featureId": "tel_overkill:fuel_can",
     "details": {
       "summary": "A can holding one full tank of fuel for the Flamethrower or the Chainsaw; its durability bar shows the fuel left, and a can poured dry breaks."
     },

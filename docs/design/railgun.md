@@ -19,10 +19,10 @@ A long-range, single-line, slow weapon with a limited charge, for the Nether (gh
 Limits that keep it a sidegrade: charge time, slowdown, 20 shots, the station, 30 damage (40+ HP mobs need two shots), no fire, no block
 effects, nothing under water.
 
-## 2. Railgun `okw:railgun` (`railgun.js`, `rail_rules.js`)
+## 2. Railgun `tel_overkill:railgun` (`railgun.js`, `rail_rules.js`)
 
 - Stack 1, `durability` 20 = charge (1 shot, `damage == max` empty, never breaks), `use_modifiers` {3600 s, movement 0.35 = the bow's
-  draw slowdown}, `hand_equipped`, custom `okw:railgun` zeroing `onBeforeDurabilityDamage`. No `enchantable` (open, D4), no `repairable`.
+  draw slowdown}, `hand_equipped`, custom `tel_overkill:railgun` zeroing `onBeforeDurabilityDamage`. No `enchantable` (open, D4), no `repairable`.
   A crafted gun is full. Two damaged guns merge in the grindstone/grid (adds charge, costs a gun): accepted, as for the fuel weapons.
 - **Hold use: charge** `CHARGE_TICKS` 40 (2 s). Zoom by script: `camera.setFov` 50 eased linearly over 2 s (owner: "zooms well" [in game]),
   cleared with `setFov()` on any end. The charge bar on the held model fills from the client's `query.main_hand_item_use_duration` (8 segments,
@@ -48,16 +48,16 @@ effects, nothing under water.
 - Breeze: hit normally, no deflection (owner). Fireballs (`minecraft:fireball`, `small_fireball`) on the line are destroyed with a puff, no
   cap count, the beam goes on (owner). End crystals: hurt like any entity, they explode [A]. Items, XP orbs, other projectiles ignored.
   No fire, no knockback beyond the hurt, no block changes.
-- **Beam** `okw:rail_beam`: one green billboard from the muzzle to the end point, fading over 1.5 s, spawned at the midpoint
-  (`variable.direction` unit, `variable.length`). **Sparkles** `okw:rail_sparks`: one emitter, about 1 particle per 2 blocks (cap 32),
+- **Beam** `tel_overkill:rail_beam`: one green billboard from the muzzle to the end point, fading over 1.5 s, spawned at the midpoint
+  (`variable.direction` unit, `variable.length`). **Sparkles** `tel_overkill:rail_sparks`: one emitter, about 1 particle per 2 blocks (cap 32),
   placed by parametric motion along the beam; a per-axis random offset scattered them over the bounding box (owner: "all over the place").
-  **Impact** `okw:rail_impact`: green burst where the beam ends on a block and on each mob hit. The muzzle point is cosmetic; logic uses the
+  **Impact** `tel_overkill:rail_impact`: green burst where the beam ends on a block and on each mob hit. The muzzle point is cosmetic; logic uses the
   eye. Cost per shot: 2 + <= 11 `spawnParticle`, 1 block ray, 1 entity ray, <= 10 damage calls, 1 sound.
 
-## 4. Charging Station `okw:charging_station` (`station.js`, `station_rules.js`)
+## 4. Charging Station `tel_overkill:charging_station` (`station.js`, `station_rules.js`)
 
 - **Shape**: a display stand like an item frame (owner): 12 px body against the clicked face, 1 px rim; the gun's real held texture
-  (`railgun_charge_0`, 32x32, terrain atlas `okw_railgun_display`) lies flat and diagonal as an extruded sprite, one cube per run of texels
+  (`railgun_charge_0`, 32x32, terrain atlas `tel_overkill:railgun_display`) lies flat and diagonal as an extruded sprite, one cube per run of texels
   (36 cubes). Every material instance is `alpha_test`. Each strip's up face takes mirrored texels (negative `uv_size`): plain UVs showed them
   reversed [in game]. Collision and selection: a full cube. Placed like a Piston: `facing_direction` from `placement_direction`, the display
   faces the placer; up/down, the gun follows the placer (`cardinal_direction`). Model and texture: `tools/make_railgun.py`.
@@ -66,17 +66,17 @@ effects, nothing under water.
 - **Insert**: use the empty station holding a railgun. **Take out**: use with anything in hand (chiseled bookshelf rule): into the hand if
   empty, else inventory, else dropped. Sneak + use places a block against it. Kept: charge and custom name (enchantments too, if D4 comes).
 - **Charging**: 1 shot per 240 ticks (`TICKS_PER_SHOT`; 4 min full), only while the chunk ticks (furnace rule, owner). The block's own
-  `minecraft:tick` (custom component `okw:station_charger`) exists only in the "charging" permutations (gun in, not full), so an empty or full
+  `minecraft:tick` (custom component `tel_overkill:station_charger`) exists only in the "charging" permutations (gun in, not full), so an empty or full
   station costs nothing; a block with a custom component that subscribes to `onTick` must carry `minecraft:tick`. `tests/station_rules.mjs`
   checks the block JSON's `interval_range` against `TICKS_PER_SHOT`. Removing the gun loses the partial interval.
 - **Display**: charge panel in 5 segments (`floor(charge / 4)`, all 5 only at 20), a status lamp (dark empty, pulsing green charging,
-  bright green full; flipbook `okw_station_lamp`); light 3 charging, 7 full (Vibrant Visuals light: green static). A chime and a spark puff
+  bright green full; flipbook `tel_overkill:station_lamp`); light 3 charging, 7 full (Vibrant Visuals light: green static). A chime and a spark puff
   when it fills; a note block placed on top plays the iron xylophone (as on the Block of Iron; `block_materials.json`). Inventory icon: `minecraft:item_visual`,
   upright and empty.
-- **State**: a block state holds at most 16 values, so the gun is `okw:gun` (bool), `okw:bar` 0..5 (`floor(shots / 4)`, what the model
-  reads) and `okw:rest` 0..3 (`shots % 4`); unused combinations are never written. 48 x `facing_direction` x `cardinal_direction` =
+- **State**: a block state holds at most 16 values, so the gun is `tel_overkill:gun` (bool), `tel_overkill:bar` 0..5 (`floor(shots / 4)`, what the model
+  reads) and `tel_overkill:rest` 0..3 (`shots % 4`); unused combinations are never written. 48 x `facing_direction` x `cardinal_direction` =
   1,152 permutations (the world warning is at 65,536 for all add-on blocks). The custom name lives in a world dynamic property
-  `okw:station_name:<dim>:<x>,<y>,<z>` (never rename: saved worlds), written only for a named gun, deleted on take-out and break; a
+  `tel_overkill:station_name:<dim>:<x>,<y>,<z>` (saved worlds; `tools/migrate_world.py`), written only for a named gun, deleted on take-out and break; a
   structure copy keeps the charge, not the name.
 - **Lightning charging: dropped** (owner: "the most complex mechanic for the least significant stuff"): a rod cable filling stations. Do
   not propose again.
@@ -98,9 +98,9 @@ The empty slot right of the redstone block is the spyglass's view. Amethyst appe
   an amethyst lens, a coil band and muzzle shroud, a gold trigger. Glow (Vibrant Visuals MERS), dark to light green, never white: the charge
   bar (8 segments), the bore between the rails (faint, bright when charged), the muzzle. Held: 32x32 extruded sprite (`texture_meshes`),
   frames `railgun_charge_0..8`; icon 16x16. Generator `tools/make_railgun.py` (`--sheet` review).
-- Sounds: [AUDIO.md](../AUDIO.md). Ids: `okw.railgun.charge_0..3` (the hum rising to twice the root), `ready` (rising three-note chord),
-  `hum` (charged, 0.6 s clip), `shot` (snap, zap, boom, ringing coils), `cancel` (power-down), `okw.station.insert/remove` (vanilla item
-  frame add/remove item), `okw.station.full`. Each has a `.self` twin except the station's block sounds. Pose numbers: [HELD_WEAPONS.md](../HELD_WEAPONS.md).
+- Sounds: [AUDIO.md](../AUDIO.md). Ids: `tel_overkill.railgun.charge_0..3` (the hum rising to twice the root), `ready` (rising three-note chord),
+  `hum` (charged, 0.6 s clip), `shot` (snap, zap, boom, ringing coils), `cancel` (power-down), `tel_overkill.station.insert/remove` (vanilla item
+  frame add/remove item), `tel_overkill.station.full`. Each has a `.self` twin except the station's block sounds. Pose numbers: [HELD_WEAPONS.md](../HELD_WEAPONS.md).
 
 ## 7. Numbers
 

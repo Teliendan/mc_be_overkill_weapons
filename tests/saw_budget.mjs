@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { scenario, startUse, stopUse, mock } from "./support/flame_scenario.mjs";
 
-const { world, player } = await scenario({ weapon: "okw:chainsaw" });
+const { world, player } = await scenario({ weapon: "tel_overkill:chainsaw" });
 const AXE = "minecraft:is_axe_item_destructible";
 for (let i = 0; i < 200; i++) world.mob(`m${i}`, (i % 5) * 0.05 - 0.1, 64, 1.2 + (i % 7) * 0.1);
 world.set(0, 65, 2, "minecraft:oak_log", { tags: [AXE, "wood", "log"] });

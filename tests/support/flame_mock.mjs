@@ -15,7 +15,7 @@ const VANILLA_FAMILIES = {
   "minecraft:llama_spit": ["projectile", "llama_spit"],
   "minecraft:egg": ["projectile", "egg"],
   "minecraft:splash_potion": ["projectile", "splash_potion"],
-  "okw:grenade_projectile": ["projectile"],
+  "tel_overkill:grenade_projectile": ["projectile"],
 };
 const VANILLA_EVENTS = {
   "minecraft:creeper": ["minecraft:become_charged", "minecraft:stop_exploding", "minecraft:start_exploding", "minecraft:start_exploding_forced"],

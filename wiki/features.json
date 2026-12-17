@@ -1,18 +1,18 @@
 {
   "features": [
     {
-      "id": "okw:grenade",
+      "id": "tel_overkill:grenade",
       "slug": "grenade",
       "name": "Grenade",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "okw:grenade",
-        "okw:grenade_projectile"
+        "tel_overkill:grenade",
+        "tel_overkill:grenade_projectile"
       ],
       "obtaining": [
         {
-          "id": "okw:grenade/obtain",
+          "id": "tel_overkill:grenade/obtain",
           "kind": "crafting",
           "text": "Craft it at a crafting table: four Copper Nuggets in a plus shape around one Gunpowder make one Grenade. One Copper Ingot crafts into nine Copper Nuggets.",
           "related": []
@@ -39,17 +39,17 @@
       ]
     },
     {
-      "id": "okw:flamethrower",
+      "id": "tel_overkill:flamethrower",
       "slug": "flamethrower",
       "name": "Flamethrower",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "okw:flamethrower"
+        "tel_overkill:flamethrower"
       ],
       "obtaining": [
         {
-          "id": "okw:flamethrower/obtain",
+          "id": "tel_overkill:flamethrower/obtain",
           "kind": "crafting",
           "text": "Craft it at a crafting table from two Iron Ingots, a Flint and Steel, a Copper Ingot and a Fuel Can. The recipe unlocks once you pick up Blaze Powder, which the Fuel Can needs.",
           "related": []
@@ -80,17 +80,17 @@
       ]
     },
     {
-      "id": "okw:fuel_can",
+      "id": "tel_overkill:fuel_can",
       "slug": "fuel-can",
       "name": "Fuel Can",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "okw:fuel_can"
+        "tel_overkill:fuel_can"
       ],
       "obtaining": [
         {
-          "id": "okw:fuel_can/obtain",
+          "id": "tel_overkill:fuel_can/obtain",
           "kind": "crafting",
           "text": "Craft it at a crafting table from five Copper Ingots and a Blaze Powder; a new can is full. The recipe unlocks once you pick up Blaze Powder.",
           "related": []
@@ -117,17 +117,17 @@
       ]
     },
     {
-      "id": "okw:chainsaw",
+      "id": "tel_overkill:chainsaw",
       "slug": "chainsaw",
       "name": "Chainsaw",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "okw:chainsaw"
+        "tel_overkill:chainsaw"
       ],
       "obtaining": [
         {
-          "id": "okw:chainsaw/obtain",
+          "id": "tel_overkill:chainsaw/obtain",
           "kind": "crafting",
           "text": "Craft it at a crafting table from two Iron Ingots, two Iron Chains and a Fuel Can. The recipe unlocks once you pick up Blaze Powder, which the Fuel Can needs.",
           "related": []
@@ -154,20 +154,20 @@
       ]
     },
     {
-      "id": "okw:railgun",
+      "id": "tel_overkill:railgun",
       "slug": "railgun",
       "name": "Railgun",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "okw:railgun"
+        "tel_overkill:railgun"
       ],
       "obtaining": [
         {
-          "id": "okw:railgun/obtain",
+          "id": "tel_overkill:railgun/obtain",
           "kind": "crafting",
           "related": [
-            "okw:charging_station"
+            "tel_overkill:charging_station"
           ],
           "text": "Craft it at a crafting table from two Lightning Rods, a Spyglass, two Diamonds, a Block of Redstone and a Gold Ingot. The recipe unlocks once you pick up an Amethyst Shard. A new Railgun is fully charged."
         }
@@ -193,20 +193,20 @@
       ]
     },
     {
-      "id": "okw:charging_station",
+      "id": "tel_overkill:charging_station",
       "slug": "charging-station",
       "name": "Charging Station",
       "kind": "block",
       "aliases": [],
       "nativeIds": [
-        "okw:charging_station"
+        "tel_overkill:charging_station"
       ],
       "obtaining": [
         {
-          "id": "okw:charging_station/obtain",
+          "id": "tel_overkill:charging_station/obtain",
           "kind": "crafting",
           "related": [
-            "okw:railgun"
+            "tel_overkill:railgun"
           ],
           "text": "Craft it at a crafting table from four Diamonds, a Lightning Rod, two Blocks of Copper, a Block of Amethyst and a Block of Redstone. The recipe unlocks once you pick up an Amethyst Shard."
         }

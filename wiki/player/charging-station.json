@@ -1,6 +1,6 @@
 [
   {
-    "featureId": "okw:charging_station",
+    "featureId": "tel_overkill:charging_station",
     "details": {
       "summary": "A machine block that holds one Railgun and slowly recharges it, showing the gun, its charge and whether it is full."
     },

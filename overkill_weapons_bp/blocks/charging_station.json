@@ -2,16 +2,16 @@
     "format_version": "1.26.70",
     "minecraft:block": {
         "description": {
-            "identifier": "okw:charging_station",
+            "identifier": "tel_overkill:charging_station",
             "menu_category": {
                 "category": "items"
             },
             "states": {
-                "okw:gun": [
+                "tel_overkill:gun": [
                     false,
                     true
                 ],
-                "okw:bar": [
+                "tel_overkill:bar": [
                     0,
                     1,
                     2,
@@ -19,7 +19,7 @@
                     4,
                     5
                 ],
-                "okw:rest": [
+                "tel_overkill:rest": [
                     0,
                     1,
                     2,
@@ -36,7 +36,7 @@
             }
         },
         "components": {
-            "okw:charging_station": {},
+            "tel_overkill:charging_station": {},
             "minecraft:tags": [
                 "minecraft:is_pickaxe_item_destructible"
             ],
@@ -67,42 +67,42 @@
                 "up": "note.iron_xylophone"
             },
             "minecraft:geometry": {
-                "identifier": "geometry.okw_charging_station",
+                "identifier": "geometry.tel_overkill.charging_station",
                 "bone_visibility": {
-                    "gun": "q.block_state('okw:gun')",
-                    "seg0_on": "q.block_state('okw:bar') >= 1",
-                    "seg0_off": "q.block_state('okw:bar') < 1",
-                    "seg1_on": "q.block_state('okw:bar') >= 2",
-                    "seg1_off": "q.block_state('okw:bar') < 2",
-                    "seg2_on": "q.block_state('okw:bar') >= 3",
-                    "seg2_off": "q.block_state('okw:bar') < 3",
-                    "seg3_on": "q.block_state('okw:bar') >= 4",
-                    "seg3_off": "q.block_state('okw:bar') < 4",
-                    "seg4_on": "q.block_state('okw:bar') >= 5",
-                    "seg4_off": "q.block_state('okw:bar') < 5",
-                    "lamp_off": "!q.block_state('okw:gun')",
-                    "lamp_charge": "q.block_state('okw:gun') && q.block_state('okw:bar') < 5",
-                    "lamp_full": "q.block_state('okw:bar') == 5"
+                    "gun": "q.block_state('tel_overkill:gun')",
+                    "seg0_on": "q.block_state('tel_overkill:bar') >= 1",
+                    "seg0_off": "q.block_state('tel_overkill:bar') < 1",
+                    "seg1_on": "q.block_state('tel_overkill:bar') >= 2",
+                    "seg1_off": "q.block_state('tel_overkill:bar') < 2",
+                    "seg2_on": "q.block_state('tel_overkill:bar') >= 3",
+                    "seg2_off": "q.block_state('tel_overkill:bar') < 3",
+                    "seg3_on": "q.block_state('tel_overkill:bar') >= 4",
+                    "seg3_off": "q.block_state('tel_overkill:bar') < 4",
+                    "seg4_on": "q.block_state('tel_overkill:bar') >= 5",
+                    "seg4_off": "q.block_state('tel_overkill:bar') < 5",
+                    "lamp_off": "!q.block_state('tel_overkill:gun')",
+                    "lamp_charge": "q.block_state('tel_overkill:gun') && q.block_state('tel_overkill:bar') < 5",
+                    "lamp_full": "q.block_state('tel_overkill:bar') == 5"
                 }
             },
             "minecraft:material_instances": {
                 "*": {
-                    "texture": "okw_charging_station",
+                    "texture": "tel_overkill:charging_station",
                     "render_method": "alpha_test"
                 },
                 "lamp": {
-                    "texture": "okw_station_lamp",
+                    "texture": "tel_overkill:station_lamp",
                     "render_method": "alpha_test"
                 },
                 "gun": {
-                    "texture": "okw_railgun_display",
+                    "texture": "tel_overkill:railgun_display",
                     "render_method": "alpha_test"
                 }
             },
             "minecraft:light_dampening": 0,
             "minecraft:item_visual": {
                 "geometry": {
-                    "identifier": "geometry.okw_charging_station",
+                    "identifier": "geometry.tel_overkill.charging_station",
                     "bone_visibility": {
                         "gun": false,
                         "seg0_on": false,
@@ -122,15 +122,15 @@
                 },
                 "material_instances": {
                     "*": {
-                        "texture": "okw_charging_station",
+                        "texture": "tel_overkill:charging_station",
                         "render_method": "alpha_test"
                     },
                     "lamp": {
-                        "texture": "okw_station_lamp",
+                        "texture": "tel_overkill:station_lamp",
                         "render_method": "alpha_test"
                     },
                     "gun": {
-                        "texture": "okw_railgun_display",
+                        "texture": "tel_overkill:railgun_display",
                         "render_method": "alpha_test"
                     }
                 }
@@ -282,7 +282,7 @@
                 }
             },
             {
-                "condition": "q.block_state('okw:gun') && q.block_state('okw:bar') < 5",
+                "condition": "q.block_state('tel_overkill:gun') && q.block_state('tel_overkill:bar') < 5",
                 "components": {
                     "minecraft:tick": {
                         "interval_range": [
@@ -291,13 +291,13 @@
                         ],
                         "looping": true
                     },
-                    "okw:station_charger": {},
-                    "okw:charging_station": {},
+                    "tel_overkill:station_charger": {},
+                    "tel_overkill:charging_station": {},
                     "minecraft:light_emission": 3
                 }
             },
             {
-                "condition": "q.block_state('okw:bar') == 5",
+                "condition": "q.block_state('tel_overkill:bar') == 5",
                 "components": {
                     "minecraft:light_emission": 7
                 }

@@ -13,141 +13,141 @@
   "coverage": [
     {
       "pattern": "overkill_weapons_bp/scripts/main.js",
-      "featureId": "okw:grenade"
+      "featureId": "tel_overkill:grenade"
     },
     {
       "pattern": "overkill_weapons_bp/scripts/fuel_*.js",
-      "featureId": "okw:fuel_can"
+      "featureId": "tel_overkill:fuel_can"
     },
     {
       "pattern": "overkill_weapons_bp/scripts/flame_*.js",
-      "featureId": "okw:flamethrower"
+      "featureId": "tel_overkill:flamethrower"
     },
     {
       "pattern": "overkill_weapons_bp/scripts/saw_*.js",
-      "featureId": "okw:chainsaw"
+      "featureId": "tel_overkill:chainsaw"
     },
     {
       "pattern": "overkill_weapons_bp/scripts/weapon_sounds.js",
-      "featureId": "okw:chainsaw"
+      "featureId": "tel_overkill:chainsaw"
     },
     {
       "pattern": "overkill_weapons_bp/scripts/ray_reach.js",
-      "featureId": "okw:chainsaw"
+      "featureId": "tel_overkill:chainsaw"
     },
     {
       "pattern": "overkill_weapons_bp/scripts/rail*.js",
-      "featureId": "okw:railgun"
+      "featureId": "tel_overkill:railgun"
     },
     {
       "pattern": "overkill_weapons_bp/scripts/station*.js",
-      "featureId": "okw:charging_station"
+      "featureId": "tel_overkill:charging_station"
     }
   ],
   "ruleValues": [
     {
-      "id": "okw:grenade/damage-range",
+      "id": "tel_overkill:grenade/damage-range",
       "file": "overkill_weapons_bp/scripts/main.js",
       "constant": "DAMAGE_RANGE",
       "label": "Damage range",
       "unit": "blocks",
-      "featureId": "okw:grenade"
+      "featureId": "tel_overkill:grenade"
     },
     {
-      "id": "okw:flamethrower/damage",
+      "id": "tel_overkill:flamethrower/damage",
       "file": "overkill_weapons_bp/scripts/flame_rules.js",
       "constant": "DAMAGE",
       "label": "Damage per hit",
       "unit": "damage",
-      "featureId": "okw:flamethrower"
+      "featureId": "tel_overkill:flamethrower"
     },
     {
-      "id": "okw:flamethrower/reach",
+      "id": "tel_overkill:flamethrower/reach",
       "file": "overkill_weapons_bp/scripts/flame_rules.js",
       "constant": "MAX_RANGE",
       "label": "Reach",
       "unit": "blocks",
-      "featureId": "okw:flamethrower"
+      "featureId": "tel_overkill:flamethrower"
     },
     {
-      "id": "okw:flamethrower/tank",
+      "id": "tel_overkill:flamethrower/tank",
       "file": "overkill_weapons_bp/items/flamethrower.json",
       "pointer": "/minecraft:item/components/minecraft:durability/max_durability",
       "scale": 0.05,
       "label": "Full tank",
       "unit": "seconds",
-      "featureId": "okw:flamethrower"
+      "featureId": "tel_overkill:flamethrower"
     },
     {
-      "id": "okw:chainsaw/damage",
+      "id": "tel_overkill:chainsaw/damage",
       "file": "overkill_weapons_bp/scripts/saw_rules.js",
       "constant": "DAMAGE",
       "label": "Damage per hit",
       "unit": "damage",
-      "featureId": "okw:chainsaw"
+      "featureId": "tel_overkill:chainsaw"
     },
     {
-      "id": "okw:chainsaw/tank",
+      "id": "tel_overkill:chainsaw/tank",
       "file": "overkill_weapons_bp/items/chainsaw.json",
       "pointer": "/minecraft:item/components/minecraft:durability/max_durability",
       "scale": 0.05,
       "label": "Full tank",
       "unit": "seconds",
-      "featureId": "okw:chainsaw"
+      "featureId": "tel_overkill:chainsaw"
     },
     {
-      "id": "okw:railgun/damage",
+      "id": "tel_overkill:railgun/damage",
       "file": "overkill_weapons_bp/scripts/rail_rules.js",
       "constant": "DAMAGE",
       "label": "Damage per hit",
       "unit": "damage",
-      "featureId": "okw:railgun"
+      "featureId": "tel_overkill:railgun"
     },
     {
-      "id": "okw:railgun/range",
+      "id": "tel_overkill:railgun/range",
       "file": "overkill_weapons_bp/scripts/rail_rules.js",
       "constant": "RANGE",
       "label": "Reach",
       "unit": "blocks",
-      "featureId": "okw:railgun"
+      "featureId": "tel_overkill:railgun"
     },
     {
-      "id": "okw:railgun/charge",
+      "id": "tel_overkill:railgun/charge",
       "file": "overkill_weapons_bp/scripts/rail_rules.js",
       "constant": "CHARGE_TICKS",
       "scale": 0.05,
       "label": "Charge time",
       "unit": "seconds",
-      "featureId": "okw:railgun"
+      "featureId": "tel_overkill:railgun"
     },
     {
-      "id": "okw:railgun/shots",
+      "id": "tel_overkill:railgun/shots",
       "file": "overkill_weapons_bp/items/railgun.json",
       "pointer": "/minecraft:item/components/minecraft:durability/max_durability",
       "label": "Shots",
       "unit": "shots",
-      "featureId": "okw:railgun"
+      "featureId": "tel_overkill:railgun"
     },
     {
-      "id": "okw:charging_station/per-shot",
+      "id": "tel_overkill:charging_station/per-shot",
       "file": "overkill_weapons_bp/scripts/station_rules.js",
       "constant": "TICKS_PER_SHOT",
       "scale": 0.05,
       "label": "Recharge per shot",
       "unit": "seconds",
-      "featureId": "okw:charging_station"
+      "featureId": "tel_overkill:charging_station"
     }
   ],
   "settingBindings": [
     {
-      "name": "okw:block_damage",
-      "featureId": "okw:grenade",
-      "behaviorId": "okw:grenade/setting"
+      "name": "tel_overkill:block_damage",
+      "featureId": "tel_overkill:grenade",
+      "behaviorId": "tel_overkill:grenade/setting"
     },
     {
-      "name": "okw:flamethrower_fire",
-      "featureId": "okw:flamethrower",
-      "behaviorId": "okw:flamethrower/setting"
+      "name": "tel_overkill:flamethrower_fire",
+      "featureId": "tel_overkill:flamethrower",
+      "behaviorId": "tel_overkill:flamethrower/setting"
     }
   ]
 }

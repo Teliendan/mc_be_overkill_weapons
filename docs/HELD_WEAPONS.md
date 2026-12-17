@@ -1,9 +1,9 @@
 # Held Flamethrower, Chainsaw and Railgun
 
-Flat extruded sprites in hand (attachables `okw:flamethrower`, `okw:chainsaw`, `okw:railgun`, one `texture_meshes` mesh each). While
+Flat extruded sprites in hand (attachables `tel_overkill:flamethrower`, `tel_overkill:chainsaw`, `tel_overkill:railgun`, one `texture_meshes` mesh each). While
 the use button is held they tilt forward so the nozzle / bar / muzzle points along the view; released, they return to a normal held look.
 The Chainsaw also swaps four running-chain frames; the Railgun swaps `railgun_charge_0..8` by charge. Hotbar icons are the static
-`textures/<item>.png`. Method and solver: `bedrock-items` `attachables.md` (first-person aiming); the rules of hold-use items: `hold-use-items.md`.
+`textures/teliendan/overkill_weapons/<item>.png`. Method and solver: `bedrock-items` `attachables.md` (first-person aiming); the rules of hold-use items: `hold-use-items.md`.
 Accepted by the owner [in game]: Flamethrower and Chainsaw aim ("You nailed it!"), Railgun aim ("perfect").
 
 ## Files (RP unless noted)
@@ -14,7 +14,7 @@ Accepted by the owner [in game]: Flamethrower and Chainsaw aim ("You nailed it!"
 | Grip point and sprite orientation | `models/entity/okw_<weapon>.geo.json` |
 | All pose numbers (both views) | `animations/<weapon>.animation.json` |
 | Chain frame array | `render_controllers/chainsaw.render_controllers.json` (the Flamethrower uses vanilla `controller.render.item_default`) |
-| Chain frames (32x32) | `tools/make_weapon_icons.py` -> `textures/attachables/chainsaw_run_0..3.png`; review sheet `--sheet` |
+| Chain frames (32x32) | `tools/make_weapon_icons.py` -> `textures/teliendan/overkill_weapons/attachables/chainsaw_run_0..3.png`; review sheet `--sheet` |
 | First-person pose solver | `tools/held_fp/` (`fk.py` orientation, `tip_fp.py` positions, `solve_tip_fp.py`, `lift_fp.py`, `rail_fp.py`; numpy; run from that folder) |
 
 ## How it is built

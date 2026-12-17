@@ -10,9 +10,9 @@ Accepted by the owner. Game and API: `reference/vanilla-pin.json`, manifest (`@m
 
 | Item | Id | Components |
 |---|---|---|
-| Fuel Can | `okw:fuel_can` | stack 1, `durability` 1200 = fuel, `use_modifiers` {3600 s, movement 0.5}, custom `okw:fuel_can` |
-| Flamethrower | `okw:flamethrower` | same, tank 1200, movement 0.7, `hand_equipped`, custom `okw:fuel_weapon` |
-| Chainsaw | `okw:chainsaw` | as the Flamethrower, movement 0.6 |
+| Fuel Can | `tel_overkill:fuel_can` | stack 1, `durability` 1200 = fuel, `use_modifiers` {3600 s, movement 0.5}, custom `tel_overkill:fuel_can` |
+| Flamethrower | `tel_overkill:flamethrower` | same, tank 1200, movement 0.7, `hand_equipped`, custom `tel_overkill:fuel_weapon` |
+| Chainsaw | `tel_overkill:chainsaw` | as the Flamethrower, movement 0.6 |
 
 - A durability bar is a tank: 1 point = 1 tick of use, `damage == max` is empty and the item stays. One can fills one tank (60 s).
 - `use_duration` 3600 s so the use never completes (the engine reports it as 72000, like bow and spear) [in game]. Pose, slowdown and the
@@ -37,7 +37,7 @@ Accepted by the owner. Game and API: `reference/vanilla-pin.json`, manifest (`@m
   (weeping, twisting, cave vines: no tag carries them). Owner: tags, not lists, so other add-ons' blocks follow. Grass, ferns, flowers,
   leaf litter are not cut.
 - **Cut**: `CUT_TICKS` 6 of steady aim at one block (another cell or none resets), then `setblock x y z air destroy`: native drops, particles,
-  sound, custom `onBreak`. One time for every block (no hardness API). Sawdust `okw:sawdust` along the face normal. Cut ray: passable
+  sound, custom `onBreak`. One time for every block (no hardness API). Sawdust `tel_overkill:sawdust` along the face normal. Cut ray: passable
   blocks included, liquids skipped; when the first hit is not cuttable one solid-only ray finds the block behind it.
 - **Mobs** every 10 ticks, 8 damage `entityAttack` naming the user, at most 4 hurt, a mob found twice hurt once: (1) *aimed*:
   `getEntitiesFromRay` along the view up to the entity reach with `ignoreBlockCollision` (passable blocks such as tall grass stop entity
@@ -65,7 +65,7 @@ Accepted by the owner. Game and API: `reference/vanilla-pin.json`, manifest (`@m
   `blockBefore`); only the sawdust reads `faceLocation`. The aimed entity ray gets the same budget and is cut at `EntityRaycastHit.distance`.
   Sneaking: the head location is the aim origin as is; a lift to the standing eye put the flame above the weapon.
 - **Under water** (owner): head under water = the block at `getHeadLocation()` is water or waterlogged. A use is refused (Creative too) with
-  the in-ear `okw.weapon.water_fizz.self`. During a use the loop checks every 5 ticks, closes the session without the stop sound and ends
+  the in-ear `tel_overkill.weapon.water_fizz.self`. During a use the loop checks every 5 ticks, closes the session without the stop sound and ends
   the use by a **hotbar blink**: `selectedSlotIndex` to an empty slot (else another fuel weapon, else the neighbour) and `BLINK_TICKS` 1 later
   back. No script call ends an item use (`setItem`, `startItemCooldown` do not); a write of the selected slot does [in game]. The flicker is
   a wiki limitation (`dive_flicker`). Up to 4 ticks of flame run first. The Fuel Can is not blocked.
@@ -105,7 +105,7 @@ refuel from XP. Until decided: no `enchantable`.
 
 ## 7. Known limitations
 
-- Wiki records: `dive_flicker` (both weapons), `okw:fuel_can/recipe_ignores_fuel`.
+- Wiki records: `dive_flicker` (both weapons), `tel_overkill:fuel_can/recipe_ignores_fuel`.
 - Two damaged weapons merge in the grindstone or grid (refuel without a can; costs a weapon) [in game]; two partial Fuel Cans combine the
   same way with the vanilla 5 % bonus (owner kept it).
 - The chain spins and the weapon tilts whenever use is held, also on an empty tank (the client cannot know).

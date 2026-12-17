@@ -149,7 +149,7 @@ const block = (typeId, tags = [], extra = {}) => ({ typeId, isLiquid: false, gam
   const heard = [];
   const listener = (name) => ({ id: name, playSound: (id, options) => heard.push([name, id, options]) });
   const user = { ...listener("u"), getHeadLocation: () => ({ x: 1, y: 2, z: 3 }), dimension: { getPlayers: (q) => { heard.push(["query", q]); return [listener("u"), listener("o")]; } } };
-  assert.deepEqual(okwDef("okw.a.b", { everyPulses: 2 }), { id: "okw.a.b", selfId: "okw.a.b.self", everyPulses: 2 });
+  assert.deepEqual(okwDef("tel_overkill.a.b", { everyPulses: 2 }), { id: "tel_overkill.a.b", selfId: "tel_overkill.a.b.self", everyPulses: 2 });
   playDef(user, okwDef("z", { options: { volume: 0.5 } }));
   assert.deepEqual(heard, [
     ["u", "z.self", { volume: 0.5 }],
@@ -167,9 +167,9 @@ const block = (typeId, tags = [], extra = {}) => ({ typeId, isLiquid: false, gam
     const defs = JSON.parse(readFileSync(new URL("../overkill_weapons_rp/sounds/sound_definitions.json", import.meta.url), "utf8")).sound_definitions;
     const dir = new URL("../overkill_weapons_bp/scripts/", import.meta.url);
     const src = readdirSync(dir).filter((f) => f.endsWith(".js")).map((f) => readFileSync(new URL(f, dir), "utf8")).join(" ");
-    const used = new Set([...src.matchAll(/"(okw\.[a-z_.]+)"/g)].map((m) => m[1]));
+    const used = new Set([...src.matchAll(/"(tel_overkill\.[a-z_.]+)"/g)].map((m) => m[1]));
     // Block sounds play at a block for everyone (station.js dimension.playSound), never through playDef: no twin.
-    const BLOCK_SOUNDS = new Set(["okw.station.insert", "okw.station.remove", "okw.station.full"]);
+    const BLOCK_SOUNDS = new Set(["tel_overkill.station.insert", "tel_overkill.station.remove", "tel_overkill.station.full"]);
     for (const id of BLOCK_SOUNDS) assert.ok(defs[id] && !defs[id + ".self"], id + ": a block sound without a twin");
     const selfIds = new Set([...used].filter((id) => !BLOCK_SOUNDS.has(id)).map((id) => (id.endsWith(".self") ? id : id + ".self")));
     assert.ok(selfIds.size >= 8, "found the weapon sound ids");
@@ -180,7 +180,7 @@ const block = (typeId, tags = [], extra = {}) => ({ typeId, isLiquid: false, gam
       assert.equal(defs[sid].category, defs[sid.slice(0, -5)].category, sid + ": same category");
     }
     // Client-entity sounds play at the entity (grenade_projectile sound_effects), never through playDef: no twin.
-    const CLIENT_ENTITY_SOUNDS = new Set(["okw.grenade.pin"]);
+    const CLIENT_ENTITY_SOUNDS = new Set(["tel_overkill.grenade.pin"]);
     for (const id of Object.keys(defs)) {
       if (id.endsWith(".self") || CLIENT_ENTITY_SOUNDS.has(id) || BLOCK_SOUNDS.has(id)) continue;
       assert.ok(defs[id + ".self"], id + " has a .self twin");

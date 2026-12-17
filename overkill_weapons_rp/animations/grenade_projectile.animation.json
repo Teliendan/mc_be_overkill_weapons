@@ -1,7 +1,7 @@
 {
     "format_version": "1.10.0",
     "animations": {
-        "animation.okw.grenade_projectile.billboard": {
+        "animation.tel_overkill.grenade_projectile.billboard": {
             "loop": true,
             "bones": {
                 "body": {

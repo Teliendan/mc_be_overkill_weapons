@@ -151,7 +151,7 @@ def build_icon():
 # ------------------------------------------------------------------------------------------------- particle sprites
 # One 32x8 sheet, four 8x8 sprites (white, tinted by the particles): 0 soft beam core (a horizontal band, fading at the
 # top and bottom edge), 1 spark dot (hard core), 2 soft dot, 3 ring (impact).
-PARTICLE = 'particle/okw_rail'
+PARTICLE = 'teliendan/overkill_weapons/particle/okw_rail'
 
 
 def particle_sheet():
@@ -186,8 +186,8 @@ def particle_sheet():
 # 5-segment charge panel in the free corner below the muzzle and the status lamp in the free corner above the stock.
 # Built facing up; the other five facings are the block's permutation rotations (placed like a Piston). The body texture is 32x32: side
 # (0,0) 16x12, top (16,0) 16x16, 4x4 swatches in the lower half.
-STATION_TEXTURE = 'blocks/okw_charging_station'
-DISPLAY_TEXTURE = 'attachables/railgun_charge_0'  # the held texture at rest (bar dark): the gun as the player knows it
+STATION_TEXTURE = 'teliendan/overkill_weapons/blocks/okw_charging_station'
+DISPLAY_TEXTURE = 'teliendan/overkill_weapons/attachables/railgun_charge_0'  # the held texture at rest (bar dark): the gun as the player knows it
 BODY_H = 12          # body height, px; the display face
 DISPLAY = 14.0       # px across the 32-texel sprite (inside the rim)
 SW = {  # swatch name -> (u, v) of a 4x4 cell in the lower half
@@ -290,8 +290,8 @@ LAMP_BOX, LAMP_SIZE = [4.25, BODY_H, -6.25], [2, 0.5, 2]
 
 
 def station_geometry():
-    """The block model and its bone_visibility (Molang on the states okw:gun, okw:bar 0..5, see station_rules.js)."""
-    gun, bar = "q.block_state('okw:gun')", "q.block_state('okw:bar')"
+    """The block model and its bone_visibility (Molang on the states tel_overkill:gun, tel_overkill:bar 0..5, see station_rules.js)."""
+    gun, bar = "q.block_state('tel_overkill:gun')", "q.block_state('tel_overkill:bar')"
     side = _face(0, 0, 16, BODY_H)
     body = _cube([-8, 0, -8], [16, BODY_H, 16], {'north': side, 'south': side, 'east': side, 'west': side,
                                                   'up': _face(16, 0, 16, 16), 'down': _face(*SW['bottom'])})
@@ -314,7 +314,7 @@ def station_geometry():
         bones.append({'name': name, 'pivot': [0, 0, 0], 'cubes': [_cube(LAMP_BOX, LAMP_SIZE, faces)]})
         visibility[name] = cond
     geo = {'format_version': '1.21.0', 'minecraft:geometry': [{
-        'description': {'identifier': 'geometry.okw_charging_station', 'texture_width': 32, 'texture_height': 32,
+        'description': {'identifier': 'geometry.tel_overkill.charging_station', 'texture_width': 32, 'texture_height': 32,
                         'visible_bounds_width': 2, 'visible_bounds_height': 2, 'visible_bounds_offset': [0, 0.5, 0]},
         # the inventory icon (minecraft:item_visual): the engine's full-block pose
         'item_display_transforms': {'gui': {'rotation': [30, 225, 0], 'translation': [0, 0, 0], 'scale': [0.625, 0.625, 0.625],
@@ -324,7 +324,7 @@ def station_geometry():
 
 
 # The lamp while charging: a flipbook pulsing dark -> mid green and back (owner 2026-12-13: "the pulsing would help").
-LAMP_TEXTURE = 'blocks/okw_station_lamp'
+LAMP_TEXTURE = 'teliendan/overkill_weapons/blocks/okw_station_lamp'
 LAMP_STEPS = (1, 2, 3, 3)  # green ramp step of frames 0..3; the flipbook plays 0 1 2 3 2 1
 
 
@@ -338,25 +338,25 @@ def lamp_texture():
     return img
 
 
-FLIPBOOK = [{'flipbook_texture': f'textures/{LAMP_TEXTURE}', 'atlas_tile': 'okw_station_lamp', 'ticks_per_frame': 4,
+FLIPBOOK = [{'flipbook_texture': f'textures/{LAMP_TEXTURE}', 'atlas_tile': 'tel_overkill:station_lamp', 'ticks_per_frame': 4,
              'frames': [0, 1, 2, 3, 2, 1], 'blend_frames': True}]
 TERRAIN = {'resource_pack_name': 'overkill_weapons_rp', 'texture_name': 'atlas.terrain', 'padding': 8, 'num_mip_levels': 4,
-           'texture_data': {'okw_charging_station': {'textures': f'textures/{STATION_TEXTURE}'},
-                            'okw_station_lamp': {'textures': f'textures/{LAMP_TEXTURE}'},
-                            'okw_railgun_display': {'textures': f'textures/{DISPLAY_TEXTURE}'}}}
+           'texture_data': {'tel_overkill:charging_station': {'textures': f'textures/{STATION_TEXTURE}'},
+                            'tel_overkill:station_lamp': {'textures': f'textures/{LAMP_TEXTURE}'},
+                            'tel_overkill:railgun_display': {'textures': f'textures/{DISPLAY_TEXTURE}'}}}
 
 
 def station_block():
-    """BP blocks/charging_station.json. Custom components: okw:charging_station (use, break) on every state;
-    okw:station_charger (onTick) only beside its minecraft:tick in the charging states, where the base one is repeated
+    """BP blocks/charging_station.json. Custom components: tel_overkill:charging_station (use, break) on every state;
+    tel_overkill:station_charger (onTick) only beside its minecraft:tick in the charging states, where the base one is repeated
     (a permutation's custom components replace the base list)."""
     _, visibility = station_geometry()
     face, card = "q.block_state('minecraft:facing_direction')", "q.block_state('minecraft:cardinal_direction')"
-    gun, bar = "q.block_state('okw:gun')", "q.block_state('okw:bar')"
+    gun, bar = "q.block_state('tel_overkill:gun')", "q.block_state('tel_overkill:bar')"
     # one render_method per block: the gun sprite needs alpha_test, so every instance uses it
-    materials = {'*': {'texture': 'okw_charging_station', 'render_method': 'alpha_test'},
-                 'lamp': {'texture': 'okw_station_lamp', 'render_method': 'alpha_test'},
-                 'gun': {'texture': 'okw_railgun_display', 'render_method': 'alpha_test'}}
+    materials = {'*': {'texture': 'tel_overkill:charging_station', 'render_method': 'alpha_test'},
+                 'lamp': {'texture': 'tel_overkill:station_lamp', 'render_method': 'alpha_test'},
+                 'gun': {'texture': 'tel_overkill:railgun_display', 'render_method': 'alpha_test'}}
     perms = []
     # Placed like a Piston (owner 2026-12-13): minecraft:facing_direction is the way the player looked, the display faces
     # the opposite way, toward the player. Looking down puts the display up; there the gun lines up with the facing.
@@ -367,17 +367,17 @@ def station_block():
         looked = {'south': 'north', 'north': 'south', 'east': 'west', 'west': 'east'}[display]
         perms.append({'condition': f"{face} == '{looked}'", 'components': {'minecraft:transformation': {'rotation': rotation}}})
     perms.append({'condition': f'{gun} && {bar} < 5', 'components': {
-        'minecraft:tick': {'interval_range': [240, 240], 'looping': True}, 'okw:station_charger': {}, 'okw:charging_station': {},
+        'minecraft:tick': {'interval_range': [240, 240], 'looping': True}, 'tel_overkill:station_charger': {}, 'tel_overkill:charging_station': {},
         'minecraft:light_emission': 3}})
     perms.append({'condition': f'{bar} == 5', 'components': {'minecraft:light_emission': 7}})
     shown = {bone: bone == 'lamp_off' or bone.endswith('_off') for bone in visibility}  # placed empty: the icon is empty
     return {'format_version': '1.26.70', 'minecraft:block': {
-        'description': {'identifier': 'okw:charging_station', 'menu_category': {'category': 'items'},
-                        'states': {'okw:gun': [False, True], 'okw:bar': [0, 1, 2, 3, 4, 5], 'okw:rest': [0, 1, 2, 3]},
+        'description': {'identifier': 'tel_overkill:charging_station', 'menu_category': {'category': 'items'},
+                        'states': {'tel_overkill:gun': [False, True], 'tel_overkill:bar': [0, 1, 2, 3, 4, 5], 'tel_overkill:rest': [0, 1, 2, 3]},
                         'traits': {'minecraft:placement_direction': {'enabled_states': ['minecraft:facing_direction',
                                                                                          'minecraft:cardinal_direction']}}},
         'components': {
-            'okw:charging_station': {},
+            'tel_overkill:charging_station': {},
             'minecraft:tags': ['minecraft:is_pickaxe_item_destructible'],
             'minecraft:destructible_by_mining': {'base_time_to_destroy': 5},
             'minecraft:destructible_by_explosion': {'explosion_resistance': 6},
@@ -387,11 +387,11 @@ def station_block():
             'minecraft:map_color': '#575c5c',
             'minecraft:sound': {'sound': 'iron'},
             'minecraft:instrument_sound': {'up': 'note.iron_xylophone'},
-            'minecraft:geometry': {'identifier': 'geometry.okw_charging_station', 'bone_visibility': visibility},
+            'minecraft:geometry': {'identifier': 'geometry.tel_overkill.charging_station', 'bone_visibility': visibility},
             'minecraft:material_instances': materials,
             'minecraft:light_dampening': 0,
             # Inventory icon: upright and empty, as placed (the default state's transformation would decide it otherwise).
-            'minecraft:item_visual': {'geometry': {'identifier': 'geometry.okw_charging_station', 'bone_visibility': shown},
+            'minecraft:item_visual': {'geometry': {'identifier': 'geometry.tel_overkill.charging_station', 'bone_visibility': shown},
                                       'material_instances': materials},
         },
         'permutations': perms}}
@@ -440,10 +440,10 @@ def main(argv=None):
         out_dir.mkdir(parents=True, exist_ok=True)
         print(review(out_dir))
         return 0
-    build_icon().save(TEXTURES / 'railgun.png')
-    (TEXTURES / 'attachables').mkdir(exist_ok=True)
+    build_icon().save(TEXTURES / 'teliendan/overkill_weapons/railgun.png')
+    (TEXTURES / 'teliendan/overkill_weapons/attachables').mkdir(exist_ok=True)
     for f in range(FRAMES):
-        held_frame(f).image().save(TEXTURES / f'attachables/railgun_charge_{f}.png')
+        held_frame(f).image().save(TEXTURES / f'teliendan/overkill_weapons/attachables/railgun_charge_{f}.png')
     (TEXTURES / 'particle').mkdir(exist_ok=True)
     particle_sheet().save(TEXTURES / f'{PARTICLE}.png')
     (TEXTURES / 'blocks').mkdir(exist_ok=True)

@@ -63,7 +63,7 @@
     ]
   },
   "textures": {
-    "grenade": {
+    "teliendan/overkill_weapons/grenade": {
       "regions": [
         {
           "select": {
@@ -95,7 +95,7 @@
         }
       ]
     },
-    "grenade_thrown": {
+    "teliendan/overkill_weapons/grenade_thrown": {
       "regions": [
         {
           "select": {
@@ -127,7 +127,7 @@
         }
       ]
     },
-    "fuel_can": {
+    "teliendan/overkill_weapons/fuel_can": {
       "regions": [
         {
           "select": {
@@ -150,7 +150,7 @@
         }
       ]
     },
-    "flamethrower": {
+    "teliendan/overkill_weapons/flamethrower": {
       "regions": [
         {
           "select": {
@@ -178,7 +178,7 @@
         }
       ]
     },
-    "chainsaw": {
+    "teliendan/overkill_weapons/chainsaw": {
       "regions": [
         {
           "select": {
@@ -194,7 +194,7 @@
         }
       ]
     },
-    "particle/okw_flame": {
+    "teliendan/overkill_weapons/particle/okw_flame": {
       "regions": [
         {
           "select": "rest",
@@ -202,7 +202,7 @@
         }
       ]
     },
-    "particle/okw_sawdust": {
+    "teliendan/overkill_weapons/particle/okw_sawdust": {
       "regions": [
         {
           "select": {
@@ -221,7 +221,7 @@
         }
       ]
     },
-    "attachables/chainsaw_run_0": {
+    "teliendan/overkill_weapons/attachables/chainsaw_run_0": {
       "regions": [
         {
           "select": {
@@ -237,7 +237,7 @@
         }
       ]
     },
-    "attachables/chainsaw_run_1": {
+    "teliendan/overkill_weapons/attachables/chainsaw_run_1": {
       "regions": [
         {
           "select": {
@@ -253,7 +253,7 @@
         }
       ]
     },
-    "attachables/chainsaw_run_2": {
+    "teliendan/overkill_weapons/attachables/chainsaw_run_2": {
       "regions": [
         {
           "select": {
@@ -269,7 +269,7 @@
         }
       ]
     },
-    "attachables/chainsaw_run_3": {
+    "teliendan/overkill_weapons/attachables/chainsaw_run_3": {
       "regions": [
         {
           "select": {
@@ -285,7 +285,7 @@
         }
       ]
     },
-    "railgun": {
+    "teliendan/overkill_weapons/railgun": {
       "regions": [
         {
           "select": {
@@ -341,7 +341,7 @@
         }
       ]
     },
-    "attachables/railgun_charge_0": {
+    "teliendan/overkill_weapons/attachables/railgun_charge_0": {
       "regions": [
         {
           "select": {
@@ -388,63 +388,7 @@
         }
       ]
     },
-    "attachables/railgun_charge_1": {
-      "regions": [
-        {
-          "select": {
-            "palette": "STEEL"
-          },
-          "like": "items/netherite_ingot"
-        },
-        {
-          "select": {
-            "palette": "COPPER"
-          },
-          "like": "items/copper_ingot"
-        },
-        {
-          "select": {
-            "palette": "GOLD"
-          },
-          "like": "items/gold_ingot"
-        },
-        {
-          "select": {
-            "palette": "AMETHYST"
-          },
-          "like": "items/amethyst_shard"
-        },
-        {
-          "select": {
-            "colors": [
-              "#0d3319",
-              "#16502a"
-            ]
-          },
-          "like": "items/emerald",
-          "E": 0
-        },
-        {
-          "select": {
-            "colors": [
-              "#24873f"
-            ]
-          },
-          "like": "items/emerald",
-          "E": 12
-        },
-        {
-          "select": {
-            "colors": [
-              "#3dc35a"
-            ]
-          },
-          "like": "items/emerald",
-          "E": 30
-        }
-      ]
-    },
-    "attachables/railgun_charge_2": {
+    "teliendan/overkill_weapons/attachables/railgun_charge_1": {
       "regions": [
         {
           "select": {
@@ -500,7 +444,7 @@
         }
       ]
     },
-    "attachables/railgun_charge_3": {
+    "teliendan/overkill_weapons/attachables/railgun_charge_2": {
       "regions": [
         {
           "select": {
@@ -556,7 +500,7 @@
         }
       ]
     },
-    "attachables/railgun_charge_4": {
+    "teliendan/overkill_weapons/attachables/railgun_charge_3": {
       "regions": [
         {
           "select": {
@@ -612,7 +556,7 @@
         }
       ]
     },
-    "attachables/railgun_charge_5": {
+    "teliendan/overkill_weapons/attachables/railgun_charge_4": {
       "regions": [
         {
           "select": {
@@ -668,7 +612,7 @@
         }
       ]
     },
-    "attachables/railgun_charge_6": {
+    "teliendan/overkill_weapons/attachables/railgun_charge_5": {
       "regions": [
         {
           "select": {
@@ -724,7 +668,7 @@
         }
       ]
     },
-    "attachables/railgun_charge_7": {
+    "teliendan/overkill_weapons/attachables/railgun_charge_6": {
       "regions": [
         {
           "select": {
@@ -780,7 +724,63 @@
         }
       ]
     },
-    "attachables/railgun_charge_8": {
+    "teliendan/overkill_weapons/attachables/railgun_charge_7": {
+      "regions": [
+        {
+          "select": {
+            "palette": "STEEL"
+          },
+          "like": "items/netherite_ingot"
+        },
+        {
+          "select": {
+            "palette": "COPPER"
+          },
+          "like": "items/copper_ingot"
+        },
+        {
+          "select": {
+            "palette": "GOLD"
+          },
+          "like": "items/gold_ingot"
+        },
+        {
+          "select": {
+            "palette": "AMETHYST"
+          },
+          "like": "items/amethyst_shard"
+        },
+        {
+          "select": {
+            "colors": [
+              "#0d3319",
+              "#16502a"
+            ]
+          },
+          "like": "items/emerald",
+          "E": 0
+        },
+        {
+          "select": {
+            "colors": [
+              "#24873f"
+            ]
+          },
+          "like": "items/emerald",
+          "E": 12
+        },
+        {
+          "select": {
+            "colors": [
+              "#3dc35a"
+            ]
+          },
+          "like": "items/emerald",
+          "E": 30
+        }
+      ]
+    },
+    "teliendan/overkill_weapons/attachables/railgun_charge_8": {
       "regions": [
         {
           "select": {
@@ -826,7 +826,7 @@
         }
       ]
     },
-    "particle/okw_rail": {
+    "teliendan/overkill_weapons/particle/okw_rail": {
       "regions": [
         {
           "select": "rest",
@@ -834,7 +834,7 @@
         }
       ]
     },
-    "blocks/okw_charging_station": {
+    "teliendan/overkill_weapons/blocks/okw_charging_station": {
       "light": 7,
       "regions": [
         {
@@ -887,7 +887,7 @@
         }
       ]
     },
-    "blocks/okw_station_lamp": {
+    "teliendan/overkill_weapons/blocks/okw_station_lamp": {
       "light": 3,
       "regions": [
         {

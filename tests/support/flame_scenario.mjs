@@ -22,7 +22,7 @@ export const errors = [];
 console.error = (...args) => errors.push(args.join(" "));
 
 // `settings` = world.getPackSettings(), `rules` = world.gameRules, `random` = the ignition roll's rng (0 = always lights).
-export async function scenario({ settings = {}, rules = { doFireTick: true, pvp: true }, random = () => 0, weapon = "okw:flamethrower", gameMode } = {}) {
+export async function scenario({ settings = {}, rules = { doFireTick: true, pvp: true }, random = () => 0, weapon = "tel_overkill:flamethrower", gameMode } = {}) {
   mock.reset();
   errors.length = 0;
   server.world.getPackSettings = () => settings;
@@ -32,7 +32,7 @@ export async function scenario({ settings = {}, rules = { doFireTick: true, pvp:
   mock.fire("startup", { itemComponentRegistry: { registerCustomComponent: () => {} } }, "sysbefore");
   const world = makeWorld();
   const player = makePlayer(world);
-  player.slots[0] = new Stack(weapon, 1, 0, weapon === "okw:chainsaw" ? 1200 : 600);
+  player.slots[0] = new Stack(weapon, 1, 0, weapon === "tel_overkill:chainsaw" ? 1200 : 600);
   if (gameMode) player.gameMode = gameMode;
   return { world, player, rules, settings };
 }
