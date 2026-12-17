@@ -1,4 +1,4 @@
-// Flamethrower effect (milestones 2 and 3): plugs into the fuel session loop of fuel_weapons.js as an effect module
+// Flamethrower effect: plugs into the fuel session loop of fuel_weapons.js as an effect module
 // ({ period, onPulse(session) }). One pulse every 5 ticks per user while the weapon is in use with fuel.
 // Per pulse: <= 3 block rays (+ <= 3 solid-only continuation rays when a ray hits fire) + 1 jet-reach ray; ignition is
 // pure string checks on the hit's type id (no tag read, no table), then per ray whose roll succeeds <= 1 face-cell read
@@ -27,7 +27,7 @@ import { blockInReach, hitDistance } from "./ray_reach.js"; // the chainsaw's on
 const { world, system } = server;
 
 export const FIRE_SETTING = "okw:flamethrower_fire";
-// Sounds (owner picks 2026-12-04, docs/AUDIO.md): see weapon_sounds.js. A pulse is 5 ticks, so a segment every 2 pulses
+// Sounds (owner picks, docs/AUDIO.md): see weapon_sounds.js. A pulse is 5 ticks, so a segment every 2 pulses
 // = 0.5 s; the first segment starts at pulse 2 (0.5 s), over the tail of the 0.7 s ignition.
 export const SOUNDS = {
   start: okwDef("okw.flamethrower.start"),
@@ -50,7 +50,7 @@ const BURN_QUERY = { location: { x: 0, y: 0, z: 0 }, maxDistance: BURN_QUERY_RAD
 // A projectile type that reacts to the flame its own way: type id -> handler(projectile), called instead of burning it (the
 // grenade goes off: main.js). Registered at load.
 export const burnHandlers = new Map();
-// Liquids are see-through for the flame (owner 2026-12-04): a water surface does not end a ray, so the flame reaches the
+// Liquids are see-through for the flame (owner): a water surface does not end a ray, so the flame reaches the
 // block beyond or below it, like the visible jet (JET_RAY_OPTIONS) and the crosshair. No fire is ever placed in a liquid
 // (cellAllowsFire); ice under a water surface melts. With liquids included, the water from the previous melt caught the
 // ray aimed at the next ice block and nothing melted (owner's ice row, 1.26.65).
@@ -62,7 +62,7 @@ const SOLID_RAY_OPTIONS = { maxDistance: 0, includePassableBlocks: false, includ
 const LOS_OPTIONS = { maxDistance: 0, includePassableBlocks: false, includeLiquidBlocks: false };
 const JET_RAY_OPTIONS = { maxDistance: 0, includePassableBlocks: false, includeLiquidBlocks: false };
 
-// Rain per dimension, from the weather event: 2.8.0 has no weather read. Unknown at world load = clear (a limit).
+// Rain per dimension, from the weather event: the stable API has no weather read. Unknown at world load = clear (a limit).
 const raining = new Map();
 // The event names the dimension as a plain string; key both sides without the namespace so they always match.
 const dimKey = (id) => (id.startsWith("minecraft:") ? id.slice(10) : id);

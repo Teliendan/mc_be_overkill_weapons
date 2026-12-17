@@ -11,11 +11,11 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/saw_rules.js",
-        "sha256": "ce6d9772f1395f3c42b56fb42b048c5dbcffeb8c99f4e142f88f69b91d0c57b1"
+        "sha256": "e1b37b68cba1ada25fc8d4be8f3a14c22930da7316763b4c962394d42743d3ca"
       },
       {
         "path": "overkill_weapons_bp/scripts/saw_weapon.js",
-        "sha256": "63d8110b807d0b21be83b7541593fc5ce5acf2ddb83b1c1c1610e3982b610d6a"
+        "sha256": "dfbfbbedc94311d7b9dbcdafe0ff6544a82517cbbd1adb9dedb51480c302b5ac"
       }
     ]
   }

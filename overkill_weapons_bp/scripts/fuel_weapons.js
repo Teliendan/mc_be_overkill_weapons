@@ -1,8 +1,8 @@
 // Flamethrower and Chainsaw fuel: the durability bar is the tank, 1 point per tick of use; the Fuel Can's durability bar is
-// its fuel. Rules are pure (fuel_rules.js); this file is the engine glue. Verified in game (M0 probe, 1.26.65): a write-back
+// its fuel. Rules are pure (fuel_rules.js); this file is the engine glue. [in game, 1.26.65]: a write-back
 // through the remembered slot does not interrupt the use; a slot switch or Q ends it (itemStopUse). The head going under
 // water ends a weapon's use: the session closes without the effect's stop sound and the glue blinks the selected hotbar
-// slot (blinkSlot in fuel_rules.js, owner-verified 2026-12-05).
+// slot (blinkSlot in fuel_rules.js, owner-verified).
 // Pouring (design weapons.md, Pouring): a held Fuel Can pours into the emptiest hotbar weapon, and a held empty weapon
 // pours from the inventory's emptiest cans, 30 points per tick, both bars written every 5 ticks. The can's use_duration is
 // 3600 s like the weapons': the use never completes, the script ends the pour and the session idles until release, so one
@@ -19,7 +19,7 @@ import { okwDef, playDef } from "./weapon_sounds.js";
 
 // Per-weapon effect hook: weapon id -> { period, onPulse(session), init?(), onStart?(session), onEnd?(session) } (init runs
 // once at load). onStart runs when a session opens in mode "fire", onEnd when it closes, except when the head goes under
-// water (the fizz is that moment's only sound: no stop sound; owner 2026-12-05). While a session is in mode "fire"
+// water (the fizz is that moment's only sound: no stop sound; owner). While a session is in mode "fire"
 // (in use, with fuel, head not under water) the optional onTick runs every tick (the flame's projectile check), then onPulse
 // every `period` ticks, staggered per player by session.phase;
 // `session.fx` is the effect's own scratch state. Sounds: see weapon_sounds.js.
@@ -28,7 +28,7 @@ let nextPhase = 0;
 for (const effect of Object.values(EFFECTS)) effect.init?.();
 
 // A pour starts (Fuel Can or reload): vanilla's lava-bucket files as a mod sound at volume 2.0 with its is3D:false twin for
-// the user, through playDef so players nearby hear it at the head (owner 2026-12-06: plain bucket.fill_lava too quiet;
+// the user, through playDef so players nearby hear it at the head (owner: plain bucket.fill_lava too quiet;
 // docs/AUDIO.md, Pouring).
 const SOUND_POUR = okwDef("okw.fuel.pour");
 // Placeholder sounds, vanilla ids played to the user only (final audio comes with the art).

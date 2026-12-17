@@ -4,7 +4,7 @@
 export const RAILGUN = "okw:railgun";
 // Hold to charge: the shot is ready after CHARGE_TICKS (2 s); released earlier = no shot, nothing spent.
 export const CHARGE_TICKS = 40;
-// Script zoom while charging (Lothlorien bow: 60 over 0.6 s, owner "zooms well" 2026-12-09): absolute FOV, eased linearly
+// Script zoom while charging (Lothlorien bow: 60 over 0.6 s, owner "zooms well"): absolute FOV, eased linearly
 // across the whole charge, cleared with setFov() (no argument = the player's own FOV) when the hold ends.
 export const ZOOM_FOV = 50;
 export const ZOOM_SECONDS = CHARGE_TICKS / 20;
@@ -30,7 +30,7 @@ export const EXCLUDED_TYPES = ["minecraft:item", "minecraft:xp_orb", "minecraft:
 export const PROJECTILE_FAMILY = "projectile";
 
 // Cosmetic muzzle: right, down and forward of the eye in the view frame (the beam starts there and ends where the eye ray ends).
-// The first-person muzzle sits right of the crosshair at its height while charging (owner 2026-12-13: the line at the
+// The first-person muzzle sits right of the crosshair at its height while charging (owner: the line at the
 // crosshair's height, space between the nozzle and the crosshair; held pose from tools/held_fp/rail_fp.py, about 5 deg
 // right in game): the beam starts there, 1.2 blocks ahead of the eye.
 export const MUZZLE_RIGHT = 0.105;

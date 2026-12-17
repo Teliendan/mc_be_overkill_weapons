@@ -1,4 +1,4 @@
-// Chainsaw effect (milestone 4): plugs into the fuel session loop of fuel_weapons.js as an effect module
+// Chainsaw effect: plugs into the fuel session loop of fuel_weapons.js as an effect module
 // ({ period, onPulse(session) }). One pulse every 2 ticks per user while the weapon is in use with fuel.
 // Per pulse: 1 view ray (from the aim origin, see aimOrigin), +1 solid-only view ray when the first hit is not cuttable; on a cut +1 command; while cutting +1 particle; on every 5th pulse 1 capped entity query
 // (closest 8, a sphere over the reach cone) + <= 8 line-of-sight rays (hits stop at 4) + 1 entity ray along the view (through blocks) + <= 1 line-of-sight ray for the aimed mob. The reach is vanilla's for the game mode and input (reachFor), read once per pulse. Nothing grows with the world; no per-block memory beyond the one block in the
@@ -13,7 +13,7 @@ import { playDef, runDue, okwDef } from "./weapon_sounds.js";
 
 const { world } = server;
 
-// Sounds (owner picks 2026-12-04, docs/AUDIO.md): see weapon_sounds.js. A pulse is 2 ticks, so a segment every 5 pulses
+// Sounds (owner picks, docs/AUDIO.md): see weapon_sounds.js. A pulse is 2 ticks, so a segment every 5 pulses
 // = 0.5 s; the first segment waits for the 1.0 s rev-up (pulse 5 = 0.5 s in, overlapping its tail). While the saw is on a
 // cuttable block the segment is `cut` (the engine under load) instead of `run`.
 export const SOUNDS = {
@@ -36,8 +36,8 @@ const SOLID_RAY_OPTIONS = { maxDistance: 0, includePassableBlocks: false, includ
 // Line of sight to a mob (cone and aimed): solid blocks only, said explicitly (tall grass, flowers and water do not block).
 const LOS_OPTIONS = { maxDistance: 0, includePassableBlocks: false, includeLiquidBlocks: false };
 const QUERY = { location: { x: 0, y: 0, z: 0 }, maxDistance: 0, closest: QUERY_SCAN, excludeTypes: EXCLUDED_TYPES, excludeFamilies: EXCLUDED_FAMILIES };
-// Through blocks: passable blocks (tall grass) stop an entity ray even with includePassableBlocks false (MCPE-191405, owner
-// 2026-12-05, 1.26.65), so blocks are ignored and LOS_OPTIONS decides walls. maxDistance = a generous budget, the hits are cut to the reach.
+// Through blocks: passable blocks (tall grass) stop an entity ray even with includePassableBlocks false (MCPE-191405, owner,
+// 1.26.65), so blocks are ignored and LOS_OPTIONS decides walls. maxDistance = a generous budget, the hits are cut to the reach.
 const AIM_RAY = { maxDistance: 0, excludeTypes: EXCLUDED_TYPES, excludeFamilies: EXCLUDED_FAMILIES, ignoreBlockCollision: true };
 const DUST = { x: 0, y: 0, z: 0 };
 const AIM = { x: 0, y: 0, z: 0 }; // reused: the ray origin of the current pulse (aimOrigin)

@@ -9,9 +9,9 @@ const PROJECTILE_ID = "okw:grenade_projectile";
 // Adds the entity's harmless minecraft:explode group (vanilla fireball pattern): sound,
 // particles and knockback; damageAround() deals the damage.
 const DETONATE_EVENT = "okw:detonate";
-// World setting (owner, 2026-11-30), off by default. On: the native blast breaks blocks (power 2,
+// World setting (owner), off by default. On: the native blast breaks blocks (power 2,
 // weaker and shorter than TNT's 4), still harmless. Both blasts are power 2, so knockback reaches
-// 4 blocks with the setting on or off (owner 2026-12-06: the push must not change with the setting).
+// 4 blocks with the setting on or off (owner: the push must not change with the setting).
 // In water it breaks nothing, like TNT, so the harmless underwater-proof blast stays there.
 const BLOCK_DAMAGE_SETTING = "okw:block_damage";
 const BLOCK_DETONATE_EVENT = "okw:detonate_blocks";
@@ -44,8 +44,8 @@ const FACE_AXES = { Up: "y", Down: "y", East: "x", West: "x", North: "z", South:
 // item by construction rather than by picking a green.
 const HIT_PARTICLE = "okw:grenade_poof";
 
-// The client renders the projectile a little behind its real position, so it used to
-// wink out in mid-air. Snap it onto the impact point and give the client time to
+// The client renders the projectile a little behind its real position, else it
+// winks out in mid-air. Snap it onto the impact point and give the client time to
 // show the landing before starting any explosion effects or removing the sprite.
 const IMPACT_SETTLE_TICKS = 3;
 const pendingImpacts = new Set();
@@ -81,7 +81,7 @@ function exposure(dimension, center, entity) {
 // an exploding grenade is reported as its own attacker, and a player-sourced script
 // explosion damages nothing (verified in game, docs/BLAST.md). Vanilla falloff:
 // impact = (1 - distance / range) * exposure; damage = (impact^2 + impact) / 2 * 7 * range + 1.
-// Owner decision 2026-11-21 (performance audit G1): a detonation in a packed farm must not
+// Owner decision (performance audit G1): a detonation in a packed farm must not
 // raycast hundreds of mobs in one callback. Entities are handled closest first, at most
 // BLAST_BATCH (about 48 raycasts) per step; the first step runs in the detonation callback
 // itself, so an ordinary fight is fully handled exactly as before and only the far mobs of a
@@ -223,7 +223,7 @@ function explode(projectile, projectileId, dimension, location, source) {
   });
 }
 
-// A grenade in the Flamethrower's jet goes off where it is (owner 2026-12-13), through the same blast as a landing. The
+// A grenade in the Flamethrower's jet goes off where it is (owner), through the same blast as a landing. The
 // thrower is the attacker (none from a dispenser: the grenade names itself); one already landing is left to its landing.
 function burnInFlight(projectile) {
   const projectileId = projectile.id;

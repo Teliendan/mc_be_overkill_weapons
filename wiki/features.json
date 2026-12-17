@@ -34,7 +34,7 @@
         },
         {
           "path": "overkill_weapons_bp/scripts/main.js",
-          "sha256": "667c90b496acd6d07a178a67ec7156c18a1ccac560e3decd1dc369bdbb3cc193"
+          "sha256": "21f2c8bec457bf0dc205884c6b0cc132fe87867ea961a435303ff463675cd891"
         }
       ]
     },
@@ -71,11 +71,11 @@
         },
         {
           "path": "overkill_weapons_bp/scripts/flame_rules.js",
-          "sha256": "9758662e5855e7a9c5faf9f0a0d3692747f3f2e5f209febd65b70503700cd6e7"
+          "sha256": "c3502f5859736331aa1cd233dc2c3a984dd43cffd8c8883d43585c9cc12b9f92"
         },
         {
           "path": "overkill_weapons_bp/scripts/flame_weapon.js",
-          "sha256": "c4abcdf0ae2df70799793b7220472c58a11457186dfea2d9b66c9c053b982df6"
+          "sha256": "97010291a9518da5f3a8a9dc52564cde2e86f9711846079e633f847b4b8a519c"
         }
       ]
     },
@@ -108,11 +108,11 @@
         },
         {
           "path": "overkill_weapons_bp/scripts/fuel_rules.js",
-          "sha256": "eeadb11179263f83e6e229f3782c122c8329a22cff797830956c456efb5e3ebc"
+          "sha256": "9cc26c8416a15b01ee2ec950e49f52a470eeb0cfcdb02f706202d5798858e063"
         },
         {
           "path": "overkill_weapons_bp/scripts/fuel_weapons.js",
-          "sha256": "e4e1193fc0d026eb63b60150cced0f25bb7c9098270d95a58d83e2accfa59b6a"
+          "sha256": "d7af8ff2e85fb5eafbd32727f4d8a1af3706d5aabb8ecf6877c57c18f3e23720"
         }
       ]
     },
@@ -145,11 +145,11 @@
         },
         {
           "path": "overkill_weapons_bp/scripts/saw_rules.js",
-          "sha256": "ce6d9772f1395f3c42b56fb42b048c5dbcffeb8c99f4e142f88f69b91d0c57b1"
+          "sha256": "e1b37b68cba1ada25fc8d4be8f3a14c22930da7316763b4c962394d42743d3ca"
         },
         {
           "path": "overkill_weapons_bp/scripts/saw_weapon.js",
-          "sha256": "63d8110b807d0b21be83b7541593fc5ce5acf2ddb83b1c1c1610e3982b610d6a"
+          "sha256": "dfbfbbedc94311d7b9dbcdafe0ff6544a82517cbbd1adb9dedb51480c302b5ac"
         }
       ]
     },
@@ -184,7 +184,7 @@
         },
         {
           "path": "overkill_weapons_bp/scripts/rail_rules.js",
-          "sha256": "12f2fa60911887390685fe612bc866504e8042f0e8ed46974550e550f273efac"
+          "sha256": "935304a441f68b55496ca28a8de63bad0b630168e60d9dd7cf0dbcd906c101c4"
         },
         {
           "path": "overkill_weapons_bp/scripts/railgun.js",

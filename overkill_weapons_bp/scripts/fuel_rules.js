@@ -57,7 +57,7 @@ export function refuseReason({ damage, max, creative, hasCan, submerged }) {
   return damage >= max && !creative && !hasCan ? "empty" : undefined;
 }
 
-// The head went under water during a use: the use ends (owner 2026-12-05). Returns "fizz" always (the only sound of that
+// The head went under water during a use: the use ends (owner). Returns "fizz" always (the only sound of that
 // moment: the effect's stop sound must not follow), "write" when unwritten drain or poured fuel is pending, and last
 // "endUse": close the session without the effect's onEnd and end the item use itself (blinkSlot). Nothing happens for a
 // session that is not running, nor for a Fuel Can pour (the can is not a weapon: it works under water).
@@ -76,7 +76,7 @@ export function submerge(session) {
 
 // Ending an item use from script: no API call does it (container.setItem and startItemCooldown do not interrupt a use,
 // owner-verified), but a hotbar switch does. The glue selects another hotbar slot and, BLINK_TICKS later, the weapon's
-// slot again if the player is still on the blink slot. Owner-verified 2026-12-05 (1.26.65): a script write of
+// slot again if the player is still on the blink slot. Owner-verified (1.26.65): a script write of
 // selectedSlotIndex ends the use like a player's switch, with 2 ticks and with 1 tick (the shortest; the flicker is a known
 // limitation, wiki limitations.json).
 export const BLINK_TICKS = 1;
