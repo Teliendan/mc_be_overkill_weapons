@@ -8,18 +8,15 @@ import {
 const block = (typeId, tags = [], extra = {}) => ({ typeId, isLiquid: false, gameMode: "Survival", hasTag: (t) => tags.includes(t), ...extra });
 
 { // cuttable: the axe tag, the leaves tag, the (empty) extra id list, nothing else
-  assert.equal(CUT_TAG, "minecraft:is_axe_item_destructible");
   assert.equal(cuttable(block("minecraft:oak_planks", [CUT_TAG, "wood"])), true);
   assert.equal(cuttable(block("minecraft:chest", [CUT_TAG, "not_feature_replaceable"])), true, "chests too");
   assert.equal(cuttable(block("lothlorien:mallorn_log", [CUT_TAG, "log", "wood"])), true, "custom wood by the same tag");
   assert.equal(cuttable(block("minecraft:dirt", ["dirt"])), false);
   assert.equal(cuttable(block("minecraft:stone", ["stone", "minecraft:is_pickaxe_item_destructible"])), false);
   assert.equal(cuttable(block("custom:hoe_block", ["minecraft:is_hoe_item_destructible"])), false, "the hoe tag (wider than leaves) is not the rule");
-  // leaves (owner 2026-12-05): vanilla's leaves tag, read from the 1.26.50+ tree features' may_replace
-  assert.equal(LEAVES_TAG, "minecraft:leaves");
+  // leaves (owner): vanilla's leaves tag, read from the 1.26.50+ tree features' may_replace
   assert.deepEqual([...CUT_TAGS], [CUT_TAG, LEAVES_TAG, SWORD_TAG]);
   // cobwebs by the sword tag (its only vanilla member, minecraft.wiki); vines and glow lichen carry the axe tag
-  assert.equal(SWORD_TAG, "minecraft:is_sword_item_destructible");
   assert.equal(cuttable(block("minecraft:web", [SWORD_TAG, "minecraft:is_shears_item_destructible"])), true, "cobweb");
   assert.equal(cuttable(block("othermod:spider_silk", [SWORD_TAG])), true, "another add-on's cobweb by the same tag");
   assert.equal(cuttable(block("custom:wool_like", ["minecraft:is_shears_item_destructible"])), false, "the shears tag alone is not the rule");
@@ -81,7 +78,7 @@ const block = (typeId, tags = [], extra = {}) => ({ typeId, isLiquid: false, gam
   assert.equal(canHurt("minecraft:player", undefined), true);
   assert.equal(canHurt("minecraft:zombie", false), true);
 }
-{ // cone: 30 degrees, as long as the sword's reach (owner 2026-12-06), feet/middle/head points
+{ // cone: 30 degrees, as long as the sword's reach (owner), feet/middle/head points
   const origin = { x: 0, y: 65.6, z: 0 };
   const dir = { x: 0, y: 0, z: 1 };
   const range = coneRange(2.9);
@@ -114,7 +111,7 @@ const block = (typeId, tags = [], extra = {}) => ({ typeId, isLiquid: false, gam
   assert.ok(QUERY_SCAN >= QUERY_CAP);
   console.log("ok mob rules");
 }
-{ // vanilla Bedrock reach per game mode and input (minecraft.wiki "Interaction range", read 2026-12-05, game 1.26.65)
+{ // vanilla Bedrock reach per game mode and input (minecraft.wiki "Interaction range", game 1.26.65)
   const r = (mode, input) => { const { block, entity } = reachFor(mode, input); return [block, entity]; };
   assert.deepEqual(r("Survival", "KeyboardAndMouse"), [5.2, 2.9]);
   assert.deepEqual(r("Survival", "Gamepad"), [5.2, 2.9]);

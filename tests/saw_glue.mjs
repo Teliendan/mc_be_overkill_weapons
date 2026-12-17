@@ -210,7 +210,7 @@ const planks = (world, x = 0, y = 65, z = 2) => world.set(x, y, z, "minecraft:oa
   startUse(queue.player);
   await mock.advance(2);
   assert.equal(first.damage.length, 1);
-  assert.equal(second.damage.length, 1, "a line of mobs within the sword's reach is hit together (owner 2026-12-06)");
+  assert.equal(second.damage.length, 1, "a line of mobs within the sword's reach is hit together (owner)");
   stopUse(queue.player);
   const wall = await saw();
   const hidden = wall.world.mob("hidden", 0, 64, 3.15);
@@ -236,7 +236,7 @@ const planks = (world, x = 0, y = 65, z = 2) => world.set(x, y, z, "minecraft:oa
   assert.deepEqual(errors, []);
   console.log("ok aimed mob up to the reach, first on the line, walls, no double hit, cap");
 }
-{ // tall grass in front of the aimed mob (owner 2026-12-05, 1.26.65; MCPE-191405: passable blocks stop the engine's entity ray
+{ // tall grass in front of the aimed mob (owner, 1.26.65; MCPE-191405: passable blocks stop the engine's entity ray
   // even with includePassableBlocks false; the mock does the same): the entity ray goes through blocks and one solid-only block
   // ray up to the hit decides walls. Grass, a flower, water: hit. A solid block, also behind grass: not hit.
   const aimedThrough = async (blocks) => {
@@ -268,7 +268,7 @@ const planks = (world, x = 0, y = 65, z = 2) => world.set(x, y, z, "minecraft:oa
   stopUse(behind.player);
   console.log("ok aimed mob behind tall grass, flowers and water; walls still block (one extra block ray)");
 }
-{ // leaves are cut like logs (owner 2026-12-05): same timer, setblock destroy (hand drops: saplings, sticks, apples); the
+{ // leaves are cut like logs (owner): same timer, setblock destroy (hand drops: saplings, sticks, apples); the
   // solid-only view ray stops at leaves (not passable)
   for (const typeId of ["minecraft:oak_leaves", "minecraft:azalea_leaves_flowered", "minecraft:pale_oak_leaves"]) {
     const { world, player } = await saw();
@@ -290,7 +290,7 @@ const planks = (world, x = 0, y = 65, z = 2) => world.set(x, y, z, "minecraft:oa
   assert.deepEqual(errors, []);
   console.log("ok leaves cut like wood");
 }
-{ // vanilla reach per game mode and input (minecraft.wiki "Interaction range", 2026-12-05): mobs like a sword, blocks like an axe
+{ // vanilla reach per game mode and input (minecraft.wiki "Interaction range"): mobs like a sword, blocks like an axe
   const withInput = (player, mode) => {
     if (mode === "throws") Object.defineProperty(player, "inputInfo", { get() { throw new Error("InvalidEntityError"); } });
     else if (mode) player.inputInfo = { lastInputModeUsed: mode };
@@ -330,7 +330,7 @@ const planks = (world, x = 0, y = 65, z = 2) => world.set(x, y, z, "minecraft:oa
   }
   console.log("ok vanilla reach per game mode and input");
 }
-{ // sneaking (the owner's crouched floor log, 1.26.65): the camera is the head, 1.27 above the feet while sneaking (owner 2026-12-05:
+{ // sneaking (the owner's crouched floor log, 1.26.65): the camera is the head, 1.27 above the feet while sneaking (owner:
   // the camera lowers with the head). The ray starts at the head and the reach is Euclidean, but the engine's maxDistance is a step
   // budget (the mock is step-limited): aimed low along the floor, the ray spends steps on the vertical and the horizontal axis.
   // A floor log 5 blocks out is cut when its hit point lies within 5.2 of the head; the old step budget (maxDistance 5.2) failed it.

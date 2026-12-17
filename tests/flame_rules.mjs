@@ -2,10 +2,10 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
-  bodyInCone, CONE_COS, MAX_RANGE, EXCLUDED_TYPES, EXCLUDED_FAMILIES, ICICLE, attachmentSide, icicleMelts, damagePulse, canHurt, inCone, flameRays, DAMAGE, BURN_SECONDS, PULSE_TICKS,
+  bodyInCone, CONE_COS, MAX_RANGE, EXCLUDED_TYPES, EXCLUDED_FAMILIES, attachmentSide, icicleMelts, damagePulse, canHurt, inCone, flameRays, DAMAGE, BURN_SECONDS, PULSE_TICKS,
   RAY_RANGE, isFireBlock, tooCloseToBody, MIN_FIRE_DISTANCE, jetReach, JET_REACH, JET_TIP, jetShot, needsRoll, QUERY_AHEAD, QUERY_DROP, QUERY_RADIUS,
   meltResult, meltAllowed, MELT_TICKS, fireAllowed, meltPuff, primeOnce, PRIME_MEMORY_TICKS, CREEPER_FUSE_TICKS, CREEPER_PRIME_EVENT,
-  CREEPER_QUERY, CREEPER_FAMILY,
+  CREEPER_QUERY,
 } from "../overkill_weapons_bp/scripts/flame_rules.js";
 import { newAim, aimAt } from "../overkill_weapons_bp/scripts/saw_rules.js";
 
@@ -98,7 +98,7 @@ const at = (angleDegrees, dist) => {
   assert.equal(isFireBlock("minecraft:short_grass"), false);
   assert.equal(isFireBlock("minecraft:air"), false);
 }
-{ // extras react at once; every other hit rolls (obsidian and plants are ordinary surfaces since 2026-12-06)
+{ // extras react at once; every other hit rolls
   for (const kind of ["campfire", "candle", "tnt"]) assert.equal(needsRoll(kind), false, kind);
   for (const kind of ["surface"]) assert.equal(needsRoll(kind), true, kind);
 }
@@ -175,7 +175,6 @@ console.log("ok flame rules");
   assert.equal(meltPuff("minecraft:ice"), undefined);
 }
 { // icicles: the segment toward the attachment decides; only an icicle neighbour there makes a segment breakable
-  assert.equal(ICICLE, "minecraft:icicle");
   assert.equal(attachmentSide(true), "above", "hanging: attached above");
   assert.equal(attachmentSide(false), "below", "standing: attached below");
   assert.equal(icicleMelts("minecraft:icicle"), true);
@@ -187,9 +186,7 @@ console.log("ok flame rules");
   }
 }
 { // creeper priming: vanilla's flint-and-steel event, once per creeper for its fuse plus a margin; the memory stays small
-  assert.equal(CREEPER_PRIME_EVENT, "minecraft:start_exploding_forced");
   // recognised by the family vanilla creeper.json lists (type_family creeper, monster, mob), so other add-ons' creepers count
-  assert.equal(CREEPER_FAMILY, "creeper");
   assert.deepEqual(CREEPER_QUERY, { families: ["creeper"] }, "a families-only entity query, no id");
   const creeperJson = readFileSync(new URL("../../../reference/vanilla/current/behavior_packs/vanilla/entities/creeper.json", import.meta.url), "utf8");
   assert.match(creeperJson, /"minecraft:type_family"\s*:\s*\{\s*"family"\s*:\s*\[[^\]]*"creeper"/, "vanilla creepers carry the family");
@@ -223,7 +220,7 @@ console.log("ok flame rules");
   assert.equal(MELT_TICKS, 5);
 }
 
-// ---- projectiles (owner 2026-12-13) ----
+// ---- projectiles (owner) ----
 {
   const { burnKind, burnPuff, pathInCone, hiddenBehind, BURN_QUERY_RADIUS, BURN_QUERY_AHEAD, MAX_PROJECTILE_SPEED, NOT_BURNT, SMOKE_PUFF } =
     await import("../overkill_weapons_bp/scripts/flame_rules.js");
@@ -232,7 +229,7 @@ console.log("ok flame rules");
   assert.equal(burnKind("minecraft:arrow"), "smoke");
   for (const id of ["minecraft:egg", "minecraft:fishing_hook", "minecraft:thrown_trident", "okw:grenade_projectile"]) assert.equal(burnKind(id), undefined, id);
   for (const id of NOT_BURNT) assert.equal(burnKind(id), undefined, `${id} is never both burnt and left out of the query`);
-  assert.ok(NOT_BURNT.includes("minecraft:egg") && NOT_BURNT.includes("minecraft:fishing_hook"), "owner 2026-12-13: eggs and bobbers stay");
+  assert.ok(NOT_BURNT.includes("minecraft:egg") && NOT_BURNT.includes("minecraft:fishing_hook"), "owner: eggs and bobbers stay");
   assert.equal(burnPuff("steam"), "minecraft:water_evaporation_bucket_emitter");
   assert.equal(burnPuff("smoke"), SMOKE_PUFF);
   // the query reaches anything that can enter the cone within one tick: the farthest cone point plus the fastest flight

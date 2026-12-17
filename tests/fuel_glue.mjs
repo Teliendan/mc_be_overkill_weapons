@@ -194,7 +194,7 @@ const write = (player) => player.stats.sets; // setItem count
   const near = { id: "p2", heard: [], playSound: (id, options) => near.heard.push([id, options]) };
   player.others.push(near);
   start(player);
-  assert.deepEqual(player.sounds, ["okw.fuel.pour.self"], "the user hears the pour's is3D:false twin (owner 2026-12-06: louder)");
+  assert.deepEqual(player.sounds, ["okw.fuel.pour.self"], "the user hears the pour's is3D:false twin (owner: louder)");
   assert.deepEqual(near.heard, [["okw.fuel.pour", { location: { x: 0, y: 65.62, z: 0 } }]], "a player nearby hears the 3D pour at the head");
   const sets = write(player);
   await mock.advance(1);

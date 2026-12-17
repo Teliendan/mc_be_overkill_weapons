@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { scenario, startUse, stopUse, mock, errors } from "./support/flame_scenario.mjs";
 
-// Ignition rolls always fail here (NO_FIRE): since 2026-12-06 any block can take fire, and these tests are about melting.
+// Ignition rolls always fail here (NO_FIRE): any block can take fire, and these tests are about melting.
 const NO_FIRE = () => 0.99;
 const typeAt = (world, x, y, z) => world.cells.get(`${x},${y},${z}`)?.typeId ?? "minecraft:air";
 // The centre ray runs along +z at eye height 65.62: the block in its sights is (0, 65, 2).
@@ -58,7 +58,7 @@ async function melt(typeId, { settings, rules, gameMode, nether = false, ticks =
   assert.equal(typeAt(world, 0, 65, 3), "minecraft:water", "melts after its own heating time");
   console.log("ok new target restarts the heating");
 }
-{ // the owner's ice row (1.26.65, 2026-12-04): crouching at the floor edge, five ice blocks in the floor ahead, melted one by
+{ // the owner's ice row (1.26.65): crouching at the floor edge, five ice blocks in the floor ahead, melted one by
   // one. Water from the previous melt used to catch the ray aimed at the next block (rays included liquids): only 2 melted,
   // the 3rd only when aimed at its far half, the 4th not at all. Liquids are now see-through: the first four melt from any
   // aim point on their top face, whatever the eye height; the 5th is beyond the 4-block flame (only its near edge is reached).
@@ -82,7 +82,7 @@ async function melt(typeId, { settings, rules, gameMode, nether = false, ticks =
     return melted;
   }
   for (const aim of [0.1, 0.5, 0.9]) {
-    // the camera is the head: 1.27 above the feet while sneaking, 1.62 standing (owner 2026-12-05)
+    // the camera is the head: 1.27 above the feet while sneaking, 1.62 standing (owner)
     for (const [eye, sneaking] of [[1.27, true], [1.62, false]]) {
       const melted = await row({ eye, aim, sneaking });
       assert.deepEqual(melted.slice(0, 4), [true, true, true, true], `blocks 1-4 melt (aim ${aim}, eye ${eye})`);
@@ -123,7 +123,7 @@ async function melt(typeId, { settings, rules, gameMode, nether = false, ticks =
   assert.equal(typeAt(world, 0, 65, 2), "minecraft:water");
   console.log("ok looking away restarts the heating");
 }
-{ // wet sponge (owner 2026-12-05): dries into a sponge after the heating time, not at once, in every dimension, with the
+{ // wet sponge (owner): dries into a sponge after the heating time, not at once, in every dimension, with the
   // fizz and one steam puff at the block; same gate as melting
   const early = await melt("minecraft:wet_sponge", { ticks: 9 });
   assert.equal(early.now, "minecraft:wet_sponge", "not before the heating time");

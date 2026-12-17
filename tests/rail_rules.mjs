@@ -71,7 +71,7 @@ import {
   const eye = { x: 0, y: 65.62, z: 0 };
   const seg = beamSegment(eye, { x: 0, y: 0, z: 1 }, 20, {});
   assert.ok(seg.x < 0, "looking south (+z), right is -x");
-  assert.ok(seg.y === eye.y && seg.z > 0, "at the crosshair's height (owner 2026-12-13), ahead of the eye");
+  assert.ok(seg.y === eye.y && seg.z > 0, "at the crosshair's height (owner), ahead of the eye");
   const end = { x: seg.x + seg.dx * seg.length, y: seg.y + seg.dy * seg.length, z: seg.z + seg.dz * seg.length };
   assert.ok(Math.hypot(end.x - 0, end.y - eye.y, end.z - 20) < 1e-9, "ends where the eye ray ends");
   assert.ok(Math.abs(seg.mz - (seg.z + 20) / 2) < 1e-9, "midpoint");

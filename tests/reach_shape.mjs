@@ -1,4 +1,4 @@
-// Reach is a Euclidean distance, not a step budget (owner 2026-12-05, 1.26.65: the Chainsaw cleared a taxicab diamond, a vanilla
+// Reach is a Euclidean distance, not a step budget (owner, 1.26.65: the Chainsaw cleared a taxicab diamond, a vanilla
 // axe a near-square). The mock's block ray is step-limited like the engine appears to be (flame_mock.mjs traverse), so the OLD
 // call (maxDistance = reach) reproduces the diamond here and the fix gives the Euclidean shape. Design: docs/design/weapons.md, "Block rays and reach".
 import assert from "node:assert/strict";

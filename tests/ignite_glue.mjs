@@ -73,7 +73,7 @@ async function onFloor(typeId, options = {}) {
   await pulses(one.player);
   assert.equal(rolls, 1, "one roll for one block");
 }
-{ // plants (owner 2026-12-06: no plant list): vanilla grass and an add-on flower keep their cells, the fire goes into the
+{ // plants (owner: no plant list): vanilla grass and an add-on flower keep their cells, the fire goes into the
   // cell the ray came through, and the engine burns the plant from there
   for (const [id, extra] of [["minecraft:short_grass", {}], ["minecraft:poppy", {}], ["mod:elanor", { passable: true }]]) {
     const s = await scenario();

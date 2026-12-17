@@ -224,7 +224,7 @@ const noFire = { "okw:flamethrower_fire": false }; // keep these tests about cre
   stopUse(player);
   console.log("ok sounds follow the user, others hear them at the head");
 }
-{ // creepers (owner 2026-12-05): primed once with vanilla's flint-and-steel event, not again while its fuse burns, not
+{ // creepers (owner): primed once with vanilla's flint-and-steel event, not again while its fuse burns, not
   // behind a wall; other mobs get no event; not gated by the fire setting or Adventure (like the damage)
   const prime = "minecraft:start_exploding_forced";
   for (const opts of [{ settings: noFire }, { gameMode: "Adventure" }, { rules: { doFireTick: false, pvp: true } }]) {
@@ -268,7 +268,7 @@ const noFire = { "okw:flamethrower_fire": false }; // keep these tests about cre
     assert.equal(creeper.damage.length, 0);
     stopUse(player);
   }
-  { // creepers are recognised by family `creeper`, not by id (owner rule 2026-12-05): another add-on's creeper is primed,
+  { // creepers are recognised by family `creeper`, not by id (owner rule): another add-on's creeper is primed,
     // one without vanilla's event is hurt and burnt (the throwing triggerEvent is caught), a zombie gets no event
     const { world, player } = await scenario({ settings: noFire });
     const modded = world.mob("m1", 0, 64, 2, "mod:boomer", { families: ["creeper", "monster", "mob"], defined: [prime] });
@@ -305,7 +305,7 @@ const noFire = { "okw:flamethrower_fire": false }; // keep these tests about cre
   console.log("ok projectiles are not hurt as mobs");
 }
 
-// ---- projectiles (owner 2026-12-13): snowballs, ice balls, llama spit and arrows burn in the jet, every tick ----
+// ---- projectiles (owner): snowballs, ice balls, llama spit and arrows burn in the jet, every tick ----
 // The eye is at y 65.62, the flame origin 0.4 ahead along +z; the cone is 25 degrees wide and 4 blocks long.
 { // what burns, what does not, with what puff and sound
   const { world, player } = await scenario({ settings: noFire });
@@ -357,7 +357,7 @@ const noFire = { "okw:flamethrower_fire": false }; // keep these tests about cre
   stopUse(player);
   console.log("ok fast projectiles are caught on the stretch they fly next");
 }
-{ // a stuck arrow burns (owner 2026-12-13, like lava): the user looks 30 degrees down at it, stuck in a dirt floor
+{ // a stuck arrow burns (owner, like lava): the user looks 30 degrees down at it, stuck in a dirt floor
   const { world, player } = await scenario({ settings: noFire });
   for (let z = 1; z <= 5; z++) world.set(0, 63, z, "minecraft:dirt");
   const stuck = world.mob("a", 0.1, 63.98, 3, "minecraft:arrow"); // just in the floor's top face

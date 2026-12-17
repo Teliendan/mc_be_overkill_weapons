@@ -1,4 +1,4 @@
-// Budget of one detonation (performance audit G1, owner decision 2026-11-21): at most 16 entities (48 raycasts) per step,
+// Budget of one detonation (performance audit G1, owner decision): at most 16 entities (48 raycasts) per step,
 // closest first; the first step runs in the detonation callback, so a normal fight is handled exactly as before.
 import assert from "node:assert/strict";
 import { harness } from "./support/harness.mjs";

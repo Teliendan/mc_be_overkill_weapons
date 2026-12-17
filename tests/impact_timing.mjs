@@ -81,7 +81,7 @@ console.log('ok block impacts detonate outside all six solid faces');
   console.log("ok a missing grenade and failed particles still deal the damage");
 }
 
-{ // the Flamethrower's jet sets a grenade off where it flies (owner 2026-12-13): the landing's blast, the thrower credited
+{ // the Flamethrower's jet sets a grenade off where it flies (owner): the landing's blast, the thrower credited
   const h = harness();
   const burn = h.burnHandlers.get("okw:grenade_projectile");
   assert.equal(typeof burn, "function", "main.js registers the grenade with the flame");

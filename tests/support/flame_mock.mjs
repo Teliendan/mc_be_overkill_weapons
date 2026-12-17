@@ -109,7 +109,7 @@ export function makeWorld() {
   world.dimension = {
     id: "minecraft:overworld",
     getBlock(l) { count("getBlock"); return blockAt(Math.floor(l.x), Math.floor(l.y), Math.floor(l.z)); },
-    // Step-limited like the engine appears to be (owner's taxicab diamond, 2026-12-05): an exact voxel traversal (Amanatides and
+    // Step-limited like the engine appears to be (owner's taxicab diamond): an exact voxel traversal (Amanatides and
     // Woo) that counts the cells it enters, and `maxDistance` is the most cells it may enter. Set world.stepLimited = false for
     // the old Euclidean march (a plain length limit).
     getBlockFromRay(origin, dir, options = {}) {
@@ -136,7 +136,7 @@ export function makeWorld() {
       return players.filter((p) => p.isValid && Math.hypot(p.location.x - c.x, p.location.y - c.y, p.location.z - c.z) <= query.maxDistance);
     },
     // Entity ray: mob hitboxes 0.6 wide and 1.9 tall around `location` (feet); blocks end it unless ignoreBlockCollision.
-    // Passable blocks (grass, flowers) end it too, whatever includePassableBlocks says: MCPE-191405, owner-observed 2026-12-05
+    // Passable blocks (grass, flowers) end it too, whatever includePassableBlocks says: MCPE-191405, owner-observed
     // (1.26.65: tall grass blocked the chainsaw's aimed hit).
     getEntitiesFromRay(o, v, options = {}) {
       count("getEntitiesFromRay");
@@ -206,7 +206,7 @@ export function makePlayer(world, id = "p1", options = {}) {
     location: { x: 0, y: 64, z: 0 },
     view: { x: 0, y: 0, z: 1 },
     getGameMode: () => player.gameMode,
-    // The head, which is the camera, is 1.27 above the feet while sneaking, 1.62 standing (owner 2026-12-05, 1.26.65)
+    // The head, which is the camera, is 1.27 above the feet while sneaking, 1.62 standing (owner, 1.26.65)
     isSneaking: options.sneaking ?? false,
     getHeadLocation: () => ({ x: player.location.x, y: player.location.y + (player.isSneaking ? 1.27 : 1.62), z: player.location.z }),
     getViewDirection: () => player.view,

@@ -57,7 +57,7 @@ assert.ok(world.log.queries.filter((q) => q.excludeFamilies).every((q) => q.clos
 // entity-side calls on the player and mobs (head location etc.) are not counted by name here: bound them by mobs seen
 const hurt = world.mobs.filter((m) => m.damage.length).length;
 assert.ok(hurt <= 8, `only the capped 8 are ever hurt (${hurt})`);
-// 45 before the creeper-family check, + <= 8 entity.matches (one per hurt mob, 2026-12-05)
+// 45 before the creeper-family check, + <= 8 entity.matches (one per hurt mob)
 assert.ok(maxDamage <= 53, `a damage pulse makes ${maxDamage} counted native calls`);
 assert.ok(maxPlain <= 12, `a plain pulse makes ${maxPlain} counted native calls`);
 console.log(`ok budget: damage pulse <= ${maxDamage} native calls, plain pulse <= ${maxPlain}, 8 of 200 mobs hurt`);

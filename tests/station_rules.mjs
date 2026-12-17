@@ -1,5 +1,6 @@
 // Charging Station rules (station_rules.js): state packing, use, the charging step, durability conversion.
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import * as R from "../overkill_weapons_bp/scripts/station_rules.js";
 
 for (let shots = 0; shots <= 20; shots++) {
@@ -26,6 +27,12 @@ assert.deepEqual(R.chargeStep(19), { shots: 20, full: true });
 let shots = 0, ticks = 0;
 while (R.chargeStep(shots)) { shots = R.chargeStep(shots).shots; ticks++; }
 assert.equal(ticks * R.TICKS_PER_SHOT / 20, 240, "empty to full in 4 minutes");
+{ // the block's real tick rate is the one the rules and the wiki use
+  const block = JSON.parse(readFileSync(new URL("../overkill_weapons_bp/blocks/charging_station.json", import.meta.url), "utf8"));
+  const tick = JSON.stringify(block).match(/"minecraft:tick":\{"interval_range":(\[[^\]]*\])/);
+  assert.ok(tick, "the block has a minecraft:tick interval_range");
+  assert.deepEqual(JSON.parse(tick[1]), [R.TICKS_PER_SHOT, R.TICKS_PER_SHOT], "block tick = TICKS_PER_SHOT");
+}
 console.log("ok charging step");
 
 assert.equal(R.damageFor(20), 0);

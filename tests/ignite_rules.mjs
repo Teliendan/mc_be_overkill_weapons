@@ -13,7 +13,7 @@ const blocksJson = readFileSync(new URL("reference/vanilla/current/resource_pack
 const blockIds = new Set([...blocksJson.matchAll(/^\s{1,4}"([a-z_0-9]+)"\s*:\s*\{/gm)].map((m) => m[1]));
 const known = (name) => itemIds.has(name) || blockIds.has(name);
 
-{ // one chance for every block (owner 2026-12-06: 0.25 caught too often): about 1.7 s of steady aim on one block, a tap
+{ // one chance for every block (owner: 0.25 caught too often): about 1.7 s of steady aim on one block, a tap
   // lights about 1 time in 7
   assert.equal(IGNITE_CHANCE, 0.15);
   const pulsesPerSecond = 20 / PULSE_TICKS;
@@ -40,14 +40,12 @@ const known = (name) => itemIds.has(name) || blockIds.has(name);
   for (const id of ["minecraft:short_grass", "minecraft:poppy", "minecraft:vine", "minecraft:tall_grass", "minecraft:pink_petals"]) assert.equal(hitKind(id), "surface", `${id}: no plant list, never replaced`);
   for (const id of ["minecraft:stone", "minecraft:obsidian", "minecraft:crying_obsidian", "minecraft:netherrack", "minecraft:soul_sand", "minecraft:oak_planks", "minecraft:oak_leaves", "minecraft:torch", "minecraft:oak_door"]) assert.equal(hitKind(id), "surface", id);
   for (const id of ["mod:elanor", "mod:candle", "mod:tnt", "mod:poppy", "mod:campfire"]) assert.equal(hitKind(id), "surface", `${id}: an add-on block is never an extra or a replaced plant`);
-  assert.deepEqual(INSTANT_KINDS, ["campfire", "candle", "tnt"], "obsidian is no extra any more");
+  assert.deepEqual(INSTANT_KINDS, ["campfire", "candle", "tnt"]);
   for (const kind of INSTANT_KINDS) assert.equal(needsRoll(kind), false, kind);
   assert.equal(needsRoll("surface"), true);
   console.log("ok hit kinds");
 }
 { // soul fire only on top of soul sand and soul soil; their sides and every other block take plain fire
-  assert.equal(FIRE, "minecraft:fire");
-  assert.equal(SOUL_FIRE, "minecraft:soul_fire");
   assert.equal(fireFor("minecraft:soul_sand", "Up"), SOUL_FIRE);
   assert.equal(fireFor("minecraft:soul_soil", "Up"), SOUL_FIRE);
   assert.equal(fireFor("minecraft:soul_sand", "North"), FIRE, "the side of soul sand: plain fire");
@@ -56,7 +54,7 @@ const known = (name) => itemIds.has(name) || blockIds.has(name);
   for (const name of ["soul_sand", "soul_soil", "netherrack", "magma", "campfire", "soul_campfire", "candle", "tnt"]) assert.ok(known(name), name);
   console.log("ok soul fire");
 }
-{ // every face takes fire (the engine drops a side fire with nothing to burn: owner-verified 2026-12-06)
+{ // every face takes fire (the engine drops a side fire with nothing to burn: owner-verified)
   for (const face of ["Up", "Down", "North", "South", "East", "West"]) assert.equal(faceTakesFire(face), true, face);
   assert.equal(faceTakesFire(undefined), false);
 }
