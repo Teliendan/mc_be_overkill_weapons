@@ -2,6 +2,17 @@
 
 Player-facing changes of each published release, newest first.
 
+## 0.12.0 (2026-12-17)
+
+> ⚠ Changes marked ⚠ change or remove content in existing worlds. Back up your worlds first.
+
+### Changed
+
+- **Charging Station**: With Vibrant Visuals on, the Charging Station's light is green.
+- **Charging Station**: A note block placed on top now plays the iron xylophone, as on a Block of Iron.
+- The Charging Station now shows on maps in one of the greys of vanilla maps.
+- All internal names changed. Convert existing worlds with the world converter linked at the top before you update, or weapons and Charging Stations in them disappear. New worlds are not affected. ⚠
+
 ## 0.11.0 (2026-12-14)
 
 ### New

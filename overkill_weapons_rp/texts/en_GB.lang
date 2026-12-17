@@ -2,7 +2,7 @@
 ## Explicit compatibility alias for en_US; not independently localized.
 item.tel_overkill:grenade=Grenade
 pack.name=Overkill Weapon Pack — Resource Pack
-pack.description=v0.11.0 · Updates & wiki: teliendan.com · Overkill Weapon Pack resource pack: textures, models and text for the weapons.
+pack.description=v0.12.0 · Updates & wiki: teliendan.com · Overkill Weapon Pack resource pack: textures, models and text for the weapons.
 item.tel_overkill:fuel_can=Fuel Can
 item.tel_overkill:flamethrower=Flamethrower
 item.tel_overkill:chainsaw=Chainsaw

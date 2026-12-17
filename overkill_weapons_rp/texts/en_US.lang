@@ -4,7 +4,7 @@ item.tel_overkill:grenade=Grenade
 ## Context: Pack title or description for overkill_weapons_rp. BP means behavior pack; RP means resource pack. Keep mod brands unchanged.
 pack.name=Overkill Weapon Pack — Resource Pack
 ## Context: Pack title or description for overkill_weapons_rp. BP means behavior pack; RP means resource pack. Keep mod brands unchanged. Starts with where to find updates and the wiki: keep the domain teliendan.com exactly as written, translate only the words before it.
-pack.description=v0.11.0 · Updates & wiki: teliendan.com · Overkill Weapon Pack resource pack: textures, models and text for the weapons.
+pack.description=v0.12.0 · Updates & wiki: teliendan.com · Overkill Weapon Pack resource pack: textures, models and text for the weapons.
 ## Context: Craftable canister of blaze fuel that refills the Flamethrower and the Chainsaw; one can refills one weapon fully.
 item.tel_overkill:fuel_can=Fuel Can
 ## Context: Hold-to-use fire weapon whose fuel tank is shown as its durability bar (Flamethrower).
