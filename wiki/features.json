@@ -108,7 +108,7 @@
         },
         {
           "path": "overkill_weapons_bp/scripts/fuel_rules.js",
-          "sha256": "0cb4d81bdccb716a68d42774f55d1705730d7ab1ddfe65c0b7c52c4b3bbec9a7"
+          "sha256": "eeadb11179263f83e6e229f3782c122c8329a22cff797830956c456efb5e3ebc"
         },
         {
           "path": "overkill_weapons_bp/scripts/fuel_weapons.js",
@@ -227,7 +227,7 @@
         },
         {
           "path": "overkill_weapons_bp/scripts/station_rules.js",
-          "sha256": "afbb7708674a1a8b7a14febdf023612f2473a6f0450f7f1e3b18307bd3116b50"
+          "sha256": "ff8f503b6a279e8b55971e3384e42656043c8449749ecaf6e9c7d3ef69be5e26"
         }
       ]
     }

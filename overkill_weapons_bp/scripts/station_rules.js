@@ -3,7 +3,6 @@
 // segments, 0..5 = floor(shots / 4), what the model shows) and okw:rest (shots % 4). shots = bar * 4 + rest, 0..20.
 import { RAILGUN } from "./rail_rules.js";
 
-export const STATION = "okw:charging_station";
 export const GUN = "okw:gun";
 export const BAR = "okw:bar";
 export const REST = "okw:rest";

@@ -6,7 +6,7 @@
     "evidence": [
       {
         "path": "overkill_weapons_bp/scripts/fuel_rules.js",
-        "sha256": "0cb4d81bdccb716a68d42774f55d1705730d7ab1ddfe65c0b7c52c4b3bbec9a7"
+        "sha256": "eeadb11179263f83e6e229f3782c122c8329a22cff797830956c456efb5e3ebc"
       },
       {
         "path": "overkill_weapons_bp/scripts/fuel_weapons.js",
@@ -21,7 +21,7 @@
     "evidence": [
       {
         "path": "overkill_weapons_bp/scripts/fuel_rules.js",
-        "sha256": "0cb4d81bdccb716a68d42774f55d1705730d7ab1ddfe65c0b7c52c4b3bbec9a7"
+        "sha256": "eeadb11179263f83e6e229f3782c122c8329a22cff797830956c456efb5e3ebc"
       },
       {
         "path": "overkill_weapons_bp/scripts/fuel_weapons.js",
@@ -55,7 +55,7 @@
     "evidence": [
       {
         "path": "overkill_weapons_bp/scripts/fuel_rules.js",
-        "sha256": "0cb4d81bdccb716a68d42774f55d1705730d7ab1ddfe65c0b7c52c4b3bbec9a7"
+        "sha256": "eeadb11179263f83e6e229f3782c122c8329a22cff797830956c456efb5e3ebc"
       },
       {
         "path": "overkill_weapons_bp/scripts/railgun.js",

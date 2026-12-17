@@ -56,7 +56,6 @@ export function refuseReason({ damage, max, creative, hasCan, submerged }) {
   if (submerged) return "water";
   return damage >= max && !creative && !hasCan ? "empty" : undefined;
 }
-export const refuseUse = (state) => refuseReason(state) !== undefined;
 
 // The head went under water during a use: the use ends (owner 2026-12-05). Returns "fizz" always (the only sound of that
 // moment: the effect's stop sound must not follow), "write" when unwritten drain or poured fuel is pending, and last

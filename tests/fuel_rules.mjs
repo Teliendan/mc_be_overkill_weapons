@@ -2,7 +2,7 @@
 // reload source can.
 import assert from "node:assert/strict";
 import {
-  openSession, openPour, nextCan, refuseUse, refuseReason, tick, needsFinalWrite, pickRefuelTarget, pickSourceCan,
+  openSession, openPour, nextCan, refuseReason, tick, needsFinalWrite, pickRefuelTarget, pickSourceCan,
   WRITE_EVERY, POUR_PER_TICK, POUR_WRITE_EVERY, isWaterBlock, submerge, waterCheckDue, WATER_CHECK_EVERY,
   blinkSlot, BLINK_TICKS,
 } from "../overkill_weapons_bp/scripts/fuel_rules.js";
@@ -49,10 +49,10 @@ const tank = (damage, over = {}) => ({ damage, max: 600, creative: false, hasCan
   console.log("ok Creative: no drain, works empty");
 }
 { // a use of an empty tank is refused only without a can and outside Creative
-  assert.equal(refuseUse(tank(600)), true);
-  assert.equal(refuseUse(tank(600, { hasCan: true })), false);
-  assert.equal(refuseUse(tank(600, { creative: true })), false);
-  assert.equal(refuseUse(tank(599)), false);
+  assert.equal(refuseReason(tank(600)), "empty");
+  assert.equal(refuseReason(tank(600, { hasCan: true })), undefined);
+  assert.equal(refuseReason(tank(600, { creative: true })), undefined);
+  assert.equal(refuseReason(tank(599)), undefined);
   assert.equal(openSession(tank(600)).mode, "dry");
   assert.equal(openSession(tank(600, { hasCan: true })).mode, "reload");
 }
@@ -189,7 +189,7 @@ const can = (damage, max = 1200) => ({ damage, max });
   assert.equal(refuseReason(tank(600, { submerged: true })), "water", "water wins over the empty click");
   assert.equal(refuseReason(tank(600)), "empty");
   assert.equal(refuseReason(tank(0)), undefined);
-  assert.equal(refuseUse(tank(0, { submerged: true })), true);
+  assert.equal(refuseReason(tank(0, { submerged: true })), "water");
   assert.equal(WATER_CHECK_EVERY, 5);
   assert.deepEqual([0, 1, 4, 5, 10].map(waterCheckDue), [true, false, false, true, true]);
   // a running session ends: unwritten drain is written, one fizz, then the use ends (glue: no onEnd, slot blink)
