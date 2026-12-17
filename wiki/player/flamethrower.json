@@ -7,7 +7,7 @@
     "evidence": [
       {
         "path": "overkill_weapons_bp/items/flamethrower.json",
-        "sha256": "1a12d2652358b2eaec0c5946e3051ae3f8fd31826564d816a6faf1fa28553109"
+        "sha256": "44d8f1f31f2eb936430df23920fffef0d216dfd5735b9e6be0a7699226733a76"
       },
       {
         "path": "overkill_weapons_bp/scripts/flame_rules.js",
@@ -15,7 +15,7 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/flame_weapon.js",
-        "sha256": "97010291a9518da5f3a8a9dc52564cde2e86f9711846079e633f847b4b8a519c"
+        "sha256": "8d5b0759f22036b167069d60ede7c9b9838d6f0e00e8978bbf06151bd21764c3"
       }
     ]
   }

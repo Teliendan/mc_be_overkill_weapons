@@ -7,15 +7,15 @@
     "evidence": [
       {
         "path": "overkill_weapons_bp/items/railgun.json",
-        "sha256": "2c26d99a5653fab199d8d3af6dada0abb94960000596761a01ac4100b0b22f4c"
+        "sha256": "85130ceb2b7c964ecd9dc1ae74c07e0bedd6a7032c9e6bfcbe9b5e0a13a70c93"
       },
       {
         "path": "overkill_weapons_bp/scripts/rail_rules.js",
-        "sha256": "935304a441f68b55496ca28a8de63bad0b630168e60d9dd7cf0dbcd906c101c4"
+        "sha256": "29be2d4ee19e80c078a159331afe1fec96ec14a0bf5dd69a66b5f9fdad23385f"
       },
       {
         "path": "overkill_weapons_bp/scripts/railgun.js",
-        "sha256": "3ed2d6c6b701cbadf293264dfde749397530365ea16cfccf0fc4fa3d109b1e31"
+        "sha256": "c53fe293cadc9f1247c039ad17de15fff2effc315f5945d28427848ee3ea45fe"
       }
     ]
   }

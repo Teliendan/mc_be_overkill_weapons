@@ -7,15 +7,15 @@
     "evidence": [
       {
         "path": "overkill_weapons_bp/blocks/charging_station.json",
-        "sha256": "e78a790d1a5332577a4e61eb7c5a7b9feae0d2275912883c4e3be5ed9049a28c"
+        "sha256": "e66096509958666aeb4962725512d71072f895ba20638d7b66d16b04dce3ddd2"
       },
       {
         "path": "overkill_weapons_bp/scripts/station.js",
-        "sha256": "7f54d38a3dc4f9b1ed94544b1bc299d2c1226d722499f0d855af79c409ea2ea0"
+        "sha256": "e232a02657e3caf78333e6843312cb8d3b1636eaadf35fdbc53b6db1a9d227fa"
       },
       {
         "path": "overkill_weapons_bp/scripts/station_rules.js",
-        "sha256": "ff8f503b6a279e8b55971e3384e42656043c8449749ecaf6e9c7d3ef69be5e26"
+        "sha256": "9a6992cb8aa8aac69929f978e497b5376fdfbd10138a6d168f80ac4e21694616"
       }
     ]
   }

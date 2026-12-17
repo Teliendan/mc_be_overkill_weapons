@@ -7,7 +7,7 @@
     "evidence": [
       {
         "path": "overkill_weapons_bp/items/chainsaw.json",
-        "sha256": "bfe3be887d9cb64dda384af1a6ef3404e89c8be4c62fd6155643ca1992876fe7"
+        "sha256": "9e5d8b285c5c5c92dcab19bdbb811709ffe2e5cb6f81c0aab66167eb0fdf62ab"
       },
       {
         "path": "overkill_weapons_bp/scripts/saw_rules.js",
@@ -15,7 +15,7 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/saw_weapon.js",
-        "sha256": "dfbfbbedc94311d7b9dbcdafe0ff6544a82517cbbd1adb9dedb51480c302b5ac"
+        "sha256": "a4f28a648e28a5150a784a4b41d4d1442f079e8a3640c7acd7b3132cff687282"
       }
     ]
   }
