@@ -17,6 +17,7 @@ sense as its construction. The weights below are judgement, not game data: good 
 | Gold Ingot | 2.5 | |
 | Gunpowder | 3, up to 6 without a farm | 1 per creeper on average; annoying to get (owner) |
 | Blaze Rod | 5 (Blaze Powder 2.5) | 0.5 per blaze on average, player kills only; needs a fortress |
+| Breeze Rod | 12 | 1-2 per breeze, but a Trial Chamber has to be found first (Journeyman Cartographer sells a map); later rods are cheaper |
 | Diamond | 10 | 1 per ore, deep |
 | Netherite Ingot | 110 | 4 scrap at 25, 4 gold |
 | One level-30 enchant | about 40 | 3 levels and 3 lapis |
@@ -53,6 +54,7 @@ TNT is no yardstick: its price is for breaking blocks.
 | Flamethrower | 17.6 with its can | 14 + burning | 8 | Nether fortress |
 | Chainsaw | 28.4 with its can | 16 | 4, and an axe | fortress, diamonds |
 | Railgun | 28.9 = 20 shots | 15, as 30 per 2 s | 10 in a line, 64 blocks | diamonds, geode |
+| Grenade Launcher (not built) | 32.5, then 3.1 a shot | 29 at the centre, one shot per 1.5 s | all within 6, about 65 blocks | Trial Chambers |
 | Charging Station | 53.3, then free shots | | | diamonds, geode |
 
 Decisions (owner):
@@ -64,6 +66,8 @@ Decisions (owner):
 - **Not every weapon needs diamonds**: diamond-level power needs a diamond-level price, and each weapon should send the player
   somewhere else (vanilla Trident, Mace and Bow have none).
 - **Fuel Can: 5 Copper Ingots and a Blaze Powder is right**: cheaper per kill than arrows, never free.
+- **Grenade Launcher: 2 Breeze Rods, no diamond** ([grenade_launcher.md](grenade_launcher.md)). Near the Chainsaw and the Railgun: every shot costs a
+  Grenade. Limited by loading time; the hand cooldown stays 0.5 s.
 - **Railgun and Charging Station unchanged**: weaker per second than a Power V bow, bigger single hit and pierce. The station is
   the counterpart of the Enchanting Table; it pays off at the second refill compared with crafting new guns.
 
@@ -73,10 +77,6 @@ Decisions (owner):
   other parts is a full tank: those parts (Flamethrower 13.6, Chainsaw 24.4) must stay well above a Fuel Can (4.0).
 - Count the parts inside parts (the can, Flint and Steel, Spyglass, Iron Chain).
 - Ask for a material that has a visible job in the weapon.
-
-## 5. Grenade Launcher (planned)
-
-- Grenades are its ammo, so they stay cheap; the price sits in the launcher: 40-60, between the Chainsaw and the Railgun set.
-- Limit it by fire rate. Hand throwing already does up to about 66 damage/s close up, held back mostly by hurting the thrower; a
-  launcher's range removes that. Starting point: one shot per 1-1.5 s, or a small magazine with a slow reload.
-- Then consider raising the hand cooldown from 0.5 s to about 1 s, or throwing beats the launcher close up. Open.
+- **The grid is the weapon's side view, muzzle right** (owner): barrel or rails to the right, the mechanism at the rear, a gun's gold
+  trigger at the bottom rear (Railgun, Grenade Launcher), empty slots where the weapon has nothing.
+- A vanilla tool may be a part when its function explains the weapon: Spyglass (scope), Flint and Steel (igniter), Crossbow (load, then fire).
