@@ -27,8 +27,6 @@ tel_overkill.manual.head.use=How to use
 tel_overkill.manual.head.clue=Recipe clue
 ## Context: Heading of the Recipe page while the player has not unlocked the recipe.
 tel_overkill.manual.head.locked=Recipe locked
-## Context: Heading above the list of crafting ingredients.
-tel_overkill.manual.head.ingredients=Ingredients
 ## Context: Heading above the weapon's numbers (damage, reach and so on).
 tel_overkill.manual.head.stats=Stats
 ## Context: Text of the Recipe page while the recipe is locked. 'Blueprint' is the tab side.blueprint.

@@ -36,11 +36,11 @@
     "evidence": [
       {
         "path": "overkill_weapons_bp/recipes/flamethrower.json",
-        "sha256": "62d01e5e68c15215d1bf19203c35581c13695eaacd474e2c95d32fe6f3adc2fb"
+        "sha256": "40e08050f27a14c1aea3623e9591f5613eee664e9a5e3f51e142d82ed6698f55"
       },
       {
         "path": "overkill_weapons_bp/recipes/chainsaw.json",
-        "sha256": "4a14f5ab63f962ee0d60d3c10467c6ac14ce84b00265b7d5de88a1f4d2dccb5f"
+        "sha256": "f09ed4a65014bc70772275c37f1d0e1a77c61ef2c74e80c24e36678aa418b0b2"
       },
       {
         "path": "overkill_weapons_bp/items/fuel_can.json",

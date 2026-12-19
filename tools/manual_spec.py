@@ -35,23 +35,23 @@ WEAPONS = [
 WORDED = {"grenade_range": 6, "flame_reach": 4, "rail_range": 64, "saw_cuts": 3, "station_full": 4,
           "flame_hits_per_second": 2, "saw_hits_per_second": 2}
 
-# Vanilla ingredients: item id -> (texture, name key). Blocks show one flat face.
+# Vanilla ingredients: item id -> texture. Blocks show one flat face.
 VANILLA = {
-    "minecraft:gunpowder": ("textures/items/gunpowder", "item.gunpowder.name"),
-    "minecraft:copper_nugget": ("textures/items/copper_nugget", "item.copper_nugget.name"),
-    "minecraft:copper_ingot": ("textures/items/copper_ingot", "item.copper_ingot.name"),
-    "minecraft:blaze_powder": ("textures/items/blaze_powder", "item.blaze_powder.name"),
-    "minecraft:blaze_rod": ("textures/items/blaze_rod", "item.blaze_rod.name"),
-    "minecraft:iron_ingot": ("textures/items/iron_ingot", "item.iron_ingot.name"),
-    "minecraft:iron_chain": ("textures/items/chain", "tile.iron_chain.name"),
-    "minecraft:flint_and_steel": ("textures/items/flint_and_steel", "item.flint_and_steel.name"),
-    "minecraft:lightning_rod": ("textures/blocks/lightning_rod", "tile.lightning_rod.name"),
-    "minecraft:spyglass": ("textures/items/spyglass", "item.spyglass.name"),
-    "minecraft:diamond": ("textures/items/diamond", "item.diamond.name"),
-    "minecraft:gold_ingot": ("textures/items/gold_ingot", "item.gold_ingot.name"),
-    "minecraft:redstone_block": ("textures/blocks/redstone_block", "tile.redstone_block.name"),
-    "minecraft:copper_block": ("textures/blocks/copper_block", "tile.copper_block.name"),
-    "minecraft:amethyst_block": ("textures/blocks/amethyst_block", "tile.amethyst_block.name"),
+    "minecraft:gunpowder": "textures/items/gunpowder",
+    "minecraft:copper_nugget": "textures/items/copper_nugget",
+    "minecraft:copper_ingot": "textures/items/copper_ingot",
+    "minecraft:blaze_powder": "textures/items/blaze_powder",
+    "minecraft:blaze_rod": "textures/items/blaze_rod",
+    "minecraft:iron_ingot": "textures/items/iron_ingot",
+    "minecraft:iron_chain": "textures/items/chain",
+    "minecraft:flint_and_steel": "textures/items/flint_and_steel",
+    "minecraft:lightning_rod": "textures/blocks/lightning_rod",
+    "minecraft:spyglass": "textures/items/spyglass",
+    "minecraft:diamond": "textures/items/diamond",
+    "minecraft:gold_ingot": "textures/items/gold_ingot",
+    "minecraft:redstone_block": "textures/blocks/redstone_block",
+    "minecraft:copper_block": "textures/blocks/copper_block",
+    "minecraft:amethyst_block": "textures/blocks/amethyst_block",
 }
 
 
@@ -98,19 +98,15 @@ def read_values():
 
 
 def recipe(weapon):
-    """{grid: 9 item ids or None row by row, ingredients: [(count, id)] in grid order, unlock: [ids]}."""
+    """{grid: 9 item ids or None row by row, unlock: [ids]}."""
     data = _json("recipes/{}.json".format(weapon))["minecraft:recipe_shaped"]
     assert data["result"] == {"item": "tel_overkill:" + weapon, "count": 1}, weapon
     grid = []
     for r in range(3):
         row = (data["pattern"][r] if r < len(data["pattern"]) else "").ljust(3)
         grid += [data["key"][ch]["item"] if ch != " " else None for ch in row]
-    used = [i for i in grid if i]
-    return {"grid": grid, "ingredients": [(used.count(i), i) for i in dict.fromkeys(used)],
-            "unlock": [u["item"] for u in data["unlock"]]}
+    return {"grid": grid, "unlock": [u["item"] for u in data["unlock"]]}
 
 
 def item_key(item):
-    if item in VANILLA:
-        return VANILLA[item][1]
     return "tile.{}.name".format(item) if item == "tel_overkill:charging_station" else "item." + item

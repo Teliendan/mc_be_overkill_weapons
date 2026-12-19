@@ -25,16 +25,6 @@ export const WEAPONS = [
       null
     ],
     "result": "textures/tel/overkill/grenade",
-    "ingredients": [
-      {
-        "count": 4,
-        "name": "item.copper_nugget.name"
-      },
-      {
-        "count": 1,
-        "name": "item.gunpowder.name"
-      }
-    ],
     "stats": [
       {
         "key": "tel_overkill.manual.stat.damage_max",
@@ -89,28 +79,6 @@ export const WEAPONS = [
       null
     ],
     "result": "textures/tel/overkill/flamethrower",
-    "ingredients": [
-      {
-        "count": 2,
-        "name": "item.iron_ingot.name"
-      },
-      {
-        "count": 1,
-        "name": "item.flint_and_steel.name"
-      },
-      {
-        "count": 1,
-        "name": "item.copper_ingot.name"
-      },
-      {
-        "count": 1,
-        "name": "item.tel_overkill:fuel_can"
-      },
-      {
-        "count": 2,
-        "name": "item.blaze_rod.name"
-      }
-    ],
     "stats": [
       {
         "key": "tel_overkill.manual.stat.damage_twice",
@@ -177,24 +145,6 @@ export const WEAPONS = [
       null
     ],
     "result": "textures/tel/overkill/chainsaw",
-    "ingredients": [
-      {
-        "count": 2,
-        "name": "item.diamond.name"
-      },
-      {
-        "count": 2,
-        "name": "tile.iron_chain.name"
-      },
-      {
-        "count": 2,
-        "name": "item.iron_ingot.name"
-      },
-      {
-        "count": 1,
-        "name": "item.tel_overkill:fuel_can"
-      }
-    ],
     "stats": [
       {
         "key": "tel_overkill.manual.stat.damage_twice",
@@ -250,16 +200,6 @@ export const WEAPONS = [
       null
     ],
     "result": "textures/tel/overkill/fuel_can",
-    "ingredients": [
-      {
-        "count": 5,
-        "name": "item.copper_ingot.name"
-      },
-      {
-        "count": 1,
-        "name": "item.blaze_powder.name"
-      }
-    ],
     "stats": [
       {
         "key": "tel_overkill.manual.stat.fills",
@@ -297,28 +237,6 @@ export const WEAPONS = [
       null
     ],
     "result": "textures/tel/overkill/railgun",
-    "ingredients": [
-      {
-        "count": 2,
-        "name": "tile.lightning_rod.name"
-      },
-      {
-        "count": 1,
-        "name": "item.spyglass.name"
-      },
-      {
-        "count": 2,
-        "name": "item.diamond.name"
-      },
-      {
-        "count": 1,
-        "name": "tile.redstone_block.name"
-      },
-      {
-        "count": 1,
-        "name": "item.gold_ingot.name"
-      }
-    ],
     "stats": [
       {
         "key": "tel_overkill.manual.stat.damage",
@@ -380,28 +298,6 @@ export const WEAPONS = [
       "textures/items/diamond"
     ],
     "result": "textures/tel/overkill/manual/station_32",
-    "ingredients": [
-      {
-        "count": 4,
-        "name": "item.diamond.name"
-      },
-      {
-        "count": 1,
-        "name": "tile.lightning_rod.name"
-      },
-      {
-        "count": 2,
-        "name": "tile.copper_block.name"
-      },
-      {
-        "count": 1,
-        "name": "tile.amethyst_block.name"
-      },
-      {
-        "count": 1,
-        "name": "tile.redstone_block.name"
-      }
-    ],
     "stats": [
       {
         "key": "tel_overkill.manual.stat.per_shot",

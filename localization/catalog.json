@@ -1047,60 +1047,6 @@
             }
           }
         },
-        "tel_overkill.manual.head.ingredients": {
-          "source": "Ingredients",
-          "context": {
-            "meaning": "Heading above the list of crafting ingredients.",
-            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
-            "trigger": "The player opens the Weapons Manual.",
-            "tone": "Clear, brief field manual; the clues may tease",
-            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
-            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
-          },
-          "placeholders": [],
-          "translations": {
-            "cs_CZ": {
-              "text": "Suroviny",
-              "based_on": "7098e063b6c99e0b1e9f1c4abc3173ff6bb30b5630fe2a8a8f8b3c1904ecf2a2",
-              "status": "ai-draft"
-            },
-            "es_ES": {
-              "text": "Ingredientes",
-              "based_on": "7098e063b6c99e0b1e9f1c4abc3173ff6bb30b5630fe2a8a8f8b3c1904ecf2a2",
-              "status": "ai-draft"
-            },
-            "es_MX": {
-              "text": "Ingredientes",
-              "based_on": "7098e063b6c99e0b1e9f1c4abc3173ff6bb30b5630fe2a8a8f8b3c1904ecf2a2",
-              "status": "ai-draft"
-            },
-            "pt_PT": {
-              "text": "Ingredientes",
-              "based_on": "7098e063b6c99e0b1e9f1c4abc3173ff6bb30b5630fe2a8a8f8b3c1904ecf2a2",
-              "status": "ai-draft"
-            },
-            "pt_BR": {
-              "text": "Ingredientes",
-              "based_on": "7098e063b6c99e0b1e9f1c4abc3173ff6bb30b5630fe2a8a8f8b3c1904ecf2a2",
-              "status": "ai-draft"
-            },
-            "de_DE": {
-              "text": "Zutaten",
-              "based_on": "7098e063b6c99e0b1e9f1c4abc3173ff6bb30b5630fe2a8a8f8b3c1904ecf2a2",
-              "status": "ai-draft"
-            },
-            "fr_FR": {
-              "text": "Ingrédients",
-              "based_on": "7098e063b6c99e0b1e9f1c4abc3173ff6bb30b5630fe2a8a8f8b3c1904ecf2a2",
-              "status": "ai-draft"
-            },
-            "pl_PL": {
-              "text": "Składniki",
-              "based_on": "7098e063b6c99e0b1e9f1c4abc3173ff6bb30b5630fe2a8a8f8b3c1904ecf2a2",
-              "status": "ai-draft"
-            }
-          }
-        },
         "tel_overkill.manual.head.stats": {
           "source": "Stats",
           "context": {

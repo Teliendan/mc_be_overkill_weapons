@@ -91,9 +91,6 @@ export function notesText({ weapon, recipe }, open, settings = {}) {
   if (!open) return { rawtext: [...heading("head.locked"), tr(`${MANUAL}locked`)] };
   const stat = ({ key, args, setting }) => [setting ? tr(`${key}.${settings[setting] === true ? "on" : "off"}`) : tr(key, args)];
   return { rawtext: [
-    ...heading("head.ingredients"),
-    ...lines(weapon.ingredients.map(({ count, name }) => [{ text: `${count}\u00d7 ` }, tr(name)])),
-    { text: "\n" },
     ...heading("head.stats"),
     ...lines(weapon.stats.map(stat)),
   ] };

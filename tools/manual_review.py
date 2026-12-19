@@ -87,8 +87,7 @@ def notes(row, recipe, T, locked):
     manifest = json.loads((mm.MOD / "overkill_weapons_bp/manifest.json").read_text(encoding="utf-8"))
     default = {s["name"]: s["default"] for s in manifest["settings"] if "name" in s}
     stat = lambda s: T(s["key"] + (".on" if default[s["setting"]] else ".off") if "setting" in s else s["key"], s["args"])
-    return ([(1, T(K + "head.ingredients"))] + [(0, "{}x {}".format(i["count"], T(i["name"]))) for i in row["ingredients"]]
-            + [(1, T(K + "head.stats"))] + [(0, stat(s)) for s in row["stats"]])
+    return [(1, T(K + "head.stats"))] + [(0, stat(s)) for s in row["stats"]]
 
 
 def wrap(parts):

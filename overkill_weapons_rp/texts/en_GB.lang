@@ -14,7 +14,6 @@ tel_overkill.manual.side.recipe=Recipe
 tel_overkill.manual.head.use=How to use
 tel_overkill.manual.head.clue=Recipe clue
 tel_overkill.manual.head.locked=Recipe locked
-tel_overkill.manual.head.ingredients=Ingredients
 tel_overkill.manual.head.stats=Stats
 tel_overkill.manual.locked=You have not unlocked this recipe yet. The clue is on the Blueprint page.
 tel_overkill.manual.grenade.about=The blast hurts every creature near it, you included.

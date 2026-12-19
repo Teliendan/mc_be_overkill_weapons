@@ -1,6 +1,7 @@
 """Blueprint drawings of the Weapons Manual (make_manual.py), from the same design grids the item art is painted from.
 
-Weapons with a side view: `render`, one renderer, fixed rules, no per-weapon tuning (owner accepted). The Grenade and the
+Weapons with a side view: `render`, one renderer, fixed rules, no per-weapon tuning (owner accepted). The Flamethrower
+has only a 16x16 grid, too coarse for a drawing, so `flamethrower_grid` draws the same gun at 32x32. The Grenade and the
 Fuel Can are front views drawn from their 16x16 icons (`render_front`), the Charging Station from its model (`station`).
 Review: tools/manual_review.py pictures.
 
@@ -250,6 +251,37 @@ def fuel_can():
     return render_front(cells, [[(5, 6), (10, 11)], [(10, 6), (5, 11)]])
 
 
+FLAME_KEY = {ch: (name, 0) for ch, name in (("R", "receiver"), ("B", "barrel"), ("C", "collar"), ("N", "nozzle"),
+                                             ("G", "grip"), ("T", "tank"), ("V", "valve"), ("S", "band"))}
+
+
+def flamethrower_grid():
+    """The Flamethrower's side view at 32x32: receiver, barrel, flared nozzle, pistol grip with its trigger guard, and the
+    round tank hanging on a valve. A row is 2/3 of a column, so the round tank is 9 rows by 6 columns."""
+    cells = {}
+
+    def part(ch, rows, cols):
+        cells.update({(r, c): ch for r in range(rows[0], rows[1] + 1) for c in range(cols[0], cols[1] + 1)})
+    part("R", (3, 7), (4, 4))          # rear cap
+    part("R", (2, 8), (5, 12))
+    part("B", (3, 6), (13, 20))
+    part("C", (2, 7), (21, 22))
+    part("N", (2, 7), (23, 23))        # the flare opens toward the muzzle
+    part("N", (1, 8), (24, 25))
+    part("N", (0, 9), (26, 26))
+    for r, first in ((9, 7), (10, 7), (11, 6), (12, 6), (13, 6), (14, 5), (15, 5)):   # raked back
+        part("G", (r, r), (first, first + 2))
+    part("R", (9, 9), (10, 12))        # trigger guard: a loop in front of the grip
+    part("~", (9, 10), (10, 11))
+    part("R", (9, 11), (12, 12))
+    part("R", (11, 11), (9, 12))
+    part("V", (7, 8), (17, 18))
+    for r, (a, b) in zip(range(9, 18), ((17, 18), (16, 19), (15, 20), (15, 20), (15, 20), (15, 20), (15, 20), (16, 19), (17, 18))):
+        part("T", (r, r), (a, b))
+    part("S", (13, 13), (15, 20))      # weld band
+    return ["".join(cells.get((r, c), ".") for c in range(32)) for r in range(18)]
+
+
 def station(px=6):
     """The Charging Station's display face: rim, plate, the gun laid on it, the lamp and the five charge segments."""
     n = 16 * px
@@ -278,7 +310,7 @@ def station(px=6):
 DRAWINGS = {
     "grenade": grenade,
     "fuel_can": fuel_can,
-    "flamethrower": lambda: render(mw.FLAME, mw.SIDE_KEY, 16),
+    "flamethrower": lambda: render(flamethrower_grid(), FLAME_KEY, 32),
     "chainsaw": lambda: render(mw.chainsaw_grid(32), mw.SIDE_KEY, 32),
     "railgun": lambda: render(mr.held_grid(0), mw.SIDE_KEY, 32),
     "charging_station": station,

@@ -37,7 +37,9 @@ CASE = (312, 212)
 SCREEN = (36, 12, 264, 166)                # x, y, w, h
 PIC = (3, 21, 114, 140)                    # in the screen
 NOTES_X, NOTES_W, NOTES_Y, NOTES_H = 118, 144, 19, 144
-TAB, TAB_STEP, RAIL_X, RAIL_Y = 22, 26, 9, 18
+TAB, RAIL_X, RAIL_Y = 22, 9, 18
+TAB_STEP = min(26, (CASE[1] - 10 - RAIL_Y) // len(WEAPONS))     # up to 7 weapons at full spacing, 8 close together
+assert TAB_STEP > TAB, "more than 8 weapon tabs need a scrolling rail: docs/MANUAL.md, More weapons"
 SIDE = (130, 20)                           # the Blueprint and Recipe tabs under the screen
 SIDE_X, SIDE_Y = (36, 170), 185
 GRID_AT, SLOT = (27, 6), 20                # crafting grid in the picture
@@ -54,6 +56,7 @@ LINE, LINE_DIM, LINE_MID = (223, 241, 255, 255), (156, 199, 239, 255), (111, 168
 FAINT = (72, 118, 172, 255)
 SLOT_FILL = (20, 60, 108, 255)
 SLOT_OPEN = (70, 116, 170, 255)            # light enough for a dark item (the Iron Chain)
+SIDE_ON = (46, 104, 168, 255)              # the open page's tab: lit
 BTN, BTN_H = (19, 58, 102, 255), (31, 85, 144, 255)
 GREEN, GREEN_D = (93, 255, 106, 255), (40, 150, 60, 255)
 CLEAR = (0, 0, 0, 0)
@@ -130,22 +133,20 @@ def screen():
     return img
 
 
-def button(w, h, fill, line, top=None):
+def button(w, h, fill, line):
     img, d = canvas(w, h, fill)
     d.rectangle((0, 0, w - 1, h - 1), outline=OUT)
     d.rectangle((1, 1, w - 2, h - 2), outline=line)
-    if top:
-        d.line((3, 2, w - 4, 2), fill=top)
     return img
 
 
 def rail(k):
-    """The marked weapon tab: a bright frame and a green bar toward the screen."""
+    """The marked weapon tab: a bright frame that opens into the screen."""
     img, d = canvas(TAB + 4, TAB_STEP * len(WEAPONS))
     y = k * TAB_STEP
     d.rectangle((1, y, TAB, y + TAB - 1), outline=LINE)
-    d.rectangle((TAB + 1, y + 3, TAB + 2, y + TAB - 4), fill=GREEN)
-    d.line((TAB + 2, y + 3, TAB + 2, y + TAB - 4), fill=GREEN_D)
+    d.line((TAB + 1, y + 7, TAB + 1, y + TAB - 8), fill=LINE)      # a pointer toward the screen
+    d.line((TAB + 2, y + 9, TAB + 2, y + TAB - 10), fill=LINE)
     return img
 
 
@@ -241,7 +242,7 @@ def art():
            "lock": lock_mark(), "station_16": station_icon(16), "station_32": station_icon(32),
            "tab": button(TAB, TAB, BTN, LINE_MID), "tab_hover": button(TAB, TAB, BTN_H, LINE),
            "side": button(*SIDE, BTN, LINE_MID), "side_hover": button(*SIDE, BTN_H, LINE),
-           "side_on": button(*SIDE, BASE, LINE, top=GREEN)}
+           "side_on": button(*SIDE, SIDE_ON, LINE)}
     for name, colour, fill in (("close", LINE_DIM, NOTE), ("close_hover", LINE, BTN_H)):
         out[name], d = canvas(12, 12, fill)
         d.rectangle((0, 0, 11, 11), outline=colour)
@@ -267,7 +268,7 @@ NINESLICE = {"scroll_rail": 1, "scroll_handle": 1}   # they stretch over the not
 def icon(item, size=16):
     """Texture path of an item in a slot (16) or as the result (32)."""
     if item in spec.VANILLA:
-        return spec.VANILLA[item][0]
+        return spec.VANILLA[item]
     if item == "tel_overkill:charging_station":
         return TEX + "station_{}".format(size)
     return "textures/tel/overkill/" + item.split(":")[1]
@@ -300,7 +301,7 @@ def image_entry(name, box, index, layer=4):
 
 def close_button(index):
     """The only button that acts: it reports the page on screen, so the manual opens there next time. Esc is mapped
-    onto it (untested: without it Esc still closes, only without saving the page)."""
+    onto it [in game]."""
     face = lambda tex: {"type": "image", "texture": TEX + tex}
     press = lambda source, kind: {"from_button_id": "button.menu_" + source, "to_button_id": "button.form_button_click",
                                   "mapping_type": kind}
@@ -475,7 +476,7 @@ def rows():
             "about": spec.KEY + weapon + ".about", "use": spec.KEY + weapon + ".use", "clue": spec.KEY + weapon + ".clue",
             "blueprint": TEX + "blueprint_" + weapon, "rail": TEX + "rail_" + weapon,
             "grid": [icon(i) if i else None for i in recipe["grid"]], "result": icon(item, 32),
-            "ingredients": [{"count": n, "name": spec.item_key(i)} for n, i in recipe["ingredients"]], "stats": stats})
+            "stats": stats})
     return out
 
 

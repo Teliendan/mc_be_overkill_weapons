@@ -6,7 +6,7 @@ A handheld guide (`tel_overkill:weapons_manual`) with two pages for each of the 
 | Page | Shows |
 |---|---|
 | Blueprint | technical drawing; what it does, how to use it, a clue to what unlocks its recipe (never names the item) |
-| Recipe | crafting grid, ingredient names, stats. Locked (padlock, no icons, no numbers) until the player has unlocked the recipe |
+| Recipe | crafting grid with item icons (no ingredient list: the icons are enough, owner), stats. Locked (padlock, no icons, no numbers) until the player has unlocked the recipe |
 
 ## Getting it (owner)
 
@@ -29,7 +29,7 @@ A handheld guide (`tel_overkill:weapons_manual`) with two pages for each of the 
 
 | File | Role |
 |---|---|
-| `tools/manual_spec.py` | weapons in tab order, stats, where each number comes from, vanilla textures and name keys |
+| `tools/manual_spec.py` | weapons in tab order, stats, where each number comes from, vanilla textures |
 | `tools/blueprint.py` | the drawings, from the item art's own design grids; its rules are in the docstring (owner accepted) |
 | `tools/make_manual.py` | generator (regen): art, `overkill_weapons_rp/ui/server_form.json`, `scripts/manual_pages.js` |
 | `tools/manual_review.py` | page mocks and note lines per locale |
@@ -51,7 +51,15 @@ Route "form + JSON UI" of the `bedrock-scripting` reference `guide-books.md`; sa
   pointer never rests on a button that has just appeared (it would not react until the mouse moves).
 - Opens on the page last closed (`tel_overkill:manual_page`): a copy of that page follows the last one, and the invisible
   mark in the original's weapon-mark entry shows the right pair of page tabs. Only Close acts; Esc is mapped onto it
-  (untested: without it Esc closes without saving the page).
+  and saves the page too [in game].
+- Selected tabs are marked in the line white, not green (owner); green is only the device's light.
+
+## More weapons
+
+Add the weapon to `WEAPONS` in `manual_spec.py`, its drawing to `DRAWINGS` in `blueprint.py` and its texts. Seven tabs fit at
+the present spacing and eight close together (`TAB_STEP` adapts); a ninth stops the generator. Then the rail must scroll:
+put the tabs in a `common.scrolling_panel` and let every tab draw its own mark, because the mark is now an overlay of the page
+and would not scroll along.
 
 ## Review
 

@@ -81,7 +81,6 @@ for (const w of WEAPONS) {
   const recipe = JSON.parse(read(`overkill_weapons_bp/recipes/${w.id}.json`))["minecraft:recipe_shaped"];
   assert.deepEqual(w.unlock, recipe.unlock.map((u) => u.item));
   assert.equal(w.grid.filter(Boolean).length, recipe.pattern.join("").replaceAll(" ", "").length);
-  assert.equal(w.ingredients.reduce((n, i) => n + i.count, 0), w.grid.filter(Boolean).length);
   const stats = w.stats.flatMap((s) => (s.setting ? [`${s.key}.on`, `${s.key}.off`] : [s.key]));
   for (const key of [w.name, w.about, w.use, w.clue, ...stats]) assert.ok(catalog[key], `catalog has ${key}`);
   for (const s of w.stats) if (!s.setting) assert.equal((catalog[s.key].source.match(/%s/g) ?? []).length, s.args.length, s.key);
@@ -101,7 +100,7 @@ for (const w of WEAPONS) {
     for (const p of [blueprint, recipe]) assert.equal(pageOf(form, p)[14].iconPath, open ? undefined : LOCK);
     const keys = keysOf(pageOf(form, recipe)[1].text);
     assert.equal(keys.includes("tel_overkill.manual.locked"), !open);
-    assert.equal(WEAPONS[w].ingredients.some((i) => keys.includes(i.name)), open, "a locked page names no ingredient");
+    assert.equal(WEAPONS[w].stats.some((s) => keys.some((k) => k.startsWith(s.key))), open, "a locked page gives no numbers");
   });
   // Stats that follow a world setting say what this world does.
   const fire = (value) => keysOf(manual.notesText(PAGES[3], true, { "tel_overkill:flamethrower_fire": value }));
