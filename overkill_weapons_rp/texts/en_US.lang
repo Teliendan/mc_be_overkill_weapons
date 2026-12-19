@@ -58,7 +58,7 @@ tel_overkill.manual.railgun.about=No arrows, no powder. Two long rails and a str
 ## Context: Weapons Manual, Recipe page of the Railgun: how to use the finished weapon, under the heading 'How to use'.
 tel_overkill.manual.railgun.use=Hold the use button, release it at the click. Reload it in a Charging Station.
 ## Context: Hint at the Amethyst Shard (amethyst geodes), which unlocks the recipe. Weapons Manual, Blueprint page of the Railgun: research notes in the first person, written before the weapon exists. Under the heading 'Still missing': a guess that points toward the item that unlocks the recipe and never names it. Natural and short, no gendered forms. Panel about 23 characters wide, 13 lines in all.
-tel_overkill.manual.railgun.clue=A lens for the beam. Glass would crack, diamonds are too small. I need a big clear crystal. It may grow underground, sealed in rock.
+tel_overkill.manual.railgun.clue=A lens for the beam. Glass would crack, diamonds are too small. I need a big clear crystal. Maybe underground, sealed in rock.
 ## Context: Weapons Manual, Blueprint page of the Charging Station: research notes in the first person, written before the weapon exists. The idea of what it should become. Natural and short, no gendered forms. Panel about 23 characters wide, 13 lines in all. It charges only while a player is near.
 tel_overkill.manual.charging_station.about=Sooner or later the Railgun will be empty. I want a block I can lay it on, and let it charge while I work nearby.
 ## Context: Weapons Manual, Recipe page of the Charging Station: how to use the finished weapon, under the heading 'How to use'.

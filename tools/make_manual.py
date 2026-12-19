@@ -218,6 +218,15 @@ def station_icon(size):
     return face
 
 
+def lightning_rod():
+    """The Lightning Rod from the front, centred: the block's 4x4 head on its 2 px shaft."""
+    img, _ = canvas(16, 16)
+    for y, row in enumerate(["4443", "4323", "4213", "3332"] + ["32", "32", "43", "43", "32", "43", "42", "32", "31", "32", "21", "21"]):
+        for x, step in enumerate(row):
+            img.putpixel((8 - len(row) // 2 + x, y), blueprint.mr._ramp("copper", int(step)))
+    return img
+
+
 def item_icon():
     """16x16: graphite body, blueprint screen with a drawing on it, green light."""
     img, d = canvas(16, 16)
@@ -239,7 +248,7 @@ def item_icon():
 def art():
     """{name: image} of the manual's texture folder."""
     out = {"casing": casing(), "screen": screen(), "recipe": recipe_sheet(False), "recipe_locked": recipe_sheet(True),
-           "lock": lock_mark(), "station_16": station_icon(16), "station_32": station_icon(32),
+           "lock": lock_mark(), "lightning_rod": lightning_rod(), "station_16": station_icon(16), "station_32": station_icon(32),
            "tab": button(TAB, TAB, BTN, LINE_MID), "tab_hover": button(TAB, TAB, BTN_H, LINE),
            "side": button(*SIDE, BTN, LINE_MID), "side_hover": button(*SIDE, BTN_H, LINE),
            "side_on": button(*SIDE, SIDE_ON, LINE)}

@@ -35,7 +35,8 @@ WEAPONS = [
 WORDED = {"grenade_range": 6, "flame_reach": 4, "rail_range": 64, "saw_cuts": 3, "station_full": 4,
           "flame_hits_per_second": 2, "saw_hits_per_second": 2}
 
-# Vanilla ingredients: item id -> texture. Blocks show one flat face.
+# Vanilla ingredients: item id -> texture. Blocks show one flat face; the Lightning Rod's own texture is an unfolded model, so
+# make_manual.py draws its front view.
 VANILLA = {
     "minecraft:gunpowder": "textures/items/gunpowder",
     "minecraft:copper_nugget": "textures/items/copper_nugget",
@@ -45,7 +46,7 @@ VANILLA = {
     "minecraft:iron_ingot": "textures/items/iron_ingot",
     "minecraft:iron_chain": "textures/items/chain",
     "minecraft:flint_and_steel": "textures/items/flint_and_steel",
-    "minecraft:lightning_rod": "textures/blocks/lightning_rod",
+    "minecraft:lightning_rod": "textures/tel/overkill/manual/lightning_rod",
     "minecraft:spyglass": "textures/items/spyglass",
     "minecraft:diamond": "textures/items/diamond",
     "minecraft:gold_ingot": "textures/items/gold_ingot",

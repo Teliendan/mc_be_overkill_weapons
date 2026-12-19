@@ -1858,7 +1858,7 @@
           }
         },
         "tel_overkill.manual.railgun.clue": {
-          "source": "A lens for the beam. Glass would crack, diamonds are too small. I need a big clear crystal. It may grow underground, sealed in rock.",
+          "source": "A lens for the beam. Glass would crack, diamonds are too small. I need a big clear crystal. Maybe underground, sealed in rock.",
           "context": {
             "meaning": "Hint at the Amethyst Shard (amethyst geodes), which unlocks the recipe. Weapons Manual, Blueprint page of the Railgun: research notes in the first person, written before the weapon exists. Under the heading 'Still missing': a guess that points toward the item that unlocks the recipe and never names it. Natural and short, no gendered forms. Panel about 23 characters wide, 13 lines in all.",
             "location": "overkill_weapons_rp: Weapons Manual (styled form)",
@@ -1871,42 +1871,42 @@
           "translations": {
             "cs_CZ": {
               "text": "Čočka pro paprsek. Sklo by prasklo a diamanty jsou moc malé. Potřebuju velký čirý krystal. Možná roste hluboko pod zemí, uzavřený ve skále.",
-              "based_on": "9c51dd1a242f1ad101912b62e9f86c507e2f9ea44426f71f3a5717f5707e510d",
+              "based_on": "5640adef8e9eb80ef3acf122349af6f31a83e09c2a27461cd26bc2437567a584",
               "status": "ai-draft"
             },
             "es_ES": {
               "text": "Una lente para el rayo. El cristal se rompe, un diamante es muy pequeño. Necesito una gema grande y clara. Quizá crezca bajo tierra, dentro de la roca.",
-              "based_on": "9c51dd1a242f1ad101912b62e9f86c507e2f9ea44426f71f3a5717f5707e510d",
+              "based_on": "5640adef8e9eb80ef3acf122349af6f31a83e09c2a27461cd26bc2437567a584",
               "status": "ai-draft"
             },
             "es_MX": {
               "text": "Una lente para el rayo. El cristal se rompe, un diamante es muy pequeño. Necesito una gema grande y clara. Quizá crezca bajo tierra, dentro de la roca.",
-              "based_on": "9c51dd1a242f1ad101912b62e9f86c507e2f9ea44426f71f3a5717f5707e510d",
+              "based_on": "5640adef8e9eb80ef3acf122349af6f31a83e09c2a27461cd26bc2437567a584",
               "status": "ai-draft"
             },
             "pt_PT": {
               "text": "Uma lente para o raio. O vidro estalava e os diamantes são pequenos. Preciso de um cristal grande e límpido. Talvez cresça nas profundezas, fechado em rocha.",
-              "based_on": "9c51dd1a242f1ad101912b62e9f86c507e2f9ea44426f71f3a5717f5707e510d",
+              "based_on": "5640adef8e9eb80ef3acf122349af6f31a83e09c2a27461cd26bc2437567a584",
               "status": "ai-draft"
             },
             "pt_BR": {
               "text": "Uma lente para o raio. O vidro racharia e os diamantes são pequenos. Preciso de um cristal grande e límpido. Talvez cresça nas profundezas, preso na rocha.",
-              "based_on": "9c51dd1a242f1ad101912b62e9f86c507e2f9ea44426f71f3a5717f5707e510d",
+              "based_on": "5640adef8e9eb80ef3acf122349af6f31a83e09c2a27461cd26bc2437567a584",
               "status": "ai-draft"
             },
             "de_DE": {
               "text": "Eine Linse für den Strahl. Glas würde springen, Diamanten sind zu klein. Ich brauche einen großen klaren Kristall. Vielleicht wächst er tief unten, von Gestein umschlossen.",
-              "based_on": "9c51dd1a242f1ad101912b62e9f86c507e2f9ea44426f71f3a5717f5707e510d",
+              "based_on": "5640adef8e9eb80ef3acf122349af6f31a83e09c2a27461cd26bc2437567a584",
               "status": "ai-draft"
             },
             "fr_FR": {
               "text": "Une lentille pour le rayon. Le verre se fendrait, les diamants sont trop petits. Il faut un grand cristal clair, qui pousse peut-être sous terre, enfermé dans la roche.",
-              "based_on": "9c51dd1a242f1ad101912b62e9f86c507e2f9ea44426f71f3a5717f5707e510d",
+              "based_on": "5640adef8e9eb80ef3acf122349af6f31a83e09c2a27461cd26bc2437567a584",
               "status": "ai-draft"
             },
             "pl_PL": {
               "text": "Soczewka dla wiązki. Szkło by pękło, a diamenty są za małe. Potrzebuję dużego, przejrzystego kryształu. Może rośnie głęboko pod ziemią, zamknięty w skale.",
-              "based_on": "9c51dd1a242f1ad101912b62e9f86c507e2f9ea44426f71f3a5717f5707e510d",
+              "based_on": "5640adef8e9eb80ef3acf122349af6f31a83e09c2a27461cd26bc2437567a584",
               "status": "ai-draft"
             }
           }
