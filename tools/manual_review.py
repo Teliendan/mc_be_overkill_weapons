@@ -3,7 +3,7 @@
     python -B tools/manual_review.py pages [--loc=xx_XX] [--locked] [weapon ...]   page mocks at 2x, both pages of a weapon
     python -B tools/manual_review.py lines                                         note lines per page in every locale
 
-Images go to temp/overkill-manual/ in the workspace. The mocks read the generated layout (positions, entries), the real
+Both first print ICON lines for ingredient icons that would look wrong in a slot. Images go to temp/overkill-manual/ in the workspace. The mocks read the generated layout (positions, entries), the real
 art and the catalog texts. The mock font has no accented letters: each is drawn and measured as its base letter.
 """
 import json
@@ -118,6 +118,20 @@ def texture(path):
     raise FileNotFoundError(path)
 
 
+def icon_problems():
+    """Ingredient icons that would look wrong in a slot: a block texture that is not a full face is an unfolded model (the
+    Lightning Rod), and a drawing more than half a pixel off the middle looks misplaced."""
+    out = []
+    for item, path in spec.VANILLA.items():
+        alpha = texture(path).getchannel("A")
+        x0, y0, x1, y1 = alpha.getbbox()
+        if path.startswith("textures/blocks/") and alpha.getextrema()[0] < 255:
+            out.append("{}: {} is not a full face, draw its front view (make_manual.lightning_rod)".format(item, path))
+        elif max(abs(x0 + x1 - alpha.width), abs(y0 + y1 - alpha.height)) > 1:
+            out.append("{}: {} is off the middle of the slot".format(item, path))
+    return out
+
+
 def page(art, row, recipe, T, locked):
     """One page as the layout draws it."""
     sx, sy, sw, _ = mm.SCREEN
@@ -164,6 +178,8 @@ def main(argv):
         print(__doc__)
         return 2
     table = {r["id"]: r for r in mm.rows()}
+    for problem in icon_problems():
+        print("ICON " + problem)
     if argv[0] == "lines":
         texts = [Texts(loc) for loc in LOCALES]
         print("{:28}".format("page") + " ".join("{:>4}".format(loc[:2]) for loc in LOCALES))

@@ -66,18 +66,30 @@ Route "form + JSON UI" of the `bedrock-scripting` reference `guide-books.md`; sa
 - Opens on the page last closed (`tel_overkill:manual_page`): a copy of that page follows the last one, and the invisible
   mark shows the right tabs: in the original's weapon-mark entry the page tabs, in the copy's weapon-mark (blueprint) or
   lock-mark entry (recipe) the weapon tabs. Only Close acts; Esc is mapped onto it
-  and saves the page too [in game].
+  and saves the page too. All of this works [in game].
 - Selected tabs are marked in the line white, not green (owner); green is only the device's light.
 
 ## More weapons
 
-Add the weapon to `WEAPONS` in `manual_spec.py`, its drawing to `DRAWINGS` in `blueprint.py` and its texts. Seven tabs fit at
-the present spacing and eight close together (`TAB_STEP` adapts); a ninth stops the generator. Then the rail must scroll:
+1. **Recipe first**: the grid, the icons and what opens the page are read from `recipes/<id>.json`, so its `unlock` item is
+   what the clue must point to.
+2. **`manual_spec.py`**: the weapon in `WEAPONS` (tab order) with its stats, the source of every new number in `read_values`,
+   new ingredients in `VANILLA`. Items use their item texture; a full block one flat face; any other block (rod, fence,
+   chest) has an unfolded model as texture: draw its front view centred in 16x16, like `lightning_rod` in `make_manual.py`.
+3. **`blueprint.py`**: a drawing in `DRAWINGS`, at least 32x32 cells: a 16x16 icon grid gives a blob (the first Flamethrower).
+   If the item art has no such grid, draw one for the manual only (`flamethrower_grid`): clear silhouette, parts that say what
+   it is (flared nozzle, trigger guard), a row is 2/3 of a column.
+4. **Texts** by the rules under Voice: `.about` (the idea), `.clue` (Still missing), `.use`. Agree on the English with the
+   owner on page mocks first, then translate; the catalog `meaning` names the item the clue points to.
+5. Review below, `.\mods verify`; the suite `manual` lists which unlock item opens which weapons.
+
+Seven tabs fit at the present spacing and eight close together (`TAB_STEP` adapts); a ninth stops the generator. Then the rail must scroll:
 put the tabs in a `common.scrolling_panel` and let every tab draw its own mark, because the mark is now an overlay of the page
 and would not scroll along.
 
 ## Review
 
+0. Either command prints `ICON` lines for ingredient icons that are unfolded or off the middle: fix them.
 1. `python -B tools/make_manual.py`, then `python -B tools/manual_review.py pages [--loc=de_DE] [--locked] [weapon ...]` and
    read the image.
 2. `python -B tools/manual_review.py lines`: 13 lines fit. Keep English at 13 or less, so the clue, which comes last, is
