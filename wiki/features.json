@@ -180,7 +180,7 @@
         },
         {
           "path": "overkill_weapons_bp/recipes/railgun.json",
-          "sha256": "0ff1412f2342f02888cd8d3b5e0a2c8784a4f5c1a89dd87a3fe73f41d03d6cc1"
+          "sha256": "ff13b76fd6fbd2e90e8e2ded260526afbea9bdd421cf949ffd391b1343435419"
         },
         {
           "path": "overkill_weapons_bp/scripts/rail_rules.js",
