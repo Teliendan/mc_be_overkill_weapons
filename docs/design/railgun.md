@@ -87,10 +87,11 @@ Prices: [pricing.md](pricing.md).
 
 | Item | Pattern | Key |
 |---|---|---|
-| Railgun | `LLS` / `DB ` / `GD ` | L lightning rod, S spyglass, D diamond, B redstone block, G gold ingot |
+| Railgun | ` S ` / `BDL` / `GDL` | L lightning rod, S spyglass, D diamond, B redstone block, G gold ingot |
 | Charging Station | `DLD` / `CAC` / `DBD` | D diamond, L lightning rod, C copper block, A amethyst block, B redstone block |
 
-The empty slot right of the redstone block is the spyglass's view. Amethyst appears only inside the spyglass (gun) and one block
+The gun's grid is its side view, muzzle right (owner): two parallel rails (a diamond, then a rod), the redstone charge and the gold
+trigger at the rear, the spyglass as the scope on top in the middle. Amethyst appears only inside the spyglass (gun) and one block
 (station): the owner found geodes hard to find.
 
 ## 6. Art and sound

@@ -226,15 +226,15 @@ export const WEAPONS = [
     "blueprint": "textures/tel/overkill/manual/blueprint_railgun",
     "rail": "textures/tel/overkill/manual/rail_railgun",
     "grid": [
-      "textures/tel/overkill/manual/lightning_rod",
-      "textures/tel/overkill/manual/lightning_rod",
-      "textures/items/spyglass",
-      "textures/items/diamond",
-      "textures/blocks/redstone_block",
       null,
+      "textures/items/spyglass",
+      null,
+      "textures/blocks/redstone_block",
+      "textures/items/diamond",
+      "textures/tel/overkill/manual/lightning_rod",
       "textures/items/gold_ingot",
       "textures/items/diamond",
-      null
+      "textures/tel/overkill/manual/lightning_rod"
     ],
     "result": "textures/tel/overkill/railgun",
     "stats": [
