@@ -231,6 +231,60 @@
               "status": "ai-draft"
             }
           }
+        },
+        "manual.settings.full": {
+          "source": "Weapons Manual shows all recipes from the start",
+          "context": {
+            "meaning": "Label of a world setting for the Weapons Manual item. Off (default): the Recipe page of a weapon stays locked until the player unlocks its recipe. On: every page is open from the start.",
+            "location": "overkill_weapons_bp: the add-on's settings (gear icon)",
+            "trigger": "The world owner opens the add-on's settings.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Příručka zbraní ukazuje všechny recepty od začátku",
+              "based_on": "a96612571efda6b83e3e1f2d5ea1ed23755d6c707a8fb4924d23845b66fd58a4",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "El manual de armas muestra todas las recetas desde el principio",
+              "based_on": "a96612571efda6b83e3e1f2d5ea1ed23755d6c707a8fb4924d23845b66fd58a4",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "El manual de armas muestra todas las recetas desde el principio",
+              "based_on": "a96612571efda6b83e3e1f2d5ea1ed23755d6c707a8fb4924d23845b66fd58a4",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "O Manual de Armas mostra todas as receitas desde o início",
+              "based_on": "a96612571efda6b83e3e1f2d5ea1ed23755d6c707a8fb4924d23845b66fd58a4",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "O Manual de Armas mostra todas as receitas desde o início",
+              "based_on": "a96612571efda6b83e3e1f2d5ea1ed23755d6c707a8fb4924d23845b66fd58a4",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Waffenhandbuch zeigt alle Rezepte von Anfang an",
+              "based_on": "a96612571efda6b83e3e1f2d5ea1ed23755d6c707a8fb4924d23845b66fd58a4",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Le manuel d'armes montre toutes les recettes dès le début",
+              "based_on": "a96612571efda6b83e3e1f2d5ea1ed23755d6c707a8fb4924d23845b66fd58a4",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Podręcznik broni pokazuje wszystkie przepisy od początku",
+              "based_on": "a96612571efda6b83e3e1f2d5ea1ed23755d6c707a8fb4924d23845b66fd58a4",
+              "status": "ai-draft"
+            }
+          }
         }
       }
     },
@@ -665,6 +719,2802 @@
             "pl_PL": {
               "text": "Stacja ładowania",
               "based_on": "ced2cc988a06cbe48a9a3b41273ec87a6a0fa10bc1ccf801d662626772c80473",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "item.tel_overkill:weapons_manual": {
+          "source": "Overkill Weapons Manual",
+          "context": {
+            "meaning": "Name of a handheld in-game guide to the weapons of this mod: a blueprint and a recipe page for each. Overkill is the mod's brand.",
+            "location": "overkill_weapons_rp: inventory tooltip",
+            "trigger": "Viewed in inventory.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Příručka zbraní Overkill",
+              "based_on": "049e4507f00680897af2b95331f30e7becfbdb9bd2a64a76d8ba95fb77e85523",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Manual de armas Overkill",
+              "based_on": "049e4507f00680897af2b95331f30e7becfbdb9bd2a64a76d8ba95fb77e85523",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Manual de armas Overkill",
+              "based_on": "049e4507f00680897af2b95331f30e7becfbdb9bd2a64a76d8ba95fb77e85523",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Manual de Armas Overkill",
+              "based_on": "049e4507f00680897af2b95331f30e7becfbdb9bd2a64a76d8ba95fb77e85523",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Manual de Armas Overkill",
+              "based_on": "049e4507f00680897af2b95331f30e7becfbdb9bd2a64a76d8ba95fb77e85523",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Overkill-Waffenhandbuch",
+              "based_on": "049e4507f00680897af2b95331f30e7becfbdb9bd2a64a76d8ba95fb77e85523",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Manuel d'armes Overkill",
+              "based_on": "049e4507f00680897af2b95331f30e7becfbdb9bd2a64a76d8ba95fb77e85523",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Podręcznik broni Overkill",
+              "based_on": "049e4507f00680897af2b95331f30e7becfbdb9bd2a64a76d8ba95fb77e85523",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.side.blueprint": {
+          "source": "Blueprint",
+          "context": {
+            "meaning": "Tab of the Weapons Manual: the page with the technical drawing of the weapon, how to use it and a clue to its recipe.",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Plán",
+              "based_on": "f0a3e3ae658b62ffd801acc81dd82a8726a024ede2e73c07b9ccc8653eb95937",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Plano",
+              "based_on": "f0a3e3ae658b62ffd801acc81dd82a8726a024ede2e73c07b9ccc8653eb95937",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Plano",
+              "based_on": "f0a3e3ae658b62ffd801acc81dd82a8726a024ede2e73c07b9ccc8653eb95937",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Planta",
+              "based_on": "f0a3e3ae658b62ffd801acc81dd82a8726a024ede2e73c07b9ccc8653eb95937",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Projeto",
+              "based_on": "f0a3e3ae658b62ffd801acc81dd82a8726a024ede2e73c07b9ccc8653eb95937",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Bauplan",
+              "based_on": "f0a3e3ae658b62ffd801acc81dd82a8726a024ede2e73c07b9ccc8653eb95937",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Plan",
+              "based_on": "f0a3e3ae658b62ffd801acc81dd82a8726a024ede2e73c07b9ccc8653eb95937",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Schemat",
+              "based_on": "f0a3e3ae658b62ffd801acc81dd82a8726a024ede2e73c07b9ccc8653eb95937",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.side.recipe": {
+          "source": "Recipe",
+          "context": {
+            "meaning": "Tab of the Weapons Manual: the page with the crafting recipe and the numbers of the weapon.",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Recept",
+              "based_on": "c40437d55ca35d80dfcfb8502864f1227c5a7502b2ea05dc588f1e8e60910a8c",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Receta",
+              "based_on": "c40437d55ca35d80dfcfb8502864f1227c5a7502b2ea05dc588f1e8e60910a8c",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Receta",
+              "based_on": "c40437d55ca35d80dfcfb8502864f1227c5a7502b2ea05dc588f1e8e60910a8c",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Receita",
+              "based_on": "c40437d55ca35d80dfcfb8502864f1227c5a7502b2ea05dc588f1e8e60910a8c",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Receita",
+              "based_on": "c40437d55ca35d80dfcfb8502864f1227c5a7502b2ea05dc588f1e8e60910a8c",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Rezept",
+              "based_on": "c40437d55ca35d80dfcfb8502864f1227c5a7502b2ea05dc588f1e8e60910a8c",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Recette",
+              "based_on": "c40437d55ca35d80dfcfb8502864f1227c5a7502b2ea05dc588f1e8e60910a8c",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Przepis",
+              "based_on": "c40437d55ca35d80dfcfb8502864f1227c5a7502b2ea05dc588f1e8e60910a8c",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.head.use": {
+          "source": "How to use",
+          "context": {
+            "meaning": "Heading above the sentences that say how to use the weapon.",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Jak se používá",
+              "based_on": "7f1507ef32c623965c645db792f42b6602d458484928683688aad5ed1aab5f5f",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Cómo se usa",
+              "based_on": "7f1507ef32c623965c645db792f42b6602d458484928683688aad5ed1aab5f5f",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Cómo se usa",
+              "based_on": "7f1507ef32c623965c645db792f42b6602d458484928683688aad5ed1aab5f5f",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Como usar",
+              "based_on": "7f1507ef32c623965c645db792f42b6602d458484928683688aad5ed1aab5f5f",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Como usar",
+              "based_on": "7f1507ef32c623965c645db792f42b6602d458484928683688aad5ed1aab5f5f",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Benutzung",
+              "based_on": "7f1507ef32c623965c645db792f42b6602d458484928683688aad5ed1aab5f5f",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Utilisation",
+              "based_on": "7f1507ef32c623965c645db792f42b6602d458484928683688aad5ed1aab5f5f",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Jak używać",
+              "based_on": "7f1507ef32c623965c645db792f42b6602d458484928683688aad5ed1aab5f5f",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.head.clue": {
+          "source": "Recipe clue",
+          "context": {
+            "meaning": "Heading above a hint at the item that unlocks the recipe; the hint never names the item.",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Stopa k receptu",
+              "based_on": "31ff5c7d63a737bd31656fed865b65bfc1201fc8a73601664c7b48ee2516ebd2",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Pista de la receta",
+              "based_on": "31ff5c7d63a737bd31656fed865b65bfc1201fc8a73601664c7b48ee2516ebd2",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Pista de la receta",
+              "based_on": "31ff5c7d63a737bd31656fed865b65bfc1201fc8a73601664c7b48ee2516ebd2",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Pista da receita",
+              "based_on": "31ff5c7d63a737bd31656fed865b65bfc1201fc8a73601664c7b48ee2516ebd2",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Pista da receita",
+              "based_on": "31ff5c7d63a737bd31656fed865b65bfc1201fc8a73601664c7b48ee2516ebd2",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Hinweis zum Rezept",
+              "based_on": "31ff5c7d63a737bd31656fed865b65bfc1201fc8a73601664c7b48ee2516ebd2",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Indice pour la recette",
+              "based_on": "31ff5c7d63a737bd31656fed865b65bfc1201fc8a73601664c7b48ee2516ebd2",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Wskazówka do przepisu",
+              "based_on": "31ff5c7d63a737bd31656fed865b65bfc1201fc8a73601664c7b48ee2516ebd2",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.head.locked": {
+          "source": "Recipe locked",
+          "context": {
+            "meaning": "Heading of the Recipe page while the player has not unlocked the recipe.",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Recept je zamčený",
+              "based_on": "d9c997c025992d7143f01c24d6351f4fa459841636e03fdfd8e4150635fe7d33",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Receta bloqueada",
+              "based_on": "d9c997c025992d7143f01c24d6351f4fa459841636e03fdfd8e4150635fe7d33",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Receta bloqueada",
+              "based_on": "d9c997c025992d7143f01c24d6351f4fa459841636e03fdfd8e4150635fe7d33",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Receita bloqueada",
+              "based_on": "d9c997c025992d7143f01c24d6351f4fa459841636e03fdfd8e4150635fe7d33",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Receita bloqueada",
+              "based_on": "d9c997c025992d7143f01c24d6351f4fa459841636e03fdfd8e4150635fe7d33",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Rezept gesperrt",
+              "based_on": "d9c997c025992d7143f01c24d6351f4fa459841636e03fdfd8e4150635fe7d33",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Recette verrouillée",
+              "based_on": "d9c997c025992d7143f01c24d6351f4fa459841636e03fdfd8e4150635fe7d33",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Przepis zablokowany",
+              "based_on": "d9c997c025992d7143f01c24d6351f4fa459841636e03fdfd8e4150635fe7d33",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.head.ingredients": {
+          "source": "Ingredients",
+          "context": {
+            "meaning": "Heading above the list of crafting ingredients.",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Suroviny",
+              "based_on": "7098e063b6c99e0b1e9f1c4abc3173ff6bb30b5630fe2a8a8f8b3c1904ecf2a2",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Ingredientes",
+              "based_on": "7098e063b6c99e0b1e9f1c4abc3173ff6bb30b5630fe2a8a8f8b3c1904ecf2a2",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Ingredientes",
+              "based_on": "7098e063b6c99e0b1e9f1c4abc3173ff6bb30b5630fe2a8a8f8b3c1904ecf2a2",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Ingredientes",
+              "based_on": "7098e063b6c99e0b1e9f1c4abc3173ff6bb30b5630fe2a8a8f8b3c1904ecf2a2",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Ingredientes",
+              "based_on": "7098e063b6c99e0b1e9f1c4abc3173ff6bb30b5630fe2a8a8f8b3c1904ecf2a2",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Zutaten",
+              "based_on": "7098e063b6c99e0b1e9f1c4abc3173ff6bb30b5630fe2a8a8f8b3c1904ecf2a2",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Ingrédients",
+              "based_on": "7098e063b6c99e0b1e9f1c4abc3173ff6bb30b5630fe2a8a8f8b3c1904ecf2a2",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Składniki",
+              "based_on": "7098e063b6c99e0b1e9f1c4abc3173ff6bb30b5630fe2a8a8f8b3c1904ecf2a2",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.head.stats": {
+          "source": "Stats",
+          "context": {
+            "meaning": "Heading above the weapon's numbers (damage, reach and so on).",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Vlastnosti",
+              "based_on": "57df8c443bb5fad810a871407795bb3709cc2a5db1a9e082a78043eca34aa8bd",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Características",
+              "based_on": "57df8c443bb5fad810a871407795bb3709cc2a5db1a9e082a78043eca34aa8bd",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Características",
+              "based_on": "57df8c443bb5fad810a871407795bb3709cc2a5db1a9e082a78043eca34aa8bd",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Características",
+              "based_on": "57df8c443bb5fad810a871407795bb3709cc2a5db1a9e082a78043eca34aa8bd",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Características",
+              "based_on": "57df8c443bb5fad810a871407795bb3709cc2a5db1a9e082a78043eca34aa8bd",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Werte",
+              "based_on": "57df8c443bb5fad810a871407795bb3709cc2a5db1a9e082a78043eca34aa8bd",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Caractéristiques",
+              "based_on": "57df8c443bb5fad810a871407795bb3709cc2a5db1a9e082a78043eca34aa8bd",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Parametry",
+              "based_on": "57df8c443bb5fad810a871407795bb3709cc2a5db1a9e082a78043eca34aa8bd",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.locked": {
+          "source": "You have not unlocked this recipe yet. The clue is on the Blueprint page.",
+          "context": {
+            "meaning": "Text of the Recipe page while the recipe is locked. 'Blueprint' is the tab side.blueprint.",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Tento recept ještě nemáte odemčený. Stopu najdete na stránce Plán.",
+              "based_on": "1bcf67a496565b1a19da40ccdf799aadfcec36b30b31297d000fa9cd69a1d110",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Aún no has desbloqueado esta receta. La pista está en la página Plano.",
+              "based_on": "1bcf67a496565b1a19da40ccdf799aadfcec36b30b31297d000fa9cd69a1d110",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Aún no has desbloqueado esta receta. La pista está en la página Plano.",
+              "based_on": "1bcf67a496565b1a19da40ccdf799aadfcec36b30b31297d000fa9cd69a1d110",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Ainda não desbloqueaste esta receita. A pista está na página Planta.",
+              "based_on": "1bcf67a496565b1a19da40ccdf799aadfcec36b30b31297d000fa9cd69a1d110",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Você ainda não desbloqueou esta receita. A pista está na página Projeto.",
+              "based_on": "1bcf67a496565b1a19da40ccdf799aadfcec36b30b31297d000fa9cd69a1d110",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Du hast dieses Rezept noch nicht freigeschaltet. Den Hinweis findest du auf der Seite Bauplan.",
+              "based_on": "1bcf67a496565b1a19da40ccdf799aadfcec36b30b31297d000fa9cd69a1d110",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Vous n'avez pas encore débloqué cette recette. L'indice se trouve sur la page Plan.",
+              "based_on": "1bcf67a496565b1a19da40ccdf799aadfcec36b30b31297d000fa9cd69a1d110",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Ten przepis nie jest jeszcze odblokowany. Wskazówka jest na stronie Schemat.",
+              "based_on": "1bcf67a496565b1a19da40ccdf799aadfcec36b30b31297d000fa9cd69a1d110",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.grenade.about": {
+          "source": "The blast hurts every creature near it, you included.",
+          "context": {
+            "meaning": "Weapons Manual (an in-game guide), Blueprint page of the Grenade: notes panel about 23 characters wide, 13 lines in all.",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Výbuch zraní všechny tvory poblíž, i vás.",
+              "based_on": "bfdb74ee6e5272db2f6dc26fe5b2f2c9eb15f73e9d33d8d2e3d31abc8e4882d1",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "La explosión daña a todas las criaturas cercanas, y a ti también.",
+              "based_on": "bfdb74ee6e5272db2f6dc26fe5b2f2c9eb15f73e9d33d8d2e3d31abc8e4882d1",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "La explosión daña a todas las criaturas cercanas, y a ti también.",
+              "based_on": "bfdb74ee6e5272db2f6dc26fe5b2f2c9eb15f73e9d33d8d2e3d31abc8e4882d1",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "A explosão fere todas as criaturas por perto, e a ti também.",
+              "based_on": "bfdb74ee6e5272db2f6dc26fe5b2f2c9eb15f73e9d33d8d2e3d31abc8e4882d1",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "A explosão fere todas as criaturas por perto, e você também.",
+              "based_on": "bfdb74ee6e5272db2f6dc26fe5b2f2c9eb15f73e9d33d8d2e3d31abc8e4882d1",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Die Explosion verletzt alle Kreaturen in der Nähe, auch dich.",
+              "based_on": "bfdb74ee6e5272db2f6dc26fe5b2f2c9eb15f73e9d33d8d2e3d31abc8e4882d1",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "L'explosion blesse toutes les créatures proches, vous y compris.",
+              "based_on": "bfdb74ee6e5272db2f6dc26fe5b2f2c9eb15f73e9d33d8d2e3d31abc8e4882d1",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Wybuch rani wszystkie stworzenia w pobliżu, ciebie też.",
+              "based_on": "bfdb74ee6e5272db2f6dc26fe5b2f2c9eb15f73e9d33d8d2e3d31abc8e4882d1",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.grenade.use": {
+          "source": "Throw it and keep your distance. It explodes just after it lands.",
+          "context": {
+            "meaning": "Weapons Manual (an in-game guide), Blueprint page of the Grenade: notes panel about 23 characters wide, 13 lines in all.",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Hoďte ho a držte se dál. Vybuchne chvilku po dopadu.",
+              "based_on": "df6fc8a0a0518256eff2165c220bf394146ed7be427b3833ec1dc07f8082e381",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Lánzala y mantén la distancia. Explota justo después de caer.",
+              "based_on": "df6fc8a0a0518256eff2165c220bf394146ed7be427b3833ec1dc07f8082e381",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Lánzala y mantén la distancia. Explota justo después de caer.",
+              "based_on": "df6fc8a0a0518256eff2165c220bf394146ed7be427b3833ec1dc07f8082e381",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Atira-a e mantém a distância. Explode logo depois de cair.",
+              "based_on": "df6fc8a0a0518256eff2165c220bf394146ed7be427b3833ec1dc07f8082e381",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Arremesse e mantenha distância. Ela explode logo depois de cair.",
+              "based_on": "df6fc8a0a0518256eff2165c220bf394146ed7be427b3833ec1dc07f8082e381",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Wirf sie und halte Abstand. Sie explodiert kurz nach dem Aufprall.",
+              "based_on": "df6fc8a0a0518256eff2165c220bf394146ed7be427b3833ec1dc07f8082e381",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Lancez-la et gardez vos distances. Elle explose juste après avoir touché le sol.",
+              "based_on": "df6fc8a0a0518256eff2165c220bf394146ed7be427b3833ec1dc07f8082e381",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Rzuć go i trzymaj się z daleka. Wybucha tuż po upadku.",
+              "based_on": "df6fc8a0a0518256eff2165c220bf394146ed7be427b3833ec1dc07f8082e381",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.grenade.clue": {
+          "source": "Its charge is a grey powder that Creepers carry.",
+          "context": {
+            "meaning": "Hint at Gunpowder, which unlocks the recipe: do not name the item. Weapons Manual (an in-game guide), Blueprint page of the Grenade: notes panel about 23 characters wide, 13 lines in all.",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Plní se šedým práškem, který u sebe nosí plíživci.",
+              "based_on": "55a01aa8428161f6faf341525039cd4011437d0e9f1536e00925fa6d41ca6527",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Su carga es un polvo gris que llevan los creepers.",
+              "based_on": "55a01aa8428161f6faf341525039cd4011437d0e9f1536e00925fa6d41ca6527",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Su carga es un polvo gris que llevan los creepers.",
+              "based_on": "55a01aa8428161f6faf341525039cd4011437d0e9f1536e00925fa6d41ca6527",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "A carga é um pó cinzento que os Creepers trazem consigo.",
+              "based_on": "55a01aa8428161f6faf341525039cd4011437d0e9f1536e00925fa6d41ca6527",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "A carga é um pó cinza que os Creepers carregam.",
+              "based_on": "55a01aa8428161f6faf341525039cd4011437d0e9f1536e00925fa6d41ca6527",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Ihre Ladung ist ein graues Pulver, das Creeper bei sich tragen.",
+              "based_on": "55a01aa8428161f6faf341525039cd4011437d0e9f1536e00925fa6d41ca6527",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Sa charge est une poudre grise que transportent les creepers.",
+              "based_on": "55a01aa8428161f6faf341525039cd4011437d0e9f1536e00925fa6d41ca6527",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Jego ładunek to szary proszek, który noszą creepery.",
+              "based_on": "55a01aa8428161f6faf341525039cd4011437d0e9f1536e00925fa6d41ca6527",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.flamethrower.about": {
+          "source": "A jet of fire that also burns up arrows in flight.",
+          "context": {
+            "meaning": "Weapons Manual (an in-game guide), Blueprint page of the Flamethrower: notes panel about 23 characters wide, 13 lines in all.",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Proud ohně, který spálí i letící šípy.",
+              "based_on": "68aa40fd30d2d00e8567328f5be00fea48c4429b5127025d4e1046caa27bfbc9",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Un chorro de fuego que también quema las flechas.",
+              "based_on": "68aa40fd30d2d00e8567328f5be00fea48c4429b5127025d4e1046caa27bfbc9",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Un chorro de fuego que también quema las flechas.",
+              "based_on": "68aa40fd30d2d00e8567328f5be00fea48c4429b5127025d4e1046caa27bfbc9",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Um jato de fogo que também queima as flechas.",
+              "based_on": "68aa40fd30d2d00e8567328f5be00fea48c4429b5127025d4e1046caa27bfbc9",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Um jato de fogo que também queima as flechas.",
+              "based_on": "68aa40fd30d2d00e8567328f5be00fea48c4429b5127025d4e1046caa27bfbc9",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Ein Feuerstrahl, der auch fliegende Pfeile verbrennt.",
+              "based_on": "68aa40fd30d2d00e8567328f5be00fea48c4429b5127025d4e1046caa27bfbc9",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Un jet de feu qui brûle aussi les flèches.",
+              "based_on": "68aa40fd30d2d00e8567328f5be00fea48c4429b5127025d4e1046caa27bfbc9",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Strumień ognia, który spala też strzały w locie.",
+              "based_on": "68aa40fd30d2d00e8567328f5be00fea48c4429b5127025d4e1046caa27bfbc9",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.flamethrower.use": {
+          "source": "Hold the use button to fire, or to refuel an empty tank from a Fuel Can you carry.",
+          "context": {
+            "meaning": "Weapons Manual (an in-game guide), Blueprint page of the Flamethrower: notes panel about 23 characters wide, 13 lines in all.",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Střílí, dokud držíte tlačítko použití. Prázdný se tak doplní z kanystru v inventáři.",
+              "based_on": "57f30343f711cd3e8f05034491c941ac7395801e4cc631bb860ae02573b6cf11",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Mantén pulsado el botón de usar para disparar o, si está vacío, para recargarlo con un bidón.",
+              "based_on": "57f30343f711cd3e8f05034491c941ac7395801e4cc631bb860ae02573b6cf11",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Mantén presionado el botón de usar para disparar o, si está vacío, para recargarlo con un bidón.",
+              "based_on": "57f30343f711cd3e8f05034491c941ac7395801e4cc631bb860ae02573b6cf11",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Mantém premido o botão de usar para disparar ou, se estiver vazio, para o reabastecer com um jerricã.",
+              "based_on": "57f30343f711cd3e8f05034491c941ac7395801e4cc631bb860ae02573b6cf11",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Segure o botão de usar para disparar ou, se estiver vazio, para reabastecê-lo com um galão.",
+              "based_on": "57f30343f711cd3e8f05034491c941ac7395801e4cc631bb860ae02573b6cf11",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Halte die Benutzen-Taste, um zu feuern oder den leeren Tank aus einem Kanister zu füllen.",
+              "based_on": "57f30343f711cd3e8f05034491c941ac7395801e4cc631bb860ae02573b6cf11",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Maintenez le bouton d'utilisation pour tirer ou, à vide, pour le remplir avec un jerrican.",
+              "based_on": "57f30343f711cd3e8f05034491c941ac7395801e4cc631bb860ae02573b6cf11",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Przytrzymaj przycisk użycia, aby strzelać lub napełnić pusty zbiornik z kanistra.",
+              "based_on": "57f30343f711cd3e8f05034491c941ac7395801e4cc631bb860ae02573b6cf11",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.flamethrower.clue": {
+          "source": "Its fuel burns inside a creature of the Nether. Look for its fortress.",
+          "context": {
+            "meaning": "Hint at Blaze Powder, which unlocks the recipe (Blazes live in Nether Fortresses): do not name the item or the mob. Weapons Manual (an in-game guide), Blueprint page of the Flamethrower: notes panel about 23 characters wide, 13 lines in all.",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Jeho palivo hoří v jednom tvorovi z Netheru. Hledejte jeho pevnost.",
+              "based_on": "e164cf484fa3c14a3e5417fbd5d9e9fe8e076c24cfecd969f6a173ce48ee9e8f",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Su combustible arde dentro de una criatura del Inframundo. Busca su fortaleza.",
+              "based_on": "e164cf484fa3c14a3e5417fbd5d9e9fe8e076c24cfecd969f6a173ce48ee9e8f",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Su combustible arde dentro de una criatura del Nether. Busca su fortaleza.",
+              "based_on": "e164cf484fa3c14a3e5417fbd5d9e9fe8e076c24cfecd969f6a173ce48ee9e8f",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "O combustível arde dentro de uma criatura do Nether. Procura a fortaleza dela.",
+              "based_on": "e164cf484fa3c14a3e5417fbd5d9e9fe8e076c24cfecd969f6a173ce48ee9e8f",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "O combustível arde dentro de uma criatura do Nether. Procure a fortaleza dela.",
+              "based_on": "e164cf484fa3c14a3e5417fbd5d9e9fe8e076c24cfecd969f6a173ce48ee9e8f",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Sein Kraftstoff brennt in einer Kreatur des Nethers. Suche ihre Festung.",
+              "based_on": "e164cf484fa3c14a3e5417fbd5d9e9fe8e076c24cfecd969f6a173ce48ee9e8f",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Son carburant brûle dans une créature du Nether. Cherchez sa forteresse.",
+              "based_on": "e164cf484fa3c14a3e5417fbd5d9e9fe8e076c24cfecd969f6a173ce48ee9e8f",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Jego paliwo płonie w pewnym stworzeniu z Netheru. Poszukaj jego fortecy.",
+              "based_on": "e164cf484fa3c14a3e5417fbd5d9e9fe8e076c24cfecd969f6a173ce48ee9e8f",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.chainsaw.about": {
+          "source": "Cuts wood, leaves and vines, and whoever stands in front.",
+          "context": {
+            "meaning": "Weapons Manual (an in-game guide), Blueprint page of the Chainsaw: notes panel about 23 characters wide, 13 lines in all.",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Řeže dřevo, listí a liány. A každého, kdo stojí před ní.",
+              "based_on": "bdfe6d6f6bb782f7d47de4a44e79d99d54c251da80a49cc553389fb504be8b73",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Corta madera, hojas y enredaderas, y a quien tenga delante.",
+              "based_on": "bdfe6d6f6bb782f7d47de4a44e79d99d54c251da80a49cc553389fb504be8b73",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Corta madera, hojas y enredaderas, y a quien tenga delante.",
+              "based_on": "bdfe6d6f6bb782f7d47de4a44e79d99d54c251da80a49cc553389fb504be8b73",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Corta madeira, folhas e trepadeiras, e quem estiver à frente.",
+              "based_on": "bdfe6d6f6bb782f7d47de4a44e79d99d54c251da80a49cc553389fb504be8b73",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Corta madeira, folhas e trepadeiras, e quem estiver na frente.",
+              "based_on": "bdfe6d6f6bb782f7d47de4a44e79d99d54c251da80a49cc553389fb504be8b73",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Zersägt Holz, Laub und Ranken und jeden, der davorsteht.",
+              "based_on": "bdfe6d6f6bb782f7d47de4a44e79d99d54c251da80a49cc553389fb504be8b73",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Coupe le bois, les feuilles, les lianes et quiconque se tient devant.",
+              "based_on": "bdfe6d6f6bb782f7d47de4a44e79d99d54c251da80a49cc553389fb504be8b73",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Tnie drewno, liście i pnącza oraz każdego, kto stoi przed nią.",
+              "based_on": "bdfe6d6f6bb782f7d47de4a44e79d99d54c251da80a49cc553389fb504be8b73",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.chainsaw.use": {
+          "source": "Hold the use button to cut, or to refuel an empty tank from a Fuel Can you carry.",
+          "context": {
+            "meaning": "Weapons Manual (an in-game guide), Blueprint page of the Chainsaw: notes panel about 23 characters wide, 13 lines in all.",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Řeže, dokud držíte tlačítko použití. Prázdná se tak doplní z kanystru v inventáři.",
+              "based_on": "c6b89403d77e34c5fdcc1e4d2a0feb2e0598dd0c5eee6e475c64fa9a10eb7cf1",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Mantén pulsado el botón de usar para cortar o, si está vacía, para recargarla con un bidón.",
+              "based_on": "c6b89403d77e34c5fdcc1e4d2a0feb2e0598dd0c5eee6e475c64fa9a10eb7cf1",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Mantén presionado el botón de usar para cortar o, si está vacía, para recargarla con un bidón.",
+              "based_on": "c6b89403d77e34c5fdcc1e4d2a0feb2e0598dd0c5eee6e475c64fa9a10eb7cf1",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Mantém premido o botão de usar para cortar ou, se estiver vazia, para a reabastecer com um jerricã.",
+              "based_on": "c6b89403d77e34c5fdcc1e4d2a0feb2e0598dd0c5eee6e475c64fa9a10eb7cf1",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Segure o botão de usar para cortar ou, se estiver vazia, para reabastecê-la com um galão.",
+              "based_on": "c6b89403d77e34c5fdcc1e4d2a0feb2e0598dd0c5eee6e475c64fa9a10eb7cf1",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Halte die Benutzen-Taste, um zu sägen oder den leeren Tank aus einem Kanister zu füllen.",
+              "based_on": "c6b89403d77e34c5fdcc1e4d2a0feb2e0598dd0c5eee6e475c64fa9a10eb7cf1",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Maintenez le bouton d'utilisation pour couper ou, à vide, pour la remplir avec un jerrican.",
+              "based_on": "c6b89403d77e34c5fdcc1e4d2a0feb2e0598dd0c5eee6e475c64fa9a10eb7cf1",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Przytrzymaj przycisk użycia, aby ciąć lub napełnić pusty zbiornik z kanistra.",
+              "based_on": "c6b89403d77e34c5fdcc1e4d2a0feb2e0598dd0c5eee6e475c64fa9a10eb7cf1",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.chainsaw.clue": {
+          "source": "Its engine runs on fire itself. The Nether has a creature made of it.",
+          "context": {
+            "meaning": "Hint at Blaze Powder, which unlocks the recipe: do not name the item or the mob. Weapons Manual (an in-game guide), Blueprint page of the Chainsaw: notes panel about 23 characters wide, 13 lines in all.",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Její motor pohání samotný oheň. V Netheru žije tvor, který je z něj celý.",
+              "based_on": "bca5ccb0aebca34b169cce693d43c3e2374d41f8d858010758915f277da1f60e",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Su motor funciona con fuego puro. En el Inframundo hay una criatura hecha de él.",
+              "based_on": "bca5ccb0aebca34b169cce693d43c3e2374d41f8d858010758915f277da1f60e",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Su motor funciona con fuego puro. En el Nether hay una criatura hecha de él.",
+              "based_on": "bca5ccb0aebca34b169cce693d43c3e2374d41f8d858010758915f277da1f60e",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "O motor trabalha com fogo puro. No Nether há uma criatura feita dele.",
+              "based_on": "bca5ccb0aebca34b169cce693d43c3e2374d41f8d858010758915f277da1f60e",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "O motor funciona com fogo puro. No Nether existe uma criatura feita dele.",
+              "based_on": "bca5ccb0aebca34b169cce693d43c3e2374d41f8d858010758915f277da1f60e",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Ihr Motor läuft mit reinem Feuer. Im Nether lebt eine Kreatur, die daraus besteht.",
+              "based_on": "bca5ccb0aebca34b169cce693d43c3e2374d41f8d858010758915f277da1f60e",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Son moteur tourne au feu pur. Une créature du Nether en est faite.",
+              "based_on": "bca5ccb0aebca34b169cce693d43c3e2374d41f8d858010758915f277da1f60e",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Jej silnik napędza sam ogień. W Netherze żyje stworzenie, które się z niego składa.",
+              "based_on": "bca5ccb0aebca34b169cce693d43c3e2374d41f8d858010758915f277da1f60e",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.fuel_can.about": {
+          "source": "Fuel for the Flamethrower and the Chainsaw.",
+          "context": {
+            "meaning": "Weapons Manual (an in-game guide), Blueprint page of the Fuel Can: notes panel about 23 characters wide, 13 lines in all.",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Palivo do plamenometu a motorové pily.",
+              "based_on": "9afb0b7fe7bfa600c4f1fbd8557c48a76e7651ab9af6d4810d8933728a3491bc",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Combustible para el lanzallamas y la motosierra.",
+              "based_on": "9afb0b7fe7bfa600c4f1fbd8557c48a76e7651ab9af6d4810d8933728a3491bc",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Combustible para el lanzallamas y la motosierra.",
+              "based_on": "9afb0b7fe7bfa600c4f1fbd8557c48a76e7651ab9af6d4810d8933728a3491bc",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Combustível para o Lança-chamas e a Motosserra.",
+              "based_on": "9afb0b7fe7bfa600c4f1fbd8557c48a76e7651ab9af6d4810d8933728a3491bc",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Combustível para o Lança-chamas e a Motosserra.",
+              "based_on": "9afb0b7fe7bfa600c4f1fbd8557c48a76e7651ab9af6d4810d8933728a3491bc",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Kraftstoff für den Flammenwerfer und die Kettensäge.",
+              "based_on": "9afb0b7fe7bfa600c4f1fbd8557c48a76e7651ab9af6d4810d8933728a3491bc",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Le carburant du lance-flammes et de la tronçonneuse.",
+              "based_on": "9afb0b7fe7bfa600c4f1fbd8557c48a76e7651ab9af6d4810d8933728a3491bc",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Paliwo do miotacza ognia i piły łańcuchowej.",
+              "based_on": "9afb0b7fe7bfa600c4f1fbd8557c48a76e7651ab9af6d4810d8933728a3491bc",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.fuel_can.use": {
+          "source": "Carry it and hold the use button with an empty weapon, or use the can to fill one in your hotbar.",
+          "context": {
+            "meaning": "Weapons Manual (an in-game guide), Blueprint page of the Fuel Can: notes panel about 23 characters wide, 13 lines in all.",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Mějte ho u sebe a držte tlačítko použití s prázdnou zbraní. Nebo použijte kanystr a naplňte zbraň v rychlém panelu.",
+              "based_on": "f6311b46f26b3925f9d0468a2a54e3ae4998b3ac508b194ea1fdbc8ea9e0824d",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Llévalo y mantén pulsado el botón de usar con un arma vacía, o usa el bidón para llenar una de tu barra rápida.",
+              "based_on": "f6311b46f26b3925f9d0468a2a54e3ae4998b3ac508b194ea1fdbc8ea9e0824d",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Llévalo y mantén presionado el botón de usar con un arma vacía, o usa el bidón para llenar una de tu barra rápida.",
+              "based_on": "f6311b46f26b3925f9d0468a2a54e3ae4998b3ac508b194ea1fdbc8ea9e0824d",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Leva-o e mantém premido o botão de usar com uma arma vazia, ou usa o jerricã para encher uma da barra rápida.",
+              "based_on": "f6311b46f26b3925f9d0468a2a54e3ae4998b3ac508b194ea1fdbc8ea9e0824d",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Leve-o e segure o botão de usar com uma arma vazia, ou use o galão para encher uma da barra rápida.",
+              "based_on": "f6311b46f26b3925f9d0468a2a54e3ae4998b3ac508b194ea1fdbc8ea9e0824d",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Trage ihn bei dir und halte mit leerer Waffe die Benutzen-Taste, oder benutze den Kanister, um eine in der Schnellleiste zu füllen.",
+              "based_on": "f6311b46f26b3925f9d0468a2a54e3ae4998b3ac508b194ea1fdbc8ea9e0824d",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Gardez-le sur vous et maintenez le bouton d'utilisation avec une arme vide, ou utilisez le jerrican pour en remplir une de la barre d'accès rapide.",
+              "based_on": "f6311b46f26b3925f9d0468a2a54e3ae4998b3ac508b194ea1fdbc8ea9e0824d",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Noś go i przytrzymaj przycisk użycia z pustą bronią albo użyj kanistra, aby napełnić broń na pasku podręcznym.",
+              "based_on": "f6311b46f26b3925f9d0468a2a54e3ae4998b3ac508b194ea1fdbc8ea9e0824d",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.fuel_can.clue": {
+          "source": "Something a Nether creature drops burns best as powder.",
+          "context": {
+            "meaning": "Hint at Blaze Powder (ground from a Blaze Rod), which unlocks the recipe: do not name the items or the mob. Weapons Manual (an in-game guide), Blueprint page of the Fuel Can: notes panel about 23 characters wide, 13 lines in all.",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Po jednom tvorovi z Netheru zůstává něco, co nejlépe hoří jako prášek.",
+              "based_on": "176071114394e8fb2c0f87a5450c3758627ce6666e2c3060ce65418dbf1fdb01",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Algo que suelta una criatura del Inframundo arde mejor en polvo.",
+              "based_on": "176071114394e8fb2c0f87a5450c3758627ce6666e2c3060ce65418dbf1fdb01",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Algo que suelta una criatura del Nether arde mejor en polvo.",
+              "based_on": "176071114394e8fb2c0f87a5450c3758627ce6666e2c3060ce65418dbf1fdb01",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Algo que uma criatura do Nether larga arde melhor em pó.",
+              "based_on": "176071114394e8fb2c0f87a5450c3758627ce6666e2c3060ce65418dbf1fdb01",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Algo que uma criatura do Nether solta queima melhor em pó.",
+              "based_on": "176071114394e8fb2c0f87a5450c3758627ce6666e2c3060ce65418dbf1fdb01",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Etwas, das eine Kreatur des Nethers fallen lässt, brennt als Pulver am besten.",
+              "based_on": "176071114394e8fb2c0f87a5450c3758627ce6666e2c3060ce65418dbf1fdb01",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Ce que laisse une créature du Nether brûle mieux en poudre.",
+              "based_on": "176071114394e8fb2c0f87a5450c3758627ce6666e2c3060ce65418dbf1fdb01",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Coś, co upuszcza stworzenie z Netheru, najlepiej płonie jako proszek.",
+              "based_on": "176071114394e8fb2c0f87a5450c3758627ce6666e2c3060ce65418dbf1fdb01",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.railgun.about": {
+          "source": "Its beam strikes every creature in line until a solid block stops it.",
+          "context": {
+            "meaning": "Weapons Manual (an in-game guide), Blueprint page of the Railgun: notes panel about 23 characters wide, 13 lines in all.",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Paprsek zasáhne všechny tvory v řadě. Zastaví ho až pevný blok.",
+              "based_on": "4469d71dd3ba56462c5382c0a031f6ad6ee850ca1066b6693a71191e24aa7960",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Su rayo alcanza a todas las criaturas en línea hasta dar con un bloque sólido.",
+              "based_on": "4469d71dd3ba56462c5382c0a031f6ad6ee850ca1066b6693a71191e24aa7960",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Su rayo alcanza a todas las criaturas en línea hasta dar con un bloque sólido.",
+              "based_on": "4469d71dd3ba56462c5382c0a031f6ad6ee850ca1066b6693a71191e24aa7960",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "O raio atinge todas as criaturas em linha até bater num bloco sólido.",
+              "based_on": "4469d71dd3ba56462c5382c0a031f6ad6ee850ca1066b6693a71191e24aa7960",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "O raio atinge todas as criaturas em linha até bater em um bloco sólido.",
+              "based_on": "4469d71dd3ba56462c5382c0a031f6ad6ee850ca1066b6693a71191e24aa7960",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Ihr Strahl trifft alle Kreaturen in einer Linie, bis ein fester Block ihn aufhält.",
+              "based_on": "4469d71dd3ba56462c5382c0a031f6ad6ee850ca1066b6693a71191e24aa7960",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Son rayon frappe toutes les créatures alignées jusqu'à un bloc solide.",
+              "based_on": "4469d71dd3ba56462c5382c0a031f6ad6ee850ca1066b6693a71191e24aa7960",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Jego wiązka trafia wszystkie stworzenia w linii, aż zatrzyma ją pełny blok.",
+              "based_on": "4469d71dd3ba56462c5382c0a031f6ad6ee850ca1066b6693a71191e24aa7960",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.railgun.use": {
+          "source": "Hold the use button, release when it clicks. A Charging Station reloads it.",
+          "context": {
+            "meaning": "Weapons Manual (an in-game guide), Blueprint page of the Railgun: notes panel about 23 characters wide, 13 lines in all.",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Držte tlačítko použití a po cvaknutí pusťte. Střely doplní nabíjecí stanice.",
+              "based_on": "b693060632b65c2daff00888b5cc8e425bafc0247a0914cb703b5458aeb0790d",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Mantén pulsado el botón de usar y suéltalo al oír el clic. Se recarga en una estación de carga.",
+              "based_on": "b693060632b65c2daff00888b5cc8e425bafc0247a0914cb703b5458aeb0790d",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Mantén presionado el botón de usar y suéltalo al oír el clic. Se recarga en una estación de carga.",
+              "based_on": "b693060632b65c2daff00888b5cc8e425bafc0247a0914cb703b5458aeb0790d",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Mantém premido o botão de usar e larga-o ao ouvires o clique. Recarrega-se numa Estação de carregamento.",
+              "based_on": "b693060632b65c2daff00888b5cc8e425bafc0247a0914cb703b5458aeb0790d",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Segure o botão de usar e solte ao ouvir o clique. Recarrega em uma Estação de carregamento.",
+              "based_on": "b693060632b65c2daff00888b5cc8e425bafc0247a0914cb703b5458aeb0790d",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Halte die Benutzen-Taste und lass beim Klicken los. Die Ladestation lädt sie auf.",
+              "based_on": "b693060632b65c2daff00888b5cc8e425bafc0247a0914cb703b5458aeb0790d",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Maintenez le bouton d'utilisation et relâchez au déclic. Une station de recharge lui rend ses tirs.",
+              "based_on": "b693060632b65c2daff00888b5cc8e425bafc0247a0914cb703b5458aeb0790d",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Przytrzymaj przycisk użycia i puść po kliknięciu. Strzały uzupełnia stacja ładowania.",
+              "based_on": "b693060632b65c2daff00888b5cc8e425bafc0247a0914cb703b5458aeb0790d",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.railgun.clue": {
+          "source": "Its lens is cut from a purple crystal that grows in hollow rocks underground.",
+          "context": {
+            "meaning": "Hint at the Amethyst Shard (amethyst geodes), which unlocks the recipe: do not name the item. Weapons Manual (an in-game guide), Blueprint page of the Railgun: notes panel about 23 characters wide, 13 lines in all.",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Čočka je z fialového krystalu, který roste v dutých skalách pod zemí.",
+              "based_on": "783acca671f4d1bb6647c068808990e7f52ef615a0186f6a066cbc3bf3c4d7bf",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Su lente es de un cristal morado que crece en rocas huecas bajo tierra.",
+              "based_on": "783acca671f4d1bb6647c068808990e7f52ef615a0186f6a066cbc3bf3c4d7bf",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Su lente es de un cristal morado que crece en rocas huecas bajo tierra.",
+              "based_on": "783acca671f4d1bb6647c068808990e7f52ef615a0186f6a066cbc3bf3c4d7bf",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "A lente é de um cristal roxo que cresce em rochas ocas debaixo da terra.",
+              "based_on": "783acca671f4d1bb6647c068808990e7f52ef615a0186f6a066cbc3bf3c4d7bf",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "A lente é de um cristal roxo que cresce em rochas ocas no subsolo.",
+              "based_on": "783acca671f4d1bb6647c068808990e7f52ef615a0186f6a066cbc3bf3c4d7bf",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Ihre Linse ist aus einem violetten Kristall, der unter der Erde in hohlem Gestein wächst.",
+              "based_on": "783acca671f4d1bb6647c068808990e7f52ef615a0186f6a066cbc3bf3c4d7bf",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Sa lentille vient d'un cristal violet qui pousse sous terre, dans des roches creuses.",
+              "based_on": "783acca671f4d1bb6647c068808990e7f52ef615a0186f6a066cbc3bf3c4d7bf",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Jego soczewka jest z fioletowego kryształu, który rośnie pod ziemią w pustych skałach.",
+              "based_on": "783acca671f4d1bb6647c068808990e7f52ef615a0186f6a066cbc3bf3c4d7bf",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.charging_station.about": {
+          "source": "Reloads a Railgun shot by shot while you are nearby.",
+          "context": {
+            "meaning": "Weapons Manual (an in-game guide), Blueprint page of the Charging Station: notes panel about 23 characters wide, 13 lines in all.",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Když jste poblíž, doplňuje railgunu střelu po střele.",
+              "based_on": "d592b7ccdaa4a3c6fb44185d982d52bf7545a00b07ec9688557963cbbeba3916",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Recarga un cañón de riel tiro a tiro mientras estás cerca.",
+              "based_on": "d592b7ccdaa4a3c6fb44185d982d52bf7545a00b07ec9688557963cbbeba3916",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Recarga un cañón de riel tiro a tiro mientras estás cerca.",
+              "based_on": "d592b7ccdaa4a3c6fb44185d982d52bf7545a00b07ec9688557963cbbeba3916",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Recarrega um Canhão de trilho tiro a tiro enquanto estiveres por perto.",
+              "based_on": "d592b7ccdaa4a3c6fb44185d982d52bf7545a00b07ec9688557963cbbeba3916",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Recarrega um Canhão de trilho tiro a tiro enquanto você estiver por perto.",
+              "based_on": "d592b7ccdaa4a3c6fb44185d982d52bf7545a00b07ec9688557963cbbeba3916",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Lädt eine Railgun Schuss für Schuss auf, solange du in der Nähe bist.",
+              "based_on": "d592b7ccdaa4a3c6fb44185d982d52bf7545a00b07ec9688557963cbbeba3916",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Recharge un canon électrique tir après tir tant que vous restez à proximité.",
+              "based_on": "d592b7ccdaa4a3c6fb44185d982d52bf7545a00b07ec9688557963cbbeba3916",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Ładuje działo szynowe strzał po strzale, gdy jesteś w pobliżu.",
+              "based_on": "d592b7ccdaa4a3c6fb44185d982d52bf7545a00b07ec9688557963cbbeba3916",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.charging_station.use": {
+          "source": "Use a Railgun on it to put it in, use it again to take it out. Bright green lamp: full.",
+          "context": {
+            "meaning": "Weapons Manual (an in-game guide), Blueprint page of the Charging Station: notes panel about 23 characters wide, 13 lines in all.",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Railgun vložíte použitím, dalším ho vyndáte. Plný ohlásí jasně zelená lampa.",
+              "based_on": "c24ab83c30a92ba020c0db203baf498878c93ee4a3b6a04d5ef9aa2e24e460f0",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Úsala con un cañón de riel para colocarlo y otra vez para sacarlo. Luz verde brillante: lleno.",
+              "based_on": "c24ab83c30a92ba020c0db203baf498878c93ee4a3b6a04d5ef9aa2e24e460f0",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Úsala con un cañón de riel para colocarlo y otra vez para sacarlo. Luz verde brillante: lleno.",
+              "based_on": "c24ab83c30a92ba020c0db203baf498878c93ee4a3b6a04d5ef9aa2e24e460f0",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Usa-a com um Canhão de trilho para o colocar e outra vez para o tirar. Luz verde-viva: cheio.",
+              "based_on": "c24ab83c30a92ba020c0db203baf498878c93ee4a3b6a04d5ef9aa2e24e460f0",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Use-a com um Canhão de trilho para colocá-lo e de novo para retirá-lo. Luz verde brilhante: cheio.",
+              "based_on": "c24ab83c30a92ba020c0db203baf498878c93ee4a3b6a04d5ef9aa2e24e460f0",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Benutze sie mit einer Railgun, um diese einzulegen, und noch einmal, um sie herauszunehmen. Hellgrüne Lampe: voll.",
+              "based_on": "c24ab83c30a92ba020c0db203baf498878c93ee4a3b6a04d5ef9aa2e24e460f0",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Utilisez-la avec un canon électrique pour l'y placer, puis à nouveau pour le reprendre. Voyant vert vif : plein.",
+              "based_on": "c24ab83c30a92ba020c0db203baf498878c93ee4a3b6a04d5ef9aa2e24e460f0",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Użyj jej z działem szynowym, aby je włożyć, i ponownie, aby je wyjąć. Jasnozielona lampka: pełne.",
+              "based_on": "c24ab83c30a92ba020c0db203baf498878c93ee4a3b6a04d5ef9aa2e24e460f0",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.charging_station.clue": {
+          "source": "It stores power in the same purple crystal as the Railgun's lens.",
+          "context": {
+            "meaning": "Hint at the Amethyst Shard, which unlocks the recipe: do not name the item. Weapons Manual (an in-game guide), Blueprint page of the Charging Station: notes panel about 23 characters wide, 13 lines in all.",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Energii ukládá do stejného fialového krystalu, jaký je v čočce railgunu.",
+              "based_on": "cef154198b26fc99253a2c1817fb61b4208928952e7a5cb1d7570172c7becf91",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Guarda la energía en el mismo cristal morado que la lente del cañón de riel.",
+              "based_on": "cef154198b26fc99253a2c1817fb61b4208928952e7a5cb1d7570172c7becf91",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Guarda la energía en el mismo cristal morado que la lente del cañón de riel.",
+              "based_on": "cef154198b26fc99253a2c1817fb61b4208928952e7a5cb1d7570172c7becf91",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Guarda a energia no mesmo cristal roxo da lente do Canhão de trilho.",
+              "based_on": "cef154198b26fc99253a2c1817fb61b4208928952e7a5cb1d7570172c7becf91",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Guarda a energia no mesmo cristal roxo da lente do Canhão de trilho.",
+              "based_on": "cef154198b26fc99253a2c1817fb61b4208928952e7a5cb1d7570172c7becf91",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Sie speichert Energie im selben violetten Kristall wie die Linse der Railgun.",
+              "based_on": "cef154198b26fc99253a2c1817fb61b4208928952e7a5cb1d7570172c7becf91",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Elle stocke l'énergie dans le même cristal violet que la lentille du canon électrique.",
+              "based_on": "cef154198b26fc99253a2c1817fb61b4208928952e7a5cb1d7570172c7becf91",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Gromadzi energię w tym samym fioletowym krysztale co soczewka działa szynowego.",
+              "based_on": "cef154198b26fc99253a2c1817fb61b4208928952e7a5cb1d7570172c7becf91",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.stat.damage": {
+          "source": "Damage: %s",
+          "context": {
+            "meaning": "One line of the Stats list on a Recipe page: short, no full stop.",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [
+            {
+              "name": "argument_1",
+              "type": "string",
+              "meaning": "damage points (30)"
+            }
+          ],
+          "translations": {
+            "cs_CZ": {
+              "text": "Poškození: %s",
+              "based_on": "a804159dd80eeac38b031bb8e5003c12f43de0ff89e8ec9b4afa6556ee541061",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Daño: %s",
+              "based_on": "a804159dd80eeac38b031bb8e5003c12f43de0ff89e8ec9b4afa6556ee541061",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Daño: %s",
+              "based_on": "a804159dd80eeac38b031bb8e5003c12f43de0ff89e8ec9b4afa6556ee541061",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Dano: %s",
+              "based_on": "a804159dd80eeac38b031bb8e5003c12f43de0ff89e8ec9b4afa6556ee541061",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Dano: %s",
+              "based_on": "a804159dd80eeac38b031bb8e5003c12f43de0ff89e8ec9b4afa6556ee541061",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Schaden: %s",
+              "based_on": "a804159dd80eeac38b031bb8e5003c12f43de0ff89e8ec9b4afa6556ee541061",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Dégâts : %s",
+              "based_on": "a804159dd80eeac38b031bb8e5003c12f43de0ff89e8ec9b4afa6556ee541061",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Obrażenia: %s",
+              "based_on": "a804159dd80eeac38b031bb8e5003c12f43de0ff89e8ec9b4afa6556ee541061",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.stat.damage_max": {
+          "source": "Damage: up to %s",
+          "context": {
+            "meaning": "One line of the Stats list on a Recipe page: short, no full stop. The most at the centre of the blast.",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [
+            {
+              "name": "argument_1",
+              "type": "string",
+              "meaning": "damage points (43)"
+            }
+          ],
+          "translations": {
+            "cs_CZ": {
+              "text": "Poškození: až %s",
+              "based_on": "733f5cd6b5a473e508bfff02a78c77ada9b925839bc9850c86a912bb5c369354",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Daño: hasta %s",
+              "based_on": "733f5cd6b5a473e508bfff02a78c77ada9b925839bc9850c86a912bb5c369354",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Daño: hasta %s",
+              "based_on": "733f5cd6b5a473e508bfff02a78c77ada9b925839bc9850c86a912bb5c369354",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Dano: até %s",
+              "based_on": "733f5cd6b5a473e508bfff02a78c77ada9b925839bc9850c86a912bb5c369354",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Dano: até %s",
+              "based_on": "733f5cd6b5a473e508bfff02a78c77ada9b925839bc9850c86a912bb5c369354",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Schaden: bis zu %s",
+              "based_on": "733f5cd6b5a473e508bfff02a78c77ada9b925839bc9850c86a912bb5c369354",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Dégâts : jusqu'à %s",
+              "based_on": "733f5cd6b5a473e508bfff02a78c77ada9b925839bc9850c86a912bb5c369354",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Obrażenia: do %s",
+              "based_on": "733f5cd6b5a473e508bfff02a78c77ada9b925839bc9850c86a912bb5c369354",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.stat.damage_twice": {
+          "source": "Damage: %s, twice a second",
+          "context": {
+            "meaning": "One line of the Stats list on a Recipe page: short, no full stop. The weapon hurts its targets twice every second.",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [
+            {
+              "name": "argument_1",
+              "type": "string",
+              "meaning": "damage points (7 or 8)"
+            }
+          ],
+          "translations": {
+            "cs_CZ": {
+              "text": "Poškození: %s, dvakrát za sekundu",
+              "based_on": "e191e6f18ac587e388ac9b624c2905f5393d23a3fff1df6ed9548b241e60d8f2",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Daño: %s, dos veces por segundo",
+              "based_on": "e191e6f18ac587e388ac9b624c2905f5393d23a3fff1df6ed9548b241e60d8f2",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Daño: %s, dos veces por segundo",
+              "based_on": "e191e6f18ac587e388ac9b624c2905f5393d23a3fff1df6ed9548b241e60d8f2",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Dano: %s, duas vezes por segundo",
+              "based_on": "e191e6f18ac587e388ac9b624c2905f5393d23a3fff1df6ed9548b241e60d8f2",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Dano: %s, duas vezes por segundo",
+              "based_on": "e191e6f18ac587e388ac9b624c2905f5393d23a3fff1df6ed9548b241e60d8f2",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Schaden: %s, zweimal pro Sekunde",
+              "based_on": "e191e6f18ac587e388ac9b624c2905f5393d23a3fff1df6ed9548b241e60d8f2",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Dégâts : %s, deux fois par seconde",
+              "based_on": "e191e6f18ac587e388ac9b624c2905f5393d23a3fff1df6ed9548b241e60d8f2",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Obrażenia: %s, dwa razy na sekundę",
+              "based_on": "e191e6f18ac587e388ac9b624c2905f5393d23a3fff1df6ed9548b241e60d8f2",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.stat.blast_radius": {
+          "source": "Blast radius: %s blocks",
+          "context": {
+            "meaning": "One line of the Stats list on a Recipe page: short, no full stop. The number is 6: use the plural form for 6.",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [
+            {
+              "name": "argument_1",
+              "type": "string",
+              "meaning": "blocks (6)"
+            }
+          ],
+          "translations": {
+            "cs_CZ": {
+              "text": "Dosah výbuchu: %s bloků",
+              "based_on": "bc513936ed7c2d073047966dbe3fef21e1be70ad273920237b23a839fecdf461",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Radio de la explosión: %s bloques",
+              "based_on": "bc513936ed7c2d073047966dbe3fef21e1be70ad273920237b23a839fecdf461",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Radio de la explosión: %s bloques",
+              "based_on": "bc513936ed7c2d073047966dbe3fef21e1be70ad273920237b23a839fecdf461",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Raio da explosão: %s blocos",
+              "based_on": "bc513936ed7c2d073047966dbe3fef21e1be70ad273920237b23a839fecdf461",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Raio da explosão: %s blocos",
+              "based_on": "bc513936ed7c2d073047966dbe3fef21e1be70ad273920237b23a839fecdf461",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Explosionsradius: %s Blöcke",
+              "based_on": "bc513936ed7c2d073047966dbe3fef21e1be70ad273920237b23a839fecdf461",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Rayon de l'explosion : %s blocs",
+              "based_on": "bc513936ed7c2d073047966dbe3fef21e1be70ad273920237b23a839fecdf461",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Zasięg wybuchu: %s bloków",
+              "based_on": "bc513936ed7c2d073047966dbe3fef21e1be70ad273920237b23a839fecdf461",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.stat.stack": {
+          "source": "Stack size: %s",
+          "context": {
+            "meaning": "One line of the Stats list on a Recipe page: short, no full stop. How many fit in one inventory slot.",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [
+            {
+              "name": "argument_1",
+              "type": "string",
+              "meaning": "items per slot (16)"
+            }
+          ],
+          "translations": {
+            "cs_CZ": {
+              "text": "Kusů na sebe: %s",
+              "based_on": "27f316628e8ef9b5665959417062b8371ecf984177870abe5b82742d04290794",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Por pila: %s",
+              "based_on": "27f316628e8ef9b5665959417062b8371ecf984177870abe5b82742d04290794",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Por pila: %s",
+              "based_on": "27f316628e8ef9b5665959417062b8371ecf984177870abe5b82742d04290794",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Por pilha: %s",
+              "based_on": "27f316628e8ef9b5665959417062b8371ecf984177870abe5b82742d04290794",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Por pilha: %s",
+              "based_on": "27f316628e8ef9b5665959417062b8371ecf984177870abe5b82742d04290794",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Stapelgröße: %s",
+              "based_on": "27f316628e8ef9b5665959417062b8371ecf984177870abe5b82742d04290794",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Par pile : %s",
+              "based_on": "27f316628e8ef9b5665959417062b8371ecf984177870abe5b82742d04290794",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "W stosie: %s",
+              "based_on": "27f316628e8ef9b5665959417062b8371ecf984177870abe5b82742d04290794",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.stat.breaks_blocks.on": {
+          "source": "Breaks blocks: yes",
+          "context": {
+            "meaning": "One line of the Stats list on a Recipe page: short, no full stop. Shown while the world setting 'Grenade explosions break blocks' is on.",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Ničí bloky: ano",
+              "based_on": "04d142ee2d250e353a0e2e1ee823a76acd227cc410ce9475e1013957aa334fbf",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Rompe bloques: sí",
+              "based_on": "04d142ee2d250e353a0e2e1ee823a76acd227cc410ce9475e1013957aa334fbf",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Rompe bloques: sí",
+              "based_on": "04d142ee2d250e353a0e2e1ee823a76acd227cc410ce9475e1013957aa334fbf",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Destrói blocos: sim",
+              "based_on": "04d142ee2d250e353a0e2e1ee823a76acd227cc410ce9475e1013957aa334fbf",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Destrói blocos: sim",
+              "based_on": "04d142ee2d250e353a0e2e1ee823a76acd227cc410ce9475e1013957aa334fbf",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Zerstört Blöcke: ja",
+              "based_on": "04d142ee2d250e353a0e2e1ee823a76acd227cc410ce9475e1013957aa334fbf",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Détruit les blocs : oui",
+              "based_on": "04d142ee2d250e353a0e2e1ee823a76acd227cc410ce9475e1013957aa334fbf",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Niszczy bloki: tak",
+              "based_on": "04d142ee2d250e353a0e2e1ee823a76acd227cc410ce9475e1013957aa334fbf",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.stat.breaks_blocks.off": {
+          "source": "Breaks blocks: no",
+          "context": {
+            "meaning": "One line of the Stats list on a Recipe page: short, no full stop. Shown while the world setting 'Grenade explosions break blocks' is off.",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Ničí bloky: ne",
+              "based_on": "1fe7683f6afb78d848d5c26065d03d3d5b5079e88331ae312daacd5945a5147a",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Rompe bloques: no",
+              "based_on": "1fe7683f6afb78d848d5c26065d03d3d5b5079e88331ae312daacd5945a5147a",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Rompe bloques: no",
+              "based_on": "1fe7683f6afb78d848d5c26065d03d3d5b5079e88331ae312daacd5945a5147a",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Destrói blocos: não",
+              "based_on": "1fe7683f6afb78d848d5c26065d03d3d5b5079e88331ae312daacd5945a5147a",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Destrói blocos: não",
+              "based_on": "1fe7683f6afb78d848d5c26065d03d3d5b5079e88331ae312daacd5945a5147a",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Zerstört Blöcke: nein",
+              "based_on": "1fe7683f6afb78d848d5c26065d03d3d5b5079e88331ae312daacd5945a5147a",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Détruit les blocs : non",
+              "based_on": "1fe7683f6afb78d848d5c26065d03d3d5b5079e88331ae312daacd5945a5147a",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Niszczy bloki: nie",
+              "based_on": "1fe7683f6afb78d848d5c26065d03d3d5b5079e88331ae312daacd5945a5147a",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.stat.sets_fire.on": {
+          "source": "Sets blocks on fire: yes",
+          "context": {
+            "meaning": "One line of the Stats list on a Recipe page: short, no full stop. Shown while the world setting 'Flamethrower sets blocks on fire' is on.",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Zapaluje bloky: ano",
+              "based_on": "38715fa9f9712374a7bcd4a8e90ad25e9f4995f125b5a6ad5f456ef6cecc4720",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Incendia bloques: sí",
+              "based_on": "38715fa9f9712374a7bcd4a8e90ad25e9f4995f125b5a6ad5f456ef6cecc4720",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Incendia bloques: sí",
+              "based_on": "38715fa9f9712374a7bcd4a8e90ad25e9f4995f125b5a6ad5f456ef6cecc4720",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Incendeia blocos: sim",
+              "based_on": "38715fa9f9712374a7bcd4a8e90ad25e9f4995f125b5a6ad5f456ef6cecc4720",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Incendeia blocos: sim",
+              "based_on": "38715fa9f9712374a7bcd4a8e90ad25e9f4995f125b5a6ad5f456ef6cecc4720",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Entzündet Blöcke: ja",
+              "based_on": "38715fa9f9712374a7bcd4a8e90ad25e9f4995f125b5a6ad5f456ef6cecc4720",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Enflamme les blocs : oui",
+              "based_on": "38715fa9f9712374a7bcd4a8e90ad25e9f4995f125b5a6ad5f456ef6cecc4720",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Podpala bloki: tak",
+              "based_on": "38715fa9f9712374a7bcd4a8e90ad25e9f4995f125b5a6ad5f456ef6cecc4720",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.stat.sets_fire.off": {
+          "source": "Sets blocks on fire: no",
+          "context": {
+            "meaning": "One line of the Stats list on a Recipe page: short, no full stop. Shown while the world setting 'Flamethrower sets blocks on fire' is off.",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Zapaluje bloky: ne",
+              "based_on": "530d45e67da2beac4c42ef3c329c6c42d04fbc221b896a87752587fa7c833c51",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Incendia bloques: no",
+              "based_on": "530d45e67da2beac4c42ef3c329c6c42d04fbc221b896a87752587fa7c833c51",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Incendia bloques: no",
+              "based_on": "530d45e67da2beac4c42ef3c329c6c42d04fbc221b896a87752587fa7c833c51",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Incendeia blocos: não",
+              "based_on": "530d45e67da2beac4c42ef3c329c6c42d04fbc221b896a87752587fa7c833c51",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Incendeia blocos: não",
+              "based_on": "530d45e67da2beac4c42ef3c329c6c42d04fbc221b896a87752587fa7c833c51",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Entzündet Blöcke: nein",
+              "based_on": "530d45e67da2beac4c42ef3c329c6c42d04fbc221b896a87752587fa7c833c51",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Enflamme les blocs : non",
+              "based_on": "530d45e67da2beac4c42ef3c329c6c42d04fbc221b896a87752587fa7c833c51",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Podpala bloki: nie",
+              "based_on": "530d45e67da2beac4c42ef3c329c6c42d04fbc221b896a87752587fa7c833c51",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.stat.water_ok": {
+          "source": "Under water: yes",
+          "context": {
+            "meaning": "One line of the Stats list on a Recipe page: short, no full stop. Whether the weapon works under water.",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Pod vodou: ano",
+              "based_on": "f91141cb153742195f7550409dc7ca2b47f9e1ef1c6bac624898a7e2219c6f91",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Bajo el agua: sí",
+              "based_on": "f91141cb153742195f7550409dc7ca2b47f9e1ef1c6bac624898a7e2219c6f91",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Bajo el agua: sí",
+              "based_on": "f91141cb153742195f7550409dc7ca2b47f9e1ef1c6bac624898a7e2219c6f91",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Debaixo de água: sim",
+              "based_on": "f91141cb153742195f7550409dc7ca2b47f9e1ef1c6bac624898a7e2219c6f91",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Debaixo d'água: sim",
+              "based_on": "f91141cb153742195f7550409dc7ca2b47f9e1ef1c6bac624898a7e2219c6f91",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Unter Wasser: ja",
+              "based_on": "f91141cb153742195f7550409dc7ca2b47f9e1ef1c6bac624898a7e2219c6f91",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Sous l'eau : oui",
+              "based_on": "f91141cb153742195f7550409dc7ca2b47f9e1ef1c6bac624898a7e2219c6f91",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Pod wodą: tak",
+              "based_on": "f91141cb153742195f7550409dc7ca2b47f9e1ef1c6bac624898a7e2219c6f91",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.stat.water_no": {
+          "source": "Under water: no",
+          "context": {
+            "meaning": "One line of the Stats list on a Recipe page: short, no full stop. Whether the weapon works under water.",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Pod vodou: ne",
+              "based_on": "bfc8cd0bfea163b414acc0e66b0da94b00917c45353a153219132fadc9240d5c",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Bajo el agua: no",
+              "based_on": "bfc8cd0bfea163b414acc0e66b0da94b00917c45353a153219132fadc9240d5c",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Bajo el agua: no",
+              "based_on": "bfc8cd0bfea163b414acc0e66b0da94b00917c45353a153219132fadc9240d5c",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Debaixo de água: não",
+              "based_on": "bfc8cd0bfea163b414acc0e66b0da94b00917c45353a153219132fadc9240d5c",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Debaixo d'água: não",
+              "based_on": "bfc8cd0bfea163b414acc0e66b0da94b00917c45353a153219132fadc9240d5c",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Unter Wasser: nein",
+              "based_on": "bfc8cd0bfea163b414acc0e66b0da94b00917c45353a153219132fadc9240d5c",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Sous l'eau : non",
+              "based_on": "bfc8cd0bfea163b414acc0e66b0da94b00917c45353a153219132fadc9240d5c",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Pod wodą: nie",
+              "based_on": "bfc8cd0bfea163b414acc0e66b0da94b00917c45353a153219132fadc9240d5c",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.stat.burning": {
+          "source": "Burning: %s s",
+          "context": {
+            "meaning": "One line of the Stats list on a Recipe page: short, no full stop. How long a creature it hits keeps burning; s = seconds.",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [
+            {
+              "name": "argument_1",
+              "type": "string",
+              "meaning": "seconds (4)"
+            }
+          ],
+          "translations": {
+            "cs_CZ": {
+              "text": "Hoření: %s s",
+              "based_on": "ad314af4be54f0e3876c030f041756e163ce430ece4419bc6fd7c86398f2faba",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Quemadura: %s s",
+              "based_on": "ad314af4be54f0e3876c030f041756e163ce430ece4419bc6fd7c86398f2faba",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Quemadura: %s s",
+              "based_on": "ad314af4be54f0e3876c030f041756e163ce430ece4419bc6fd7c86398f2faba",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Queimadura: %s s",
+              "based_on": "ad314af4be54f0e3876c030f041756e163ce430ece4419bc6fd7c86398f2faba",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Queimadura: %s s",
+              "based_on": "ad314af4be54f0e3876c030f041756e163ce430ece4419bc6fd7c86398f2faba",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Brenndauer: %s s",
+              "based_on": "ad314af4be54f0e3876c030f041756e163ce430ece4419bc6fd7c86398f2faba",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Brûlure : %s s",
+              "based_on": "ad314af4be54f0e3876c030f041756e163ce430ece4419bc6fd7c86398f2faba",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Podpalenie: %s s",
+              "based_on": "ad314af4be54f0e3876c030f041756e163ce430ece4419bc6fd7c86398f2faba",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.stat.flame_reach": {
+          "source": "Reach: %s blocks",
+          "context": {
+            "meaning": "One line of the Stats list on a Recipe page: short, no full stop. Reach of the Flamethrower's jet. The number is 4: use the plural form for 4.",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [
+            {
+              "name": "argument_1",
+              "type": "string",
+              "meaning": "blocks (4)"
+            }
+          ],
+          "translations": {
+            "cs_CZ": {
+              "text": "Dosah: %s bloky",
+              "based_on": "a0c9b3824c6fe4e94e963d8da775070d42971da7342cd51d2454e17dfae4b962",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Alcance: %s bloques",
+              "based_on": "a0c9b3824c6fe4e94e963d8da775070d42971da7342cd51d2454e17dfae4b962",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Alcance: %s bloques",
+              "based_on": "a0c9b3824c6fe4e94e963d8da775070d42971da7342cd51d2454e17dfae4b962",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Alcance: %s blocos",
+              "based_on": "a0c9b3824c6fe4e94e963d8da775070d42971da7342cd51d2454e17dfae4b962",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Alcance: %s blocos",
+              "based_on": "a0c9b3824c6fe4e94e963d8da775070d42971da7342cd51d2454e17dfae4b962",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Reichweite: %s Blöcke",
+              "based_on": "a0c9b3824c6fe4e94e963d8da775070d42971da7342cd51d2454e17dfae4b962",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Portée : %s blocs",
+              "based_on": "a0c9b3824c6fe4e94e963d8da775070d42971da7342cd51d2454e17dfae4b962",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Zasięg: %s bloki",
+              "based_on": "a0c9b3824c6fe4e94e963d8da775070d42971da7342cd51d2454e17dfae4b962",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.stat.beam_range": {
+          "source": "Reach: %s blocks",
+          "context": {
+            "meaning": "One line of the Stats list on a Recipe page: short, no full stop. Reach of the Railgun's beam. The number is 64: use the plural form for 64.",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [
+            {
+              "name": "argument_1",
+              "type": "string",
+              "meaning": "blocks (64)"
+            }
+          ],
+          "translations": {
+            "cs_CZ": {
+              "text": "Dosah: %s bloků",
+              "based_on": "d0dbfef084d858fcaf28a89f1b624abcaf9222736f435695582fcd9054604ffc",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Alcance: %s bloques",
+              "based_on": "d0dbfef084d858fcaf28a89f1b624abcaf9222736f435695582fcd9054604ffc",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Alcance: %s bloques",
+              "based_on": "d0dbfef084d858fcaf28a89f1b624abcaf9222736f435695582fcd9054604ffc",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Alcance: %s blocos",
+              "based_on": "d0dbfef084d858fcaf28a89f1b624abcaf9222736f435695582fcd9054604ffc",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Alcance: %s blocos",
+              "based_on": "d0dbfef084d858fcaf28a89f1b624abcaf9222736f435695582fcd9054604ffc",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Reichweite: %s Blöcke",
+              "based_on": "d0dbfef084d858fcaf28a89f1b624abcaf9222736f435695582fcd9054604ffc",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Portée : %s blocs",
+              "based_on": "d0dbfef084d858fcaf28a89f1b624abcaf9222736f435695582fcd9054604ffc",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Zasięg: %s bloki",
+              "based_on": "d0dbfef084d858fcaf28a89f1b624abcaf9222736f435695582fcd9054604ffc",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.stat.targets": {
+          "source": "Targets: up to %s",
+          "context": {
+            "meaning": "One line of the Stats list on a Recipe page: short, no full stop. The most creatures one shot or hit hurts.",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [
+            {
+              "name": "argument_1",
+              "type": "string",
+              "meaning": "creatures (4, 8 or 10)"
+            }
+          ],
+          "translations": {
+            "cs_CZ": {
+              "text": "Cílů: až %s",
+              "based_on": "93f490e2a659f9a99d6e05cea87bed4ed477c5ef6b1f660707d04a383d1817db",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Objetivos: hasta %s",
+              "based_on": "93f490e2a659f9a99d6e05cea87bed4ed477c5ef6b1f660707d04a383d1817db",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Objetivos: hasta %s",
+              "based_on": "93f490e2a659f9a99d6e05cea87bed4ed477c5ef6b1f660707d04a383d1817db",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Alvos: até %s",
+              "based_on": "93f490e2a659f9a99d6e05cea87bed4ed477c5ef6b1f660707d04a383d1817db",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Alvos: até %s",
+              "based_on": "93f490e2a659f9a99d6e05cea87bed4ed477c5ef6b1f660707d04a383d1817db",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Ziele: bis zu %s",
+              "based_on": "93f490e2a659f9a99d6e05cea87bed4ed477c5ef6b1f660707d04a383d1817db",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Cibles : jusqu'à %s",
+              "based_on": "93f490e2a659f9a99d6e05cea87bed4ed477c5ef6b1f660707d04a383d1817db",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Cele: do %s",
+              "based_on": "93f490e2a659f9a99d6e05cea87bed4ed477c5ef6b1f660707d04a383d1817db",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.stat.tank": {
+          "source": "Full tank: %s s",
+          "context": {
+            "meaning": "One line of the Stats list on a Recipe page: short, no full stop. How long a full tank lasts in use; s = seconds.",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [
+            {
+              "name": "argument_1",
+              "type": "string",
+              "meaning": "seconds (60)"
+            }
+          ],
+          "translations": {
+            "cs_CZ": {
+              "text": "Plná nádrž: %s s",
+              "based_on": "a5f729e7d3b5bc709c207d757c202899028473beff6914b3c54c9f5302b2dc1e",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Depósito lleno: %s s",
+              "based_on": "a5f729e7d3b5bc709c207d757c202899028473beff6914b3c54c9f5302b2dc1e",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Tanque lleno: %s s",
+              "based_on": "a5f729e7d3b5bc709c207d757c202899028473beff6914b3c54c9f5302b2dc1e",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Depósito cheio: %s s",
+              "based_on": "a5f729e7d3b5bc709c207d757c202899028473beff6914b3c54c9f5302b2dc1e",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Tanque cheio: %s s",
+              "based_on": "a5f729e7d3b5bc709c207d757c202899028473beff6914b3c54c9f5302b2dc1e",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Voller Tank: %s s",
+              "based_on": "a5f729e7d3b5bc709c207d757c202899028473beff6914b3c54c9f5302b2dc1e",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Réservoir plein : %s s",
+              "based_on": "a5f729e7d3b5bc709c207d757c202899028473beff6914b3c54c9f5302b2dc1e",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Pełny zbiornik: %s s",
+              "based_on": "a5f729e7d3b5bc709c207d757c202899028473beff6914b3c54c9f5302b2dc1e",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.stat.cuts": {
+          "source": "Cuts %s blocks a second",
+          "context": {
+            "meaning": "One line of the Stats list on a Recipe page: short, no full stop. Whole blocks the Chainsaw cuts in one second. The number is 3: use the plural form for 3.",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [
+            {
+              "name": "argument_1",
+              "type": "string",
+              "meaning": "blocks (3)"
+            }
+          ],
+          "translations": {
+            "cs_CZ": {
+              "text": "Řeže %s bloky za sekundu",
+              "based_on": "8d76bf087e9d2b0bdc51ffb74b53f5d1c97a91d9a43965dd5de25c9bf771ef82",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Corta %s bloques por segundo",
+              "based_on": "8d76bf087e9d2b0bdc51ffb74b53f5d1c97a91d9a43965dd5de25c9bf771ef82",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Corta %s bloques por segundo",
+              "based_on": "8d76bf087e9d2b0bdc51ffb74b53f5d1c97a91d9a43965dd5de25c9bf771ef82",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Corta %s blocos por segundo",
+              "based_on": "8d76bf087e9d2b0bdc51ffb74b53f5d1c97a91d9a43965dd5de25c9bf771ef82",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Corta %s blocos por segundo",
+              "based_on": "8d76bf087e9d2b0bdc51ffb74b53f5d1c97a91d9a43965dd5de25c9bf771ef82",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Zersägt %s Blöcke pro Sekunde",
+              "based_on": "8d76bf087e9d2b0bdc51ffb74b53f5d1c97a91d9a43965dd5de25c9bf771ef82",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Coupe %s blocs par seconde",
+              "based_on": "8d76bf087e9d2b0bdc51ffb74b53f5d1c97a91d9a43965dd5de25c9bf771ef82",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Tnie %s bloki na sekundę",
+              "based_on": "8d76bf087e9d2b0bdc51ffb74b53f5d1c97a91d9a43965dd5de25c9bf771ef82",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.stat.fills": {
+          "source": "One can fills one tank",
+          "context": {
+            "meaning": "One line of the Stats list on a Recipe page: short, no full stop. A full Fuel Can fills one empty weapon.",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Jeden kanystr naplní jednu nádrž",
+              "based_on": "d1e5341cf0e873662916312b56c628c69047790d10143a87935de52f2d3ee73f",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Un bidón llena un depósito",
+              "based_on": "d1e5341cf0e873662916312b56c628c69047790d10143a87935de52f2d3ee73f",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Un bidón llena un tanque",
+              "based_on": "d1e5341cf0e873662916312b56c628c69047790d10143a87935de52f2d3ee73f",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Um jerricã enche um depósito",
+              "based_on": "d1e5341cf0e873662916312b56c628c69047790d10143a87935de52f2d3ee73f",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Um galão enche um tanque",
+              "based_on": "d1e5341cf0e873662916312b56c628c69047790d10143a87935de52f2d3ee73f",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Ein Kanister füllt einen Tank",
+              "based_on": "d1e5341cf0e873662916312b56c628c69047790d10143a87935de52f2d3ee73f",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Un jerrican remplit un réservoir",
+              "based_on": "d1e5341cf0e873662916312b56c628c69047790d10143a87935de52f2d3ee73f",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Jeden kanister napełnia jeden zbiornik",
+              "based_on": "d1e5341cf0e873662916312b56c628c69047790d10143a87935de52f2d3ee73f",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.stat.pouring": {
+          "source": "Refuelling: %s s",
+          "context": {
+            "meaning": "One line of the Stats list on a Recipe page: short, no full stop. Time to fill an empty tank; s = seconds.",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [
+            {
+              "name": "argument_1",
+              "type": "string",
+              "meaning": "seconds (2)"
+            }
+          ],
+          "translations": {
+            "cs_CZ": {
+              "text": "Doplnění: %s s",
+              "based_on": "78dd43ecaa9efc2a1bdfcf44c774af1951f964b6c3a848106381604a6b1eae9c",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Llenado: %s s",
+              "based_on": "78dd43ecaa9efc2a1bdfcf44c774af1951f964b6c3a848106381604a6b1eae9c",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Llenado: %s s",
+              "based_on": "78dd43ecaa9efc2a1bdfcf44c774af1951f964b6c3a848106381604a6b1eae9c",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Abastecimento: %s s",
+              "based_on": "78dd43ecaa9efc2a1bdfcf44c774af1951f964b6c3a848106381604a6b1eae9c",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Abastecimento: %s s",
+              "based_on": "78dd43ecaa9efc2a1bdfcf44c774af1951f964b6c3a848106381604a6b1eae9c",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Auftanken: %s s",
+              "based_on": "78dd43ecaa9efc2a1bdfcf44c774af1951f964b6c3a848106381604a6b1eae9c",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Remplissage : %s s",
+              "based_on": "78dd43ecaa9efc2a1bdfcf44c774af1951f964b6c3a848106381604a6b1eae9c",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Tankowanie: %s s",
+              "based_on": "78dd43ecaa9efc2a1bdfcf44c774af1951f964b6c3a848106381604a6b1eae9c",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.stat.charge": {
+          "source": "Charge time: %s s",
+          "context": {
+            "meaning": "One line of the Stats list on a Recipe page: short, no full stop. How long the use button is held before the Railgun can fire; s = seconds.",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [
+            {
+              "name": "argument_1",
+              "type": "string",
+              "meaning": "seconds (2)"
+            }
+          ],
+          "translations": {
+            "cs_CZ": {
+              "text": "Nabití výstřelu: %s s",
+              "based_on": "b6f5ca81103ece0bdab6e769f7b135cbe38929deda8c12ffde3a3967fbe593ea",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Tiempo de carga: %s s",
+              "based_on": "b6f5ca81103ece0bdab6e769f7b135cbe38929deda8c12ffde3a3967fbe593ea",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Tiempo de carga: %s s",
+              "based_on": "b6f5ca81103ece0bdab6e769f7b135cbe38929deda8c12ffde3a3967fbe593ea",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Tempo de carga: %s s",
+              "based_on": "b6f5ca81103ece0bdab6e769f7b135cbe38929deda8c12ffde3a3967fbe593ea",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Tempo de carga: %s s",
+              "based_on": "b6f5ca81103ece0bdab6e769f7b135cbe38929deda8c12ffde3a3967fbe593ea",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Aufladezeit: %s s",
+              "based_on": "b6f5ca81103ece0bdab6e769f7b135cbe38929deda8c12ffde3a3967fbe593ea",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Temps de charge : %s s",
+              "based_on": "b6f5ca81103ece0bdab6e769f7b135cbe38929deda8c12ffde3a3967fbe593ea",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Czas ładowania: %s s",
+              "based_on": "b6f5ca81103ece0bdab6e769f7b135cbe38929deda8c12ffde3a3967fbe593ea",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.stat.shots": {
+          "source": "Shots: %s",
+          "context": {
+            "meaning": "One line of the Stats list on a Recipe page: short, no full stop. Shots of a full Railgun.",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [
+            {
+              "name": "argument_1",
+              "type": "string",
+              "meaning": "shots (20)"
+            }
+          ],
+          "translations": {
+            "cs_CZ": {
+              "text": "Počet střel: %s",
+              "based_on": "85228a04ab95872b43f4358ad58403a7ff3da30ab08939627bca98259cdb5403",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Disparos: %s",
+              "based_on": "85228a04ab95872b43f4358ad58403a7ff3da30ab08939627bca98259cdb5403",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Disparos: %s",
+              "based_on": "85228a04ab95872b43f4358ad58403a7ff3da30ab08939627bca98259cdb5403",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Tiros: %s",
+              "based_on": "85228a04ab95872b43f4358ad58403a7ff3da30ab08939627bca98259cdb5403",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Tiros: %s",
+              "based_on": "85228a04ab95872b43f4358ad58403a7ff3da30ab08939627bca98259cdb5403",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Schüsse: %s",
+              "based_on": "85228a04ab95872b43f4358ad58403a7ff3da30ab08939627bca98259cdb5403",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Tirs : %s",
+              "based_on": "85228a04ab95872b43f4358ad58403a7ff3da30ab08939627bca98259cdb5403",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Strzały: %s",
+              "based_on": "85228a04ab95872b43f4358ad58403a7ff3da30ab08939627bca98259cdb5403",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.stat.per_shot": {
+          "source": "One shot: %s s",
+          "context": {
+            "meaning": "One line of the Stats list on a Recipe page: short, no full stop. Time the Charging Station needs to add one shot; s = seconds.",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [
+            {
+              "name": "argument_1",
+              "type": "string",
+              "meaning": "seconds (12)"
+            }
+          ],
+          "translations": {
+            "cs_CZ": {
+              "text": "Jedna střela: %s s",
+              "based_on": "af837124e5680f4ce812a5d3e9d8d84e6a336dc84340d8d8b70fa45ae75adb49",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Un disparo: %s s",
+              "based_on": "af837124e5680f4ce812a5d3e9d8d84e6a336dc84340d8d8b70fa45ae75adb49",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Un disparo: %s s",
+              "based_on": "af837124e5680f4ce812a5d3e9d8d84e6a336dc84340d8d8b70fa45ae75adb49",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Um tiro: %s s",
+              "based_on": "af837124e5680f4ce812a5d3e9d8d84e6a336dc84340d8d8b70fa45ae75adb49",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Um tiro: %s s",
+              "based_on": "af837124e5680f4ce812a5d3e9d8d84e6a336dc84340d8d8b70fa45ae75adb49",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Ein Schuss: %s s",
+              "based_on": "af837124e5680f4ce812a5d3e9d8d84e6a336dc84340d8d8b70fa45ae75adb49",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Un tir : %s s",
+              "based_on": "af837124e5680f4ce812a5d3e9d8d84e6a336dc84340d8d8b70fa45ae75adb49",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Jeden strzał: %s s",
+              "based_on": "af837124e5680f4ce812a5d3e9d8d84e6a336dc84340d8d8b70fa45ae75adb49",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.stat.full_charge": {
+          "source": "Empty to full: %s min",
+          "context": {
+            "meaning": "One line of the Stats list on a Recipe page: short, no full stop. Time to recharge an empty Railgun fully; min = minutes.",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [
+            {
+              "name": "argument_1",
+              "type": "string",
+              "meaning": "minutes (4)"
+            }
+          ],
+          "translations": {
+            "cs_CZ": {
+              "text": "Z prázdného na plný: %s min",
+              "based_on": "40cb96918c9c19accaac236767ddd8cedc8137cc51ac94b5713baf3a36be175f",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "De vacío a lleno: %s min",
+              "based_on": "40cb96918c9c19accaac236767ddd8cedc8137cc51ac94b5713baf3a36be175f",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "De vacío a lleno: %s min",
+              "based_on": "40cb96918c9c19accaac236767ddd8cedc8137cc51ac94b5713baf3a36be175f",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "De vazio a cheio: %s min",
+              "based_on": "40cb96918c9c19accaac236767ddd8cedc8137cc51ac94b5713baf3a36be175f",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "De vazio a cheio: %s min",
+              "based_on": "40cb96918c9c19accaac236767ddd8cedc8137cc51ac94b5713baf3a36be175f",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Von leer bis voll: %s min",
+              "based_on": "40cb96918c9c19accaac236767ddd8cedc8137cc51ac94b5713baf3a36be175f",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "De vide à plein : %s min",
+              "based_on": "40cb96918c9c19accaac236767ddd8cedc8137cc51ac94b5713baf3a36be175f",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Od pustego do pełnego: %s min",
+              "based_on": "40cb96918c9c19accaac236767ddd8cedc8137cc51ac94b5713baf3a36be175f",
               "status": "ai-draft"
             }
           }

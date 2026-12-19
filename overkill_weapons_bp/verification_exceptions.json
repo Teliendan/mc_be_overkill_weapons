@@ -7,6 +7,13 @@
       "subject": "tel_overkill:grenade_projectile",
       "reason": "Non-spawn-egg flight/explosion entity; the throwable grenade item is localized separately. Entity display-name omission is intentional.",
       "evidence": "docs/FLIGHT.md"
+    },
+    {
+      "rule": "coop.ui_or_font",
+      "path": "rp/ui",
+      "subject": "ui",
+      "reason": "The Weapons Manual needs its own form layout. server_form.json only adds a layout picked by an invisible title marker; every other form keeps the vanilla look.",
+      "evidence": "docs/MANUAL.md"
     }
   ]
 }

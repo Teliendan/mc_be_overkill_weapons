@@ -2,6 +2,7 @@ import { world, system, EntityDamageCause } from "@minecraft/server";
 import "./fuel_weapons.js";
 import "./railgun.js";
 import "./station.js";
+import "./manual.js";
 import { blockBefore } from "./ray_reach.js";
 import { burnHandlers } from "./flame_weapon.js";
 

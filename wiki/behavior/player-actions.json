@@ -14,7 +14,7 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/main.js",
-        "sha256": "fc0b5bd576cee67a4982bdd16ebb64ef4b686effcadd513f0aa5a05cfed1afe2"
+        "sha256": "dd691da103b9cd77ddb8b50d5b5a048cf3ca6c904e64cd268ff247b3e83a7482"
       },
       {
         "path": "overkill_weapons_rp/entity/grenade_projectile.entity.json",
@@ -45,11 +45,11 @@
       },
       {
         "path": "overkill_weapons_bp/manifest.json",
-        "sha256": "4a89d0b1247fe4b4c39496f15539c3a924e6ade8faf8ecd281dee7bc829f6091"
+        "sha256": "6027a8910d5658b94e933d468a6e5695f12e9520fd98cfb080ce78f7d2183528"
       },
       {
         "path": "overkill_weapons_bp/scripts/main.js",
-        "sha256": "fc0b5bd576cee67a4982bdd16ebb64ef4b686effcadd513f0aa5a05cfed1afe2"
+        "sha256": "dd691da103b9cd77ddb8b50d5b5a048cf3ca6c904e64cd268ff247b3e83a7482"
       }
     ]
   },
@@ -68,7 +68,7 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/main.js",
-        "sha256": "fc0b5bd576cee67a4982bdd16ebb64ef4b686effcadd513f0aa5a05cfed1afe2"
+        "sha256": "dd691da103b9cd77ddb8b50d5b5a048cf3ca6c904e64cd268ff247b3e83a7482"
       }
     ]
   },
@@ -87,11 +87,11 @@
       },
       {
         "path": "overkill_weapons_bp/manifest.json",
-        "sha256": "4a89d0b1247fe4b4c39496f15539c3a924e6ade8faf8ecd281dee7bc829f6091"
+        "sha256": "6027a8910d5658b94e933d468a6e5695f12e9520fd98cfb080ce78f7d2183528"
       },
       {
         "path": "overkill_weapons_bp/scripts/main.js",
-        "sha256": "fc0b5bd576cee67a4982bdd16ebb64ef4b686effcadd513f0aa5a05cfed1afe2"
+        "sha256": "dd691da103b9cd77ddb8b50d5b5a048cf3ca6c904e64cd268ff247b3e83a7482"
       }
     ]
   },
@@ -110,11 +110,11 @@
       },
       {
         "path": "overkill_weapons_bp/manifest.json",
-        "sha256": "4a89d0b1247fe4b4c39496f15539c3a924e6ade8faf8ecd281dee7bc829f6091"
+        "sha256": "6027a8910d5658b94e933d468a6e5695f12e9520fd98cfb080ce78f7d2183528"
       },
       {
         "path": "overkill_weapons_bp/scripts/main.js",
-        "sha256": "fc0b5bd576cee67a4982bdd16ebb64ef4b686effcadd513f0aa5a05cfed1afe2"
+        "sha256": "dd691da103b9cd77ddb8b50d5b5a048cf3ca6c904e64cd268ff247b3e83a7482"
       }
     ]
   },
@@ -133,7 +133,7 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/main.js",
-        "sha256": "fc0b5bd576cee67a4982bdd16ebb64ef4b686effcadd513f0aa5a05cfed1afe2"
+        "sha256": "dd691da103b9cd77ddb8b50d5b5a048cf3ca6c904e64cd268ff247b3e83a7482"
       }
     ]
   },
@@ -152,7 +152,7 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/main.js",
-        "sha256": "fc0b5bd576cee67a4982bdd16ebb64ef4b686effcadd513f0aa5a05cfed1afe2"
+        "sha256": "dd691da103b9cd77ddb8b50d5b5a048cf3ca6c904e64cd268ff247b3e83a7482"
       }
     ]
   },
@@ -248,7 +248,7 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/main.js",
-        "sha256": "fc0b5bd576cee67a4982bdd16ebb64ef4b686effcadd513f0aa5a05cfed1afe2"
+        "sha256": "dd691da103b9cd77ddb8b50d5b5a048cf3ca6c904e64cd268ff247b3e83a7482"
       }
     ]
   },
@@ -286,7 +286,7 @@
       },
       {
         "path": "overkill_weapons_bp/manifest.json",
-        "sha256": "4a89d0b1247fe4b4c39496f15539c3a924e6ade8faf8ecd281dee7bc829f6091"
+        "sha256": "6027a8910d5658b94e933d468a6e5695f12e9520fd98cfb080ce78f7d2183528"
       },
       {
         "path": "overkill_weapons_bp/recipes/flamethrower.json",
@@ -313,7 +313,7 @@
       },
       {
         "path": "overkill_weapons_bp/manifest.json",
-        "sha256": "4a89d0b1247fe4b4c39496f15539c3a924e6ade8faf8ecd281dee7bc829f6091"
+        "sha256": "6027a8910d5658b94e933d468a6e5695f12e9520fd98cfb080ce78f7d2183528"
       },
       {
         "path": "overkill_weapons_bp/recipes/flamethrower.json",
@@ -340,7 +340,7 @@
       },
       {
         "path": "overkill_weapons_bp/manifest.json",
-        "sha256": "4a89d0b1247fe4b4c39496f15539c3a924e6ade8faf8ecd281dee7bc829f6091"
+        "sha256": "6027a8910d5658b94e933d468a6e5695f12e9520fd98cfb080ce78f7d2183528"
       },
       {
         "path": "overkill_weapons_bp/recipes/flamethrower.json",
@@ -367,7 +367,7 @@
       },
       {
         "path": "overkill_weapons_bp/manifest.json",
-        "sha256": "4a89d0b1247fe4b4c39496f15539c3a924e6ade8faf8ecd281dee7bc829f6091"
+        "sha256": "6027a8910d5658b94e933d468a6e5695f12e9520fd98cfb080ce78f7d2183528"
       },
       {
         "path": "overkill_weapons_bp/recipes/flamethrower.json",
@@ -448,7 +448,7 @@
       },
       {
         "path": "overkill_weapons_bp/manifest.json",
-        "sha256": "4a89d0b1247fe4b4c39496f15539c3a924e6ade8faf8ecd281dee7bc829f6091"
+        "sha256": "6027a8910d5658b94e933d468a6e5695f12e9520fd98cfb080ce78f7d2183528"
       },
       {
         "path": "overkill_weapons_bp/recipes/flamethrower.json",
@@ -1003,6 +1003,66 @@
       {
         "path": "overkill_weapons_bp/blocks/charging_station.json",
         "sha256": "e66096509958666aeb4962725512d71072f895ba20638d7b66d16b04dce3ddd2"
+      }
+    ]
+  },
+  {
+    "featureId": "tel_overkill:weapons_manual",
+    "id": "tel_overkill:weapons_manual/use",
+    "text": "Use it to open a handheld guide. The tabs on the left pick a weapon, a Fuel Can or a Charging Station; the two tabs below switch between its Blueprint and its Recipe page. When you close it with the cross, it opens on the same page next time.",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/items/weapons_manual.json",
+        "sha256": "44418ca521e7e6d3e087043842110d6f98515b085d31ac1ff7387b02e319a26d"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/manual.js",
+        "sha256": "4ee3cb1ed41f96c428cfe280f6b6493484a2fe81ee8f7d2cf7b49adef5f1131f"
+      }
+    ]
+  },
+  {
+    "featureId": "tel_overkill:weapons_manual",
+    "id": "tel_overkill:weapons_manual/blueprint",
+    "text": "The Blueprint page shows a drawing, how to use the weapon and a clue to what unlocks its recipe.",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/scripts/manual.js",
+        "sha256": "4ee3cb1ed41f96c428cfe280f6b6493484a2fe81ee8f7d2cf7b49adef5f1131f"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/manual_pages.js",
+        "sha256": "313b05f7b3dc47f84619855545be553fe912b3084f3718c7582a2a4949fe8eca"
+      }
+    ]
+  },
+  {
+    "featureId": "tel_overkill:weapons_manual",
+    "id": "tel_overkill:weapons_manual/recipe",
+    "text": "The Recipe page shows the crafting recipe and the weapon's numbers, such as damage and reach. It stays locked until you pick up the item that unlocks the recipe, or carry the weapon itself when you open the manual. In Creative every page is open.",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/scripts/manual.js",
+        "sha256": "4ee3cb1ed41f96c428cfe280f6b6493484a2fe81ee8f7d2cf7b49adef5f1131f"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/manual_pages.js",
+        "sha256": "313b05f7b3dc47f84619855545be553fe912b3084f3718c7582a2a4949fe8eca"
+      }
+    ]
+  },
+  {
+    "featureId": "tel_overkill:weapons_manual",
+    "id": "tel_overkill:weapons_manual/setting",
+    "text": "Setting \"Weapons Manual shows all recipes from the start\": find it under edit world, then the add-on's settings. Off (the default), each Recipe page opens once you unlock its recipe. On, every page is open to every player from the start; the recipes in your recipe book still unlock as usual.",
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/manifest.json",
+        "sha256": "6027a8910d5658b94e933d468a6e5695f12e9520fd98cfb080ce78f7d2183528"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/manual.js",
+        "sha256": "4ee3cb1ed41f96c428cfe280f6b6493484a2fe81ee8f7d2cf7b49adef5f1131f"
       }
     ]
   }

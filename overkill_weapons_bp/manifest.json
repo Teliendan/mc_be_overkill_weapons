@@ -27,6 +27,10 @@
             "version": "2.12.0"
         },
         {
+            "module_name": "@minecraft/server-ui",
+            "version": "2.4.0"
+        },
+        {
             "uuid": "f4c9023e-8ef0-4b6e-982f-f587a5bc9587",
             "version": "0.12.0"
         }
@@ -48,6 +52,12 @@
             "text": "flamethrower.settings.fire",
             "name": "tel_overkill:flamethrower_fire",
             "default": true
+        },
+        {
+            "type": "toggle",
+            "text": "manual.settings.full",
+            "name": "tel_overkill:full_manual",
+            "default": false
         }
     ]
 }

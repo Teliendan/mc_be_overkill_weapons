@@ -16,6 +16,9 @@
         },
         "tel_overkill:railgun": {
             "textures": "textures/tel/overkill/railgun"
+        },
+        "tel_overkill:weapons_manual": {
+            "textures": "textures/tel/overkill/weapons_manual"
         }
     }
 }

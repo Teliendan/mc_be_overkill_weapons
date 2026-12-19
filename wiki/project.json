@@ -42,6 +42,10 @@
     {
       "pattern": "overkill_weapons_bp/scripts/station*.js",
       "featureId": "tel_overkill:charging_station"
+    },
+    {
+      "pattern": "overkill_weapons_bp/scripts/manual*.js",
+      "featureId": "tel_overkill:weapons_manual"
     }
   ],
   "ruleValues": [
@@ -148,6 +152,11 @@
       "name": "tel_overkill:flamethrower_fire",
       "featureId": "tel_overkill:flamethrower",
       "behaviorId": "tel_overkill:flamethrower/setting"
+    },
+    {
+      "name": "tel_overkill:full_manual",
+      "featureId": "tel_overkill:weapons_manual",
+      "behaviorId": "tel_overkill:weapons_manual/setting"
     }
   ]
 }

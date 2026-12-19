@@ -34,7 +34,7 @@
         },
         {
           "path": "overkill_weapons_bp/scripts/main.js",
-          "sha256": "fc0b5bd576cee67a4982bdd16ebb64ef4b686effcadd513f0aa5a05cfed1afe2"
+          "sha256": "dd691da103b9cd77ddb8b50d5b5a048cf3ca6c904e64cd268ff247b3e83a7482"
         }
       ]
     },
@@ -63,7 +63,7 @@
         },
         {
           "path": "overkill_weapons_bp/manifest.json",
-          "sha256": "4a89d0b1247fe4b4c39496f15539c3a924e6ade8faf8ecd281dee7bc829f6091"
+          "sha256": "6027a8910d5658b94e933d468a6e5695f12e9520fd98cfb080ce78f7d2183528"
         },
         {
           "path": "overkill_weapons_bp/recipes/flamethrower.json",
@@ -228,6 +228,45 @@
         {
           "path": "overkill_weapons_bp/scripts/station_rules.js",
           "sha256": "9a6992cb8aa8aac69929f978e497b5376fdfbd10138a6d168f80ac4e21694616"
+        }
+      ]
+    },
+    {
+      "id": "tel_overkill:weapons_manual",
+      "slug": "weapons-manual",
+      "name": "Overkill Weapons Manual",
+      "kind": "item",
+      "aliases": [],
+      "nativeIds": [
+        "tel_overkill:weapons_manual"
+      ],
+      "obtaining": [
+        {
+          "id": "tel_overkill:weapons_manual/gift",
+          "kind": "gift",
+          "related": [],
+          "text": "Every player gets one the first time they join a world with the add-on on."
+        },
+        {
+          "id": "tel_overkill:weapons_manual/obtain",
+          "kind": "crafting",
+          "related": [],
+          "text": "Craft another at a crafting table from a Glass Pane above Gunpowder. The recipe unlocks once you pick up Gunpowder."
+        }
+      ],
+      "relations": [],
+      "evidence": [
+        {
+          "path": "overkill_weapons_bp/items/weapons_manual.json",
+          "sha256": "44418ca521e7e6d3e087043842110d6f98515b085d31ac1ff7387b02e319a26d"
+        },
+        {
+          "path": "overkill_weapons_bp/recipes/weapons_manual.json",
+          "sha256": "64bdafc01d2801bd34e721a182ba18bf818d20d82f0a6dc19bc57e36022f30ae"
+        },
+        {
+          "path": "overkill_weapons_bp/scripts/manual.js",
+          "sha256": "4ee3cb1ed41f96c428cfe280f6b6493484a2fe81ee8f7d2cf7b49adef5f1131f"
         }
       ]
     }

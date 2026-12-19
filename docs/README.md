@@ -11,6 +11,7 @@ Status and open checks first: [TODO.md](TODO.md). Build and saved-world rules: [
 | [design/weapons.md](design/weapons.md) | Fuel Can, Chainsaw, shared rules (fuel, pouring, reach rays, under water), numbers, enchantment proposal |
 | [design/flamethrower.md](design/flamethrower.md) | Flamethrower: damage, ignition, melting, creepers, projectiles |
 | [design/railgun.md](design/railgun.md) | Railgun and Charging Station |
+| [MANUAL.md](MANUAL.md) | Overkill Weapons Manual: pages, when a recipe page opens, page model, review |
 | [HELD_WEAPONS.md](HELD_WEAPONS.md) | attachables, pose numbers, solver |
 | [AUDIO.md](AUDIO.md) | shipped sounds, prompts and seeds, rejected palettes |
 | [GRAPHICS_TASKS.md](GRAPHICS_TASKS.md) | art generators, commands, owner picks and rejected looks |

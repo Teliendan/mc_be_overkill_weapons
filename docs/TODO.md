@@ -11,6 +11,7 @@ Release blockers: none known. No open build work except the owner's deferred enc
 | Touch use vs mining | Long-press use of the weapons on a touch device | No touch device yet |
 | Multiplayer sounds | A second player hears the weapon sounds at the user's head (3D ids), not the user's `.self` twins ([AUDIO.md](AUDIO.md)) | One player only so far |
 | Not yet seen | Grenade going off in the jet; Frostbite ice balls and llama spit burning; fire-immune mobs ignoring the flame; leaves, cobwebs, vines dropping what a bare hand gets; the wet-sponge steam puff; the pour sound at definition volume 2.0 | Offline or by-ear only |
+| Weapons Manual | In Survival: every Recipe page locked; pick up Gunpowder, the Grenade's opens. Tabs, scrolling, Close and Esc reopen on the same page; the setting opens all; layout on the tablet | New JSON UI layout, offline only ([MANUAL.md](MANUAL.md)) |
 | Charging Station note block | Place a note block on top: iron xylophone | Not heard yet ([railgun.md](design/railgun.md)) |
 
 ## Known issues and limits

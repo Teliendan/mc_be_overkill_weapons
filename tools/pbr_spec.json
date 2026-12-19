@@ -919,6 +919,10 @@
           "E": 30
         }
       ]
+    },
+    "tel/overkill/weapons_manual": {
+      "like": "items/book_normal",
+      "glow": 0.6
     }
   }
 }

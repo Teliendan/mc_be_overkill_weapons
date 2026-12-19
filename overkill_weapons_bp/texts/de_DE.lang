@@ -3,3 +3,4 @@ pack.name=Overkill Weapon Pack — Verhaltenspaket
 pack.description=v0.12.0 · Updates und Wiki: teliendan.com · Verhaltenspaket für Overkill Weapon Pack: Granaten, ein Flammenwerfer, eine Kettensäge, Kraftstoffkanister und eine Railgun.
 grenade.settings.block_damage=Granatenexplosionen zerstören Blöcke
 flamethrower.settings.fire=Flammenwerfer setzt Blöcke in Brand
+manual.settings.full=Waffenhandbuch zeigt alle Rezepte von Anfang an

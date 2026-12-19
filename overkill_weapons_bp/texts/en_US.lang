@@ -7,3 +7,5 @@ pack.description=v0.12.0 · Updates & wiki: teliendan.com · Overkill Weapon Pac
 grenade.settings.block_damage=Grenade explosions break blocks
 ## Context: Label of a world setting for the Flamethrower item. On (default): the flame can set flammable blocks on fire, light campfires and candles and ignite TNT, with odds like vanilla fire. Off: the flame still hurts and burns creatures but leaves every block alone.
 flamethrower.settings.fire=Flamethrower sets blocks on fire
+## Context: Label of a world setting for the Weapons Manual item. Off (default): the Recipe page of a weapon stays locked until the player unlocks its recipe. On: every page is open from the start.
+manual.settings.full=Weapons Manual shows all recipes from the start

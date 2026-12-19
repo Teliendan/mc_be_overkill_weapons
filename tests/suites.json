@@ -38,6 +38,9 @@
       "rail_glue.mjs",
       "station_rules.mjs",
       "station_glue.mjs"
+    ],
+    "manual": [
+      "manual_form.mjs"
     ]
   },
   "support_files": {}

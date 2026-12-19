@@ -15,3 +15,103 @@ item.tel_overkill:chainsaw=Chainsaw
 item.tel_overkill:railgun=Railgun
 ## Context: Placeable block that holds one Railgun and recharges it one shot at a time; the gun is shown lying in it.
 tile.tel_overkill:charging_station.name=Charging Station
+## Context: Name of a handheld in-game guide to the weapons of this mod: a blueprint and a recipe page for each. Overkill is the mod's brand.
+item.tel_overkill:weapons_manual=Overkill Weapons Manual
+## Context: Tab of the Weapons Manual: the page with the technical drawing of the weapon, how to use it and a clue to its recipe.
+tel_overkill.manual.side.blueprint=Blueprint
+## Context: Tab of the Weapons Manual: the page with the crafting recipe and the numbers of the weapon.
+tel_overkill.manual.side.recipe=Recipe
+## Context: Heading above the sentences that say how to use the weapon.
+tel_overkill.manual.head.use=How to use
+## Context: Heading above a hint at the item that unlocks the recipe; the hint never names the item.
+tel_overkill.manual.head.clue=Recipe clue
+## Context: Heading of the Recipe page while the player has not unlocked the recipe.
+tel_overkill.manual.head.locked=Recipe locked
+## Context: Heading above the list of crafting ingredients.
+tel_overkill.manual.head.ingredients=Ingredients
+## Context: Heading above the weapon's numbers (damage, reach and so on).
+tel_overkill.manual.head.stats=Stats
+## Context: Text of the Recipe page while the recipe is locked. 'Blueprint' is the tab side.blueprint.
+tel_overkill.manual.locked=You have not unlocked this recipe yet. The clue is on the Blueprint page.
+## Context: Weapons Manual (an in-game guide), Blueprint page of the Grenade: notes panel about 23 characters wide, 13 lines in all.
+tel_overkill.manual.grenade.about=The blast hurts every creature near it, you included.
+## Context: Weapons Manual (an in-game guide), Blueprint page of the Grenade: notes panel about 23 characters wide, 13 lines in all.
+tel_overkill.manual.grenade.use=Throw it and keep your distance. It explodes just after it lands.
+## Context: Hint at Gunpowder, which unlocks the recipe: do not name the item. Weapons Manual (an in-game guide), Blueprint page of the Grenade: notes panel about 23 characters wide, 13 lines in all.
+tel_overkill.manual.grenade.clue=Its charge is a grey powder that Creepers carry.
+## Context: Weapons Manual (an in-game guide), Blueprint page of the Flamethrower: notes panel about 23 characters wide, 13 lines in all.
+tel_overkill.manual.flamethrower.about=A jet of fire that also burns up arrows in flight.
+## Context: Weapons Manual (an in-game guide), Blueprint page of the Flamethrower: notes panel about 23 characters wide, 13 lines in all.
+tel_overkill.manual.flamethrower.use=Hold the use button to fire, or to refuel an empty tank from a Fuel Can you carry.
+## Context: Hint at Blaze Powder, which unlocks the recipe (Blazes live in Nether Fortresses): do not name the item or the mob. Weapons Manual (an in-game guide), Blueprint page of the Flamethrower: notes panel about 23 characters wide, 13 lines in all.
+tel_overkill.manual.flamethrower.clue=Its fuel burns inside a creature of the Nether. Look for its fortress.
+## Context: Weapons Manual (an in-game guide), Blueprint page of the Chainsaw: notes panel about 23 characters wide, 13 lines in all.
+tel_overkill.manual.chainsaw.about=Cuts wood, leaves and vines, and whoever stands in front.
+## Context: Weapons Manual (an in-game guide), Blueprint page of the Chainsaw: notes panel about 23 characters wide, 13 lines in all.
+tel_overkill.manual.chainsaw.use=Hold the use button to cut, or to refuel an empty tank from a Fuel Can you carry.
+## Context: Hint at Blaze Powder, which unlocks the recipe: do not name the item or the mob. Weapons Manual (an in-game guide), Blueprint page of the Chainsaw: notes panel about 23 characters wide, 13 lines in all.
+tel_overkill.manual.chainsaw.clue=Its engine runs on fire itself. The Nether has a creature made of it.
+## Context: Weapons Manual (an in-game guide), Blueprint page of the Fuel Can: notes panel about 23 characters wide, 13 lines in all.
+tel_overkill.manual.fuel_can.about=Fuel for the Flamethrower and the Chainsaw.
+## Context: Weapons Manual (an in-game guide), Blueprint page of the Fuel Can: notes panel about 23 characters wide, 13 lines in all.
+tel_overkill.manual.fuel_can.use=Carry it and hold the use button with an empty weapon, or use the can to fill one in your hotbar.
+## Context: Hint at Blaze Powder (ground from a Blaze Rod), which unlocks the recipe: do not name the items or the mob. Weapons Manual (an in-game guide), Blueprint page of the Fuel Can: notes panel about 23 characters wide, 13 lines in all.
+tel_overkill.manual.fuel_can.clue=Something a Nether creature drops burns best as powder.
+## Context: Weapons Manual (an in-game guide), Blueprint page of the Railgun: notes panel about 23 characters wide, 13 lines in all.
+tel_overkill.manual.railgun.about=Its beam strikes every creature in line until a solid block stops it.
+## Context: Weapons Manual (an in-game guide), Blueprint page of the Railgun: notes panel about 23 characters wide, 13 lines in all.
+tel_overkill.manual.railgun.use=Hold the use button, release when it clicks. A Charging Station reloads it.
+## Context: Hint at the Amethyst Shard (amethyst geodes), which unlocks the recipe: do not name the item. Weapons Manual (an in-game guide), Blueprint page of the Railgun: notes panel about 23 characters wide, 13 lines in all.
+tel_overkill.manual.railgun.clue=Its lens is cut from a purple crystal that grows in hollow rocks underground.
+## Context: Weapons Manual (an in-game guide), Blueprint page of the Charging Station: notes panel about 23 characters wide, 13 lines in all.
+tel_overkill.manual.charging_station.about=Reloads a Railgun shot by shot while you are nearby.
+## Context: Weapons Manual (an in-game guide), Blueprint page of the Charging Station: notes panel about 23 characters wide, 13 lines in all.
+tel_overkill.manual.charging_station.use=Use a Railgun on it to put it in, use it again to take it out. Bright green lamp: full.
+## Context: Hint at the Amethyst Shard, which unlocks the recipe: do not name the item. Weapons Manual (an in-game guide), Blueprint page of the Charging Station: notes panel about 23 characters wide, 13 lines in all.
+tel_overkill.manual.charging_station.clue=It stores power in the same purple crystal as the Railgun's lens.
+## Context: One line of the Stats list on a Recipe page: short, no full stop.
+tel_overkill.manual.stat.damage=Damage: %s
+## Context: One line of the Stats list on a Recipe page: short, no full stop. The most at the centre of the blast.
+tel_overkill.manual.stat.damage_max=Damage: up to %s
+## Context: One line of the Stats list on a Recipe page: short, no full stop. The weapon hurts its targets twice every second.
+tel_overkill.manual.stat.damage_twice=Damage: %s, twice a second
+## Context: One line of the Stats list on a Recipe page: short, no full stop. The number is 6: use the plural form for 6.
+tel_overkill.manual.stat.blast_radius=Blast radius: %s blocks
+## Context: One line of the Stats list on a Recipe page: short, no full stop. How many fit in one inventory slot.
+tel_overkill.manual.stat.stack=Stack size: %s
+## Context: One line of the Stats list on a Recipe page: short, no full stop. Shown while the world setting 'Grenade explosions break blocks' is on.
+tel_overkill.manual.stat.breaks_blocks.on=Breaks blocks: yes
+## Context: One line of the Stats list on a Recipe page: short, no full stop. Shown while the world setting 'Grenade explosions break blocks' is off.
+tel_overkill.manual.stat.breaks_blocks.off=Breaks blocks: no
+## Context: One line of the Stats list on a Recipe page: short, no full stop. Shown while the world setting 'Flamethrower sets blocks on fire' is on.
+tel_overkill.manual.stat.sets_fire.on=Sets blocks on fire: yes
+## Context: One line of the Stats list on a Recipe page: short, no full stop. Shown while the world setting 'Flamethrower sets blocks on fire' is off.
+tel_overkill.manual.stat.sets_fire.off=Sets blocks on fire: no
+## Context: One line of the Stats list on a Recipe page: short, no full stop. Whether the weapon works under water.
+tel_overkill.manual.stat.water_ok=Under water: yes
+## Context: One line of the Stats list on a Recipe page: short, no full stop. Whether the weapon works under water.
+tel_overkill.manual.stat.water_no=Under water: no
+## Context: One line of the Stats list on a Recipe page: short, no full stop. How long a creature it hits keeps burning; s = seconds.
+tel_overkill.manual.stat.burning=Burning: %s s
+## Context: One line of the Stats list on a Recipe page: short, no full stop. Reach of the Flamethrower's jet. The number is 4: use the plural form for 4.
+tel_overkill.manual.stat.flame_reach=Reach: %s blocks
+## Context: One line of the Stats list on a Recipe page: short, no full stop. Reach of the Railgun's beam. The number is 64: use the plural form for 64.
+tel_overkill.manual.stat.beam_range=Reach: %s blocks
+## Context: One line of the Stats list on a Recipe page: short, no full stop. The most creatures one shot or hit hurts.
+tel_overkill.manual.stat.targets=Targets: up to %s
+## Context: One line of the Stats list on a Recipe page: short, no full stop. How long a full tank lasts in use; s = seconds.
+tel_overkill.manual.stat.tank=Full tank: %s s
+## Context: One line of the Stats list on a Recipe page: short, no full stop. Whole blocks the Chainsaw cuts in one second. The number is 3: use the plural form for 3.
+tel_overkill.manual.stat.cuts=Cuts %s blocks a second
+## Context: One line of the Stats list on a Recipe page: short, no full stop. A full Fuel Can fills one empty weapon.
+tel_overkill.manual.stat.fills=One can fills one tank
+## Context: One line of the Stats list on a Recipe page: short, no full stop. Time to fill an empty tank; s = seconds.
+tel_overkill.manual.stat.pouring=Refuelling: %s s
+## Context: One line of the Stats list on a Recipe page: short, no full stop. How long the use button is held before the Railgun can fire; s = seconds.
+tel_overkill.manual.stat.charge=Charge time: %s s
+## Context: One line of the Stats list on a Recipe page: short, no full stop. Shots of a full Railgun.
+tel_overkill.manual.stat.shots=Shots: %s
+## Context: One line of the Stats list on a Recipe page: short, no full stop. Time the Charging Station needs to add one shot; s = seconds.
+tel_overkill.manual.stat.per_shot=One shot: %s s
+## Context: One line of the Stats list on a Recipe page: short, no full stop. Time to recharge an empty Railgun fully; min = minutes.
+tel_overkill.manual.stat.full_charge=Empty to full: %s min

@@ -167,7 +167,7 @@ const block = (typeId, tags = [], extra = {}) => ({ typeId, isLiquid: false, gam
     const defs = JSON.parse(readFileSync(new URL("../overkill_weapons_rp/sounds/sound_definitions.json", import.meta.url), "utf8")).sound_definitions;
     const dir = new URL("../overkill_weapons_bp/scripts/", import.meta.url);
     const src = readdirSync(dir).filter((f) => f.endsWith(".js")).map((f) => readFileSync(new URL(f, dir), "utf8")).join(" ");
-    const used = new Set([...src.matchAll(/"(tel_overkill\.[a-z_.]+)"/g)].map((m) => m[1]));
+    const used = new Set([...src.matchAll(/"(tel_overkill\.[a-z_.]+)"/g)].map((m) => m[1]).filter((id) => !id.startsWith("tel_overkill.manual."))); // the manual's are text keys
     // Block sounds play at a block for everyone (station.js dimension.playSound), never through playDef: no twin.
     const BLOCK_SOUNDS = new Set(["tel_overkill.station.insert", "tel_overkill.station.remove", "tel_overkill.station.full"]);
     for (const id of BLOCK_SOUNDS) assert.ok(defs[id] && !defs[id + ".self"], id + ": a block sound without a twin");

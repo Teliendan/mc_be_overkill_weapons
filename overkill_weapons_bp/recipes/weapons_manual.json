@@ -1,0 +1,14 @@
+{
+    "format_version": "1.20.10",
+    "minecraft:recipe_shaped": {
+        "description": { "identifier": "tel_overkill:weapons_manual_recipe" },
+        "tags": ["crafting_table"],
+        "pattern": ["P", "G"],
+        "key": {
+            "P": { "item": "minecraft:glass_pane" },
+            "G": { "item": "minecraft:gunpowder" }
+        },
+        "unlock": [ { "item": "minecraft:gunpowder" } ],
+        "result": { "item": "tel_overkill:weapons_manual", "count": 1 }
+    }
+}
