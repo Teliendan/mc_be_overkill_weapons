@@ -5,8 +5,8 @@ A handheld guide (`tel_overkill:weapons_manual`) with two pages for each of the 
 
 | Page | Shows |
 |---|---|
-| Blueprint | technical drawing; what it does, how to use it, a clue to what unlocks its recipe (never names the item) |
-| Recipe | crafting grid with item icons (no ingredient list: the icons are enough, owner), stats. Locked (padlock, no icons, no numbers) until the player has unlocked the recipe |
+| Blueprint | the plan: technical drawing, the idea, and what is still missing, a clue to what unlocks the recipe (never names the item) |
+| Recipe | crafting grid with item icons (no ingredient list: the icons are enough, owner), stats, how to use it. Locked (padlock, no icons, no numbers) until the player has unlocked the recipe |
 
 ## Getting it (owner)
 
@@ -49,8 +49,11 @@ Route "form + JSON UI" of the `bedrock-scripting` reference `guide-books.md`; sa
   crafting grid is part of the picture; only the item icons are separate, so one layout serves both kinds of page.
 - Tabs are UI-only radio toggles, so reading never closes the form. No Back/Next: the two page tabs stay in place, so the
   pointer never rests on a button that has just appeared (it would not react until the mouse moves).
+- Weapon tabs keep the side (owner): from a Recipe page they lead to Recipe pages. So every page has its own set of weapon
+  tabs, and a page names every toggle that leads to it (weapons + 2 in one condition).
 - Opens on the page last closed (`tel_overkill:manual_page`): a copy of that page follows the last one, and the invisible
-  mark in the original's weapon-mark entry shows the right pair of page tabs. Only Close acts; Esc is mapped onto it
+  mark shows the right tabs: in the original's weapon-mark entry the page tabs, in the copy's weapon-mark (blueprint) or
+  lock-mark entry (recipe) the weapon tabs. Only Close acts; Esc is mapped onto it
   and saves the page too [in game].
 - Selected tabs are marked in the line white, not green (owner); green is only the device's light.
 

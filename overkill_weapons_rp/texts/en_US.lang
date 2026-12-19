@@ -27,8 +27,6 @@ tel_overkill.manual.head.use=How to use
 tel_overkill.manual.head.clue=Recipe clue
 ## Context: Heading of the Recipe page while the player has not unlocked the recipe.
 tel_overkill.manual.head.locked=Recipe locked
-## Context: Heading above the weapon's numbers (damage, reach and so on).
-tel_overkill.manual.head.stats=Stats
 ## Context: Text of the Recipe page while the recipe is locked. 'Blueprint' is the tab side.blueprint.
 tel_overkill.manual.locked=You have not unlocked this recipe yet. The clue is on the Blueprint page.
 ## Context: Weapons Manual (an in-game guide), Blueprint page of the Grenade: notes panel about 23 characters wide, 13 lines in all.

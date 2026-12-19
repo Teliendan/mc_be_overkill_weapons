@@ -1,8 +1,9 @@
-// Weapons Manual (docs/MANUAL.md): two pages per weapon. The Blueprint page says what it does and hints at what
-// unlocks its recipe; the Recipe page (recipe, stats) stays locked until the player has unlocked the recipe.
+// Weapons Manual (docs/MANUAL.md): two pages per weapon. The Blueprint page is the plan: the idea and what is still
+// missing, a hint at what unlocks the recipe. The Recipe page (recipe, stats, use) stays locked until it is unlocked.
 // One styled ActionFormData carries every page; the RP's ui/server_form.json (tools/make_manual.py) draws it and
 // switches pages with UI-only toggles, so reading never closes the form. A copy of the page the reader left follows the
-// last page and shows at open; HOME_MARK in the original's rail entry tells the layout which side tabs belong to it.
+// last page and shows at open; HOME_MARK tells the layout which tabs belong to it: in the original's rail entry
+// the side tabs, in the copy's rail entry (blueprint) or lock entry (recipe) the weapon tabs that keep that side.
 // Entry order of a page (ENTRIES, shared with make_manual.py): header (name), label (notes), then buttons: picture,
 // 9 crafting slots, result, rail mark, lock mark, close.
 import { ItemStack, system, world } from "@minecraft/server";
@@ -85,14 +86,15 @@ export const PAGES = WEAPONS.flatMap((weapon) => [
 /** The notes of a page as one rawtext. */
 export function notesText({ weapon, recipe }, open, settings = {}) {
   if (!recipe) {
-    return { rawtext: [tr(weapon.about), { text: "\n" }, ...heading("head.use"), tr(weapon.use), { text: "\n" },
-      ...heading("head.clue"), tr(weapon.clue)] };
+    return { rawtext: [tr(weapon.about), { text: "\n" }, ...heading("head.clue"), tr(weapon.clue)] };
   }
   if (!open) return { rawtext: [...heading("head.locked"), tr(`${MANUAL}locked`)] };
   const stat = ({ key, args, setting }) => [setting ? tr(`${key}.${settings[setting] === true ? "on" : "off"}`) : tr(key, args)];
   return { rawtext: [
-    ...heading("head.stats"),
     ...lines(weapon.stats.map(stat)),
+    { text: "\n" },
+    ...heading("head.use"),
+    tr(weapon.use),
   ] };
 }
 
@@ -109,8 +111,11 @@ export function buildManual(home, unlocked, settings = {}) {
     icon(recipe ? (open ? RECIPE : RECIPE_LOCKED) : weapon.blueprint);
     for (const slot of weapon.grid) icon(shown ? slot : null);
     icon(shown ? weapon.result : null);
-    form.button(i === home ? HOME_MARK : "", weapon.rail);
-    icon(open ? null : LOCK);
+    const copy = i === PAGES.length;
+    form.button(i === home || (copy && !recipe) ? HOME_MARK : "", weapon.rail);
+    const mark = copy && recipe ? HOME_MARK : "";
+    if (open) form.button(mark);
+    else form.button(mark, LOCK);
     form.button("");
   });
   return form;

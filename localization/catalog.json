@@ -1047,60 +1047,6 @@
             }
           }
         },
-        "tel_overkill.manual.head.stats": {
-          "source": "Stats",
-          "context": {
-            "meaning": "Heading above the weapon's numbers (damage, reach and so on).",
-            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
-            "trigger": "The player opens the Weapons Manual.",
-            "tone": "Clear, brief field manual; the clues may tease",
-            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
-            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
-          },
-          "placeholders": [],
-          "translations": {
-            "cs_CZ": {
-              "text": "Vlastnosti",
-              "based_on": "57df8c443bb5fad810a871407795bb3709cc2a5db1a9e082a78043eca34aa8bd",
-              "status": "ai-draft"
-            },
-            "es_ES": {
-              "text": "Características",
-              "based_on": "57df8c443bb5fad810a871407795bb3709cc2a5db1a9e082a78043eca34aa8bd",
-              "status": "ai-draft"
-            },
-            "es_MX": {
-              "text": "Características",
-              "based_on": "57df8c443bb5fad810a871407795bb3709cc2a5db1a9e082a78043eca34aa8bd",
-              "status": "ai-draft"
-            },
-            "pt_PT": {
-              "text": "Características",
-              "based_on": "57df8c443bb5fad810a871407795bb3709cc2a5db1a9e082a78043eca34aa8bd",
-              "status": "ai-draft"
-            },
-            "pt_BR": {
-              "text": "Características",
-              "based_on": "57df8c443bb5fad810a871407795bb3709cc2a5db1a9e082a78043eca34aa8bd",
-              "status": "ai-draft"
-            },
-            "de_DE": {
-              "text": "Werte",
-              "based_on": "57df8c443bb5fad810a871407795bb3709cc2a5db1a9e082a78043eca34aa8bd",
-              "status": "ai-draft"
-            },
-            "fr_FR": {
-              "text": "Caractéristiques",
-              "based_on": "57df8c443bb5fad810a871407795bb3709cc2a5db1a9e082a78043eca34aa8bd",
-              "status": "ai-draft"
-            },
-            "pl_PL": {
-              "text": "Parametry",
-              "based_on": "57df8c443bb5fad810a871407795bb3709cc2a5db1a9e082a78043eca34aa8bd",
-              "status": "ai-draft"
-            }
-          }
-        },
         "tel_overkill.manual.locked": {
           "source": "You have not unlocked this recipe yet. The clue is on the Blueprint page.",
           "context": {

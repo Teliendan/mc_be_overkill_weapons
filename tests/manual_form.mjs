@@ -39,7 +39,7 @@ pages.forEach((page, p) => {
   const found = new Map();
   for (const holder of page.controls) {
     const [name, holderBody] = Object.entries(holder)[0];
-    if (!holderBody.collection_name || name === "open_sides") continue;
+    if (!holderBody.collection_name || name === "open_tabs") continue;
     for (const child of holderBody.controls) found.set(Object.values(child)[0].collection_index - p * ENTRIES, name);
   }
   assert.deepEqual(ROLES.map((_, i) => found.get(i)), ROLES, `entries of page ${p}`);
@@ -60,17 +60,17 @@ const shows = (toggle) => {
   return on[0];
 };
 assert.deepEqual(togglesIn(body("home")).map(shows), [N], "the form opens on the opening page");
-assert.deepEqual(togglesIn(body("tabs")).map(shows), ids.map((_, w) => 2 * w), "a weapon tab opens its blueprint");
-const pairs = body("open_sides", pages[N].controls).controls.map((c) => Object.values(c)[0]);
+const pairs = body("open_tabs", pages[N].controls).controls.map((c) => Object.values(c)[0]);
 for (let p = 0; p < N; p++) {
-  const own = pages[p].controls.filter((c) => c.other);
-  assert.deepEqual(togglesIn(own).map(shows), [p ^ 1], `page ${p} leads to the weapon's other page`);
+  const sameSide = ids.map((_, w) => 2 * w + (p % 2));
+  assert.deepEqual(togglesIn(pages[p].controls).map(shows), [p ^ 1, ...sameSide.filter((q) => q !== p)],
+    `page ${p} leads to the weapon's other page and to the same side of every other weapon`);
   const { entries } = manual.buildManual(p, ALL);
   assert.equal(entries.length, (N + 1) * ENTRIES);
   assert.deepEqual(entries.slice(N * ENTRIES, N * ENTRIES + 2), entries.slice(p * ENTRIES, p * ENTRIES + 2), "a copy of the saved page");
   const visible = pairs.filter((pair) => entries[pair.collection_index].text === manual.HOME_MARK);
-  assert.deepEqual(visible.flatMap(togglesIn).map(shows), [p ^ 1], `opening page for ${p}`);
-  assert.equal(pairs.filter((pair) => entries[pair.collection_index].text !== "").length, 1);
+  assert.deepEqual(visible.flatMap(togglesIn).map(shows), [p ^ 1, ...sameSide], `opening page for ${p}`);
+  assert.equal(pairs.filter((pair) => entries[pair.collection_index].text !== "").length, 2);
 }
 const every = togglesIn(ui);
 assert.equal(new Set(every).size, every.length, "toggle names are unique");

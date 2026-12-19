@@ -341,11 +341,28 @@ def sides(page, prefix=""):
     return out
 
 
+def rail_tabs(side, here, prefix):
+    """The weapon tabs, each leading to the same side (0 blueprint, 1 recipe) of its weapon. Weapon `here` is on screen:
+    its tab is a plain picture (None: the opening page, where the script alone knows the weapon)."""
+    out = []
+    for k, weapon in enumerate(WEAPONS):
+        at, look = [RAIL_X, RAIL_Y + k * TAB_STEP], {"$tab_icon": icon("tel_overkill:" + weapon)}
+        if k == here:
+            out.append({"tab_here@server_form.okw_manual_tab": {"size": [TAB, TAB], **AT, "offset": at, "layer": 5, **look}})
+        else:
+            out.append({"tab_{}".format(k): toggle("okw_manual_{}_{}".format(prefix, k), 2 * k + side,
+                                                   visuals("okw_manual_tab", "okw_manual_tab_hover"), [TAB, TAB], at, look)})
+    return out
+
+
 def sources(page):
-    """The toggles that lead to a page: the side tab of the weapon's other page, its copy on the opening page, and the
-    weapon's tab for a blueprint. The game tracks the selection per toggle, not per index, so a page names them all."""
-    names = ["okw_manual_{}side_{}".format(prefix, page ^ 1) for prefix in ("", "open_")]
-    return names + (["okw_manual_tab_{}".format(page // 2)] if page % 2 == 0 else [])
+    """The toggles that lead to a page: the side tab of the weapon's other page, the weapon's tab on every other weapon's
+    page of this side, and the copies of both on the opening page. The game tracks the selection per toggle, not per
+    index, so a page names them all."""
+    weapon, side = divmod(page, 2)
+    return (["okw_manual_{}side_{}".format(prefix, page ^ 1) for prefix in ("", "open_")]
+            + ["okw_manual_tab_{}_{}".format(p, weapon) for p in range(side, PAGES, 2) if p != page]
+            + ["okw_manual_open_tab_{}_{}".format(side, weapon)])
 
 
 def any_selected(names):
@@ -353,6 +370,15 @@ def any_selected(names):
               "target_property_name": "#okw_s{}".format(j)} for j, name in enumerate(names)]
     expr = " or ".join("#okw_s{}".format(j) for j in range(len(names)))
     return binds + [{"binding_type": "view", "source_property_name": "({})".format(expr), "target_property_name": "#visible"}]
+
+
+def marked(name, index, controls):
+    """A group of tabs on the opening page, shown when the script put the invisible mark into entry `index`. It must be a
+    direct child of the collection stack (docs/MANUAL.md)."""
+    return {name: {"type": "panel", "size": [CASE[0], 0], "collection_index": index,
+                   "bindings": [{"binding_name": "#form_button_text", "binding_name_override": "#okw_mark", **COLL},
+                                {"binding_type": "view", "source_property_name": "(not (#okw_mark = ''))",
+                                 "target_property_name": "#visible"}], "controls": controls}}
 
 
 def page_panel(name, base, names, tabs):
@@ -381,25 +407,17 @@ def page_panel(name, base, names, tabs):
 
 
 def opening_page():
-    """Shown when the form opens: the script appends a copy of the page the reader left. Its side tabs depend on which
-    page that is, so every page's pair is here and the one whose rail entry carries the home mark shows (each pair is a
-    direct child of the collection stack; docs/MANUAL.md)."""
-    pairs = [{"sides_{}".format(p): {
-        "type": "panel", "size": [CASE[0], 0], "collection_index": p * ENTRIES + RAIL,
-        "bindings": [{"binding_name": "#form_button_text", "binding_name_override": "#okw_mark", **COLL},
-                     {"binding_type": "view", "source_property_name": "(not (#okw_mark = ''))",
-                      "target_property_name": "#visible"}],
-        "controls": sides(p, "open_")}} for p in range(PAGES)]
-    return page_panel("opening", PAGES * ENTRIES, ["okw_manual_home"], [holder("open_sides", (0, 0, *CASE), pairs)])
+    """Shown when the form opens: the script appends a copy of the page the reader left. Its tabs depend on which page
+    that is, so they are all here and the script marks the right ones: the side tabs by the rail entry of the original
+    page, the weapon tabs by the copy's own rail entry (a blueprint) or lock entry (a recipe)."""
+    base = PAGES * ENTRIES
+    tabs = [marked("sides_{}".format(p), p * ENTRIES + RAIL, sides(p, "open_")) for p in range(PAGES)]
+    tabs += [marked("rail_{}".format(side), base + entry, rail_tabs(side, None, "open_tab_{}".format(side)))
+             for side, entry in enumerate((RAIL, LOCK))]
+    return page_panel("opening", base, ["okw_manual_home"], [holder("open_tabs", (0, 0, *CASE), tabs)])
 
 
 def build_ui():
-    tabs = []
-    for k, weapon in enumerate(WEAPONS):
-        tabs += [{"tab_{}".format(k): toggle("okw_manual_tab_{}".format(k), 2 * k,
-                                             visuals("okw_manual_tab", "okw_manual_tab_hover"), [TAB, TAB], [0, 0],
-                                             {"$tab_icon": icon("tel_overkill:" + weapon)})},
-                 {"gap_{}".format(k): {"type": "panel", "size": [TAB, TAB_STEP - TAB]}}]
     img = lambda tex, **extra: {"type": "image", "texture": TEX + tex, **extra}
     label = lambda: [{"label": {"type": "label", "text": "$side_text", "color": TEXT, "shadow": True, "layer": 1}}]
     nothing = {"type": "panel", "size": [0, 0]}
@@ -421,11 +439,10 @@ def build_ui():
             "controls": [
                 {"casing": img("casing", size=list(CASE), layer=1)},
                 {"screen": img("screen", size=list(SCREEN[2:]), **AT, offset=list(SCREEN[:2]), layer=2)},
-                {"tabs": {"type": "stack_panel", "orientation": "vertical", "size": [TAB, TAB_STEP * len(WEAPONS)], **AT,
-                          "offset": [RAIL_X, RAIL_Y], "layer": 5, "controls": tabs}},
                 {"home": toggle("okw_manual_home", PAGES, visuals("okw_manual_empty", "okw_manual_empty"), [1, 1], [0, 0])},
                 {"pages": {"type": "panel", "size": ["100%", "100%"], "layer": 3, "controls": [
-                    *[page_panel("page_{}".format(p), p * ENTRIES, sources(p), sides(p)) for p in range(PAGES)],
+                    *[page_panel("page_{}".format(p), p * ENTRIES, sources(p),
+                                 sides(p) + rail_tabs(p % 2, p // 2, "tab_{}".format(p))) for p in range(PAGES)],
                     opening_page()]}}]},
         "okw_manual_empty": nothing,
         "okw_manual_icon": {"type": "image", "layer": 1, "bindings": IMAGE_BINDINGS},

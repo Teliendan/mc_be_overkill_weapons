@@ -13,7 +13,6 @@ tel_overkill.manual.side.recipe=Rezept
 tel_overkill.manual.head.use=Benutzung
 tel_overkill.manual.head.clue=Hinweis zum Rezept
 tel_overkill.manual.head.locked=Rezept gesperrt
-tel_overkill.manual.head.stats=Werte
 tel_overkill.manual.locked=Du hast dieses Rezept noch nicht freigeschaltet. Den Hinweis findest du auf der Seite Bauplan.
 tel_overkill.manual.grenade.about=Die Explosion verletzt alle Kreaturen in der Nähe, auch dich.
 tel_overkill.manual.grenade.use=Wirf sie und halte Abstand. Sie explodiert kurz nach dem Aufprall.
