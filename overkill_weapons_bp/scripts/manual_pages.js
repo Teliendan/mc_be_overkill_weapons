@@ -83,9 +83,9 @@ export const WEAPONS = [
       "textures/items/flint_and_steel",
       "textures/items/copper_ingot",
       "textures/tel/overkill/fuel_can",
+      "textures/items/blaze_rod",
       null,
-      null,
-      null,
+      "textures/items/blaze_rod",
       null
     ],
     "result": "textures/tel/overkill/flamethrower",
@@ -105,6 +105,10 @@ export const WEAPONS = [
       {
         "count": 1,
         "name": "item.tel_overkill:fuel_can"
+      },
+      {
+        "count": 2,
+        "name": "item.blaze_rod.name"
       }
     ],
     "stats": [
@@ -163,17 +167,21 @@ export const WEAPONS = [
     "rail": "textures/tel/overkill/manual/rail_chainsaw",
     "grid": [
       null,
-      null,
+      "textures/items/diamond",
       "textures/items/chain",
       "textures/items/iron_ingot",
       "textures/items/chain",
-      null,
+      "textures/items/diamond",
       "textures/tel/overkill/fuel_can",
       "textures/items/iron_ingot",
       null
     ],
     "result": "textures/tel/overkill/chainsaw",
     "ingredients": [
+      {
+        "count": 2,
+        "name": "item.diamond.name"
+      },
       {
         "count": 2,
         "name": "tile.iron_chain.name"

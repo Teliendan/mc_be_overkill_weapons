@@ -23,4 +23,5 @@ Release blockers: none known. No open build work except the owner's deferred enc
 ## Later
 
 - Enchantments (D4): owner deferred ("they look already quite powerful"); proposal in [weapons.md](design/weapons.md) section 5.
+- Grenade Launcher that fires the Grenades (owner plans it); price and fire rate in [pricing.md](design/pricing.md) section 5.
 - An underwater weapon; a custom grenade throw sound ([FLIGHT.md](FLIGHT.md)).

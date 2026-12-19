@@ -19,7 +19,7 @@ Accepted by the owner. Game and API: `reference/vanilla-pin.json`, manifest (`@m
   release event are native. No `enchantable` (open, section 5), no `repairable`, no `digger`, no `cooldown` (categories are per item type:
   every Flamethrower in the hotbar swept). Both custom components zero `onBeforeDurabilityDamage`: a punch costs 2 durability [in game]
   and would break an empty weapon.
-- Recipes (owner): in the recipe JSON, all unlocked by `minecraft:blaze_powder`; a crafted weapon is full. No refuel recipes: the recipe book shows one entry per result item, so a weapon + can recipe hid the weapon's own.
+- Recipes (owner): in the recipe JSON, all unlocked by `minecraft:blaze_powder`; a crafted weapon is full. Prices: [pricing.md](pricing.md). No refuel recipes: the recipe book shows one entry per result item, so a weapon + can recipe hid the weapon's own.
 - Session loop (`fuel_weapons.js` glue, `fuel_rules.js` rules): `itemStartUse` opens a session `{player, slot, mode, damage, ...}`; one
   `runInterval(1)` runs only while one exists. Modes `fire`, `reload`, `pour`, `dry`, `idle` (ran out, or a pour ended: nothing until
   release). Per tick: slot and held type unchanged (else close), drain 1 (never in Creative, which also fires on an empty tank), the

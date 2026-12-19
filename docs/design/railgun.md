@@ -83,6 +83,8 @@ effects, nothing under water.
 
 ## 5. Recipes (owner), unlocked by an amethyst shard
 
+Prices: [pricing.md](pricing.md).
+
 | Item | Pattern | Key |
 |---|---|---|
 | Railgun | `LLS` / `DB ` / `GD ` | L lightning rod, S spyglass, D diamond, B redstone block, G gold ingot |

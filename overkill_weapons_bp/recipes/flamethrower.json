@@ -3,11 +3,12 @@
     "minecraft:recipe_shaped": {
         "description": { "identifier": "tel_overkill:flamethrower_recipe" },
         "tags": ["crafting_table"],
-        "pattern": ["IIF", "CK "],
+        "pattern": ["IIF", "CKR", " R "],
         "key": {
             "I": { "item": "minecraft:iron_ingot" },
             "F": { "item": "minecraft:flint_and_steel" },
             "C": { "item": "minecraft:copper_ingot" },
+            "R": { "item": "minecraft:blaze_rod" },
             "K": { "item": "tel_overkill:fuel_can" }
         },
         "unlock": [ { "item": "minecraft:blaze_powder" } ],

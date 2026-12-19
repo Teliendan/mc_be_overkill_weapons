@@ -3,10 +3,11 @@
     "minecraft:recipe_shaped": {
         "description": { "identifier": "tel_overkill:chainsaw_recipe" },
         "tags": ["crafting_table"],
-        "pattern": ["  H", "IH ", "KI "],
+        "pattern": [" DH", "IHD", "KI "],
         "key": {
             "I": { "item": "minecraft:iron_ingot" },
             "H": { "item": "minecraft:iron_chain" },
+            "D": { "item": "minecraft:diamond" },
             "K": { "item": "tel_overkill:fuel_can" }
         },
         "unlock": [ { "item": "minecraft:blaze_powder" } ],

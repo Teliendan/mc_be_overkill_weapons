@@ -51,7 +51,7 @@
         {
           "id": "tel_overkill:flamethrower/obtain",
           "kind": "crafting",
-          "text": "Craft it at a crafting table from two Iron Ingots, a Flint and Steel, a Copper Ingot and a Fuel Can. The recipe unlocks once you pick up Blaze Powder, which the Fuel Can needs.",
+          "text": "Craft it at a crafting table from two Iron Ingots, two Blaze Rods, a Flint and Steel, a Copper Ingot and a Fuel Can. The recipe unlocks once you pick up Blaze Powder, which the Fuel Can needs.",
           "related": []
         }
       ],
@@ -129,7 +129,7 @@
         {
           "id": "tel_overkill:chainsaw/obtain",
           "kind": "crafting",
-          "text": "Craft it at a crafting table from two Iron Ingots, two Iron Chains and a Fuel Can. The recipe unlocks once you pick up Blaze Powder, which the Fuel Can needs.",
+          "text": "Craft it at a crafting table from two Iron Ingots, two Diamonds, two Iron Chains and a Fuel Can. The recipe unlocks once you pick up Blaze Powder, which the Fuel Can needs.",
           "related": []
         }
       ],

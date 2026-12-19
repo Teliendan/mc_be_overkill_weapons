@@ -41,6 +41,7 @@ VANILLA = {
     "minecraft:copper_nugget": ("textures/items/copper_nugget", "item.copper_nugget.name"),
     "minecraft:copper_ingot": ("textures/items/copper_ingot", "item.copper_ingot.name"),
     "minecraft:blaze_powder": ("textures/items/blaze_powder", "item.blaze_powder.name"),
+    "minecraft:blaze_rod": ("textures/items/blaze_rod", "item.blaze_rod.name"),
     "minecraft:iron_ingot": ("textures/items/iron_ingot", "item.iron_ingot.name"),
     "minecraft:iron_chain": ("textures/items/chain", "tile.iron_chain.name"),
     "minecraft:flint_and_steel": ("textures/items/flint_and_steel", "item.flint_and_steel.name"),
