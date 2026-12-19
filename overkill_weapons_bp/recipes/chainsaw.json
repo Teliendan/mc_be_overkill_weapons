@@ -3,7 +3,7 @@
     "minecraft:recipe_shaped": {
         "description": { "identifier": "tel_overkill:chainsaw_recipe" },
         "tags": ["crafting_table"],
-        "pattern": [" DH", "IHD", "KI "],
+        "pattern": ["I  ", "KHD", "IHD"],
         "key": {
             "I": { "item": "minecraft:iron_ingot" },
             "H": { "item": "minecraft:iron_chain" },

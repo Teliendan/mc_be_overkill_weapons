@@ -54,6 +54,8 @@ Accepted by the owner. Game and API: `reference/vanilla-pin.json`, manifest (`@m
 
   One 5.2 for both hit mobs past a Survival sword (owner). Left click is a plain fist; no item tag `minecraft:is_axe` (native stripping
   would collide with hold-use).
+- **Recipe** `I  ` / `KHD` / `IHD` (I iron ingot, K fuel can, H iron chain, D diamond): side view, bar right ([pricing.md](pricing.md)
+  section 4). The top handle above the can (the motor), the rear grip below it, the chain's two runs along the bar, diamonds at the nose.
 
 ## 3. Shared rules
 

@@ -134,15 +134,15 @@ export const WEAPONS = [
     "blueprint": "textures/tel/overkill/manual/blueprint_chainsaw",
     "rail": "textures/tel/overkill/manual/rail_chainsaw",
     "grid": [
+      "textures/items/iron_ingot",
       null,
-      "textures/items/diamond",
-      "textures/items/chain",
-      "textures/items/iron_ingot",
-      "textures/items/chain",
-      "textures/items/diamond",
+      null,
       "textures/tel/overkill/fuel_can",
+      "textures/items/chain",
+      "textures/items/diamond",
       "textures/items/iron_ingot",
-      null
+      "textures/items/chain",
+      "textures/items/diamond"
     ],
     "result": "textures/tel/overkill/chainsaw",
     "stats": [
