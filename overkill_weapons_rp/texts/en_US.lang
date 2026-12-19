@@ -23,48 +23,48 @@ tel_overkill.manual.side.blueprint=Blueprint
 tel_overkill.manual.side.recipe=Recipe
 ## Context: Heading above the sentences that say how to use the weapon.
 tel_overkill.manual.head.use=How to use
-## Context: Heading above a hint at the item that unlocks the recipe; the hint never names the item.
-tel_overkill.manual.head.clue=Recipe clue
+## Context: Heading above the researcher's note about the part they have not found yet.
+tel_overkill.manual.head.clue=Still missing
 ## Context: Heading of the Recipe page while the player has not unlocked the recipe.
-tel_overkill.manual.head.locked=Recipe locked
-## Context: Text of the Recipe page while the recipe is locked. 'Blueprint' is the tab side.blueprint.
-tel_overkill.manual.locked=You have not unlocked this recipe yet. The clue is on the Blueprint page.
-## Context: Weapons Manual (an in-game guide), Blueprint page of the Grenade: notes panel about 23 characters wide, 13 lines in all.
-tel_overkill.manual.grenade.about=The blast hurts every creature near it, you included.
-## Context: Weapons Manual (an in-game guide), Blueprint page of the Grenade: notes panel about 23 characters wide, 13 lines in all.
-tel_overkill.manual.grenade.use=Throw it and keep your distance. It explodes just after it lands.
-## Context: Hint at Gunpowder, which unlocks the recipe: do not name the item. Weapons Manual (an in-game guide), Blueprint page of the Grenade: notes panel about 23 characters wide, 13 lines in all.
-tel_overkill.manual.grenade.clue=Its charge is a grey powder that Creepers carry.
-## Context: Weapons Manual (an in-game guide), Blueprint page of the Flamethrower: notes panel about 23 characters wide, 13 lines in all.
-tel_overkill.manual.flamethrower.about=A jet of fire that also burns up arrows in flight.
-## Context: Weapons Manual (an in-game guide), Blueprint page of the Flamethrower: notes panel about 23 characters wide, 13 lines in all.
-tel_overkill.manual.flamethrower.use=Hold the use button to fire, or to refuel an empty tank from a Fuel Can you carry.
-## Context: Hint at Blaze Powder, which unlocks the recipe (Blazes live in Nether Fortresses): do not name the item or the mob. Weapons Manual (an in-game guide), Blueprint page of the Flamethrower: notes panel about 23 characters wide, 13 lines in all.
-tel_overkill.manual.flamethrower.clue=Its fuel burns inside a creature of the Nether. Look for its fortress.
-## Context: Weapons Manual (an in-game guide), Blueprint page of the Chainsaw: notes panel about 23 characters wide, 13 lines in all.
-tel_overkill.manual.chainsaw.about=Cuts wood, leaves and vines, and whoever stands in front.
-## Context: Weapons Manual (an in-game guide), Blueprint page of the Chainsaw: notes panel about 23 characters wide, 13 lines in all.
-tel_overkill.manual.chainsaw.use=Hold the use button to cut, or to refuel an empty tank from a Fuel Can you carry.
-## Context: Hint at Blaze Powder, which unlocks the recipe: do not name the item or the mob. Weapons Manual (an in-game guide), Blueprint page of the Chainsaw: notes panel about 23 characters wide, 13 lines in all.
-tel_overkill.manual.chainsaw.clue=Its engine runs on fire itself. The Nether has a creature made of it.
-## Context: Weapons Manual (an in-game guide), Blueprint page of the Fuel Can: notes panel about 23 characters wide, 13 lines in all.
-tel_overkill.manual.fuel_can.about=Fuel for the Flamethrower and the Chainsaw.
-## Context: Weapons Manual (an in-game guide), Blueprint page of the Fuel Can: notes panel about 23 characters wide, 13 lines in all.
-tel_overkill.manual.fuel_can.use=Carry it and hold the use button with an empty weapon, or use the can to fill one in your hotbar.
-## Context: Hint at Blaze Powder (ground from a Blaze Rod), which unlocks the recipe: do not name the items or the mob. Weapons Manual (an in-game guide), Blueprint page of the Fuel Can: notes panel about 23 characters wide, 13 lines in all.
-tel_overkill.manual.fuel_can.clue=Something a Nether creature drops burns best as powder.
-## Context: Weapons Manual (an in-game guide), Blueprint page of the Railgun: notes panel about 23 characters wide, 13 lines in all.
-tel_overkill.manual.railgun.about=Its beam strikes every creature in line until a solid block stops it.
-## Context: Weapons Manual (an in-game guide), Blueprint page of the Railgun: notes panel about 23 characters wide, 13 lines in all.
-tel_overkill.manual.railgun.use=Hold the use button, release when it clicks. A Charging Station reloads it.
-## Context: Hint at the Amethyst Shard (amethyst geodes), which unlocks the recipe: do not name the item. Weapons Manual (an in-game guide), Blueprint page of the Railgun: notes panel about 23 characters wide, 13 lines in all.
-tel_overkill.manual.railgun.clue=Its lens is cut from a purple crystal that grows in hollow rocks underground.
-## Context: Weapons Manual (an in-game guide), Blueprint page of the Charging Station: notes panel about 23 characters wide, 13 lines in all.
-tel_overkill.manual.charging_station.about=Reloads a Railgun shot by shot while you are nearby.
-## Context: Weapons Manual (an in-game guide), Blueprint page of the Charging Station: notes panel about 23 characters wide, 13 lines in all.
-tel_overkill.manual.charging_station.use=Use a Railgun on it to put it in, use it again to take it out. Bright green lamp: full.
-## Context: Hint at the Amethyst Shard, which unlocks the recipe: do not name the item. Weapons Manual (an in-game guide), Blueprint page of the Charging Station: notes panel about 23 characters wide, 13 lines in all.
-tel_overkill.manual.charging_station.clue=It stores power in the same purple crystal as the Railgun's lens.
+tel_overkill.manual.head.locked=Recipe unknown
+## Context: Text of a locked Recipe page, in the researcher's first person. 'Blueprint' is the name of the other tab.
+tel_overkill.manual.locked=Nothing to write here yet. First I have to finish the research on the Blueprint page.
+## Context: Weapons Manual, Blueprint page of the Grenade: research notes in the first person, written before the weapon exists. The idea of what it should become. Natural and short, no gendered forms. Panel about 23 characters wide, 13 lines in all.
+tel_overkill.manual.grenade.about=A small charge in a metal shell, light enough to throw. It should go off when it lands and hurt everything around it.
+## Context: Weapons Manual, Recipe page of the Grenade: how to use the finished weapon, under the heading 'How to use'.
+tel_overkill.manual.grenade.use=Throw it and keep your distance, the blast hurts you too. It goes off just after it lands.
+## Context: Hint at Gunpowder, which unlocks the recipe. Weapons Manual, Blueprint page of the Grenade: research notes in the first person, written before the weapon exists. Under the heading 'Still missing': a guess that points toward the item that unlocks the recipe and never names it. Natural and short, no gendered forms. Panel about 23 characters wide, 13 lines in all.
+tel_overkill.manual.grenade.clue=Something that explodes. Creepers do it all the time, so whatever they carry inside should work.
+## Context: Weapons Manual, Blueprint page of the Flamethrower: research notes in the first person, written before the weapon exists. The idea of what it should become. Natural and short, no gendered forms. Panel about 23 characters wide, 13 lines in all.
+tel_overkill.manual.flamethrower.about=A gun that throws fire instead of arrows. A tank under the barrel, a wide nozzle, and a small flame to light the jet.
+## Context: Weapons Manual, Recipe page of the Flamethrower: how to use the finished weapon, under the heading 'How to use'.
+tel_overkill.manual.flamethrower.use=Hold the use button to fire. With an empty tank, hold it to refuel from a Fuel Can you carry.
+## Context: Hint at Blaze Powder, which unlocks the recipe. Weapons Manual, Blueprint page of the Flamethrower: research notes in the first person, written before the weapon exists. Under the heading 'Still missing': a guess that points toward the item that unlocks the recipe and never names it. Natural and short, no gendered forms. Panel about 23 characters wide, 13 lines in all.
+tel_overkill.manual.flamethrower.clue=The fuel. Coal is far too weak, it has to burn as hot as a Blaze.
+## Context: Weapons Manual, Blueprint page of the Chainsaw: research notes in the first person, written before the weapon exists. The idea of what it should become. Natural and short, no gendered forms. Panel about 23 characters wide, 13 lines in all.
+tel_overkill.manual.chainsaw.about=An axe is slow. A sharp chain driven by a motor could go through a tree in seconds. Through a Zombie, too.
+## Context: Weapons Manual, Recipe page of the Chainsaw: how to use the finished weapon, under the heading 'How to use'.
+tel_overkill.manual.chainsaw.use=Hold the use button to cut. With an empty tank, hold it to refuel from a Fuel Can you carry.
+## Context: Hint at Blaze Powder, which unlocks the recipe. Weapons Manual, Blueprint page of the Chainsaw: research notes in the first person, written before the weapon exists. Under the heading 'Still missing': a guess that points toward the item that unlocks the recipe and never names it. Natural and short, no gendered forms. Panel about 23 characters wide, 13 lines in all.
+tel_overkill.manual.chainsaw.clue=Something to drive the motor. If I find a fuel for the Flamethrower, it should work here as well.
+## Context: Weapons Manual, Blueprint page of the Fuel Can: research notes in the first person, written before the weapon exists. The idea of what it should become. Natural and short, no gendered forms. Panel about 23 characters wide, 13 lines in all.
+tel_overkill.manual.fuel_can.about=The Flamethrower and the Chainsaw will run dry fast. I want to carry spare fuel and refill them on the spot.
+## Context: Weapons Manual, Recipe page of the Fuel Can: how to use the finished weapon, under the heading 'How to use'.
+tel_overkill.manual.fuel_can.use=Carry it and hold the use button with an empty weapon. Or use the can to fill one in your hotbar.
+## Context: Hint at Blaze Powder, which unlocks the recipe. Weapons Manual, Blueprint page of the Fuel Can: research notes in the first person, written before the weapon exists. Under the heading 'Still missing': a guess that points toward the item that unlocks the recipe and never names it. Natural and short, no gendered forms. Panel about 23 characters wide, 13 lines in all. 'Grind it down' matters: the powder unlocks the recipe, not the rod.
+tel_overkill.manual.fuel_can.clue=The fuel itself. A Blaze burns and never goes out. If I could get hold of what feeds its fire and grind it down…
+## Context: Weapons Manual, Blueprint page of the Railgun: research notes in the first person, written before the weapon exists. The idea of what it should become. Natural and short, no gendered forms. Panel about 23 characters wide, 13 lines in all.
+tel_overkill.manual.railgun.about=No arrows, no powder. Two long rails and a strong charge could send a beam through a whole row of mobs.
+## Context: Weapons Manual, Recipe page of the Railgun: how to use the finished weapon, under the heading 'How to use'.
+tel_overkill.manual.railgun.use=Hold the use button, release it at the click. Reload it in a Charging Station.
+## Context: Hint at the Amethyst Shard (amethyst geodes), which unlocks the recipe. Weapons Manual, Blueprint page of the Railgun: research notes in the first person, written before the weapon exists. Under the heading 'Still missing': a guess that points toward the item that unlocks the recipe and never names it. Natural and short, no gendered forms. Panel about 23 characters wide, 13 lines in all.
+tel_overkill.manual.railgun.clue=A lens for the beam. Glass would crack, diamonds are too small. I need a big clear crystal. It may grow underground, sealed in rock.
+## Context: Weapons Manual, Blueprint page of the Charging Station: research notes in the first person, written before the weapon exists. The idea of what it should become. Natural and short, no gendered forms. Panel about 23 characters wide, 13 lines in all. It charges only while a player is near.
+tel_overkill.manual.charging_station.about=Sooner or later the Railgun will be empty. I want a block I can lay it on, and let it charge while I work nearby.
+## Context: Weapons Manual, Recipe page of the Charging Station: how to use the finished weapon, under the heading 'How to use'.
+tel_overkill.manual.charging_station.use=Use a Railgun on it to put it in. Use it again to take it out. Bright green lamp: full.
+## Context: Hint at the Amethyst Shard, which unlocks the recipe. Weapons Manual, Blueprint page of the Charging Station: research notes in the first person, written before the weapon exists. Under the heading 'Still missing': a guess that points toward the item that unlocks the recipe and never names it. Natural and short, no gendered forms. Panel about 23 characters wide, 13 lines in all.
+tel_overkill.manual.charging_station.clue=Something to store all that power. If a crystal can carry the beam of the Railgun, a whole block of it might hold the charge.
 ## Context: One line of the Stats list on a Recipe page: short, no full stop.
 tel_overkill.manual.stat.damage=Damage: %s
 ## Context: One line of the Stats list on a Recipe page: short, no full stop. The most at the centre of the blast.

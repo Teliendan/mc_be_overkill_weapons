@@ -34,6 +34,7 @@ const MANUAL = "tel_overkill.manual.";
 const tr = (key, args = []) =>
   args.length ? { translate: key, with: { rawtext: args.map((text) => ({ text })) } } : { translate: key };
 const heading = (key) => [{ text: CYAN }, tr(MANUAL + key), { text: RESET + "\n" }];
+const GAP = { text: "\n\n" }; // an empty line above a heading
 const lines = (messages) => messages.flatMap((m, i) => (i ? [{ text: "\n" }, ...m] : m));
 
 // ---- which recipes the player has unlocked -------------------------------------------------------------------------
@@ -86,13 +87,13 @@ export const PAGES = WEAPONS.flatMap((weapon) => [
 /** The notes of a page as one rawtext. */
 export function notesText({ weapon, recipe }, open, settings = {}) {
   if (!recipe) {
-    return { rawtext: [tr(weapon.about), { text: "\n" }, ...heading("head.clue"), tr(weapon.clue)] };
+    return { rawtext: [tr(weapon.about), GAP, ...heading("head.clue"), tr(weapon.clue)] };
   }
   if (!open) return { rawtext: [...heading("head.locked"), tr(`${MANUAL}locked`)] };
   const stat = ({ key, args, setting }) => [setting ? tr(`${key}.${settings[setting] === true ? "on" : "off"}`) : tr(key, args)];
   return { rawtext: [
     ...lines(weapon.stats.map(stat)),
-    { text: "\n" },
+    GAP,
     ...heading("head.use"),
     tr(weapon.use),
   ] };

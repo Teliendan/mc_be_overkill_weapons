@@ -40,6 +40,18 @@ Texts: catalog keys `tel_overkill.manual.*`. Numbers are never typed into texts;
 when a number changes whose grammar or wording depends on it. Stats that follow a world setting (breaks blocks, sets fire)
 have `.on` and `.off` texts and say what this world does.
 
+### Voice (owner)
+
+- **Blueprint page: research notes, not a description.** First person, before the weapon exists: what it should become
+  ("could", "should", "I want"), then "Still missing". Whose notes they are is never said.
+- **A clue names the need and a direction**: a mob to study, or what the material must be like and where it might be. Never
+  the item, and never something the researcher could not know yet (no "what grows in geodes?").
+- **Weapons that share a material refer to each other as a thought** ("If I find a fuel for the Flamethrower, it should work here
+  as well"), never "see the Fuel Can". The Fuel Can says "grind it down" because the powder unlocks the recipes, not the rod.
+- **Recipe page: plain facts.** Stats without a heading, then "How to use". An empty line stands above every heading.
+- Mob names that also mean "flame" (pt_BR Chama, pl Płomyk) get "of the Nether"; Spanish "cristal" is glass, so the lens is a
+  "gema".
+
 ## Page model
 
 Route "form + JSON UI" of the `bedrock-scripting` reference `guide-books.md`; same technique as the Starstone Field Manual.

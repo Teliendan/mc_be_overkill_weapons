@@ -940,61 +940,61 @@
           }
         },
         "tel_overkill.manual.head.clue": {
-          "source": "Recipe clue",
+          "source": "Still missing",
           "context": {
-            "meaning": "Heading above a hint at the item that unlocks the recipe; the hint never names the item.",
+            "meaning": "Heading above the researcher's note about the part they have not found yet.",
             "location": "overkill_weapons_rp: Weapons Manual (styled form)",
             "trigger": "The player opens the Weapons Manual.",
-            "tone": "Clear, brief field manual; the clues may tease",
+            "tone": "A tinkerer thinking on paper: plain, curious, a little dry",
             "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
             "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
           },
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Stopa k receptu",
-              "based_on": "31ff5c7d63a737bd31656fed865b65bfc1201fc8a73601664c7b48ee2516ebd2",
+              "text": "Co ještě chybí",
+              "based_on": "d700b1eafa568630b25cca4b1bf4e76b1a07651edfbfd985061973083bc755d6",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Pista de la receta",
-              "based_on": "31ff5c7d63a737bd31656fed865b65bfc1201fc8a73601664c7b48ee2516ebd2",
+              "text": "Lo que falta",
+              "based_on": "d700b1eafa568630b25cca4b1bf4e76b1a07651edfbfd985061973083bc755d6",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Pista de la receta",
-              "based_on": "31ff5c7d63a737bd31656fed865b65bfc1201fc8a73601664c7b48ee2516ebd2",
+              "text": "Lo que falta",
+              "based_on": "d700b1eafa568630b25cca4b1bf4e76b1a07651edfbfd985061973083bc755d6",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Pista da receita",
-              "based_on": "31ff5c7d63a737bd31656fed865b65bfc1201fc8a73601664c7b48ee2516ebd2",
+              "text": "O que falta",
+              "based_on": "d700b1eafa568630b25cca4b1bf4e76b1a07651edfbfd985061973083bc755d6",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Pista da receita",
-              "based_on": "31ff5c7d63a737bd31656fed865b65bfc1201fc8a73601664c7b48ee2516ebd2",
+              "text": "O que falta",
+              "based_on": "d700b1eafa568630b25cca4b1bf4e76b1a07651edfbfd985061973083bc755d6",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Hinweis zum Rezept",
-              "based_on": "31ff5c7d63a737bd31656fed865b65bfc1201fc8a73601664c7b48ee2516ebd2",
+              "text": "Was noch fehlt",
+              "based_on": "d700b1eafa568630b25cca4b1bf4e76b1a07651edfbfd985061973083bc755d6",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Indice pour la recette",
-              "based_on": "31ff5c7d63a737bd31656fed865b65bfc1201fc8a73601664c7b48ee2516ebd2",
+              "text": "Ce qui manque",
+              "based_on": "d700b1eafa568630b25cca4b1bf4e76b1a07651edfbfd985061973083bc755d6",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Wskazówka do przepisu",
-              "based_on": "31ff5c7d63a737bd31656fed865b65bfc1201fc8a73601664c7b48ee2516ebd2",
+              "text": "Czego brakuje",
+              "based_on": "d700b1eafa568630b25cca4b1bf4e76b1a07651edfbfd985061973083bc755d6",
               "status": "ai-draft"
             }
           }
         },
         "tel_overkill.manual.head.locked": {
-          "source": "Recipe locked",
+          "source": "Recipe unknown",
           "context": {
             "meaning": "Heading of the Recipe page while the player has not unlocked the recipe.",
             "location": "overkill_weapons_rp: Weapons Manual (styled form)",
@@ -1006,51 +1006,51 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Recept je zamčený",
-              "based_on": "d9c997c025992d7143f01c24d6351f4fa459841636e03fdfd8e4150635fe7d33",
+              "text": "Neznámý recept",
+              "based_on": "3188dc318568d5cc94633f689797dc69036779f15f9e53c867584029ea250381",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Receta bloqueada",
-              "based_on": "d9c997c025992d7143f01c24d6351f4fa459841636e03fdfd8e4150635fe7d33",
+              "text": "Receta desconocida",
+              "based_on": "3188dc318568d5cc94633f689797dc69036779f15f9e53c867584029ea250381",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Receta bloqueada",
-              "based_on": "d9c997c025992d7143f01c24d6351f4fa459841636e03fdfd8e4150635fe7d33",
+              "text": "Receta desconocida",
+              "based_on": "3188dc318568d5cc94633f689797dc69036779f15f9e53c867584029ea250381",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Receita bloqueada",
-              "based_on": "d9c997c025992d7143f01c24d6351f4fa459841636e03fdfd8e4150635fe7d33",
+              "text": "Receita desconhecida",
+              "based_on": "3188dc318568d5cc94633f689797dc69036779f15f9e53c867584029ea250381",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Receita bloqueada",
-              "based_on": "d9c997c025992d7143f01c24d6351f4fa459841636e03fdfd8e4150635fe7d33",
+              "text": "Receita desconhecida",
+              "based_on": "3188dc318568d5cc94633f689797dc69036779f15f9e53c867584029ea250381",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Rezept gesperrt",
-              "based_on": "d9c997c025992d7143f01c24d6351f4fa459841636e03fdfd8e4150635fe7d33",
+              "text": "Rezept unbekannt",
+              "based_on": "3188dc318568d5cc94633f689797dc69036779f15f9e53c867584029ea250381",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Recette verrouillée",
-              "based_on": "d9c997c025992d7143f01c24d6351f4fa459841636e03fdfd8e4150635fe7d33",
+              "text": "Recette inconnue",
+              "based_on": "3188dc318568d5cc94633f689797dc69036779f15f9e53c867584029ea250381",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Przepis zablokowany",
-              "based_on": "d9c997c025992d7143f01c24d6351f4fa459841636e03fdfd8e4150635fe7d33",
+              "text": "Nieznany przepis",
+              "based_on": "3188dc318568d5cc94633f689797dc69036779f15f9e53c867584029ea250381",
               "status": "ai-draft"
             }
           }
         },
         "tel_overkill.manual.locked": {
-          "source": "You have not unlocked this recipe yet. The clue is on the Blueprint page.",
+          "source": "Nothing to write here yet. First I have to finish the research on the Blueprint page.",
           "context": {
-            "meaning": "Text of the Recipe page while the recipe is locked. 'Blueprint' is the tab side.blueprint.",
+            "meaning": "Text of a locked Recipe page, in the researcher's first person. 'Blueprint' is the name of the other tab.",
             "location": "overkill_weapons_rp: Weapons Manual (styled form)",
             "trigger": "The player opens the Weapons Manual.",
             "tone": "Clear, brief field manual; the clues may tease",
@@ -1060,105 +1060,105 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Tento recept ještě nemáte odemčený. Stopu najdete na stránce Plán.",
-              "based_on": "1bcf67a496565b1a19da40ccdf799aadfcec36b30b31297d000fa9cd69a1d110",
+              "text": "Zatím tu není co psát. Nejdřív musím dokončit výzkum na stránce Plán.",
+              "based_on": "56058bc52588e431a5bb0ca543fbcc9fa8c8b017f75229b1fec2e9ed3bb0dc14",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Aún no has desbloqueado esta receta. La pista está en la página Plano.",
-              "based_on": "1bcf67a496565b1a19da40ccdf799aadfcec36b30b31297d000fa9cd69a1d110",
+              "text": "Aún no hay nada que escribir aquí. Primero tengo que terminar la investigación de la página Plano.",
+              "based_on": "56058bc52588e431a5bb0ca543fbcc9fa8c8b017f75229b1fec2e9ed3bb0dc14",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Aún no has desbloqueado esta receta. La pista está en la página Plano.",
-              "based_on": "1bcf67a496565b1a19da40ccdf799aadfcec36b30b31297d000fa9cd69a1d110",
+              "text": "Aún no hay nada que escribir aquí. Primero tengo que terminar la investigación de la página Plano.",
+              "based_on": "56058bc52588e431a5bb0ca543fbcc9fa8c8b017f75229b1fec2e9ed3bb0dc14",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Ainda não desbloqueaste esta receita. A pista está na página Planta.",
-              "based_on": "1bcf67a496565b1a19da40ccdf799aadfcec36b30b31297d000fa9cd69a1d110",
+              "text": "Ainda não há nada para escrever aqui. Primeiro tenho de terminar a investigação da página Planta.",
+              "based_on": "56058bc52588e431a5bb0ca543fbcc9fa8c8b017f75229b1fec2e9ed3bb0dc14",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Você ainda não desbloqueou esta receita. A pista está na página Projeto.",
-              "based_on": "1bcf67a496565b1a19da40ccdf799aadfcec36b30b31297d000fa9cd69a1d110",
+              "text": "Ainda não há nada para escrever aqui. Primeiro preciso terminar a pesquisa da página Projeto.",
+              "based_on": "56058bc52588e431a5bb0ca543fbcc9fa8c8b017f75229b1fec2e9ed3bb0dc14",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Du hast dieses Rezept noch nicht freigeschaltet. Den Hinweis findest du auf der Seite Bauplan.",
-              "based_on": "1bcf67a496565b1a19da40ccdf799aadfcec36b30b31297d000fa9cd69a1d110",
+              "text": "Hier gibt es noch nichts zu schreiben. Erst muss ich die Forschung auf der Seite Bauplan abschließen.",
+              "based_on": "56058bc52588e431a5bb0ca543fbcc9fa8c8b017f75229b1fec2e9ed3bb0dc14",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Vous n'avez pas encore débloqué cette recette. L'indice se trouve sur la page Plan.",
-              "based_on": "1bcf67a496565b1a19da40ccdf799aadfcec36b30b31297d000fa9cd69a1d110",
+              "text": "Rien à noter ici pour l'instant. Je dois d'abord terminer les recherches de la page Plan.",
+              "based_on": "56058bc52588e431a5bb0ca543fbcc9fa8c8b017f75229b1fec2e9ed3bb0dc14",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Ten przepis nie jest jeszcze odblokowany. Wskazówka jest na stronie Schemat.",
-              "based_on": "1bcf67a496565b1a19da40ccdf799aadfcec36b30b31297d000fa9cd69a1d110",
+              "text": "Na razie nie ma tu czego pisać. Najpierw muszę dokończyć badania ze strony Schemat.",
+              "based_on": "56058bc52588e431a5bb0ca543fbcc9fa8c8b017f75229b1fec2e9ed3bb0dc14",
               "status": "ai-draft"
             }
           }
         },
         "tel_overkill.manual.grenade.about": {
-          "source": "The blast hurts every creature near it, you included.",
+          "source": "A small charge in a metal shell, light enough to throw. It should go off when it lands and hurt everything around it.",
           "context": {
-            "meaning": "Weapons Manual (an in-game guide), Blueprint page of the Grenade: notes panel about 23 characters wide, 13 lines in all.",
+            "meaning": "Weapons Manual, Blueprint page of the Grenade: research notes in the first person, written before the weapon exists. The idea of what it should become. Natural and short, no gendered forms. Panel about 23 characters wide, 13 lines in all.",
             "location": "overkill_weapons_rp: Weapons Manual (styled form)",
             "trigger": "The player opens the Weapons Manual.",
-            "tone": "Clear, brief field manual; the clues may tease",
+            "tone": "A tinkerer thinking on paper: plain, curious, a little dry",
             "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
             "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
           },
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Výbuch zraní všechny tvory poblíž, i vás.",
-              "based_on": "bfdb74ee6e5272db2f6dc26fe5b2f2c9eb15f73e9d33d8d2e3d31abc8e4882d1",
+              "text": "Malá nálož v kovovém plášti, dost lehká na házení. Měla by bouchnout při dopadu a zranit všechno kolem.",
+              "based_on": "534241bd7e4a2a36f5ed81bc51f28fc3803e72452100c36da61829d1ddeec2ac",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "La explosión daña a todas las criaturas cercanas, y a ti también.",
-              "based_on": "bfdb74ee6e5272db2f6dc26fe5b2f2c9eb15f73e9d33d8d2e3d31abc8e4882d1",
+              "text": "Una pequeña carga en una carcasa de metal, ligera para poder lanzarla. Debería estallar al caer y herir a todo lo que haya cerca.",
+              "based_on": "534241bd7e4a2a36f5ed81bc51f28fc3803e72452100c36da61829d1ddeec2ac",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "La explosión daña a todas las criaturas cercanas, y a ti también.",
-              "based_on": "bfdb74ee6e5272db2f6dc26fe5b2f2c9eb15f73e9d33d8d2e3d31abc8e4882d1",
+              "text": "Una pequeña carga en una carcasa de metal, ligera para poder lanzarla. Debería estallar al caer y herir a todo lo que haya cerca.",
+              "based_on": "534241bd7e4a2a36f5ed81bc51f28fc3803e72452100c36da61829d1ddeec2ac",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "A explosão fere todas as criaturas por perto, e a ti também.",
-              "based_on": "bfdb74ee6e5272db2f6dc26fe5b2f2c9eb15f73e9d33d8d2e3d31abc8e4882d1",
+              "text": "Uma pequena carga num invólucro de metal, leve o bastante para atirar. Deverá explodir ao cair e ferir tudo à volta.",
+              "based_on": "534241bd7e4a2a36f5ed81bc51f28fc3803e72452100c36da61829d1ddeec2ac",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "A explosão fere todas as criaturas por perto, e você também.",
-              "based_on": "bfdb74ee6e5272db2f6dc26fe5b2f2c9eb15f73e9d33d8d2e3d31abc8e4882d1",
+              "text": "Uma pequena carga em um invólucro de metal, leve o bastante para arremessar. Deve explodir ao cair e ferir tudo ao redor.",
+              "based_on": "534241bd7e4a2a36f5ed81bc51f28fc3803e72452100c36da61829d1ddeec2ac",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Die Explosion verletzt alle Kreaturen in der Nähe, auch dich.",
-              "based_on": "bfdb74ee6e5272db2f6dc26fe5b2f2c9eb15f73e9d33d8d2e3d31abc8e4882d1",
+              "text": "Eine kleine Ladung in einer Metallhülle, leicht genug zum Werfen. Sie soll beim Aufprall hochgehen und alles ringsum verletzen.",
+              "based_on": "534241bd7e4a2a36f5ed81bc51f28fc3803e72452100c36da61829d1ddeec2ac",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "L'explosion blesse toutes les créatures proches, vous y compris.",
-              "based_on": "bfdb74ee6e5272db2f6dc26fe5b2f2c9eb15f73e9d33d8d2e3d31abc8e4882d1",
+              "text": "Une petite charge dans une coque en métal, assez légère pour être lancée. Elle devrait exploser au sol et blesser tout ce qui l'entoure.",
+              "based_on": "534241bd7e4a2a36f5ed81bc51f28fc3803e72452100c36da61829d1ddeec2ac",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Wybuch rani wszystkie stworzenia w pobliżu, ciebie też.",
-              "based_on": "bfdb74ee6e5272db2f6dc26fe5b2f2c9eb15f73e9d33d8d2e3d31abc8e4882d1",
+              "text": "Mały ładunek w metalowej skorupie, dość lekki, by nim rzucać. Powinien wybuchnąć po upadku i zranić wszystko dookoła.",
+              "based_on": "534241bd7e4a2a36f5ed81bc51f28fc3803e72452100c36da61829d1ddeec2ac",
               "status": "ai-draft"
             }
           }
         },
         "tel_overkill.manual.grenade.use": {
-          "source": "Throw it and keep your distance. It explodes just after it lands.",
+          "source": "Throw it and keep your distance, the blast hurts you too. It goes off just after it lands.",
           "context": {
-            "meaning": "Weapons Manual (an in-game guide), Blueprint page of the Grenade: notes panel about 23 characters wide, 13 lines in all.",
+            "meaning": "Weapons Manual, Recipe page of the Grenade: how to use the finished weapon, under the heading 'How to use'.",
             "location": "overkill_weapons_rp: Weapons Manual (styled form)",
             "trigger": "The player opens the Weapons Manual.",
             "tone": "Clear, brief field manual; the clues may tease",
@@ -1168,159 +1168,159 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Hoďte ho a držte se dál. Vybuchne chvilku po dopadu.",
-              "based_on": "df6fc8a0a0518256eff2165c220bf394146ed7be427b3833ec1dc07f8082e381",
+              "text": "Hoďte ho a držte se dál, výbuch zraní i vás. Bouchne chvilku po dopadu.",
+              "based_on": "78f0b4ae647c379e773cefd94575e1cccb4a8146aa0b8cbaa9a8be103393fee1",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Lánzala y mantén la distancia. Explota justo después de caer.",
-              "based_on": "df6fc8a0a0518256eff2165c220bf394146ed7be427b3833ec1dc07f8082e381",
+              "text": "Lánzala y mantén la distancia: la explosión también te hiere. Estalla justo después de caer.",
+              "based_on": "78f0b4ae647c379e773cefd94575e1cccb4a8146aa0b8cbaa9a8be103393fee1",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Lánzala y mantén la distancia. Explota justo después de caer.",
-              "based_on": "df6fc8a0a0518256eff2165c220bf394146ed7be427b3833ec1dc07f8082e381",
+              "text": "Lánzala y mantén la distancia: la explosión también te hiere. Estalla justo después de caer.",
+              "based_on": "78f0b4ae647c379e773cefd94575e1cccb4a8146aa0b8cbaa9a8be103393fee1",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Atira-a e mantém a distância. Explode logo depois de cair.",
-              "based_on": "df6fc8a0a0518256eff2165c220bf394146ed7be427b3833ec1dc07f8082e381",
+              "text": "Atira-a e mantém a distância: a explosão também te fere. Rebenta logo depois de cair.",
+              "based_on": "78f0b4ae647c379e773cefd94575e1cccb4a8146aa0b8cbaa9a8be103393fee1",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Arremesse e mantenha distância. Ela explode logo depois de cair.",
-              "based_on": "df6fc8a0a0518256eff2165c220bf394146ed7be427b3833ec1dc07f8082e381",
+              "text": "Arremesse e mantenha distância: a explosão também fere você. Ela estoura logo depois de cair.",
+              "based_on": "78f0b4ae647c379e773cefd94575e1cccb4a8146aa0b8cbaa9a8be103393fee1",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Wirf sie und halte Abstand. Sie explodiert kurz nach dem Aufprall.",
-              "based_on": "df6fc8a0a0518256eff2165c220bf394146ed7be427b3833ec1dc07f8082e381",
+              "text": "Wirf sie und halte Abstand, die Explosion verletzt auch dich. Sie geht kurz nach dem Aufprall hoch.",
+              "based_on": "78f0b4ae647c379e773cefd94575e1cccb4a8146aa0b8cbaa9a8be103393fee1",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Lancez-la et gardez vos distances. Elle explose juste après avoir touché le sol.",
-              "based_on": "df6fc8a0a0518256eff2165c220bf394146ed7be427b3833ec1dc07f8082e381",
+              "text": "Lancez-la et gardez vos distances, l'explosion vous blesse aussi. Elle éclate juste après avoir touché le sol.",
+              "based_on": "78f0b4ae647c379e773cefd94575e1cccb4a8146aa0b8cbaa9a8be103393fee1",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Rzuć go i trzymaj się z daleka. Wybucha tuż po upadku.",
-              "based_on": "df6fc8a0a0518256eff2165c220bf394146ed7be427b3833ec1dc07f8082e381",
+              "text": "Rzuć go i trzymaj się z daleka, bo zrani też ciebie. Wybucha tuż po upadku.",
+              "based_on": "78f0b4ae647c379e773cefd94575e1cccb4a8146aa0b8cbaa9a8be103393fee1",
               "status": "ai-draft"
             }
           }
         },
         "tel_overkill.manual.grenade.clue": {
-          "source": "Its charge is a grey powder that Creepers carry.",
+          "source": "Something that explodes. Creepers do it all the time, so whatever they carry inside should work.",
           "context": {
-            "meaning": "Hint at Gunpowder, which unlocks the recipe: do not name the item. Weapons Manual (an in-game guide), Blueprint page of the Grenade: notes panel about 23 characters wide, 13 lines in all.",
+            "meaning": "Hint at Gunpowder, which unlocks the recipe. Weapons Manual, Blueprint page of the Grenade: research notes in the first person, written before the weapon exists. Under the heading 'Still missing': a guess that points toward the item that unlocks the recipe and never names it. Natural and short, no gendered forms. Panel about 23 characters wide, 13 lines in all.",
             "location": "overkill_weapons_rp: Weapons Manual (styled form)",
             "trigger": "The player opens the Weapons Manual.",
-            "tone": "Clear, brief field manual; the clues may tease",
+            "tone": "A tinkerer thinking on paper: plain, curious, a little dry",
             "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
             "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
           },
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Plní se šedým práškem, který u sebe nosí plíživci.",
-              "based_on": "55a01aa8428161f6faf341525039cd4011437d0e9f1536e00925fa6d41ca6527",
+              "text": "Něco, co vybuchuje. Plíživci to umí skvěle, takže by mělo stačit to, co nosí v sobě.",
+              "based_on": "58c3533a7587baf1cfb9d03110a4f0ccbaa73ec7caf3e3fed88062b14434041c",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Su carga es un polvo gris que llevan los creepers.",
-              "based_on": "55a01aa8428161f6faf341525039cd4011437d0e9f1536e00925fa6d41ca6527",
+              "text": "Algo que explote. Los creepers lo hacen sin parar, así que debería servir lo que llevan dentro.",
+              "based_on": "58c3533a7587baf1cfb9d03110a4f0ccbaa73ec7caf3e3fed88062b14434041c",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Su carga es un polvo gris que llevan los creepers.",
-              "based_on": "55a01aa8428161f6faf341525039cd4011437d0e9f1536e00925fa6d41ca6527",
+              "text": "Algo que explote. Los creepers lo hacen todo el tiempo, así que debería servir lo que llevan dentro.",
+              "based_on": "58c3533a7587baf1cfb9d03110a4f0ccbaa73ec7caf3e3fed88062b14434041c",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "A carga é um pó cinzento que os Creepers trazem consigo.",
-              "based_on": "55a01aa8428161f6faf341525039cd4011437d0e9f1536e00925fa6d41ca6527",
+              "text": "Algo que expluda. Os Creepers estão sempre a fazê-lo, por isso o que têm lá dentro deve servir.",
+              "based_on": "58c3533a7587baf1cfb9d03110a4f0ccbaa73ec7caf3e3fed88062b14434041c",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "A carga é um pó cinza que os Creepers carregam.",
-              "based_on": "55a01aa8428161f6faf341525039cd4011437d0e9f1536e00925fa6d41ca6527",
+              "text": "Algo que exploda. Os Creepers fazem isso o tempo todo, então o que eles têm por dentro deve servir.",
+              "based_on": "58c3533a7587baf1cfb9d03110a4f0ccbaa73ec7caf3e3fed88062b14434041c",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Ihre Ladung ist ein graues Pulver, das Creeper bei sich tragen.",
-              "based_on": "55a01aa8428161f6faf341525039cd4011437d0e9f1536e00925fa6d41ca6527",
+              "text": "Etwas, das explodiert. Creeper tun das ständig, also müsste taugen, was in ihnen steckt.",
+              "based_on": "58c3533a7587baf1cfb9d03110a4f0ccbaa73ec7caf3e3fed88062b14434041c",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Sa charge est une poudre grise que transportent les creepers.",
-              "based_on": "55a01aa8428161f6faf341525039cd4011437d0e9f1536e00925fa6d41ca6527",
+              "text": "Quelque chose qui explose. Les creepers font ça sans arrêt : ce qu'ils ont en eux devrait convenir.",
+              "based_on": "58c3533a7587baf1cfb9d03110a4f0ccbaa73ec7caf3e3fed88062b14434041c",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Jego ładunek to szary proszek, który noszą creepery.",
-              "based_on": "55a01aa8428161f6faf341525039cd4011437d0e9f1536e00925fa6d41ca6527",
+              "text": "Coś, co wybucha. Creepery robią to bez przerwy, więc to, co mają w środku, powinno się nadać.",
+              "based_on": "58c3533a7587baf1cfb9d03110a4f0ccbaa73ec7caf3e3fed88062b14434041c",
               "status": "ai-draft"
             }
           }
         },
         "tel_overkill.manual.flamethrower.about": {
-          "source": "A jet of fire that also burns up arrows in flight.",
+          "source": "A gun that throws fire instead of arrows. A tank under the barrel, a wide nozzle, and a small flame to light the jet.",
           "context": {
-            "meaning": "Weapons Manual (an in-game guide), Blueprint page of the Flamethrower: notes panel about 23 characters wide, 13 lines in all.",
+            "meaning": "Weapons Manual, Blueprint page of the Flamethrower: research notes in the first person, written before the weapon exists. The idea of what it should become. Natural and short, no gendered forms. Panel about 23 characters wide, 13 lines in all.",
             "location": "overkill_weapons_rp: Weapons Manual (styled form)",
             "trigger": "The player opens the Weapons Manual.",
-            "tone": "Clear, brief field manual; the clues may tease",
+            "tone": "A tinkerer thinking on paper: plain, curious, a little dry",
             "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
             "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
           },
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Proud ohně, který spálí i letící šípy.",
-              "based_on": "68aa40fd30d2d00e8567328f5be00fea48c4429b5127025d4e1046caa27bfbc9",
+              "text": "Zbraň, která místo šípů chrlí oheň. Nádrž pod hlavní, široká tryska a plamínek, který proud zapálí.",
+              "based_on": "7129883db262e7803a6aa7e801a5dda8928e7c4f392d4b48c0a54cf68a24ddf0",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Un chorro de fuego que también quema las flechas.",
-              "based_on": "68aa40fd30d2d00e8567328f5be00fea48c4429b5127025d4e1046caa27bfbc9",
+              "text": "Un arma que lanza fuego en vez de flechas. Un depósito bajo el cañón, una boquilla ancha y una llamita que prenda el chorro.",
+              "based_on": "7129883db262e7803a6aa7e801a5dda8928e7c4f392d4b48c0a54cf68a24ddf0",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Un chorro de fuego que también quema las flechas.",
-              "based_on": "68aa40fd30d2d00e8567328f5be00fea48c4429b5127025d4e1046caa27bfbc9",
+              "text": "Un arma que lanza fuego en vez de flechas. Un tanque bajo el cañón, una boquilla ancha y una llamita que encienda el chorro.",
+              "based_on": "7129883db262e7803a6aa7e801a5dda8928e7c4f392d4b48c0a54cf68a24ddf0",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Um jato de fogo que também queima as flechas.",
-              "based_on": "68aa40fd30d2d00e8567328f5be00fea48c4429b5127025d4e1046caa27bfbc9",
+              "text": "Uma arma que lança fogo em vez de flechas. Um depósito sob o cano, um bocal largo e uma pequena chama para acender o jato.",
+              "based_on": "7129883db262e7803a6aa7e801a5dda8928e7c4f392d4b48c0a54cf68a24ddf0",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Um jato de fogo que também queima as flechas.",
-              "based_on": "68aa40fd30d2d00e8567328f5be00fea48c4429b5127025d4e1046caa27bfbc9",
+              "text": "Uma arma que lança fogo em vez de flechas. Um tanque sob o cano, um bocal largo e uma pequena chama para acender o jato.",
+              "based_on": "7129883db262e7803a6aa7e801a5dda8928e7c4f392d4b48c0a54cf68a24ddf0",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Ein Feuerstrahl, der auch fliegende Pfeile verbrennt.",
-              "based_on": "68aa40fd30d2d00e8567328f5be00fea48c4429b5127025d4e1046caa27bfbc9",
+              "text": "Eine Waffe, die Feuer statt Pfeile verschießt. Ein Tank unter dem Lauf, eine breite Düse und eine kleine Flamme, die den Strahl entzündet.",
+              "based_on": "7129883db262e7803a6aa7e801a5dda8928e7c4f392d4b48c0a54cf68a24ddf0",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Un jet de feu qui brûle aussi les flèches.",
-              "based_on": "68aa40fd30d2d00e8567328f5be00fea48c4429b5127025d4e1046caa27bfbc9",
+              "text": "Une arme qui crache du feu au lieu de flèches. Un réservoir sous le canon, une buse large et une petite flamme pour allumer le jet.",
+              "based_on": "7129883db262e7803a6aa7e801a5dda8928e7c4f392d4b48c0a54cf68a24ddf0",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Strumień ognia, który spala też strzały w locie.",
-              "based_on": "68aa40fd30d2d00e8567328f5be00fea48c4429b5127025d4e1046caa27bfbc9",
+              "text": "Broń, która zamiast strzał miota ogień. Zbiornik pod lufą, szeroka dysza i mały płomień do zapalania strumienia.",
+              "based_on": "7129883db262e7803a6aa7e801a5dda8928e7c4f392d4b48c0a54cf68a24ddf0",
               "status": "ai-draft"
             }
           }
         },
         "tel_overkill.manual.flamethrower.use": {
-          "source": "Hold the use button to fire, or to refuel an empty tank from a Fuel Can you carry.",
+          "source": "Hold the use button to fire. With an empty tank, hold it to refuel from a Fuel Can you carry.",
           "context": {
-            "meaning": "Weapons Manual (an in-game guide), Blueprint page of the Flamethrower: notes panel about 23 characters wide, 13 lines in all.",
+            "meaning": "Weapons Manual, Recipe page of the Flamethrower: how to use the finished weapon, under the heading 'How to use'.",
             "location": "overkill_weapons_rp: Weapons Manual (styled form)",
             "trigger": "The player opens the Weapons Manual.",
             "tone": "Clear, brief field manual; the clues may tease",
@@ -1331,158 +1331,158 @@
           "translations": {
             "cs_CZ": {
               "text": "Střílí, dokud držíte tlačítko použití. Prázdný se tak doplní z kanystru v inventáři.",
-              "based_on": "57f30343f711cd3e8f05034491c941ac7395801e4cc631bb860ae02573b6cf11",
+              "based_on": "1d3f162b97cd297d7e3c4d94b98de72d2457e5a02c616747cb003f00dc322fa6",
               "status": "ai-draft"
             },
             "es_ES": {
               "text": "Mantén pulsado el botón de usar para disparar o, si está vacío, para recargarlo con un bidón.",
-              "based_on": "57f30343f711cd3e8f05034491c941ac7395801e4cc631bb860ae02573b6cf11",
+              "based_on": "1d3f162b97cd297d7e3c4d94b98de72d2457e5a02c616747cb003f00dc322fa6",
               "status": "ai-draft"
             },
             "es_MX": {
               "text": "Mantén presionado el botón de usar para disparar o, si está vacío, para recargarlo con un bidón.",
-              "based_on": "57f30343f711cd3e8f05034491c941ac7395801e4cc631bb860ae02573b6cf11",
+              "based_on": "1d3f162b97cd297d7e3c4d94b98de72d2457e5a02c616747cb003f00dc322fa6",
               "status": "ai-draft"
             },
             "pt_PT": {
               "text": "Mantém premido o botão de usar para disparar ou, se estiver vazio, para o reabastecer com um jerricã.",
-              "based_on": "57f30343f711cd3e8f05034491c941ac7395801e4cc631bb860ae02573b6cf11",
+              "based_on": "1d3f162b97cd297d7e3c4d94b98de72d2457e5a02c616747cb003f00dc322fa6",
               "status": "ai-draft"
             },
             "pt_BR": {
               "text": "Segure o botão de usar para disparar ou, se estiver vazio, para reabastecê-lo com um galão.",
-              "based_on": "57f30343f711cd3e8f05034491c941ac7395801e4cc631bb860ae02573b6cf11",
+              "based_on": "1d3f162b97cd297d7e3c4d94b98de72d2457e5a02c616747cb003f00dc322fa6",
               "status": "ai-draft"
             },
             "de_DE": {
               "text": "Halte die Benutzen-Taste, um zu feuern oder den leeren Tank aus einem Kanister zu füllen.",
-              "based_on": "57f30343f711cd3e8f05034491c941ac7395801e4cc631bb860ae02573b6cf11",
+              "based_on": "1d3f162b97cd297d7e3c4d94b98de72d2457e5a02c616747cb003f00dc322fa6",
               "status": "ai-draft"
             },
             "fr_FR": {
               "text": "Maintenez le bouton d'utilisation pour tirer ou, à vide, pour le remplir avec un jerrican.",
-              "based_on": "57f30343f711cd3e8f05034491c941ac7395801e4cc631bb860ae02573b6cf11",
+              "based_on": "1d3f162b97cd297d7e3c4d94b98de72d2457e5a02c616747cb003f00dc322fa6",
               "status": "ai-draft"
             },
             "pl_PL": {
               "text": "Przytrzymaj przycisk użycia, aby strzelać lub napełnić pusty zbiornik z kanistra.",
-              "based_on": "57f30343f711cd3e8f05034491c941ac7395801e4cc631bb860ae02573b6cf11",
+              "based_on": "1d3f162b97cd297d7e3c4d94b98de72d2457e5a02c616747cb003f00dc322fa6",
               "status": "ai-draft"
             }
           }
         },
         "tel_overkill.manual.flamethrower.clue": {
-          "source": "Its fuel burns inside a creature of the Nether. Look for its fortress.",
+          "source": "The fuel. Coal is far too weak, it has to burn as hot as a Blaze.",
           "context": {
-            "meaning": "Hint at Blaze Powder, which unlocks the recipe (Blazes live in Nether Fortresses): do not name the item or the mob. Weapons Manual (an in-game guide), Blueprint page of the Flamethrower: notes panel about 23 characters wide, 13 lines in all.",
+            "meaning": "Hint at Blaze Powder, which unlocks the recipe. Weapons Manual, Blueprint page of the Flamethrower: research notes in the first person, written before the weapon exists. Under the heading 'Still missing': a guess that points toward the item that unlocks the recipe and never names it. Natural and short, no gendered forms. Panel about 23 characters wide, 13 lines in all.",
             "location": "overkill_weapons_rp: Weapons Manual (styled form)",
             "trigger": "The player opens the Weapons Manual.",
-            "tone": "Clear, brief field manual; the clues may tease",
+            "tone": "A tinkerer thinking on paper: plain, curious, a little dry",
             "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
             "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
           },
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Jeho palivo hoří v jednom tvorovi z Netheru. Hledejte jeho pevnost.",
-              "based_on": "e164cf484fa3c14a3e5417fbd5d9e9fe8e076c24cfecd969f6a173ce48ee9e8f",
+              "text": "Palivo. Uhlí nestačí, chce to něco, co žhne jako ohnivec.",
+              "based_on": "f9f5ca20e5401dacf3db8dcb5275e72eb532d94e01e6f8804f425779fcb72d8a",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Su combustible arde dentro de una criatura del Inframundo. Busca su fortaleza.",
-              "based_on": "e164cf484fa3c14a3e5417fbd5d9e9fe8e076c24cfecd969f6a173ce48ee9e8f",
+              "text": "El combustible. La hulla es demasiado débil, hace falta algo que arda tanto como un blaze.",
+              "based_on": "f9f5ca20e5401dacf3db8dcb5275e72eb532d94e01e6f8804f425779fcb72d8a",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Su combustible arde dentro de una criatura del Nether. Busca su fortaleza.",
-              "based_on": "e164cf484fa3c14a3e5417fbd5d9e9fe8e076c24cfecd969f6a173ce48ee9e8f",
+              "text": "El combustible. El carbón es demasiado débil, hace falta algo que arda tanto como un blaze.",
+              "based_on": "f9f5ca20e5401dacf3db8dcb5275e72eb532d94e01e6f8804f425779fcb72d8a",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "O combustível arde dentro de uma criatura do Nether. Procura a fortaleza dela.",
-              "based_on": "e164cf484fa3c14a3e5417fbd5d9e9fe8e076c24cfecd969f6a173ce48ee9e8f",
+              "text": "O combustível. O carvão é demasiado fraco, é preciso algo que arda tanto como um Blaze.",
+              "based_on": "f9f5ca20e5401dacf3db8dcb5275e72eb532d94e01e6f8804f425779fcb72d8a",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "O combustível arde dentro de uma criatura do Nether. Procure a fortaleza dela.",
-              "based_on": "e164cf484fa3c14a3e5417fbd5d9e9fe8e076c24cfecd969f6a173ce48ee9e8f",
+              "text": "O combustível. O carvão é fraco demais, preciso de algo que queime tanto quanto uma Chama do Nether.",
+              "based_on": "f9f5ca20e5401dacf3db8dcb5275e72eb532d94e01e6f8804f425779fcb72d8a",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Sein Kraftstoff brennt in einer Kreatur des Nethers. Suche ihre Festung.",
-              "based_on": "e164cf484fa3c14a3e5417fbd5d9e9fe8e076c24cfecd969f6a173ce48ee9e8f",
+              "text": "Der Kraftstoff. Kohle ist viel zu schwach, er muss so heiß brennen wie eine Lohe.",
+              "based_on": "f9f5ca20e5401dacf3db8dcb5275e72eb532d94e01e6f8804f425779fcb72d8a",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Son carburant brûle dans une créature du Nether. Cherchez sa forteresse.",
-              "based_on": "e164cf484fa3c14a3e5417fbd5d9e9fe8e076c24cfecd969f6a173ce48ee9e8f",
+              "text": "Le carburant. Le charbon est bien trop faible, il me faut quelque chose d'aussi brûlant qu'un blaze.",
+              "based_on": "f9f5ca20e5401dacf3db8dcb5275e72eb532d94e01e6f8804f425779fcb72d8a",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Jego paliwo płonie w pewnym stworzeniu z Netheru. Poszukaj jego fortecy.",
-              "based_on": "e164cf484fa3c14a3e5417fbd5d9e9fe8e076c24cfecd969f6a173ce48ee9e8f",
+              "text": "Paliwo. Węgiel jest za słaby, potrzeba czegoś tak gorącego jak płomyk z Netheru.",
+              "based_on": "f9f5ca20e5401dacf3db8dcb5275e72eb532d94e01e6f8804f425779fcb72d8a",
               "status": "ai-draft"
             }
           }
         },
         "tel_overkill.manual.chainsaw.about": {
-          "source": "Cuts wood, leaves and vines, and whoever stands in front.",
+          "source": "An axe is slow. A sharp chain driven by a motor could go through a tree in seconds. Through a Zombie, too.",
           "context": {
-            "meaning": "Weapons Manual (an in-game guide), Blueprint page of the Chainsaw: notes panel about 23 characters wide, 13 lines in all.",
+            "meaning": "Weapons Manual, Blueprint page of the Chainsaw: research notes in the first person, written before the weapon exists. The idea of what it should become. Natural and short, no gendered forms. Panel about 23 characters wide, 13 lines in all.",
             "location": "overkill_weapons_rp: Weapons Manual (styled form)",
             "trigger": "The player opens the Weapons Manual.",
-            "tone": "Clear, brief field manual; the clues may tease",
+            "tone": "A tinkerer thinking on paper: plain, curious, a little dry",
             "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
             "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
           },
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Řeže dřevo, listí a liány. A každého, kdo stojí před ní.",
-              "based_on": "bdfe6d6f6bb782f7d47de4a44e79d99d54c251da80a49cc553389fb504be8b73",
+              "text": "Sekera je pomalá. Ostrý řetěz poháněný motorem by prořízl strom za pár vteřin. A zombie taky.",
+              "based_on": "27c5f03b765a8562aaa6a25914793c97397251df61ba4c43800c0f3d2506ebd8",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Corta madera, hojas y enredaderas, y a quien tenga delante.",
-              "based_on": "bdfe6d6f6bb782f7d47de4a44e79d99d54c251da80a49cc553389fb504be8b73",
+              "text": "El hacha es lenta. Una cadena afilada movida por un motor podría atravesar un árbol en segundos. Y a un zombi también.",
+              "based_on": "27c5f03b765a8562aaa6a25914793c97397251df61ba4c43800c0f3d2506ebd8",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Corta madera, hojas y enredaderas, y a quien tenga delante.",
-              "based_on": "bdfe6d6f6bb782f7d47de4a44e79d99d54c251da80a49cc553389fb504be8b73",
+              "text": "El hacha es lenta. Una cadena afilada movida por un motor podría atravesar un árbol en segundos. Y a un zombi también.",
+              "based_on": "27c5f03b765a8562aaa6a25914793c97397251df61ba4c43800c0f3d2506ebd8",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Corta madeira, folhas e trepadeiras, e quem estiver à frente.",
-              "based_on": "bdfe6d6f6bb782f7d47de4a44e79d99d54c251da80a49cc553389fb504be8b73",
+              "text": "O machado é lento. Uma corrente afiada movida por um motor podia atravessar uma árvore em segundos. E um Morto-Vivo também.",
+              "based_on": "27c5f03b765a8562aaa6a25914793c97397251df61ba4c43800c0f3d2506ebd8",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Corta madeira, folhas e trepadeiras, e quem estiver na frente.",
-              "based_on": "bdfe6d6f6bb782f7d47de4a44e79d99d54c251da80a49cc553389fb504be8b73",
+              "text": "O machado é lento. Uma corrente afiada movida por um motor poderia atravessar uma árvore em segundos. E um Zumbi também.",
+              "based_on": "27c5f03b765a8562aaa6a25914793c97397251df61ba4c43800c0f3d2506ebd8",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Zersägt Holz, Laub und Ranken und jeden, der davorsteht.",
-              "based_on": "bdfe6d6f6bb782f7d47de4a44e79d99d54c251da80a49cc553389fb504be8b73",
+              "text": "Eine Axt ist langsam. Eine scharfe Kette mit Motor käme in Sekunden durch einen Baum. Durch einen Zombie auch.",
+              "based_on": "27c5f03b765a8562aaa6a25914793c97397251df61ba4c43800c0f3d2506ebd8",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Coupe le bois, les feuilles, les lianes et quiconque se tient devant.",
-              "based_on": "bdfe6d6f6bb782f7d47de4a44e79d99d54c251da80a49cc553389fb504be8b73",
+              "text": "Une hache, c'est lent. Une chaîne tranchante et un moteur viendraient à bout d'un arbre en quelques secondes. D'un zombie aussi.",
+              "based_on": "27c5f03b765a8562aaa6a25914793c97397251df61ba4c43800c0f3d2506ebd8",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Tnie drewno, liście i pnącza oraz każdego, kto stoi przed nią.",
-              "based_on": "bdfe6d6f6bb782f7d47de4a44e79d99d54c251da80a49cc553389fb504be8b73",
+              "text": "Siekiera jest powolna. Ostry łańcuch napędzany silnikiem przeciąłby drzewo w kilka sekund. Zombie też.",
+              "based_on": "27c5f03b765a8562aaa6a25914793c97397251df61ba4c43800c0f3d2506ebd8",
               "status": "ai-draft"
             }
           }
         },
         "tel_overkill.manual.chainsaw.use": {
-          "source": "Hold the use button to cut, or to refuel an empty tank from a Fuel Can you carry.",
+          "source": "Hold the use button to cut. With an empty tank, hold it to refuel from a Fuel Can you carry.",
           "context": {
-            "meaning": "Weapons Manual (an in-game guide), Blueprint page of the Chainsaw: notes panel about 23 characters wide, 13 lines in all.",
+            "meaning": "Weapons Manual, Recipe page of the Chainsaw: how to use the finished weapon, under the heading 'How to use'.",
             "location": "overkill_weapons_rp: Weapons Manual (styled form)",
             "trigger": "The player opens the Weapons Manual.",
             "tone": "Clear, brief field manual; the clues may tease",
@@ -1493,158 +1493,158 @@
           "translations": {
             "cs_CZ": {
               "text": "Řeže, dokud držíte tlačítko použití. Prázdná se tak doplní z kanystru v inventáři.",
-              "based_on": "c6b89403d77e34c5fdcc1e4d2a0feb2e0598dd0c5eee6e475c64fa9a10eb7cf1",
+              "based_on": "1d25716683a6afc9e1cbbcb4b52e891865fdbd5317a7cbfe5cafea7790e08c60",
               "status": "ai-draft"
             },
             "es_ES": {
               "text": "Mantén pulsado el botón de usar para cortar o, si está vacía, para recargarla con un bidón.",
-              "based_on": "c6b89403d77e34c5fdcc1e4d2a0feb2e0598dd0c5eee6e475c64fa9a10eb7cf1",
+              "based_on": "1d25716683a6afc9e1cbbcb4b52e891865fdbd5317a7cbfe5cafea7790e08c60",
               "status": "ai-draft"
             },
             "es_MX": {
               "text": "Mantén presionado el botón de usar para cortar o, si está vacía, para recargarla con un bidón.",
-              "based_on": "c6b89403d77e34c5fdcc1e4d2a0feb2e0598dd0c5eee6e475c64fa9a10eb7cf1",
+              "based_on": "1d25716683a6afc9e1cbbcb4b52e891865fdbd5317a7cbfe5cafea7790e08c60",
               "status": "ai-draft"
             },
             "pt_PT": {
               "text": "Mantém premido o botão de usar para cortar ou, se estiver vazia, para a reabastecer com um jerricã.",
-              "based_on": "c6b89403d77e34c5fdcc1e4d2a0feb2e0598dd0c5eee6e475c64fa9a10eb7cf1",
+              "based_on": "1d25716683a6afc9e1cbbcb4b52e891865fdbd5317a7cbfe5cafea7790e08c60",
               "status": "ai-draft"
             },
             "pt_BR": {
               "text": "Segure o botão de usar para cortar ou, se estiver vazia, para reabastecê-la com um galão.",
-              "based_on": "c6b89403d77e34c5fdcc1e4d2a0feb2e0598dd0c5eee6e475c64fa9a10eb7cf1",
+              "based_on": "1d25716683a6afc9e1cbbcb4b52e891865fdbd5317a7cbfe5cafea7790e08c60",
               "status": "ai-draft"
             },
             "de_DE": {
               "text": "Halte die Benutzen-Taste, um zu sägen oder den leeren Tank aus einem Kanister zu füllen.",
-              "based_on": "c6b89403d77e34c5fdcc1e4d2a0feb2e0598dd0c5eee6e475c64fa9a10eb7cf1",
+              "based_on": "1d25716683a6afc9e1cbbcb4b52e891865fdbd5317a7cbfe5cafea7790e08c60",
               "status": "ai-draft"
             },
             "fr_FR": {
               "text": "Maintenez le bouton d'utilisation pour couper ou, à vide, pour la remplir avec un jerrican.",
-              "based_on": "c6b89403d77e34c5fdcc1e4d2a0feb2e0598dd0c5eee6e475c64fa9a10eb7cf1",
+              "based_on": "1d25716683a6afc9e1cbbcb4b52e891865fdbd5317a7cbfe5cafea7790e08c60",
               "status": "ai-draft"
             },
             "pl_PL": {
               "text": "Przytrzymaj przycisk użycia, aby ciąć lub napełnić pusty zbiornik z kanistra.",
-              "based_on": "c6b89403d77e34c5fdcc1e4d2a0feb2e0598dd0c5eee6e475c64fa9a10eb7cf1",
+              "based_on": "1d25716683a6afc9e1cbbcb4b52e891865fdbd5317a7cbfe5cafea7790e08c60",
               "status": "ai-draft"
             }
           }
         },
         "tel_overkill.manual.chainsaw.clue": {
-          "source": "Its engine runs on fire itself. The Nether has a creature made of it.",
+          "source": "Something to drive the motor. If I find a fuel for the Flamethrower, it should work here as well.",
           "context": {
-            "meaning": "Hint at Blaze Powder, which unlocks the recipe: do not name the item or the mob. Weapons Manual (an in-game guide), Blueprint page of the Chainsaw: notes panel about 23 characters wide, 13 lines in all.",
+            "meaning": "Hint at Blaze Powder, which unlocks the recipe. Weapons Manual, Blueprint page of the Chainsaw: research notes in the first person, written before the weapon exists. Under the heading 'Still missing': a guess that points toward the item that unlocks the recipe and never names it. Natural and short, no gendered forms. Panel about 23 characters wide, 13 lines in all.",
             "location": "overkill_weapons_rp: Weapons Manual (styled form)",
             "trigger": "The player opens the Weapons Manual.",
-            "tone": "Clear, brief field manual; the clues may tease",
+            "tone": "A tinkerer thinking on paper: plain, curious, a little dry",
             "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
             "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
           },
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Její motor pohání samotný oheň. V Netheru žije tvor, který je z něj celý.",
-              "based_on": "bca5ccb0aebca34b169cce693d43c3e2374d41f8d858010758915f277da1f60e",
+              "text": "Něco, co roztočí motor. Jestli najdu palivo do plamenometu, mělo by fungovat i tady.",
+              "based_on": "e7642c2faf50b86f578c59048b38229cf13200c280592fce1152df5444482342",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Su motor funciona con fuego puro. En el Inframundo hay una criatura hecha de él.",
-              "based_on": "bca5ccb0aebca34b169cce693d43c3e2374d41f8d858010758915f277da1f60e",
+              "text": "Algo que mueva el motor. Si encuentro un combustible para el lanzallamas, aquí también debería servir.",
+              "based_on": "e7642c2faf50b86f578c59048b38229cf13200c280592fce1152df5444482342",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Su motor funciona con fuego puro. En el Nether hay una criatura hecha de él.",
-              "based_on": "bca5ccb0aebca34b169cce693d43c3e2374d41f8d858010758915f277da1f60e",
+              "text": "Algo que mueva el motor. Si encuentro un combustible para el lanzallamas, aquí también debería servir.",
+              "based_on": "e7642c2faf50b86f578c59048b38229cf13200c280592fce1152df5444482342",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "O motor trabalha com fogo puro. No Nether há uma criatura feita dele.",
-              "based_on": "bca5ccb0aebca34b169cce693d43c3e2374d41f8d858010758915f277da1f60e",
+              "text": "Algo que mova o motor. Se encontrar um combustível para o Lança-chamas, também deve servir aqui.",
+              "based_on": "e7642c2faf50b86f578c59048b38229cf13200c280592fce1152df5444482342",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "O motor funciona com fogo puro. No Nether existe uma criatura feita dele.",
-              "based_on": "bca5ccb0aebca34b169cce693d43c3e2374d41f8d858010758915f277da1f60e",
+              "text": "Algo que mova o motor. Se eu achar um combustível para o Lança-chamas, ele deve servir aqui também.",
+              "based_on": "e7642c2faf50b86f578c59048b38229cf13200c280592fce1152df5444482342",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Ihr Motor läuft mit reinem Feuer. Im Nether lebt eine Kreatur, die daraus besteht.",
-              "based_on": "bca5ccb0aebca34b169cce693d43c3e2374d41f8d858010758915f277da1f60e",
+              "text": "Etwas, das den Motor antreibt. Finde ich Kraftstoff für den Flammenwerfer, müsste er auch hier taugen.",
+              "based_on": "e7642c2faf50b86f578c59048b38229cf13200c280592fce1152df5444482342",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Son moteur tourne au feu pur. Une créature du Nether en est faite.",
-              "based_on": "bca5ccb0aebca34b169cce693d43c3e2374d41f8d858010758915f277da1f60e",
+              "text": "De quoi entraîner le moteur. Si je trouve un carburant pour le lance-flammes, il devrait marcher ici aussi.",
+              "based_on": "e7642c2faf50b86f578c59048b38229cf13200c280592fce1152df5444482342",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Jej silnik napędza sam ogień. W Netherze żyje stworzenie, które się z niego składa.",
-              "based_on": "bca5ccb0aebca34b169cce693d43c3e2374d41f8d858010758915f277da1f60e",
+              "text": "Coś, co napędzi silnik. Jeśli znajdę paliwo do miotacza ognia, powinno zadziałać i tutaj.",
+              "based_on": "e7642c2faf50b86f578c59048b38229cf13200c280592fce1152df5444482342",
               "status": "ai-draft"
             }
           }
         },
         "tel_overkill.manual.fuel_can.about": {
-          "source": "Fuel for the Flamethrower and the Chainsaw.",
+          "source": "The Flamethrower and the Chainsaw will run dry fast. I want to carry spare fuel and refill them on the spot.",
           "context": {
-            "meaning": "Weapons Manual (an in-game guide), Blueprint page of the Fuel Can: notes panel about 23 characters wide, 13 lines in all.",
+            "meaning": "Weapons Manual, Blueprint page of the Fuel Can: research notes in the first person, written before the weapon exists. The idea of what it should become. Natural and short, no gendered forms. Panel about 23 characters wide, 13 lines in all.",
             "location": "overkill_weapons_rp: Weapons Manual (styled form)",
             "trigger": "The player opens the Weapons Manual.",
-            "tone": "Clear, brief field manual; the clues may tease",
+            "tone": "A tinkerer thinking on paper: plain, curious, a little dry",
             "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
             "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
           },
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Palivo do plamenometu a motorové pily.",
-              "based_on": "9afb0b7fe7bfa600c4f1fbd8557c48a76e7651ab9af6d4810d8933728a3491bc",
+              "text": "Plamenomet i motorová pila budou brzy na suchu. Chci s sebou nosit zásobu paliva a doplnit je na místě.",
+              "based_on": "98e96bd9f810ecc0ec755355712c2a2f9c235c20a931414f664969ac31850ea8",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Combustible para el lanzallamas y la motosierra.",
-              "based_on": "9afb0b7fe7bfa600c4f1fbd8557c48a76e7651ab9af6d4810d8933728a3491bc",
+              "text": "El lanzallamas y la motosierra se quedarán secos enseguida. Quiero llevar combustible de reserva y rellenarlos al momento.",
+              "based_on": "98e96bd9f810ecc0ec755355712c2a2f9c235c20a931414f664969ac31850ea8",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Combustible para el lanzallamas y la motosierra.",
-              "based_on": "9afb0b7fe7bfa600c4f1fbd8557c48a76e7651ab9af6d4810d8933728a3491bc",
+              "text": "El lanzallamas y la motosierra se quedarán secos enseguida. Quiero llevar combustible de reserva y rellenarlos al momento.",
+              "based_on": "98e96bd9f810ecc0ec755355712c2a2f9c235c20a931414f664969ac31850ea8",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Combustível para o Lança-chamas e a Motosserra.",
-              "based_on": "9afb0b7fe7bfa600c4f1fbd8557c48a76e7651ab9af6d4810d8933728a3491bc",
+              "text": "O Lança-chamas e a Motosserra vão ficar vazios depressa. Quero levar combustível de reserva e enchê-los na hora.",
+              "based_on": "98e96bd9f810ecc0ec755355712c2a2f9c235c20a931414f664969ac31850ea8",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Combustível para o Lança-chamas e a Motosserra.",
-              "based_on": "9afb0b7fe7bfa600c4f1fbd8557c48a76e7651ab9af6d4810d8933728a3491bc",
+              "text": "O Lança-chamas e a Motosserra vão esvaziar rápido. Quero levar combustível reserva e reabastecer na hora.",
+              "based_on": "98e96bd9f810ecc0ec755355712c2a2f9c235c20a931414f664969ac31850ea8",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Kraftstoff für den Flammenwerfer und die Kettensäge.",
-              "based_on": "9afb0b7fe7bfa600c4f1fbd8557c48a76e7651ab9af6d4810d8933728a3491bc",
+              "text": "Flammenwerfer und Kettensäge werden schnell leer sein. Ich will Kraftstoff dabeihaben und sie unterwegs nachfüllen.",
+              "based_on": "98e96bd9f810ecc0ec755355712c2a2f9c235c20a931414f664969ac31850ea8",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Le carburant du lance-flammes et de la tronçonneuse.",
-              "based_on": "9afb0b7fe7bfa600c4f1fbd8557c48a76e7651ab9af6d4810d8933728a3491bc",
+              "text": "Le lance-flammes et la tronçonneuse seront vite à sec. Je veux emporter du carburant et les remplir sur place.",
+              "based_on": "98e96bd9f810ecc0ec755355712c2a2f9c235c20a931414f664969ac31850ea8",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Paliwo do miotacza ognia i piły łańcuchowej.",
-              "based_on": "9afb0b7fe7bfa600c4f1fbd8557c48a76e7651ab9af6d4810d8933728a3491bc",
+              "text": "Miotacz ognia i piła łańcuchowa szybko się opróżnią. Chcę nosić zapas paliwa i uzupełniać je na miejscu.",
+              "based_on": "98e96bd9f810ecc0ec755355712c2a2f9c235c20a931414f664969ac31850ea8",
               "status": "ai-draft"
             }
           }
         },
         "tel_overkill.manual.fuel_can.use": {
-          "source": "Carry it and hold the use button with an empty weapon, or use the can to fill one in your hotbar.",
+          "source": "Carry it and hold the use button with an empty weapon. Or use the can to fill one in your hotbar.",
           "context": {
-            "meaning": "Weapons Manual (an in-game guide), Blueprint page of the Fuel Can: notes panel about 23 characters wide, 13 lines in all.",
+            "meaning": "Weapons Manual, Recipe page of the Fuel Can: how to use the finished weapon, under the heading 'How to use'.",
             "location": "overkill_weapons_rp: Weapons Manual (styled form)",
             "trigger": "The player opens the Weapons Manual.",
             "tone": "Clear, brief field manual; the clues may tease",
@@ -1655,158 +1655,158 @@
           "translations": {
             "cs_CZ": {
               "text": "Mějte ho u sebe a držte tlačítko použití s prázdnou zbraní. Nebo použijte kanystr a naplňte zbraň v rychlém panelu.",
-              "based_on": "f6311b46f26b3925f9d0468a2a54e3ae4998b3ac508b194ea1fdbc8ea9e0824d",
+              "based_on": "d70bf42e246c94a6c8aa07864a6667813a420195ddd32c7d543aa15d2bc2f424",
               "status": "ai-draft"
             },
             "es_ES": {
               "text": "Llévalo y mantén pulsado el botón de usar con un arma vacía, o usa el bidón para llenar una de tu barra rápida.",
-              "based_on": "f6311b46f26b3925f9d0468a2a54e3ae4998b3ac508b194ea1fdbc8ea9e0824d",
+              "based_on": "d70bf42e246c94a6c8aa07864a6667813a420195ddd32c7d543aa15d2bc2f424",
               "status": "ai-draft"
             },
             "es_MX": {
               "text": "Llévalo y mantén presionado el botón de usar con un arma vacía, o usa el bidón para llenar una de tu barra rápida.",
-              "based_on": "f6311b46f26b3925f9d0468a2a54e3ae4998b3ac508b194ea1fdbc8ea9e0824d",
+              "based_on": "d70bf42e246c94a6c8aa07864a6667813a420195ddd32c7d543aa15d2bc2f424",
               "status": "ai-draft"
             },
             "pt_PT": {
               "text": "Leva-o e mantém premido o botão de usar com uma arma vazia, ou usa o jerricã para encher uma da barra rápida.",
-              "based_on": "f6311b46f26b3925f9d0468a2a54e3ae4998b3ac508b194ea1fdbc8ea9e0824d",
+              "based_on": "d70bf42e246c94a6c8aa07864a6667813a420195ddd32c7d543aa15d2bc2f424",
               "status": "ai-draft"
             },
             "pt_BR": {
               "text": "Leve-o e segure o botão de usar com uma arma vazia, ou use o galão para encher uma da barra rápida.",
-              "based_on": "f6311b46f26b3925f9d0468a2a54e3ae4998b3ac508b194ea1fdbc8ea9e0824d",
+              "based_on": "d70bf42e246c94a6c8aa07864a6667813a420195ddd32c7d543aa15d2bc2f424",
               "status": "ai-draft"
             },
             "de_DE": {
               "text": "Trage ihn bei dir und halte mit leerer Waffe die Benutzen-Taste, oder benutze den Kanister, um eine in der Schnellleiste zu füllen.",
-              "based_on": "f6311b46f26b3925f9d0468a2a54e3ae4998b3ac508b194ea1fdbc8ea9e0824d",
+              "based_on": "d70bf42e246c94a6c8aa07864a6667813a420195ddd32c7d543aa15d2bc2f424",
               "status": "ai-draft"
             },
             "fr_FR": {
               "text": "Gardez-le sur vous et maintenez le bouton d'utilisation avec une arme vide, ou utilisez le jerrican pour en remplir une de la barre d'accès rapide.",
-              "based_on": "f6311b46f26b3925f9d0468a2a54e3ae4998b3ac508b194ea1fdbc8ea9e0824d",
+              "based_on": "d70bf42e246c94a6c8aa07864a6667813a420195ddd32c7d543aa15d2bc2f424",
               "status": "ai-draft"
             },
             "pl_PL": {
               "text": "Noś go i przytrzymaj przycisk użycia z pustą bronią albo użyj kanistra, aby napełnić broń na pasku podręcznym.",
-              "based_on": "f6311b46f26b3925f9d0468a2a54e3ae4998b3ac508b194ea1fdbc8ea9e0824d",
+              "based_on": "d70bf42e246c94a6c8aa07864a6667813a420195ddd32c7d543aa15d2bc2f424",
               "status": "ai-draft"
             }
           }
         },
         "tel_overkill.manual.fuel_can.clue": {
-          "source": "Something a Nether creature drops burns best as powder.",
+          "source": "The fuel itself. A Blaze burns and never goes out. If I could get hold of what feeds its fire and grind it down…",
           "context": {
-            "meaning": "Hint at Blaze Powder (ground from a Blaze Rod), which unlocks the recipe: do not name the items or the mob. Weapons Manual (an in-game guide), Blueprint page of the Fuel Can: notes panel about 23 characters wide, 13 lines in all.",
+            "meaning": "Hint at Blaze Powder, which unlocks the recipe. Weapons Manual, Blueprint page of the Fuel Can: research notes in the first person, written before the weapon exists. Under the heading 'Still missing': a guess that points toward the item that unlocks the recipe and never names it. Natural and short, no gendered forms. Panel about 23 characters wide, 13 lines in all. 'Grind it down' matters: the powder unlocks the recipe, not the rod.",
             "location": "overkill_weapons_rp: Weapons Manual (styled form)",
             "trigger": "The player opens the Weapons Manual.",
-            "tone": "Clear, brief field manual; the clues may tease",
+            "tone": "A tinkerer thinking on paper: plain, curious, a little dry",
             "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
             "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
           },
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Po jednom tvorovi z Netheru zůstává něco, co nejlépe hoří jako prášek.",
-              "based_on": "176071114394e8fb2c0f87a5450c3758627ce6666e2c3060ce65418dbf1fdb01",
+              "text": "Samotné palivo. Ohnivec hoří a nikdy nezhasne. Kdyby se tak dalo získat to, co jeho oheň živí, a rozdrtit to na prášek…",
+              "based_on": "d111c88b6339cfcfcc5242fd4108a700fd388d59d9fb52f0eb3f0bb159e10314",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Algo que suelta una criatura del Inframundo arde mejor en polvo.",
-              "based_on": "176071114394e8fb2c0f87a5450c3758627ce6666e2c3060ce65418dbf1fdb01",
+              "text": "El propio combustible. Un blaze arde y nunca se apaga. Si pudiera conseguir lo que alimenta su fuego y molerlo…",
+              "based_on": "d111c88b6339cfcfcc5242fd4108a700fd388d59d9fb52f0eb3f0bb159e10314",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Algo que suelta una criatura del Nether arde mejor en polvo.",
-              "based_on": "176071114394e8fb2c0f87a5450c3758627ce6666e2c3060ce65418dbf1fdb01",
+              "text": "El propio combustible. Un blaze arde y nunca se apaga. Si pudiera conseguir lo que alimenta su fuego y molerlo…",
+              "based_on": "d111c88b6339cfcfcc5242fd4108a700fd388d59d9fb52f0eb3f0bb159e10314",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Algo que uma criatura do Nether larga arde melhor em pó.",
-              "based_on": "176071114394e8fb2c0f87a5450c3758627ce6666e2c3060ce65418dbf1fdb01",
+              "text": "O próprio combustível. Um Blaze arde e nunca se apaga. Se eu conseguisse o que alimenta esse fogo e o moesse…",
+              "based_on": "d111c88b6339cfcfcc5242fd4108a700fd388d59d9fb52f0eb3f0bb159e10314",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Algo que uma criatura do Nether solta queima melhor em pó.",
-              "based_on": "176071114394e8fb2c0f87a5450c3758627ce6666e2c3060ce65418dbf1fdb01",
+              "text": "O próprio combustível. Uma Chama do Nether queima e nunca se apaga. Se eu conseguisse moer o que alimenta esse fogo…",
+              "based_on": "d111c88b6339cfcfcc5242fd4108a700fd388d59d9fb52f0eb3f0bb159e10314",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Etwas, das eine Kreatur des Nethers fallen lässt, brennt als Pulver am besten.",
-              "based_on": "176071114394e8fb2c0f87a5450c3758627ce6666e2c3060ce65418dbf1fdb01",
+              "text": "Der Kraftstoff selbst. Eine Lohe brennt und erlischt nie. Wenn ich an das käme, was ihr Feuer nährt, und es zermahlen könnte …",
+              "based_on": "d111c88b6339cfcfcc5242fd4108a700fd388d59d9fb52f0eb3f0bb159e10314",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Ce que laisse une créature du Nether brûle mieux en poudre.",
-              "based_on": "176071114394e8fb2c0f87a5450c3758627ce6666e2c3060ce65418dbf1fdb01",
+              "text": "Le carburant lui-même. Un blaze brûle sans jamais s'éteindre. Si je pouvais obtenir ce qui nourrit son feu et le broyer…",
+              "based_on": "d111c88b6339cfcfcc5242fd4108a700fd388d59d9fb52f0eb3f0bb159e10314",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Coś, co upuszcza stworzenie z Netheru, najlepiej płonie jako proszek.",
-              "based_on": "176071114394e8fb2c0f87a5450c3758627ce6666e2c3060ce65418dbf1fdb01",
+              "text": "Samo paliwo. Płomyk z Netheru płonie i nigdy nie gaśnie. Gdyby tak zdobyć to, co podsyca jego ogień, i zemleć na proszek…",
+              "based_on": "d111c88b6339cfcfcc5242fd4108a700fd388d59d9fb52f0eb3f0bb159e10314",
               "status": "ai-draft"
             }
           }
         },
         "tel_overkill.manual.railgun.about": {
-          "source": "Its beam strikes every creature in line until a solid block stops it.",
+          "source": "No arrows, no powder. Two long rails and a strong charge could send a beam through a whole row of mobs.",
           "context": {
-            "meaning": "Weapons Manual (an in-game guide), Blueprint page of the Railgun: notes panel about 23 characters wide, 13 lines in all.",
+            "meaning": "Weapons Manual, Blueprint page of the Railgun: research notes in the first person, written before the weapon exists. The idea of what it should become. Natural and short, no gendered forms. Panel about 23 characters wide, 13 lines in all.",
             "location": "overkill_weapons_rp: Weapons Manual (styled form)",
             "trigger": "The player opens the Weapons Manual.",
-            "tone": "Clear, brief field manual; the clues may tease",
+            "tone": "A tinkerer thinking on paper: plain, curious, a little dry",
             "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
             "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
           },
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Paprsek zasáhne všechny tvory v řadě. Zastaví ho až pevný blok.",
-              "based_on": "4469d71dd3ba56462c5382c0a031f6ad6ee850ca1066b6693a71191e24aa7960",
+              "text": "Žádné šípy, žádný prach. Dvě dlouhé kolejnice a silný výboj by mohly vyslat paprsek skrz celou řadu tvorů.",
+              "based_on": "703c8fef523f60b6c10c9a189cd4e58f4ab3816ee270802305fb4ae821c53634",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Su rayo alcanza a todas las criaturas en línea hasta dar con un bloque sólido.",
-              "based_on": "4469d71dd3ba56462c5382c0a031f6ad6ee850ca1066b6693a71191e24aa7960",
+              "text": "Ni flechas ni pólvora. Dos rieles largos y mucha carga: un rayo que atraviese toda una fila de criaturas.",
+              "based_on": "703c8fef523f60b6c10c9a189cd4e58f4ab3816ee270802305fb4ae821c53634",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Su rayo alcanza a todas las criaturas en línea hasta dar con un bloque sólido.",
-              "based_on": "4469d71dd3ba56462c5382c0a031f6ad6ee850ca1066b6693a71191e24aa7960",
+              "text": "Ni flechas ni pólvora. Dos rieles largos y mucha carga: un rayo que atraviese toda una fila de criaturas.",
+              "based_on": "703c8fef523f60b6c10c9a189cd4e58f4ab3816ee270802305fb4ae821c53634",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "O raio atinge todas as criaturas em linha até bater num bloco sólido.",
-              "based_on": "4469d71dd3ba56462c5382c0a031f6ad6ee850ca1066b6693a71191e24aa7960",
+              "text": "Nem flechas, nem pólvora. Dois trilhos compridos e muita carga: um raio que atravesse uma fila inteira de criaturas.",
+              "based_on": "703c8fef523f60b6c10c9a189cd4e58f4ab3816ee270802305fb4ae821c53634",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "O raio atinge todas as criaturas em linha até bater em um bloco sólido.",
-              "based_on": "4469d71dd3ba56462c5382c0a031f6ad6ee850ca1066b6693a71191e24aa7960",
+              "text": "Nem flechas, nem pólvora. Dois trilhos longos e muita carga: um raio que atravesse uma fila inteira de criaturas.",
+              "based_on": "703c8fef523f60b6c10c9a189cd4e58f4ab3816ee270802305fb4ae821c53634",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Ihr Strahl trifft alle Kreaturen in einer Linie, bis ein fester Block ihn aufhält.",
-              "based_on": "4469d71dd3ba56462c5382c0a031f6ad6ee850ca1066b6693a71191e24aa7960",
+              "text": "Keine Pfeile, kein Pulver. Zwei lange Schienen, viel Ladung und ein Strahl, der durch eine ganze Reihe Kreaturen geht.",
+              "based_on": "703c8fef523f60b6c10c9a189cd4e58f4ab3816ee270802305fb4ae821c53634",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Son rayon frappe toutes les créatures alignées jusqu'à un bloc solide.",
-              "based_on": "4469d71dd3ba56462c5382c0a031f6ad6ee850ca1066b6693a71191e24aa7960",
+              "text": "Ni flèches, ni poudre. Deux longs rails, une forte charge et un rayon qui traverse toute une file de créatures.",
+              "based_on": "703c8fef523f60b6c10c9a189cd4e58f4ab3816ee270802305fb4ae821c53634",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Jego wiązka trafia wszystkie stworzenia w linii, aż zatrzyma ją pełny blok.",
-              "based_on": "4469d71dd3ba56462c5382c0a031f6ad6ee850ca1066b6693a71191e24aa7960",
+              "text": "Bez strzał i bez prochu. Dwie długie szyny i silny ładunek mogłyby posłać wiązkę przez cały rząd stworzeń.",
+              "based_on": "703c8fef523f60b6c10c9a189cd4e58f4ab3816ee270802305fb4ae821c53634",
               "status": "ai-draft"
             }
           }
         },
         "tel_overkill.manual.railgun.use": {
-          "source": "Hold the use button, release when it clicks. A Charging Station reloads it.",
+          "source": "Hold the use button, release it at the click. Reload it in a Charging Station.",
           "context": {
-            "meaning": "Weapons Manual (an in-game guide), Blueprint page of the Railgun: notes panel about 23 characters wide, 13 lines in all.",
+            "meaning": "Weapons Manual, Recipe page of the Railgun: how to use the finished weapon, under the heading 'How to use'.",
             "location": "overkill_weapons_rp: Weapons Manual (styled form)",
             "trigger": "The player opens the Weapons Manual.",
             "tone": "Clear, brief field manual; the clues may tease",
@@ -1817,158 +1817,158 @@
           "translations": {
             "cs_CZ": {
               "text": "Držte tlačítko použití a po cvaknutí pusťte. Střely doplní nabíjecí stanice.",
-              "based_on": "b693060632b65c2daff00888b5cc8e425bafc0247a0914cb703b5458aeb0790d",
+              "based_on": "5086fa050f44ceb9c2fab907deda0e94f0970821ace37bda9d08988e9e2ba8cc",
               "status": "ai-draft"
             },
             "es_ES": {
               "text": "Mantén pulsado el botón de usar y suéltalo al oír el clic. Se recarga en una estación de carga.",
-              "based_on": "b693060632b65c2daff00888b5cc8e425bafc0247a0914cb703b5458aeb0790d",
+              "based_on": "5086fa050f44ceb9c2fab907deda0e94f0970821ace37bda9d08988e9e2ba8cc",
               "status": "ai-draft"
             },
             "es_MX": {
               "text": "Mantén presionado el botón de usar y suéltalo al oír el clic. Se recarga en una estación de carga.",
-              "based_on": "b693060632b65c2daff00888b5cc8e425bafc0247a0914cb703b5458aeb0790d",
+              "based_on": "5086fa050f44ceb9c2fab907deda0e94f0970821ace37bda9d08988e9e2ba8cc",
               "status": "ai-draft"
             },
             "pt_PT": {
               "text": "Mantém premido o botão de usar e larga-o ao ouvires o clique. Recarrega-se numa Estação de carregamento.",
-              "based_on": "b693060632b65c2daff00888b5cc8e425bafc0247a0914cb703b5458aeb0790d",
+              "based_on": "5086fa050f44ceb9c2fab907deda0e94f0970821ace37bda9d08988e9e2ba8cc",
               "status": "ai-draft"
             },
             "pt_BR": {
               "text": "Segure o botão de usar e solte ao ouvir o clique. Recarrega em uma Estação de carregamento.",
-              "based_on": "b693060632b65c2daff00888b5cc8e425bafc0247a0914cb703b5458aeb0790d",
+              "based_on": "5086fa050f44ceb9c2fab907deda0e94f0970821ace37bda9d08988e9e2ba8cc",
               "status": "ai-draft"
             },
             "de_DE": {
               "text": "Halte die Benutzen-Taste und lass beim Klicken los. Die Ladestation lädt sie auf.",
-              "based_on": "b693060632b65c2daff00888b5cc8e425bafc0247a0914cb703b5458aeb0790d",
+              "based_on": "5086fa050f44ceb9c2fab907deda0e94f0970821ace37bda9d08988e9e2ba8cc",
               "status": "ai-draft"
             },
             "fr_FR": {
               "text": "Maintenez le bouton d'utilisation et relâchez au déclic. Une station de recharge lui rend ses tirs.",
-              "based_on": "b693060632b65c2daff00888b5cc8e425bafc0247a0914cb703b5458aeb0790d",
+              "based_on": "5086fa050f44ceb9c2fab907deda0e94f0970821ace37bda9d08988e9e2ba8cc",
               "status": "ai-draft"
             },
             "pl_PL": {
               "text": "Przytrzymaj przycisk użycia i puść po kliknięciu. Strzały uzupełnia stacja ładowania.",
-              "based_on": "b693060632b65c2daff00888b5cc8e425bafc0247a0914cb703b5458aeb0790d",
+              "based_on": "5086fa050f44ceb9c2fab907deda0e94f0970821ace37bda9d08988e9e2ba8cc",
               "status": "ai-draft"
             }
           }
         },
         "tel_overkill.manual.railgun.clue": {
-          "source": "Its lens is cut from a purple crystal that grows in hollow rocks underground.",
+          "source": "A lens for the beam. Glass would crack, diamonds are too small. I need a big clear crystal. It may grow underground, sealed in rock.",
           "context": {
-            "meaning": "Hint at the Amethyst Shard (amethyst geodes), which unlocks the recipe: do not name the item. Weapons Manual (an in-game guide), Blueprint page of the Railgun: notes panel about 23 characters wide, 13 lines in all.",
+            "meaning": "Hint at the Amethyst Shard (amethyst geodes), which unlocks the recipe. Weapons Manual, Blueprint page of the Railgun: research notes in the first person, written before the weapon exists. Under the heading 'Still missing': a guess that points toward the item that unlocks the recipe and never names it. Natural and short, no gendered forms. Panel about 23 characters wide, 13 lines in all.",
             "location": "overkill_weapons_rp: Weapons Manual (styled form)",
             "trigger": "The player opens the Weapons Manual.",
-            "tone": "Clear, brief field manual; the clues may tease",
+            "tone": "A tinkerer thinking on paper: plain, curious, a little dry",
             "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
             "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
           },
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Čočka je z fialového krystalu, který roste v dutých skalách pod zemí.",
-              "based_on": "783acca671f4d1bb6647c068808990e7f52ef615a0186f6a066cbc3bf3c4d7bf",
+              "text": "Čočka pro paprsek. Sklo by prasklo a diamanty jsou moc malé. Potřebuju velký čirý krystal. Možná roste hluboko pod zemí, uzavřený ve skále.",
+              "based_on": "9c51dd1a242f1ad101912b62e9f86c507e2f9ea44426f71f3a5717f5707e510d",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Su lente es de un cristal morado que crece en rocas huecas bajo tierra.",
-              "based_on": "783acca671f4d1bb6647c068808990e7f52ef615a0186f6a066cbc3bf3c4d7bf",
+              "text": "Una lente para el rayo. El cristal se rompe, un diamante es muy pequeño. Necesito una gema grande y clara. Quizá crezca bajo tierra, dentro de la roca.",
+              "based_on": "9c51dd1a242f1ad101912b62e9f86c507e2f9ea44426f71f3a5717f5707e510d",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Su lente es de un cristal morado que crece en rocas huecas bajo tierra.",
-              "based_on": "783acca671f4d1bb6647c068808990e7f52ef615a0186f6a066cbc3bf3c4d7bf",
+              "text": "Una lente para el rayo. El cristal se rompe, un diamante es muy pequeño. Necesito una gema grande y clara. Quizá crezca bajo tierra, dentro de la roca.",
+              "based_on": "9c51dd1a242f1ad101912b62e9f86c507e2f9ea44426f71f3a5717f5707e510d",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "A lente é de um cristal roxo que cresce em rochas ocas debaixo da terra.",
-              "based_on": "783acca671f4d1bb6647c068808990e7f52ef615a0186f6a066cbc3bf3c4d7bf",
+              "text": "Uma lente para o raio. O vidro estalava e os diamantes são pequenos. Preciso de um cristal grande e límpido. Talvez cresça nas profundezas, fechado em rocha.",
+              "based_on": "9c51dd1a242f1ad101912b62e9f86c507e2f9ea44426f71f3a5717f5707e510d",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "A lente é de um cristal roxo que cresce em rochas ocas no subsolo.",
-              "based_on": "783acca671f4d1bb6647c068808990e7f52ef615a0186f6a066cbc3bf3c4d7bf",
+              "text": "Uma lente para o raio. O vidro racharia e os diamantes são pequenos. Preciso de um cristal grande e límpido. Talvez cresça nas profundezas, preso na rocha.",
+              "based_on": "9c51dd1a242f1ad101912b62e9f86c507e2f9ea44426f71f3a5717f5707e510d",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Ihre Linse ist aus einem violetten Kristall, der unter der Erde in hohlem Gestein wächst.",
-              "based_on": "783acca671f4d1bb6647c068808990e7f52ef615a0186f6a066cbc3bf3c4d7bf",
+              "text": "Eine Linse für den Strahl. Glas würde springen, Diamanten sind zu klein. Ich brauche einen großen klaren Kristall. Vielleicht wächst er tief unten, von Gestein umschlossen.",
+              "based_on": "9c51dd1a242f1ad101912b62e9f86c507e2f9ea44426f71f3a5717f5707e510d",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Sa lentille vient d'un cristal violet qui pousse sous terre, dans des roches creuses.",
-              "based_on": "783acca671f4d1bb6647c068808990e7f52ef615a0186f6a066cbc3bf3c4d7bf",
+              "text": "Une lentille pour le rayon. Le verre se fendrait, les diamants sont trop petits. Il faut un grand cristal clair, qui pousse peut-être sous terre, enfermé dans la roche.",
+              "based_on": "9c51dd1a242f1ad101912b62e9f86c507e2f9ea44426f71f3a5717f5707e510d",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Jego soczewka jest z fioletowego kryształu, który rośnie pod ziemią w pustych skałach.",
-              "based_on": "783acca671f4d1bb6647c068808990e7f52ef615a0186f6a066cbc3bf3c4d7bf",
+              "text": "Soczewka dla wiązki. Szkło by pękło, a diamenty są za małe. Potrzebuję dużego, przejrzystego kryształu. Może rośnie głęboko pod ziemią, zamknięty w skale.",
+              "based_on": "9c51dd1a242f1ad101912b62e9f86c507e2f9ea44426f71f3a5717f5707e510d",
               "status": "ai-draft"
             }
           }
         },
         "tel_overkill.manual.charging_station.about": {
-          "source": "Reloads a Railgun shot by shot while you are nearby.",
+          "source": "Sooner or later the Railgun will be empty. I want a block I can lay it on, and let it charge while I work nearby.",
           "context": {
-            "meaning": "Weapons Manual (an in-game guide), Blueprint page of the Charging Station: notes panel about 23 characters wide, 13 lines in all.",
+            "meaning": "Weapons Manual, Blueprint page of the Charging Station: research notes in the first person, written before the weapon exists. The idea of what it should become. Natural and short, no gendered forms. Panel about 23 characters wide, 13 lines in all. It charges only while a player is near.",
             "location": "overkill_weapons_rp: Weapons Manual (styled form)",
             "trigger": "The player opens the Weapons Manual.",
-            "tone": "Clear, brief field manual; the clues may tease",
+            "tone": "A tinkerer thinking on paper: plain, curious, a little dry",
             "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
             "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
           },
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Když jste poblíž, doplňuje railgunu střelu po střele.",
-              "based_on": "d592b7ccdaa4a3c6fb44185d982d52bf7545a00b07ec9688557963cbbeba3916",
+              "text": "Railgun se dřív nebo později vybije. Chci blok, na který ho položím a nechám nabíjet, zatímco pracuju poblíž.",
+              "based_on": "1ea2a52af10285a632c3ff6f98ecf97d038b22790a46365e4403ab48b1196a88",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Recarga un cañón de riel tiro a tiro mientras estás cerca.",
-              "based_on": "d592b7ccdaa4a3c6fb44185d982d52bf7545a00b07ec9688557963cbbeba3916",
+              "text": "Tarde o temprano el cañón de riel se quedará vacío. Quiero un bloque donde dejarlo cargando mientras trabajo cerca.",
+              "based_on": "1ea2a52af10285a632c3ff6f98ecf97d038b22790a46365e4403ab48b1196a88",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Recarga un cañón de riel tiro a tiro mientras estás cerca.",
-              "based_on": "d592b7ccdaa4a3c6fb44185d982d52bf7545a00b07ec9688557963cbbeba3916",
+              "text": "Tarde o temprano el cañón de riel se quedará vacío. Quiero un bloque donde dejarlo cargando mientras trabajo cerca.",
+              "based_on": "1ea2a52af10285a632c3ff6f98ecf97d038b22790a46365e4403ab48b1196a88",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Recarrega um Canhão de trilho tiro a tiro enquanto estiveres por perto.",
-              "based_on": "d592b7ccdaa4a3c6fb44185d982d52bf7545a00b07ec9688557963cbbeba3916",
+              "text": "Mais cedo ou mais tarde, o Canhão de trilho fica vazio. Quero um bloco onde o deixar a carregar enquanto trabalho por perto.",
+              "based_on": "1ea2a52af10285a632c3ff6f98ecf97d038b22790a46365e4403ab48b1196a88",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Recarrega um Canhão de trilho tiro a tiro enquanto você estiver por perto.",
-              "based_on": "d592b7ccdaa4a3c6fb44185d982d52bf7545a00b07ec9688557963cbbeba3916",
+              "text": "Mais cedo ou mais tarde, o Canhão de trilho vai ficar vazio. Quero um bloco onde deixá-lo carregando enquanto trabalho por perto.",
+              "based_on": "1ea2a52af10285a632c3ff6f98ecf97d038b22790a46365e4403ab48b1196a88",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Lädt eine Railgun Schuss für Schuss auf, solange du in der Nähe bist.",
-              "based_on": "d592b7ccdaa4a3c6fb44185d982d52bf7545a00b07ec9688557963cbbeba3916",
+              "text": "Irgendwann ist die Railgun leer. Ich will einen Block, auf dem sie lädt, während ich in der Nähe arbeite.",
+              "based_on": "1ea2a52af10285a632c3ff6f98ecf97d038b22790a46365e4403ab48b1196a88",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Recharge un canon électrique tir après tir tant que vous restez à proximité.",
-              "based_on": "d592b7ccdaa4a3c6fb44185d982d52bf7545a00b07ec9688557963cbbeba3916",
+              "text": "Tôt ou tard, le canon électrique sera vide. Je veux un bloc où le poser et le laisser charger pendant que je travaille à côté.",
+              "based_on": "1ea2a52af10285a632c3ff6f98ecf97d038b22790a46365e4403ab48b1196a88",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Ładuje działo szynowe strzał po strzale, gdy jesteś w pobliżu.",
-              "based_on": "d592b7ccdaa4a3c6fb44185d982d52bf7545a00b07ec9688557963cbbeba3916",
+              "text": "Prędzej czy później działo szynowe będzie puste. Chcę mieć blok, na którym je położę, żeby się ładowało, gdy pracuję obok.",
+              "based_on": "1ea2a52af10285a632c3ff6f98ecf97d038b22790a46365e4403ab48b1196a88",
               "status": "ai-draft"
             }
           }
         },
         "tel_overkill.manual.charging_station.use": {
-          "source": "Use a Railgun on it to put it in, use it again to take it out. Bright green lamp: full.",
+          "source": "Use a Railgun on it to put it in. Use it again to take it out. Bright green lamp: full.",
           "context": {
-            "meaning": "Weapons Manual (an in-game guide), Blueprint page of the Charging Station: notes panel about 23 characters wide, 13 lines in all.",
+            "meaning": "Weapons Manual, Recipe page of the Charging Station: how to use the finished weapon, under the heading 'How to use'.",
             "location": "overkill_weapons_rp: Weapons Manual (styled form)",
             "trigger": "The player opens the Weapons Manual.",
             "tone": "Clear, brief field manual; the clues may tease",
@@ -1979,96 +1979,96 @@
           "translations": {
             "cs_CZ": {
               "text": "Railgun vložíte použitím, dalším ho vyndáte. Plný ohlásí jasně zelená lampa.",
-              "based_on": "c24ab83c30a92ba020c0db203baf498878c93ee4a3b6a04d5ef9aa2e24e460f0",
+              "based_on": "8de00c1ed171941e1922b171d559916fb6b023aaff2f45f9a660e7b07f0a608b",
               "status": "ai-draft"
             },
             "es_ES": {
               "text": "Úsala con un cañón de riel para colocarlo y otra vez para sacarlo. Luz verde brillante: lleno.",
-              "based_on": "c24ab83c30a92ba020c0db203baf498878c93ee4a3b6a04d5ef9aa2e24e460f0",
+              "based_on": "8de00c1ed171941e1922b171d559916fb6b023aaff2f45f9a660e7b07f0a608b",
               "status": "ai-draft"
             },
             "es_MX": {
               "text": "Úsala con un cañón de riel para colocarlo y otra vez para sacarlo. Luz verde brillante: lleno.",
-              "based_on": "c24ab83c30a92ba020c0db203baf498878c93ee4a3b6a04d5ef9aa2e24e460f0",
+              "based_on": "8de00c1ed171941e1922b171d559916fb6b023aaff2f45f9a660e7b07f0a608b",
               "status": "ai-draft"
             },
             "pt_PT": {
               "text": "Usa-a com um Canhão de trilho para o colocar e outra vez para o tirar. Luz verde-viva: cheio.",
-              "based_on": "c24ab83c30a92ba020c0db203baf498878c93ee4a3b6a04d5ef9aa2e24e460f0",
+              "based_on": "8de00c1ed171941e1922b171d559916fb6b023aaff2f45f9a660e7b07f0a608b",
               "status": "ai-draft"
             },
             "pt_BR": {
               "text": "Use-a com um Canhão de trilho para colocá-lo e de novo para retirá-lo. Luz verde brilhante: cheio.",
-              "based_on": "c24ab83c30a92ba020c0db203baf498878c93ee4a3b6a04d5ef9aa2e24e460f0",
+              "based_on": "8de00c1ed171941e1922b171d559916fb6b023aaff2f45f9a660e7b07f0a608b",
               "status": "ai-draft"
             },
             "de_DE": {
               "text": "Benutze sie mit einer Railgun, um diese einzulegen, und noch einmal, um sie herauszunehmen. Hellgrüne Lampe: voll.",
-              "based_on": "c24ab83c30a92ba020c0db203baf498878c93ee4a3b6a04d5ef9aa2e24e460f0",
+              "based_on": "8de00c1ed171941e1922b171d559916fb6b023aaff2f45f9a660e7b07f0a608b",
               "status": "ai-draft"
             },
             "fr_FR": {
               "text": "Utilisez-la avec un canon électrique pour l'y placer, puis à nouveau pour le reprendre. Voyant vert vif : plein.",
-              "based_on": "c24ab83c30a92ba020c0db203baf498878c93ee4a3b6a04d5ef9aa2e24e460f0",
+              "based_on": "8de00c1ed171941e1922b171d559916fb6b023aaff2f45f9a660e7b07f0a608b",
               "status": "ai-draft"
             },
             "pl_PL": {
               "text": "Użyj jej z działem szynowym, aby je włożyć, i ponownie, aby je wyjąć. Jasnozielona lampka: pełne.",
-              "based_on": "c24ab83c30a92ba020c0db203baf498878c93ee4a3b6a04d5ef9aa2e24e460f0",
+              "based_on": "8de00c1ed171941e1922b171d559916fb6b023aaff2f45f9a660e7b07f0a608b",
               "status": "ai-draft"
             }
           }
         },
         "tel_overkill.manual.charging_station.clue": {
-          "source": "It stores power in the same purple crystal as the Railgun's lens.",
+          "source": "Something to store all that power. If a crystal can carry the beam of the Railgun, a whole block of it might hold the charge.",
           "context": {
-            "meaning": "Hint at the Amethyst Shard, which unlocks the recipe: do not name the item. Weapons Manual (an in-game guide), Blueprint page of the Charging Station: notes panel about 23 characters wide, 13 lines in all.",
+            "meaning": "Hint at the Amethyst Shard, which unlocks the recipe. Weapons Manual, Blueprint page of the Charging Station: research notes in the first person, written before the weapon exists. Under the heading 'Still missing': a guess that points toward the item that unlocks the recipe and never names it. Natural and short, no gendered forms. Panel about 23 characters wide, 13 lines in all.",
             "location": "overkill_weapons_rp: Weapons Manual (styled form)",
             "trigger": "The player opens the Weapons Manual.",
-            "tone": "Clear, brief field manual; the clues may tease",
+            "tone": "A tinkerer thinking on paper: plain, curious, a little dry",
             "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
             "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
           },
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Energii ukládá do stejného fialového krystalu, jaký je v čočce railgunu.",
-              "based_on": "cef154198b26fc99253a2c1817fb61b4208928952e7a5cb1d7570172c7becf91",
+              "text": "Něco, co tolik energie uchová. Jestli krystal zvládne paprsek railgunu, celý blok by ji mohl udržet.",
+              "based_on": "b0ed1521cc74a3ff6981d96770dc448a358c46ceba38fe17ccec74b4a8780df2",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Guarda la energía en el mismo cristal morado que la lente del cañón de riel.",
-              "based_on": "cef154198b26fc99253a2c1817fb61b4208928952e7a5cb1d7570172c7becf91",
+              "text": "Algo que almacene tanta energía. Si una gema puede con el rayo del cañón de riel, un bloque entero quizá guarde la carga.",
+              "based_on": "b0ed1521cc74a3ff6981d96770dc448a358c46ceba38fe17ccec74b4a8780df2",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Guarda la energía en el mismo cristal morado que la lente del cañón de riel.",
-              "based_on": "cef154198b26fc99253a2c1817fb61b4208928952e7a5cb1d7570172c7becf91",
+              "text": "Algo que almacene tanta energía. Si una gema puede con el rayo del cañón de riel, un bloque entero quizá guarde la carga.",
+              "based_on": "b0ed1521cc74a3ff6981d96770dc448a358c46ceba38fe17ccec74b4a8780df2",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Guarda a energia no mesmo cristal roxo da lente do Canhão de trilho.",
-              "based_on": "cef154198b26fc99253a2c1817fb61b4208928952e7a5cb1d7570172c7becf91",
+              "text": "Algo que guarde tanta energia. Se um cristal aguenta o raio do Canhão de trilho, um bloco inteiro talvez guarde a carga.",
+              "based_on": "b0ed1521cc74a3ff6981d96770dc448a358c46ceba38fe17ccec74b4a8780df2",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Guarda a energia no mesmo cristal roxo da lente do Canhão de trilho.",
-              "based_on": "cef154198b26fc99253a2c1817fb61b4208928952e7a5cb1d7570172c7becf91",
+              "text": "Algo que guarde tanta energia. Se um cristal aguenta o raio do Canhão de trilho, um bloco inteiro talvez guarde a carga.",
+              "based_on": "b0ed1521cc74a3ff6981d96770dc448a358c46ceba38fe17ccec74b4a8780df2",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Sie speichert Energie im selben violetten Kristall wie die Linse der Railgun.",
-              "based_on": "cef154198b26fc99253a2c1817fb61b4208928952e7a5cb1d7570172c7becf91",
+              "text": "Etwas, das so viel Energie speichert. Wenn ein Kristall den Strahl der Railgun aushält, könnte ein ganzer Block davon die Ladung halten.",
+              "based_on": "b0ed1521cc74a3ff6981d96770dc448a358c46ceba38fe17ccec74b4a8780df2",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Elle stocke l'énergie dans le même cristal violet que la lentille du canon électrique.",
-              "based_on": "cef154198b26fc99253a2c1817fb61b4208928952e7a5cb1d7570172c7becf91",
+              "text": "De quoi stocker toute cette énergie. Si un cristal supporte le rayon du canon électrique, un bloc entier pourrait garder la charge.",
+              "based_on": "b0ed1521cc74a3ff6981d96770dc448a358c46ceba38fe17ccec74b4a8780df2",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Gromadzi energię w tym samym fioletowym krysztale co soczewka działa szynowego.",
-              "based_on": "cef154198b26fc99253a2c1817fb61b4208928952e7a5cb1d7570172c7becf91",
+              "text": "Coś, co zmagazynuje tyle energii. Skoro kryształ wytrzyma wiązkę działa szynowego, cały jego blok mógłby utrzymać ładunek.",
+              "based_on": "b0ed1521cc74a3ff6981d96770dc448a358c46ceba38fe17ccec74b4a8780df2",
               "status": "ai-draft"
             }
           }

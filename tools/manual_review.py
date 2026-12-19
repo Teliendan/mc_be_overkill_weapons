@@ -81,13 +81,13 @@ def notes(row, recipe, T, locked):
     """[(heading?, text)] as manual.js notesText builds them (settings at their defaults)."""
     K = spec.KEY
     if not recipe:
-        return [(0, T(row["about"])), (1, T(K + "head.clue")), (0, T(row["clue"]))]
+        return [(0, T(row["about"])), (0, ""), (1, T(K + "head.clue")), (0, T(row["clue"]))]
     if locked:
         return [(1, T(K + "head.locked")), (0, T(K + "locked"))]
     manifest = json.loads((mm.MOD / "overkill_weapons_bp/manifest.json").read_text(encoding="utf-8"))
     default = {s["name"]: s["default"] for s in manifest["settings"] if "name" in s}
     stat = lambda s: T(s["key"] + (".on" if default[s["setting"]] else ".off") if "setting" in s else s["key"], s["args"])
-    return [(0, stat(s)) for s in row["stats"]] + [(1, T(K + "head.use")), (0, T(row["use"]))]
+    return [(0, stat(s)) for s in row["stats"]] + [(0, ""), (1, T(K + "head.use")), (0, T(row["use"]))]
 
 
 def wrap(parts):
