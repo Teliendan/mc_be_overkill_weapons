@@ -2,6 +2,19 @@
 
 Player-facing changes of each published release, newest first.
 
+## 0.13.0 (2026-12-20)
+
+### New
+
+- **Grenade Launcher**: Fires your Grenades much further than you can throw them. Hold use for a second until it clicks to load one, then press use again to fire. Crafted from Iron Ingots, a Crossbow, two Breeze Rods and a Gold Ingot; the recipe unlocks when you pick up a Breeze Rod.
+- **Overkill Weapons Research Log**: A handheld guide with a blueprint and a clue for each weapon; its recipe and numbers appear once you unlock the recipe. Every player gets one on joining a world with the add-on on; more are crafted from a Glass Pane and Gunpowder. A world setting shows everything from the start.
+
+### Changed
+
+- **Flamethrower**: Now as big in your hands as the Railgun: a dark steel body, a vented heat shield over the barrel and a valve on the fuel tank, with a matching icon. Its recipe now also needs two Blaze Rods and a Gold Ingot trigger instead of the Copper Ingot, laid out in the shape of the gun with the Fuel Can as its tank. Refuelling costs the same.
+- **Chainsaw**: Its recipe now also needs two Diamonds, so its price fits its power, and its ingredients go into the crafting grid in the shape of the saw. The cutting teeth on its chain now gleam diamond to match, and its handles are dark steel like the other weapons. Refuelling costs the same as before.
+- **Railgun**: Its ingredients now go into the crafting grid in the shape of the gun. The ingredients themselves are the same.
+
 ## 0.12.0 (2026-12-17)
 
 > ⚠ Changes marked ⚠ change or remove content in existing worlds. Back up your worlds first.
