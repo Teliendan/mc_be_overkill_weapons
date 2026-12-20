@@ -1,6 +1,6 @@
 # Overkill Weapon Pack for Minecraft Bedrock
 
-A grenade, a flamethrower, a chainsaw and a railgun, with a Fuel Can and a Charging Station to keep them running. The grenade hurts every creature around the blast, the flamethrower's burning fuel sets fire like Flint and Steel, the chainsaw cuts a log in a third of a second and the railgun's charged beam strikes distant enemies, down a long hall up to 64 blocks away. They follow the game's own rules, so fire spreads, cut blocks drop and kills count the way vanilla does.
+A grenade and a launcher to fire it far, a flamethrower, a chainsaw and a railgun, with a Fuel Can and a Charging Station to keep them running. The grenade hurts every creature around the blast, the flamethrower's burning fuel sets fire like Flint and Steel, the chainsaw cuts a log in a third of a second and the railgun's charged beam strikes distant enemies, down a long hall up to 64 blocks away. They follow the game's own rules, so fire spreads, cut blocks drop and kills count the way vanilla does.
 
 > **Status: Stable, in development.** Safe to play in your worlds, and new features are still on the way. Download: [Releases page](https://github.com/Teliendan/mc_be_overkill_weapons/releases).
 
