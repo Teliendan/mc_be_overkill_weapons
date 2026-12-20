@@ -43,5 +43,7 @@ All weapons are drawn in the side-view grid of `make_weapon_icons.py` (shared ra
   2.2 blocks, owner's note: wider and longer); gunmetal handles and a bar one iron step darker (2026-12-20). The icon and the held frames come from one description (`CHAINSAW`); held frames have protruding
   cutters, the icon none (noise at 1x). Every fourth chain link is a diamond cutter (vanilla diamond-tool ramp; the recipe's
   diamond teeth), the other links iron.
-- Pack icon: rejected the three weapons in a V or an X with the grenade (they merged into one tangle at 32 px).
+- Pack icon: the Flamethrower firing, from its 32x32 held sprite (kept 2026-12-20). Rejected: the three weapons in a V or an X with the
+  grenade (one tangle at 32 px); the Railgun firing (thin beam, dark gun on a dark ground); the Flamethrower and Railgun crossed (read,
+  but busier than one weapon); the Grenade Launcher with a grenade in flight (its faint trail leaves the grenade floating).
 - Particles are original pixel art; density on the tablet is part of the tablet check ([TODO.md](TODO.md)).
