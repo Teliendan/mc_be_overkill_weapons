@@ -12,7 +12,6 @@ Release blockers: none known. No open build work except the owner's deferred enc
 | Multiplayer sounds | A second player hears the weapon sounds at the user's head (3D ids), not the user's `.self` twins ([AUDIO.md](AUDIO.md)) | One player only so far |
 | Not yet seen | Grenade going off in the jet; Frostbite ice balls and llama spit burning; fire-immune mobs ignoring the flame; leaves, cobwebs, vines dropping what a bare hand gets; the wet-sponge steam puff; the pour sound at definition volume 2.0 | Offline or by-ear only |
 | Weapons Manual | Layout, tapping the tabs and scrolling on the tablet | Everything else seen in game on PC ([MANUAL.md](MANUAL.md)) |
-| Grenade Launcher | Switch at the click (no shot while still held), loading motion, sounds, icon green, range: [grenade_launcher.md](design/grenade_launcher.md) section 8 | Core confirmed in game; second pass not seen |
 | Charging Station note block | Place a note block on top: iron xylophone | Not heard yet ([railgun.md](design/railgun.md)) |
 
 ## Known issues and limits

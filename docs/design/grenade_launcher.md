@@ -1,6 +1,6 @@
 # Grenade Launcher: design
 
-Design accepted by the owner; built, not yet seen in game ([TODO.md](../TODO.md)). Labels as in [weapons.md](weapons.md): **[in game]**, **[D]** documented, **[A]** assumed.
+Accepted by the owner and confirmed in game. Labels as in [weapons.md](weapons.md): **[in game]**, **[D]** documented, **[A]** assumed.
 Range numbers come from a flight model (drag 0.99 per tick [A]), never measured: tune in game.
 
 ## 1. Role
@@ -78,10 +78,8 @@ ammo, mob use (Pillagers), dispenser use of the launcher (dispensers fire Grenad
 
 ## 8. In game
 
-Confirmed by the owner: loading and firing, kills with XP and player-kill drops, friendly fire, the block damage setting, the loaded
-launcher dropped and picked up, holding after a shot loads again (accepted). Range: not judged yet (speed 1.8, about 30 blocks level).
-
-Open: the switch at the click with the button still down (the latch: no shot until the button is let go), the loading motion, the new
-sounds, the greener Grenade in the loaded icon.
+Confirmed by the owner: loading with the switch at the click (no shot while still held), the loading motion, the sounds, the green
+Grenade in the loaded icon, firing, kills with XP and player-kill drops, friendly fire, the block damage setting, the loaded launcher
+dropped and picked up, holding after a shot loads again (accepted). Range never measured: speed 1.8 kept; next to try 2.5 if it feels short.
 
 Tests: suite `launcher` (`tests/launcher_rules.mjs`, `tests/launcher_glue.mjs`); `tests/blast_damage.mjs` covers the owner fallback.

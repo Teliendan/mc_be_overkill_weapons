@@ -73,4 +73,4 @@ and rings), almost no noise, no sampled audio: `railgun_charge_0..3`, `ready`, `
 `tel_overkill.launcher.load_start` / `load_middle` / `loaded` = vanilla iron trapdoor `open1-4` (pitch 1.4, volume 0.6: the breech opens), vault
 `insert` (pitch 0.9: the Grenade goes in), `random/click` (pitch 1.3: it latches) at the press, 0.5 s and 1 s. The crossbow's loading sounds were
 tried and sounded wrong for a gun with no string (owner); `tel_overkill.launcher.fire` = vanilla wind charge `wind_burst1-3` at pitch 0.8 (the Breeze Rod's gust). Each has its `.self` twin; distance 4-24.
-Empty launcher without a Grenade: `random.click`; firing under water: the shared fizz. Not heard in game yet.
+Empty launcher without a Grenade: `random.click`; firing under water: the shared fizz. Accepted in game.

@@ -6,7 +6,7 @@ The Chainsaw also swaps four running-chain frames; the Railgun swaps `railgun_ch
 `textures/tel/overkill/<item>.png`. Method and solver: `bedrock-items` `attachables.md` (first-person aiming); the rules of hold-use items: `hold-use-items.md`.
 The Grenade Launcher uses the Railgun's grip cell (11, 29), sprite line and rest pose, but does not aim: while loading (`variable.load`, 0-1 over 20 ticks)
 it tips by `sin(load * 180)` (first person x +25, z -10, down 1.5 px; third person x +30) with a jolt at half time, then the item switch to the loaded
-launcher ends the use [in game: the owner prefers the switch at the click to a sprite change at release]. Motion not seen in game.
+launcher ends the use [in game, accepted by the owner].
 Accepted by the owner [in game]: Flamethrower and Chainsaw aim ("You nailed it!"), Railgun aim ("perfect").
 
 ## Files (RP unless noted)
