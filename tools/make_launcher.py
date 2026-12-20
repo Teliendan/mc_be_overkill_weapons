@@ -29,11 +29,14 @@ mw.RAMPS['breeze'] = ['#2f527f', '#576c9d', '#7a82c4', '#b5a5ca']
 # The icon's window is too small for the olive to read against the gunmetal: a brighter green there (owner).
 mw.RAMPS['grenade_lit'] = ['#38592a', '#578a33', '#7cb340', '#a5d95c']
 mw.RIM.update({'olive': None, 'breeze': (0, 0), 'grenade_lit': None})
-mw.SIDE_KEY.update({
+NEW_KEYS = {
     **{ch: ('grenade_lit', i) for i, ch in enumerate('RZ%&')},
-    **{ch: ('olive', i) for i, ch in enumerate('BCDEI', start=1)},
+    **{ch: ('olive', i) for i, ch in enumerate(';:?@I', start=1)},
     **{ch: ('breeze', i) for i, ch in enumerate('789+')},
-})
+}
+# SIDE_KEY is shared by every drawing (tools/blueprint.py imports all generators): a key taken twice repaints the other weapon.
+assert not set(NEW_KEYS) & set(mw.SIDE_KEY), f'keys already taken: {sorted(set(NEW_KEYS) & set(mw.SIDE_KEY))}'
+mw.SIDE_KEY.update(NEW_KEYS)
 
 STATES = ('empty', 'loaded')
 ICON_TEX = {'empty': 'tel/overkill/grenade_launcher', 'loaded': 'tel/overkill/grenade_launcher_loaded'}
@@ -41,7 +44,7 @@ HELD_TEX = {'empty': 'tel/overkill/attachables/grenade_launcher', 'loaded': 'tel
 
 # ------------------------------------------------------------------------------------------------- held (32x32) grid
 # Rows across the gun, columns rear (left) to muzzle (right). Iron a..g, copper 0..6, gunmetal S..Y, wood w..z, gold h i j o,
-# breeze 7 8 9 +, olive B C D E I; '.' empty. The window cells (W_ROWS x W_COLS) are written by `held_grid`.
+# breeze 7 8 9 +, olive ; : ? @ I; '.' empty. The window cells (W_ROWS x W_COLS) are written by `held_grid`.
 HELD = [
     #         1111111111222222222233
     #1234567890123456789012345678901
@@ -80,7 +83,7 @@ W_COLS = range(6, 11)
 # The window, row by row: empty = the dark chamber; loaded = the Grenade's olive body, its brass cap toward the muzzle.
 WINDOW = {
     'empty': ['STTTS', 'STTTS', 'SSSSS', 'SSSSS', 'SSSSS'],
-    'loaded': ['SCDDh', 'CDEEi', 'CDEDi', 'BCDCh', 'SBCBS'],
+    'loaded': ['S:??h', ':?@@i', ':?@?i', ';:?:h', 'S;:;S'],
 }
 GRIP = (24, 7)
 
