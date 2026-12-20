@@ -51,7 +51,7 @@ TNT is no yardstick: its price is for breaking blocks.
 |---|---|---|---|---|
 | Grenade | 3.1 each | 43 at the centre, 33 at 1 block, 17 at 3; 0.5 s cooldown | all within 6 | creepers |
 | Fuel Can | 4.0 = 60 s of either weapon | | | copper, blazes |
-| Flamethrower | 17.6 with its can | 14 + burning | 8 | Nether fortress |
+| Flamethrower | 20.8 with its can | 14 + burning | 8 | Nether fortress |
 | Chainsaw | 28.4 with its can | 16 | 4, and an axe | fortress, diamonds |
 | Railgun | 28.9 = 20 shots | 15, as 30 per 2 s | 10 in a line, 64 blocks | diamonds, geode |
 | Grenade Launcher | 32.5, then 3.1 a shot | 29 at the centre, one shot per 1.5 s | all within 6, about 65 blocks | Trial Chambers |
@@ -60,7 +60,7 @@ TNT is no yardstick: its price is for breaking blocks.
 Decisions (owner):
 
 - **Grenade stays cheap**: it is meant to be used, and Gunpowder is the annoying part. Balance it by fire rate, not by price.
-- **Flamethrower: 2 Blaze Rods, no diamond.** Below the Chainsaw because fire-immune mobs (Blaze, Ghast, Wither Skeleton, Magma
+- **Flamethrower: 2 Blaze Rods and a gold trigger, no diamond.** Below the Chainsaw because fire-immune mobs (Blaze, Ghast, Wither Skeleton, Magma
   Cube) ignore it. A Block of Copper is too big and heavy for it.
 - **Chainsaw: 2 Diamonds**, the tipped chain. One target as a plain Diamond Sword, stronger in a crowd.
 - **Not every weapon needs diamonds**: diamond-level power needs a diamond-level price, and each weapon should send the player
@@ -74,7 +74,7 @@ Decisions (owner):
 ## 4. Rules for a recipe
 
 - **Crafting new must cost clearly more than refilling.** A weapon recipe ignores its can's fuel, so a nearly empty can plus the
-  other parts is a full tank: those parts (Flamethrower 13.6, Chainsaw 24.4) must stay well above a Fuel Can (4.0).
+  other parts is a full tank: those parts (Flamethrower 16.8, Chainsaw 24.4) must stay well above a Fuel Can (4.0).
 - Count the parts inside parts (the can, Flint and Steel, Spyglass, Iron Chain).
 - Ask for a material that has a visible job in the weapon.
 - **The grid is the weapon's side view, muzzle right** (owner): barrel or rails to the right, the mechanism at the rear, a gun's gold

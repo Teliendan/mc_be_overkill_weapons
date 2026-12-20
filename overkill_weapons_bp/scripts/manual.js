@@ -1,4 +1,4 @@
-// Weapons Manual (docs/MANUAL.md): two pages per weapon. The Blueprint page is the plan: the idea and what is still
+// Research Log (docs/MANUAL.md): two pages per weapon. The Blueprint page is the plan: the idea and what is still
 // missing, a hint at what unlocks the recipe. The Recipe page (recipe, stats, use) stays locked until it is unlocked.
 // One styled ActionFormData carries every page; the RP's ui/server_form.json (tools/make_manual.py) draws it and
 // switches pages with UI-only toggles, so reading never closes the form. A copy of the page the reader left follows the
@@ -10,12 +10,12 @@ import { ItemStack, system, world } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
 import { LOCK, RECIPE, RECIPE_LOCKED, WEAPONS } from "./manual_pages.js";
 
-export const MANUAL_ITEM = "tel_overkill:weapons_manual";
+export const MANUAL_ITEM = "tel_overkill:research_log";
 // World setting, off by default: every Recipe page is open from the start.
-export const FULL_SETTING = "tel_overkill:full_manual";
-export const UNLOCKED_PROPERTY = "tel_overkill:manual_unlocked"; // weapon ids, comma separated
-export const PAGE_PROPERTY = "tel_overkill:manual_page"; // "<weapon>/blueprint" or "<weapon>/recipe"
-export const GIVEN_PROPERTY = "tel_overkill:manual_given";
+export const FULL_SETTING = "tel_overkill:full_research_log";
+export const UNLOCKED_PROPERTY = "tel_overkill:research_log_unlocked"; // weapon ids, comma separated
+export const PAGE_PROPERTY = "tel_overkill:research_log_page"; // "<weapon>/blueprint" or "<weapon>/recipe"
+export const GIVEN_PROPERTY = "tel_overkill:research_log_given";
 export const BUTTONS_PER_PAGE = 14;
 const BUSY_RETRIES = 20;
 const BUSY_WAIT_TICKS = 5;

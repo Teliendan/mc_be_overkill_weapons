@@ -45,7 +45,7 @@
     },
     {
       "pattern": "overkill_weapons_bp/scripts/manual*.js",
-      "featureId": "tel_overkill:weapons_manual"
+      "featureId": "tel_overkill:research_log"
     },
     {
       "pattern": "overkill_weapons_bp/scripts/launcher*.js",
@@ -167,9 +167,9 @@
       "behaviorId": "tel_overkill:flamethrower/setting"
     },
     {
-      "name": "tel_overkill:full_manual",
-      "featureId": "tel_overkill:weapons_manual",
-      "behaviorId": "tel_overkill:weapons_manual/setting"
+      "name": "tel_overkill:full_research_log",
+      "featureId": "tel_overkill:research_log",
+      "behaviorId": "tel_overkill:research_log/setting"
     }
   ],
   "inventoryItems": {

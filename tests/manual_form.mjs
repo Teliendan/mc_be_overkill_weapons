@@ -1,4 +1,4 @@
-// Weapons Manual (manual.js) on the mock server: the form's entries match the generated layout, every tab leads to the
+// Research Log (manual.js) on the mock server: the form's entries match the generated layout, every tab leads to the
 // right page, recipes open with their unlock item, the setting and Creative open all, Close keeps the page, one gift.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";

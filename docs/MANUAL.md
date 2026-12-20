@@ -1,6 +1,6 @@
-# Overkill Weapons Manual
+# Overkill Weapons Research Log
 
-A handheld guide (`tel_overkill:weapons_manual`) with two pages for each of the six items, reached by six tabs on the left
+A handheld guide (`tel_overkill:research_log`) with two pages for each of the six items, reached by six tabs on the left
 (weapon) and two under the screen (page):
 
 | Page | Shows |
@@ -10,18 +10,18 @@ A handheld guide (`tel_overkill:weapons_manual`) with two pages for each of the 
 
 ## Getting it (owner)
 
-- One per player on the first join with the add-on on, also in existing worlds (`tel_overkill:manual_given`; at the feet if
+- One per player on the first join with the add-on on, also in existing worlds (`tel_overkill:research_log_given`; at the feet if
   the inventory is full).
 - Recipe: Glass Pane above Gunpowder, unlocked by Gunpowder.
 
 ## When a Recipe page opens
 
-- **World setting `tel_overkill:full_manual`** "Weapons Manual shows all recipes from the start", off by default: on = every
+- **World setting `tel_overkill:full_research_log`** "Research Log shows all recipes from the start", off by default: on = every
   page is open. Read at each opening. Creative also opens all (its recipe book has no locks). Neither is remembered.
 - **No API tells which recipes a player has unlocked**, so the script follows the recipes' own `unlock` items, which the
   generator copies from the recipe files: `playerInventoryItemChange`, filtered by the engine to those items. Each opening
   also looks through the inventory, for items carried since before the manual existed; a weapon carried opens its own page.
-  Remembered in the player property `tel_overkill:manual_unlocked` (weapon ids, comma separated).
+  Remembered in the player property `tel_overkill:research_log_unlocked` (weapon ids, comma separated).
 - Not seen: recipes unlocked by `/recipe give`, or in an old world when the unlock item is no longer carried. Picking one up
   opens the pages.
 
@@ -63,7 +63,7 @@ Route "form + JSON UI" of the `bedrock-scripting` reference `guide-books.md`; sa
   pointer never rests on a button that has just appeared (it would not react until the mouse moves).
 - Weapon tabs keep the side (owner): from a Recipe page they lead to Recipe pages. So every page has its own set of weapon
   tabs, and a page names every toggle that leads to it (weapons + 2 in one condition).
-- Opens on the page last closed (`tel_overkill:manual_page`): a copy of that page follows the last one, and the invisible
+- Opens on the page last closed (`tel_overkill:research_log_page`): a copy of that page follows the last one, and the invisible
   mark shows the right tabs: in the original's weapon-mark entry the page tabs, in the copy's weapon-mark (blueprint) or
   lock-mark entry (recipe) the weapon tabs. Only Close acts; Esc is mapped onto it
   and saves the page too. All of this works [in game].

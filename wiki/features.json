@@ -95,7 +95,7 @@
         {
           "id": "tel_overkill:flamethrower/obtain",
           "kind": "crafting",
-          "text": "Craft it at a crafting table from two Iron Ingots, two Blaze Rods, a Flint and Steel, a Copper Ingot and a Fuel Can. The recipe unlocks once you pick up Blaze Powder, which the Fuel Can needs.",
+          "text": "Craft it at a crafting table from three Iron Ingots, two Blaze Rods, a Flint and Steel, a Gold Ingot and a Fuel Can. The recipe unlocks once you pick up Blaze Powder, which the Fuel Can needs.",
           "related": []
         }
       ],
@@ -107,11 +107,11 @@
         },
         {
           "path": "overkill_weapons_bp/manifest.json",
-          "sha256": "6027a8910d5658b94e933d468a6e5695f12e9520fd98cfb080ce78f7d2183528"
+          "sha256": "acd36cfd9988cbe1468d753ac317bc0a1fe50d7737df240ba14f37b8ff6c7fda"
         },
         {
           "path": "overkill_weapons_bp/recipes/flamethrower.json",
-          "sha256": "40e08050f27a14c1aea3623e9591f5613eee664e9a5e3f51e142d82ed6698f55"
+          "sha256": "095424853a3216a2320d64d92f34aaecb8a0e8f05cdf290b6c28cf4b16800a94"
         },
         {
           "path": "overkill_weapons_bp/scripts/flame_rules.js",
@@ -276,23 +276,23 @@
       ]
     },
     {
-      "id": "tel_overkill:weapons_manual",
-      "slug": "weapons-manual",
-      "name": "Overkill Weapons Manual",
+      "id": "tel_overkill:research_log",
+      "slug": "research-log",
+      "name": "Overkill Weapons Research Log",
       "kind": "item",
       "aliases": [],
       "nativeIds": [
-        "tel_overkill:weapons_manual"
+        "tel_overkill:research_log"
       ],
       "obtaining": [
         {
-          "id": "tel_overkill:weapons_manual/gift",
+          "id": "tel_overkill:research_log/gift",
           "kind": "gift",
           "related": [],
           "text": "Every player gets one the first time they join a world with the add-on on."
         },
         {
-          "id": "tel_overkill:weapons_manual/obtain",
+          "id": "tel_overkill:research_log/obtain",
           "kind": "crafting",
           "related": [],
           "text": "Craft another at a crafting table from a Glass Pane above Gunpowder. The recipe unlocks once you pick up Gunpowder."
@@ -301,16 +301,16 @@
       "relations": [],
       "evidence": [
         {
-          "path": "overkill_weapons_bp/items/weapons_manual.json",
-          "sha256": "44418ca521e7e6d3e087043842110d6f98515b085d31ac1ff7387b02e319a26d"
+          "path": "overkill_weapons_bp/items/research_log.json",
+          "sha256": "fb8103ad8006fb179795ec5301359bbeeb2c2b2a8008afcfad3a1e5227eea3fb"
         },
         {
-          "path": "overkill_weapons_bp/recipes/weapons_manual.json",
-          "sha256": "64bdafc01d2801bd34e721a182ba18bf818d20d82f0a6dc19bc57e36022f30ae"
+          "path": "overkill_weapons_bp/recipes/research_log.json",
+          "sha256": "aeeabcb733350a156bf2bb3e326572295c0a8b7f5296ca2fe2faeb8398b1da66"
         },
         {
           "path": "overkill_weapons_bp/scripts/manual.js",
-          "sha256": "8e907238ba554088caa42c1cff219d459e4f4fb064896c02e9046d262ea1f4b0"
+          "sha256": "22bdec5f89eb50745a6617be5cadf9b243edc0b1a01d949c5838323e97250bc0"
         }
       ]
     }

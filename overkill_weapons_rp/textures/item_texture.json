@@ -17,8 +17,8 @@
         "tel_overkill:railgun": {
             "textures": "textures/tel/overkill/railgun"
         },
-        "tel_overkill:weapons_manual": {
-            "textures": "textures/tel/overkill/weapons_manual"
+        "tel_overkill:research_log": {
+            "textures": "textures/tel/overkill/research_log"
         },
         "tel_overkill:grenade_launcher": {
             "textures": "textures/tel/overkill/grenade_launcher"

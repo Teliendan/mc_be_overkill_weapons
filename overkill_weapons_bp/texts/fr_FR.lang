@@ -3,4 +3,4 @@ pack.name=Overkill Weapon Pack — Pack de comportement
 pack.description=v0.12.0 · Mises à jour et wiki : teliendan.com · Pack de comportement d'Overkill Weapon Pack : des grenades, un lance-grenades, un lance-flammes, une tronçonneuse, des jerricans de carburant et un canon électrique.
 grenade.settings.block_damage=Les explosions de grenades détruisent les blocs
 flamethrower.settings.fire=Le lance-flammes enflamme les blocs
-manual.settings.full=Le manuel d'armes montre toutes les recettes dès le début
+manual.settings.full=Le journal de recherche montre toutes les recettes dès le début

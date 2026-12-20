@@ -1005,7 +1005,7 @@
         }
       ]
     },
-    "tel/overkill/weapons_manual": {
+    "tel/overkill/research_log": {
       "like": "items/book_normal",
       "glow": 0.6
     },

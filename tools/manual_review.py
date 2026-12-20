@@ -1,4 +1,4 @@
-"""Review the Weapons Manual before handing it over (docs/MANUAL.md "Review").
+"""Review the Research Log before handing it over (docs/MANUAL.md "Review").
 
     python -B tools/manual_review.py pages [--loc=xx_XX] [--locked] [weapon ...]   page mocks at 2x, both pages of a weapon
     python -B tools/manual_review.py lines                                         note lines per page in every locale

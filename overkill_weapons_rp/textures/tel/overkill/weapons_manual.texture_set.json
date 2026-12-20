@@ -1,7 +1,0 @@
-{
-  "format_version": "1.21.30",
-  "minecraft:texture_set": {
-    "color": "weapons_manual",
-    "metalness_emissive_roughness_subsurface": "weapons_manual_mers"
-  }
-}

@@ -36,7 +36,7 @@
     "evidence": [
       {
         "path": "overkill_weapons_bp/recipes/flamethrower.json",
-        "sha256": "40e08050f27a14c1aea3623e9591f5613eee664e9a5e3f51e142d82ed6698f55"
+        "sha256": "095424853a3216a2320d64d92f34aaecb8a0e8f05cdf290b6c28cf4b16800a94"
       },
       {
         "path": "overkill_weapons_bp/recipes/chainsaw.json",

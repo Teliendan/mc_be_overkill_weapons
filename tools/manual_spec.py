@@ -1,4 +1,4 @@
-"""Content of the Weapons Manual (make_manual.py): the weapons in tab order, the stats of each, and where every number
+"""Content of the Research Log (make_manual.py): the weapons in tab order, the stats of each, and where every number
 comes from. Texts are catalog keys (`tel_overkill.manual.*`); recipes and unlock items are read from the recipe files.
 Design: docs/MANUAL.md.
 """

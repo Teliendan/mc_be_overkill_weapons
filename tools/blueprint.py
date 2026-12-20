@@ -1,4 +1,4 @@
-"""Blueprint drawings of the Weapons Manual (make_manual.py), from the same design grids the item art is painted from.
+"""Blueprint drawings of the Research Log (make_manual.py), from the same design grids the item art is painted from.
 
 Weapons with a side view: `render`, one renderer, fixed rules, no per-weapon tuning (owner accepted). The Grenade and the
 Fuel Can are front views drawn from their 16x16 icons (`render_front`), the Charging Station from its model (`station`).

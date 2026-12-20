@@ -56,7 +56,7 @@
         {
             "type": "toggle",
             "text": "manual.settings.full",
-            "name": "tel_overkill:full_manual",
+            "name": "tel_overkill:full_research_log",
             "default": false
         }
     ]

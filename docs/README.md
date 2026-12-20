@@ -13,7 +13,7 @@ Status and open checks first: [TODO.md](TODO.md). Build and saved-world rules: [
 | [design/railgun.md](design/railgun.md) | Railgun and Charging Station |
 | [design/grenade_launcher.md](design/grenade_launcher.md) | Grenade Launcher: design, build, art and sound, parity, open checks |
 | [design/pricing.md](design/pricing.md) | what materials and vanilla weapons are worth, our prices and why, recipe rules and style |
-| [MANUAL.md](MANUAL.md) | Overkill Weapons Manual: pages, when a recipe page opens, page model, review |
+| [MANUAL.md](MANUAL.md) | Overkill Weapons Research Log: pages, when a recipe page opens, page model, review |
 | [HELD_WEAPONS.md](HELD_WEAPONS.md) | attachables, pose numbers, solver |
 | [AUDIO.md](AUDIO.md) | shipped sounds, prompts and seeds, rejected palettes |
 | [GRAPHICS_TASKS.md](GRAPHICS_TASKS.md) | art generators, commands, owner picks and rejected looks |
