@@ -16,7 +16,7 @@ workspace root. `tools/pbr_spec.json` picks regions by palette colour.
 | Pack icons | `tools/make_pack_icon.py` (`--preview`, `--sheet`) | the Flamethrower firing on a blast-red house background; the weapon is the shipped sprite extruded, the jet 16 billboards of `okw_flame.png` with `flame_jet.json`'s own rules |
 
 PBR references: grenade steel like `items/bucket_empty`, brass like `gold_ingot`, painted body like `turtle_helmet`; weapon iron like
-`bucket_empty`, copper like `copper_ingot`, wood like `stick`; the Flamethrower's igniter flame like `blaze_powder` (emissive 3-28); the Fuel
+`bucket_empty`, copper like `copper_ingot`, wood like `stick`, the Chainsaw's cutters like `diamond`; the Flamethrower's igniter flame like `blaze_powder` (emissive 3-28); the Fuel
 Can's flame is a painted label (emissive 0).
 
 ## Owner picks and rejected looks (do not re-propose)
@@ -27,6 +27,7 @@ Can's flame is a painted label (emissive 0).
   the barrel (two sticks), a band round the tank (two lumps), a wooden stock (feet).
 - Chainsaw: red-orange housing with a painted clutch cover (an iron cover merged with the iron bar), long guide bar 5 texels wide (grip to tip
   2.2 blocks, owner's note: wider and longer). The icon and the held frames come from one description (`CHAINSAW`); held frames have protruding
-  cutters, the icon none (noise at 1x).
+  cutters, the icon none (noise at 1x). Every fourth chain link is a diamond cutter (vanilla diamond-tool ramp; the recipe's
+  diamond teeth), the other links iron.
 - Pack icon: rejected the three weapons in a V or an X with the grenade (they merged into one tangle at 32 px).
 - Particles are original pixel art; density on the tablet is part of the tablet check ([TODO.md](TODO.md)).
