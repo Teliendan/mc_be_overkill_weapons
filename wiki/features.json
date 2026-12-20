@@ -141,7 +141,7 @@
         },
         {
           "path": "overkill_weapons_bp/recipes/chainsaw.json",
-          "sha256": "b6fc699bc69fd4ecff235fc13501e1723a4777c50798d21b0c31eede7c0305e7"
+          "sha256": "187d812d613dea2b02f03ea54849f6b28f0c8bb12aeead9ba64bae68dfec713b"
         },
         {
           "path": "overkill_weapons_bp/scripts/saw_rules.js",
