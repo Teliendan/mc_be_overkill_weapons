@@ -7,8 +7,8 @@ The Chainsaw also swaps four running-chain frames; the Railgun swaps `railgun_ch
 The Grenade Launcher uses the Railgun's grip cell (11, 29), sprite line and rest pose, but does not aim: while loading (`variable.load`, 0-1 over 20 ticks)
 it tips by `sin(load * 180)` (first person x +25, z -10, down 1.5 px; third person x +30) with a jolt at half time, then the item switch to the loaded
 launcher ends the use [in game, accepted by the owner].
-Accepted by the owner [in game]: Chainsaw aim ("You nailed it!"), Railgun aim ("perfect"). The Flamethrower's 32x32 sprite (2026-12-20)
-keeps the Railgun's grip cell and muzzle line and takes its pose numbers: to check in game.
+Accepted by the owner [in game]: Chainsaw aim ("You nailed it!"), Railgun aim ("perfect"), the Flamethrower's 32x32 sprite on the
+Railgun's grip cell, muzzle line and pose numbers ("works perfectly").
 
 ## Files (RP unless noted)
 
