@@ -19,6 +19,12 @@
         },
         "tel_overkill:weapons_manual": {
             "textures": "textures/tel/overkill/weapons_manual"
+        },
+        "tel_overkill:grenade_launcher": {
+            "textures": "textures/tel/overkill/grenade_launcher"
+        },
+        "tel_overkill:grenade_launcher_loaded": {
+            "textures": "textures/tel/overkill/grenade_launcher_loaded"
         }
     }
 }

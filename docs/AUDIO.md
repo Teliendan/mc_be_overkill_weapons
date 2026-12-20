@@ -67,3 +67,9 @@ and rings), almost no noise, no sampled audio: `railgun_charge_0..3`, `ready`, `
 - Trap: roots 84-112 Hz with a quiet sub-octave: a tablet speaker plays nothing near 50 Hz (a 56 Hz root put 98 % of the hum below 150 Hz).
   Roots are multiples of 4 Hz so root and sub-octave repeat every 0.5 s and the 0.6 s clips crossfade (0.1 s linear) without a seam.
 - Levels: hum about -20 dBFS RMS, shot peak -3, station full peak -8.
+
+## Grenade Launcher (vanilla files under mod ids)
+
+`tel_overkill.launcher.load_start` / `load_middle` / `loaded` = vanilla crossbow `loading_start`, `loading_middle1-4`, `loading_end` (press, 0.5 s,
+1 s); `tel_overkill.launcher.fire` = vanilla wind charge `wind_burst1-3` at pitch 0.8 (the Breeze Rod's gust). Each has its `.self` twin; distance 4-24.
+Empty launcher without a Grenade: `random.click`; firing under water: the shared fizz. Not heard in game yet.

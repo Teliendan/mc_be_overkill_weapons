@@ -60,6 +60,12 @@
       "#4f2e83",
       "#8a63c7",
       "#c79cf5"
+    ],
+    "BREEZE": [
+      "#2f527f",
+      "#576c9d",
+      "#7a82c4",
+      "#b5a5ca"
     ]
   },
   "textures": {
@@ -923,6 +929,174 @@
     "tel/overkill/weapons_manual": {
       "like": "items/book_normal",
       "glow": 0.6
+    },
+    "tel/overkill/grenade_launcher": {
+      "regions": [
+        {
+          "select": {
+            "palette": "IRON"
+          },
+          "like": "items/bucket_empty"
+        },
+        {
+          "select": {
+            "palette": "COPPER"
+          },
+          "like": "items/copper_ingot"
+        },
+        {
+          "select": {
+            "palette": "STEEL"
+          },
+          "like": "items/netherite_ingot"
+        },
+        {
+          "select": {
+            "palette": "GOLD"
+          },
+          "like": "items/gold_ingot"
+        },
+        {
+          "select": {
+            "palette": "WOOD"
+          },
+          "like": "items/stick"
+        },
+        {
+          "select": {
+            "palette": "BREEZE"
+          },
+          "like": "items/breeze_rod"
+        }
+      ]
+    },
+    "tel/overkill/grenade_launcher_loaded": {
+      "regions": [
+        {
+          "select": {
+            "palette": "IRON"
+          },
+          "like": "items/bucket_empty"
+        },
+        {
+          "select": {
+            "palette": "COPPER"
+          },
+          "like": "items/copper_ingot"
+        },
+        {
+          "select": {
+            "palette": "STEEL"
+          },
+          "like": "items/netherite_ingot"
+        },
+        {
+          "select": {
+            "palette": "GOLD"
+          },
+          "like": "items/gold_ingot"
+        },
+        {
+          "select": {
+            "palette": "WOOD"
+          },
+          "like": "items/stick"
+        },
+        {
+          "select": {
+            "palette": "BREEZE"
+          },
+          "like": "items/breeze_rod"
+        },
+        {
+          "select": "rest",
+          "like": "items/turtle_helmet"
+        }
+      ]
+    },
+    "tel/overkill/attachables/grenade_launcher": {
+      "regions": [
+        {
+          "select": {
+            "palette": "IRON"
+          },
+          "like": "items/bucket_empty"
+        },
+        {
+          "select": {
+            "palette": "COPPER"
+          },
+          "like": "items/copper_ingot"
+        },
+        {
+          "select": {
+            "palette": "STEEL"
+          },
+          "like": "items/netherite_ingot"
+        },
+        {
+          "select": {
+            "palette": "GOLD"
+          },
+          "like": "items/gold_ingot"
+        },
+        {
+          "select": {
+            "palette": "WOOD"
+          },
+          "like": "items/stick"
+        },
+        {
+          "select": {
+            "palette": "BREEZE"
+          },
+          "like": "items/breeze_rod"
+        }
+      ]
+    },
+    "tel/overkill/attachables/grenade_launcher_loaded": {
+      "regions": [
+        {
+          "select": {
+            "palette": "IRON"
+          },
+          "like": "items/bucket_empty"
+        },
+        {
+          "select": {
+            "palette": "COPPER"
+          },
+          "like": "items/copper_ingot"
+        },
+        {
+          "select": {
+            "palette": "STEEL"
+          },
+          "like": "items/netherite_ingot"
+        },
+        {
+          "select": {
+            "palette": "GOLD"
+          },
+          "like": "items/gold_ingot"
+        },
+        {
+          "select": {
+            "palette": "WOOD"
+          },
+          "like": "items/stick"
+        },
+        {
+          "select": {
+            "palette": "BREEZE"
+          },
+          "like": "items/breeze_rod"
+        },
+        {
+          "select": "rest",
+          "like": "items/turtle_helmet"
+        }
+      ]
     }
   }
 }

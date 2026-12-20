@@ -4,7 +4,10 @@
         "description": {
             "identifier": "tel_overkill:grenade_projectile",
             "is_spawnable": false,
-            "is_summonable": true
+            "is_summonable": true,
+            "properties": {
+                "tel_overkill:launched": { "type": "bool", "default": false, "client_sync": true }
+            }
         },
         "component_groups": {
             "tel_overkill:exploding": {
@@ -35,6 +38,9 @@
             },
             "tel_overkill:detonate_blocks": {
                 "add": { "component_groups": [ "tel_overkill:exploding_blocks" ] }
+            },
+            "tel_overkill:launched": {
+                "set_property": { "tel_overkill:launched": true }
             }
         },
         "components": {

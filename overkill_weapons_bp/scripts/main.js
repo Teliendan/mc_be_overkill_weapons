@@ -3,6 +3,7 @@ import "./fuel_weapons.js";
 import "./railgun.js";
 import "./station.js";
 import "./manual.js";
+import "./launcher.js";
 import { blockBefore } from "./ray_reach.js";
 import { burnHandlers } from "./flame_weapon.js";
 
@@ -180,8 +181,9 @@ function onHit(event) {
     location.y += normal.y * BLOCK_IMPACT_OFFSET;
     location.z += normal.z * BLOCK_IMPACT_OFFSET;
   }
-  // Dispensers have no source: their blasts name the grenade.
-  explode(projectile, projectileId, dimension, location, event.source);
+  // Dispensers have no source: their blasts name the grenade. A launched grenade names its shooter as the projectile's
+  // owner (launcher.js); read it there too in case the event leaves `source` empty for a script-shot projectile.
+  explode(projectile, projectileId, dimension, location, event.source ?? ownerOf(projectile));
 }
 
 // The landing and blast of a grenade already in pendingImpacts: stop it at `location`, then the hit particle, the scripted
@@ -226,15 +228,17 @@ function explode(projectile, projectileId, dimension, location, source) {
 
 // A grenade in the Flamethrower's jet goes off where it is (owner), through the same blast as a landing. The
 // thrower is the attacker (none from a dispenser: the grenade names itself); one already landing is left to its landing.
+function ownerOf(projectile) {
+  try { return projectile.getComponent("minecraft:projectile")?.owner; } catch { return undefined; }
+}
+
 function burnInFlight(projectile) {
   const projectileId = projectile.id;
   if (pendingImpacts.has(projectileId)) return;
   pendingImpacts.add(projectileId);
   const location = { ...projectile.location };
   try { projectile.clearVelocity(); } catch { /* gone */ } // stop it in the jet now; explode() moves it back to `location`
-  let source;
-  try { source = projectile.getComponent("minecraft:projectile")?.owner; } catch { /* no owner */ }
-  explode(projectile, projectileId, projectile.dimension, location, source);
+  explode(projectile, projectileId, projectile.dimension, location, ownerOf(projectile));
 }
 burnHandlers.set(PROJECTILE_ID, burnInFlight);
 

@@ -1,6 +1,6 @@
 # Grenade Launcher: design
 
-Design accepted by the owner, not built. Labels as in [weapons.md](weapons.md): **[in game]**, **[D]** documented, **[A]** assumed.
+Design accepted by the owner; built, not yet seen in game ([TODO.md](../TODO.md)). Labels as in [weapons.md](weapons.md): **[in game]**, **[D]** documented, **[A]** assumed.
 Range numbers come from a flight model (drag 0.99 per tick [A]), never measured: tune in game.
 
 ## 1. Role
@@ -43,18 +43,43 @@ Side view, muzzle right: the barrel on top, under it the crossbow (the vanilla w
 wind that drives the grenade, the gold trigger at the rear as on the Railgun. Price 32.5: [pricing.md](pricing.md).
 Rejected by the owner: tripwire hook (no other weapon has one), a block of metal (too much). Piston: replaced by the crossbow.
 
-## 5. Build notes
+## 5. Build (`launcher_rules.js` rules, `launcher.js` glue)
 
-- Two items, `tel_overkill:grenade_launcher` and `tel_overkill:grenade_launcher_loaded` (same name, not in the Creative menu): the client
-  has to see the state for icon and held model.
-- `minecraft:shooter` is not used: no documented loaded state for custom items. Script spawns `tel_overkill:grenade_projectile`, sets
-  `owner`, calls `EntityProjectileComponent.shoot(velocity)` [D].
-- Loading is a hold-use session like the Railgun's charge (`bedrock-items` `hold-use-items.md`).
-- The projectile plays the pin sound when it appears; a launched one needs its own sound instead.
+- Two items carry the state the client draws: `tel_overkill:grenade_launcher` (Creative menu, recipe) and `tel_overkill:grenade_launcher_loaded`
+  (menu `none`, `display_name` = the launcher's key). Both: stack 1, `hand_equipped`, `use_modifiers` 3600 s (movement 0.35 loading, 1.0 loaded),
+  `minecraft:cooldown` category `tel_overkill:grenade_launcher` with duration 0 (only the script starts it). No durability, `enchantable`, `repairable`.
+  A swap keeps the custom name.
+- **Loading**: `itemStartUse` on the empty one opens a session (slot, start tick) and plays start, middle (10 ticks) and loaded (20 ticks) by
+  timeouts; no per-tick work. Release or stop (first one wins): held >= `LOAD_TICKS` and the slot still holds the empty launcher -> take one
+  Grenade from the earliest stack (none left: click) and write the loaded item. Q-drop: nothing. Slot switch after the clunk: the old slot loads.
+  The Grenade leaves at the release, not at the clunk, so nothing needs a refund.
+- **Firing**: `itemStartUse` on the loaded one: write the empty item, `startItemCooldown(category, RECOIL_TICKS)`, sound, then
+  `spawnEntity(projectile, muzzle, { spawnEvent: "tel_overkill:launched" })`, `owner = player`, `shoot(velocity, { uncertainty: 0 })` [D].
+  `main.js` takes the attacker from the hit event's `source`, else from the projectile's `owner`.
+- Refusals in `beforeEvents.itemUse`: empty launcher without a Grenade (not Creative) -> click; loaded under water -> fizz; during the recoil -> silent.
+- Per loading user: two timeouts, three sounds. Per shot: one spawn, one slot write, one sound. Nothing grows with the world.
 
-Test first, before art and texts:
+## 6. Art and sound
 
-1. `shoot()` at 1.8: real range, the hit event's `source` is the shooter, the grenade does not hit the shooter.
-2. Swapping the item at the clunk while the button is held: does the held press fire it? If so, take the grenade and swap on release.
+- `tools/make_launcher.py` (regen row `make_launcher`): side view like the other guns, Railgun grip cell and line so its pose fits. Short fat iron
+  barrel, copper band and muzzle ring, gunmetal breech with a side window (dark empty, the olive Grenade loaded), leaf sight, breeze-blue gas
+  tube under the barrel, wooden grip, gold trigger. Icons empty/loaded 16x16, held 32x32. PBR: iron, copper, gunmetal, gold, wood, breeze rod,
+  the Grenade's paint (`tools/pbr_spec.json`).
+- Sounds: vanilla crossbow loading and the wind charge burst under mod ids ([AUDIO.md](../AUDIO.md)). The launched grenade has no pin sound
+  ([FLIGHT.md](../FLIGHT.md)). Fired with no arm swing: the sound and the grenade leaving are the feedback.
 
-Look (proposal): short fat barrel, iron and copper, gold trigger, the grenade visible when loaded. Sounds: clunk, launch thump.
+## 7. Vanilla parity (counterpart: Crossbow)
+
+Kept from the crossbow: load by holding, stays loaded in storage, slowed while loading, ammo from the inventory, Creative needs none.
+Left out on purpose: enchantments (Quick Charge, Multishot, Piercing: owner, no enchantments), durability and repair, offhand ammo, firework
+ammo, mob use (Pillagers), dispenser use of the launcher (dispensers fire Grenades already), fuel. No rarity colour (the other weapons have none).
+
+## 8. Open, in game
+
+1. Range at speed 1.8 (about 30 blocks level, 65 best), and the feel of 1 s load + 0.5 s recoil. Next speed to try: 2.5.
+2. After a shot the button is still down: does the empty launcher start loading by itself (fine), or stay in a use pose without loading?
+   If the pose sticks, end the use by the hotbar blink ([weapons.md](weapons.md), "Under water").
+3. Kill credit and XP from a launched grenade; no hit on the shooter at the muzzle; the launched grenade without the pin sound.
+4. The loaded sprite appears at the clunk while holding; the native cooldown greys both items for 0.5 s.
+
+Tests: suite `launcher` (`tests/launcher_rules.mjs`, `tests/launcher_glue.mjs`); `tests/blast_damage.mjs` covers the owner fallback.

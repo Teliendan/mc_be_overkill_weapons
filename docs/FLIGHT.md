@@ -18,7 +18,9 @@ Owner: drop snowball parity; the grenade flies well past the thrower's feet but 
   1.26.70 defaults; flight and contact on 1.26.70 were not seen yet (`bedrock-modding` 07-projectiles asks for a retest after a bump).
 - Look (owner): the flying sprite is `textures/tel/overkill/grenade_thrown` (pin, ring and spoon gone), drawn 1.5x (`scripts.scale`), own
   billboard `animation.tel_overkill.grenade_projectile.billboard` = camera rotation minus `query.body_y_rotation`. Pin-pull sound
-  `tel_overkill.grenade.pin` on launch ([AUDIO.md](AUDIO.md)).
+  `tel_overkill.grenade.pin` on launch ([AUDIO.md](AUDIO.md)), skipped for a launched grenade: the Grenade Launcher spawns it with the event
+  `tel_overkill:launched`, which sets the synced bool property `tel_overkill:launched`; the trail controller's first state picks `launched` (trail only) or
+  `thrown` (trail and pin) [untested: a property may reach the client a frame late, then the pin plays].
 - Trail `tel_overkill:grenade_trail`: a looping emitter started by a one-state animation controller; world-space particles stay behind
   the grenade and the client draws them every frame (smoke flipbook tinted yellow-orange, fading to grey).
 

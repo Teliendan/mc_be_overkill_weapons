@@ -46,6 +46,10 @@
     {
       "pattern": "overkill_weapons_bp/scripts/manual*.js",
       "featureId": "tel_overkill:weapons_manual"
+    },
+    {
+      "pattern": "overkill_weapons_bp/scripts/launcher*.js",
+      "featureId": "tel_overkill:grenade_launcher"
     }
   ],
   "ruleValues": [
@@ -56,6 +60,15 @@
       "label": "Damage range",
       "unit": "blocks",
       "featureId": "tel_overkill:grenade"
+    },
+    {
+      "id": "tel_overkill:grenade_launcher/load",
+      "file": "overkill_weapons_bp/scripts/launcher_rules.js",
+      "constant": "LOAD_TICKS",
+      "scale": 0.05,
+      "label": "Loading time",
+      "unit": "seconds",
+      "featureId": "tel_overkill:grenade_launcher"
     },
     {
       "id": "tel_overkill:flamethrower/damage",

@@ -1,0 +1,22 @@
+[
+  {
+    "featureId": "tel_overkill:grenade_launcher",
+    "details": {
+      "summary": "A launcher for Grenades: hold use to load one from your inventory, then press use to fire it much further than you could throw. Slower than throwing by hand, and the blast still hurts you and your friends."
+    },
+    "evidence": [
+      {
+        "path": "overkill_weapons_bp/items/grenade_launcher.json",
+        "sha256": "811de3a950b8564e8b967bb8c328edd69f54dd453325437ed65fb7ca7793682a"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/launcher.js",
+        "sha256": "55817177b4933bba45284abba0f61f38eee74b58dd628d77f31b627ea8a2c8ae"
+      },
+      {
+        "path": "overkill_weapons_bp/scripts/launcher_rules.js",
+        "sha256": "cfd79cfd62fbc1728f29297a7a62b5905b74bca6eccc76ec998ea7ad64866e7c"
+      }
+    ]
+  }
+]

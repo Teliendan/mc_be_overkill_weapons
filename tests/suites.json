@@ -41,6 +41,10 @@
     ],
     "manual": [
       "manual_form.mjs"
+    ],
+    "launcher": [
+      "launcher_rules.mjs",
+      "launcher_glue.mjs"
     ]
   },
   "support_files": {}

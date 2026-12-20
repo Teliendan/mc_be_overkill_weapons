@@ -1,0 +1,33 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:attachable": {
+        "description": {
+            "identifier": "tel_overkill:grenade_launcher_loaded",
+            "materials": {
+                "default": "entity_alphatest",
+                "enchanted": "entity_alphatest_glint"
+            },
+            "textures": {
+                "default": "textures/tel/overkill/attachables/grenade_launcher_loaded",
+                "enchanted": "textures/misc/enchanted_item_glint"
+            },
+            "geometry": {
+                "default": "geometry.tel_overkill.grenade_launcher"
+            },
+            "animations": {
+                "hold": "animation.tel_overkill.grenade_launcher.hold"
+            },
+            "scripts": {
+                "pre_animation": [
+                    "variable.aim = 0.0;"
+                ],
+                "animate": [
+                    "hold"
+                ]
+            },
+            "render_controllers": [
+                "controller.render.item_default"
+            ]
+        }
+    }
+}

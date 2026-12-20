@@ -56,6 +56,59 @@ export const WEAPONS = [
     ]
   },
   {
+    "id": "grenade_launcher",
+    "item": "tel_overkill:grenade_launcher",
+    "name": "item.tel_overkill:grenade_launcher",
+    "unlock": [
+      "minecraft:breeze_rod"
+    ],
+    "about": "tel_overkill.manual.grenade_launcher.about",
+    "use": "tel_overkill.manual.grenade_launcher.use",
+    "clue": "tel_overkill.manual.grenade_launcher.clue",
+    "blueprint": "textures/tel/overkill/manual/blueprint_grenade_launcher",
+    "rail": "textures/tel/overkill/manual/rail_grenade_launcher",
+    "grid": [
+      "textures/items/iron_ingot",
+      "textures/items/iron_ingot",
+      "textures/items/iron_ingot",
+      "textures/items/crossbow_standby",
+      "textures/items/breeze_rod",
+      "textures/items/breeze_rod",
+      "textures/items/gold_ingot",
+      null,
+      null
+    ],
+    "result": "textures/tel/overkill/grenade_launcher",
+    "stats": [
+      {
+        "key": "tel_overkill.manual.stat.damage_max",
+        "args": [
+          "43"
+        ]
+      },
+      {
+        "key": "tel_overkill.manual.stat.blast_radius",
+        "args": [
+          "6"
+        ]
+      },
+      {
+        "key": "tel_overkill.manual.stat.load",
+        "args": [
+          "1"
+        ]
+      },
+      {
+        "key": "tel_overkill.manual.stat.ammo",
+        "args": []
+      },
+      {
+        "key": "tel_overkill.manual.stat.water_no",
+        "args": []
+      }
+    ]
+  },
+  {
     "id": "flamethrower",
     "item": "tel_overkill:flamethrower",
     "name": "item.tel_overkill:flamethrower",
@@ -135,13 +188,13 @@ export const WEAPONS = [
     "rail": "textures/tel/overkill/manual/rail_chainsaw",
     "grid": [
       "textures/items/iron_ingot",
-      null,
+      "textures/items/iron_ingot",
       null,
       "textures/tel/overkill/fuel_can",
       "textures/items/chain",
-      "textures/items/diamond",
-      "textures/items/iron_ingot",
       "textures/items/chain",
+      null,
+      "textures/items/diamond",
       "textures/items/diamond"
     ],
     "result": "textures/tel/overkill/chainsaw",

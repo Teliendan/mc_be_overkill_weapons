@@ -103,7 +103,7 @@ for (const w of WEAPONS) {
     assert.equal(WEAPONS[w].stats.some((s) => keys.some((k) => k.startsWith(s.key))), open, "a locked page gives no numbers");
   });
   // Stats that follow a world setting say what this world does.
-  const fire = (value) => keysOf(manual.notesText(PAGES[3], true, { "tel_overkill:flamethrower_fire": value }));
+  const fire = (value) => keysOf(manual.notesText(PAGES[2 * ids.indexOf("flamethrower") + 1], true, { "tel_overkill:flamethrower_fire": value }));
   assert.ok(fire(true).includes("tel_overkill.manual.stat.sets_fire.on"));
   assert.ok(fire(false).includes("tel_overkill.manual.stat.sets_fire.off"));
 }
@@ -136,7 +136,7 @@ const openRecipes = (form) => ids.filter((_, w) => pageOf(form, 2 * w + 1)[2].ic
 const change = (player, typeId) => mock.fire("playerInventoryItemChange", { player, itemStack: typeId && stack(typeId) });
 const FUEL = ["flamethrower", "chainsaw", "fuel_can"];
 
-assert.deepEqual([...changeOptions.includeItems].sort(), ["minecraft:amethyst_shard", "minecraft:blaze_powder", "minecraft:gunpowder"],
+assert.deepEqual([...changeOptions.includeItems].sort(), ["minecraft:amethyst_shard", "minecraft:blaze_powder", "minecraft:breeze_rod", "minecraft:gunpowder"],
   "the engine wakes the script for the unlock items only");
 { // each unlock item opens its recipes, also after the item is gone
   const player = makePlayer("a");
@@ -147,6 +147,8 @@ assert.deepEqual([...changeOptions.includeItems].sort(), ["minecraft:amethyst_sh
   change(player, "minecraft:amethyst_shard");
   assert.deepEqual(openRecipes((await open(player))[0]), [...FUEL, "railgun", "charging_station"]);
   change(player, "minecraft:gunpowder");
+  assert.deepEqual(openRecipes((await open(player))[0]), ids.filter((id) => id !== "grenade_launcher"));
+  change(player, "minecraft:breeze_rod");
   assert.deepEqual(openRecipes((await open(player))[0]), ids);
 }
 { // carried since before the manual existed: seen at open and remembered; a weapon opens only its own page

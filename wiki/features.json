@@ -22,7 +22,7 @@
       "evidence": [
         {
           "path": "overkill_weapons_bp/entities/grenade_projectile.json",
-          "sha256": "49ed8dec7a5954232bf77a3a6139efed81bd9cbaeb03ff6ea8d60fad47a47b92"
+          "sha256": "d4a7f847959d1d7d3bdb3bea185117bb02281028219a6589bc70756c22b4dd34"
         },
         {
           "path": "overkill_weapons_bp/items/grenade.json",
@@ -34,7 +34,51 @@
         },
         {
           "path": "overkill_weapons_bp/scripts/main.js",
-          "sha256": "dd691da103b9cd77ddb8b50d5b5a048cf3ca6c904e64cd268ff247b3e83a7482"
+          "sha256": "5ea5136019dd47a006730ec6ad294894f63f7f8105a2e1e0125a61d0445d00af"
+        }
+      ]
+    },
+    {
+      "id": "tel_overkill:grenade_launcher",
+      "slug": "grenade-launcher",
+      "name": "Grenade Launcher",
+      "kind": "item",
+      "aliases": [],
+      "nativeIds": [
+        "tel_overkill:grenade_launcher",
+        "tel_overkill:grenade_launcher_loaded"
+      ],
+      "obtaining": [
+        {
+          "id": "tel_overkill:grenade_launcher/obtain",
+          "kind": "crafting",
+          "related": [
+            "tel_overkill:grenade"
+          ],
+          "text": "Craft it at a crafting table from three Iron Ingots, a Crossbow, two Breeze Rods and a Gold Ingot. The recipe unlocks once you pick up a Breeze Rod, which Breezes drop in Trial Chambers."
+        }
+      ],
+      "relations": [],
+      "evidence": [
+        {
+          "path": "overkill_weapons_bp/items/grenade_launcher.json",
+          "sha256": "811de3a950b8564e8b967bb8c328edd69f54dd453325437ed65fb7ca7793682a"
+        },
+        {
+          "path": "overkill_weapons_bp/items/grenade_launcher_loaded.json",
+          "sha256": "490a6b487157f7f903672d1cdeaeb1721e54d686fd82c2893fc002eb9dc3555c"
+        },
+        {
+          "path": "overkill_weapons_bp/recipes/grenade_launcher.json",
+          "sha256": "bfbbcd568c235319183ec0963331fc915318fd28138ae97baab76cb81cc56589"
+        },
+        {
+          "path": "overkill_weapons_bp/scripts/launcher.js",
+          "sha256": "55817177b4933bba45284abba0f61f38eee74b58dd628d77f31b627ea8a2c8ae"
+        },
+        {
+          "path": "overkill_weapons_bp/scripts/launcher_rules.js",
+          "sha256": "cfd79cfd62fbc1728f29297a7a62b5905b74bca6eccc76ec998ea7ad64866e7c"
         }
       ]
     },

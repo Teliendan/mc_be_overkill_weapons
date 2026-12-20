@@ -2,10 +2,36 @@
     "format_version": "1.10.0",
     "animation_controllers": {
         "controller.animation.tel_overkill.grenade_projectile.trail": {
+            "initial_state": "default",
             "states": {
                 "default": {
-                    "particle_effects": [ { "effect": "trail" } ],
-                    "sound_effects": [ { "effect": "pin" } ]
+                    "transitions": [
+                        {
+                            "launched": "query.property('tel_overkill:launched')"
+                        },
+                        {
+                            "thrown": "!query.property('tel_overkill:launched')"
+                        }
+                    ]
+                },
+                "thrown": {
+                    "particle_effects": [
+                        {
+                            "effect": "trail"
+                        }
+                    ],
+                    "sound_effects": [
+                        {
+                            "effect": "pin"
+                        }
+                    ]
+                },
+                "launched": {
+                    "particle_effects": [
+                        {
+                            "effect": "trail"
+                        }
+                    ]
                 }
             }
         }

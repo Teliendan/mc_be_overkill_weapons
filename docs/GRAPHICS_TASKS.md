@@ -10,6 +10,7 @@ workspace root. `tools/pbr_spec.json` picks regions by palette colour.
 | Grenade icon and thrown sprite | `tools/make_graphics.py` | 16x16 olive frag grenade: round body shaded by rule, no black outline, frag relief ramp, steel cap on a brass collar, spoon, pull ring |
 | Fuel Can, Flamethrower, Chainsaw icons; Chainsaw's four 32x32 held frames | `tools/make_weapon_icons.py` (`--sheet [DIR]` writes review sheets to `temp/overkill_weapons/review/`) | vanilla iron and copper ramps, light top-left, derived rim in each part's dark steps, vanilla tool diagonal |
 | Railgun, station | `tools/make_railgun.py` | [railgun.md](design/railgun.md) section 6 |
+| Grenade Launcher: icons and 32x32 held sprites, empty and loaded | `tools/make_launcher.py` (`--sheet`) | [grenade_launcher.md](design/grenade_launcher.md) section 6 |
 | Particle textures `okw_flame` (4 flipbook frames), `okw_sawdust` | `tools/make_particles.py` | |
 | Weapons Manual: item, device, blueprints | `tools/make_manual.py`, `tools/blueprint.py` | [MANUAL.md](MANUAL.md) |
 | Pack icons | `tools/make_pack_icon.py` (`--preview`, `--sheet`) | the Flamethrower firing on a blast-red house background; the weapon is the shipped sprite extruded, the jet 16 billboards of `okw_flame.png` with `flame_jet.json`'s own rules |

@@ -7,7 +7,7 @@
     "evidence": [
       {
         "path": "overkill_weapons_bp/entities/grenade_projectile.json",
-        "sha256": "49ed8dec7a5954232bf77a3a6139efed81bd9cbaeb03ff6ea8d60fad47a47b92"
+        "sha256": "d4a7f847959d1d7d3bdb3bea185117bb02281028219a6589bc70756c22b4dd34"
       },
       {
         "path": "overkill_weapons_bp/items/grenade.json",
@@ -15,7 +15,7 @@
       },
       {
         "path": "overkill_weapons_bp/scripts/main.js",
-        "sha256": "dd691da103b9cd77ddb8b50d5b5a048cf3ca6c904e64cd268ff247b3e83a7482"
+        "sha256": "5ea5136019dd47a006730ec6ad294894f63f7f8105a2e1e0125a61d0445d00af"
       }
     ]
   }

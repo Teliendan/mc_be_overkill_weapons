@@ -54,7 +54,7 @@ TNT is no yardstick: its price is for breaking blocks.
 | Flamethrower | 17.6 with its can | 14 + burning | 8 | Nether fortress |
 | Chainsaw | 28.4 with its can | 16 | 4, and an axe | fortress, diamonds |
 | Railgun | 28.9 = 20 shots | 15, as 30 per 2 s | 10 in a line, 64 blocks | diamonds, geode |
-| Grenade Launcher (not built) | 32.5, then 3.1 a shot | 29 at the centre, one shot per 1.5 s | all within 6, about 65 blocks | Trial Chambers |
+| Grenade Launcher | 32.5, then 3.1 a shot | 29 at the centre, one shot per 1.5 s | all within 6, about 65 blocks | Trial Chambers |
 | Charging Station | 53.3, then free shots | | | diamonds, geode |
 
 Decisions (owner):

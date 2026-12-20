@@ -1,0 +1,39 @@
+{
+    "format_version": "1.20.10",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "tel_overkill:grenade_launcher_recipe"
+        },
+        "tags": [
+            "crafting_table"
+        ],
+        "pattern": [
+            "III",
+            "CRR",
+            "G  "
+        ],
+        "key": {
+            "I": {
+                "item": "minecraft:iron_ingot"
+            },
+            "C": {
+                "item": "minecraft:crossbow"
+            },
+            "R": {
+                "item": "minecraft:breeze_rod"
+            },
+            "G": {
+                "item": "minecraft:gold_ingot"
+            }
+        },
+        "unlock": [
+            {
+                "item": "minecraft:breeze_rod"
+            }
+        ],
+        "result": {
+            "item": "tel_overkill:grenade_launcher",
+            "count": 1
+        }
+    }
+}

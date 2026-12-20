@@ -16,6 +16,9 @@ WEAPONS = [
     {"id": "grenade", "stats": [
         ("damage_max", ["grenade_damage"]), ("blast_radius", ["grenade_range"]), ("stack", ["grenade_stack"]),
         ("breaks_blocks", "setting:tel_overkill:block_damage"), ("water_ok", [])]},
+    {"id": "grenade_launcher", "stats": [
+        ("damage_max", ["grenade_damage"]), ("blast_radius", ["grenade_range"]), ("load", ["launcher_load"]),
+        ("ammo", []), ("water_no", [])]},
     {"id": "flamethrower", "stats": [
         ("damage_twice", ["flame_damage"]), ("burning", ["flame_burn"]), ("flame_reach", ["flame_reach"]),
         ("targets", ["flame_targets"]), ("tank", ["flame_tank"]),
@@ -53,6 +56,8 @@ VANILLA = {
     "minecraft:redstone_block": "textures/blocks/redstone_block",
     "minecraft:copper_block": "textures/blocks/copper_block",
     "minecraft:amethyst_block": "textures/blocks/amethyst_block",
+    "minecraft:crossbow": "textures/items/crossbow_standby",
+    "minecraft:breeze_rod": "textures/items/breeze_rod",
 }
 
 
@@ -89,6 +94,7 @@ def read_values():
         "rail_targets": _const("rail_rules.js", "TARGET_CAP"), "rail_charge": _const("rail_rules.js", "CHARGE_TICKS") / 20,
         "rail_shots": shots, "station_shot": _const("station_rules.js", "TICKS_PER_SHOT") / 20,
         "station_full": shots * _const("station_rules.js", "TICKS_PER_SHOT") / 20 / 60,
+        "launcher_load": _const("launcher_rules.js", "LOAD_TICKS") / 20,
     }
     for name, value in v.items():
         assert value == int(value), "{} is {}: the manual shows whole numbers only".format(name, value)

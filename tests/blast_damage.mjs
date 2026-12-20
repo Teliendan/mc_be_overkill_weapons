@@ -110,3 +110,14 @@ const damages = (h) => h.calls.filter((c) => c.kind === "damage");
   assert.equal(run(west, { x: -5.5, y: 64, z: -15.5 }, []), 1, "negative: no wall, hit");
   console.log("ok scripted blast: diagonal and negative-coordinate walls shield, a wall behind the mob does not");
 }
+{
+  // A launched grenade (launcher.js sets the projectile's owner): a hit event without `source` still names the shooter.
+  const h = harness();
+  h.dimension.nearby = [h.mob("zombie", { ...center })];
+  const grenade = h.projectile();
+  grenade.owner = player;
+  h.hit("block", grenade, { ...center }, undefined);
+  h.advance(4);
+  assert.equal(damages(h)[0].options.damagingEntity, player);
+  console.log("ok launched grenade: the owner is the attacker when the event has no source");
+}

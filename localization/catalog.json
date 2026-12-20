@@ -71,7 +71,7 @@
           }
         },
         "pack.description": {
-          "source": "Updates & wiki: teliendan.com · Overkill Weapon Pack behavior pack: grenades, a flamethrower, a chainsaw, fuel cans and a railgun.",
+          "source": "Updates & wiki: teliendan.com · Overkill Weapon Pack behavior pack: grenades, a grenade launcher, a flamethrower, a chainsaw, fuel cans and a railgun.",
           "context": {
             "meaning": "Pack title or description for overkill_weapons_bp. BP means behavior pack; RP means resource pack. Keep mod brands unchanged. Starts with where to find updates and the wiki: keep the domain teliendan.com exactly as written, translate only the words before it.",
             "location": "overkill_weapons_bp: pack selection screen",
@@ -83,43 +83,43 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Aktualizace a wiki: teliendan.com · Balíček chování Overkill Weapon Pack: granáty, plamenomet, motorová pila, kanystry s palivem a railgun.",
-              "based_on": "9d6b22c81ef68e017d22461731c777f3c34bbc912336dabba358a8627a9af7e2",
+              "text": "Aktualizace a wiki: teliendan.com · Balíček chování Overkill Weapon Pack: granáty, granátomet, plamenomet, motorová pila, kanystry s palivem a railgun.",
+              "based_on": "4353e4abfd1ca7043707e3a5d7170685e471a174ff900aec065448490ed50090",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Actualizaciones y wiki: teliendan.com · Pack de comportamientos de Overkill Weapon Pack: granadas, un lanzallamas, una motosierra, bidones de combustible y un cañón de riel.",
-              "based_on": "9d6b22c81ef68e017d22461731c777f3c34bbc912336dabba358a8627a9af7e2",
+              "text": "Actualizaciones y wiki: teliendan.com · Pack de comportamientos de Overkill Weapon Pack: granadas, un lanzagranadas, un lanzallamas, una motosierra, bidones de combustible y un cañón de riel.",
+              "based_on": "4353e4abfd1ca7043707e3a5d7170685e471a174ff900aec065448490ed50090",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Actualizaciones y wiki: teliendan.com · Pack de comportamiento de Overkill Weapon Pack: granadas, un lanzallamas, una motosierra, bidones de combustible y un cañón de riel.",
-              "based_on": "9d6b22c81ef68e017d22461731c777f3c34bbc912336dabba358a8627a9af7e2",
+              "text": "Actualizaciones y wiki: teliendan.com · Pack de comportamiento de Overkill Weapon Pack: granadas, un lanzagranadas, un lanzallamas, una motosierra, bidones de combustible y un cañón de riel.",
+              "based_on": "4353e4abfd1ca7043707e3a5d7170685e471a174ff900aec065448490ed50090",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Atualizações e wiki: teliendan.com · Pack de comportamento do Overkill Weapon Pack: granadas, um lança-chamas, uma motosserra, jerricãs de combustível e um canhão de trilho.",
-              "based_on": "9d6b22c81ef68e017d22461731c777f3c34bbc912336dabba358a8627a9af7e2",
+              "text": "Atualizações e wiki: teliendan.com · Pack de comportamento do Overkill Weapon Pack: granadas, um lança-granadas, um lança-chamas, uma motosserra, jerricãs de combustível e um canhão de trilho.",
+              "based_on": "4353e4abfd1ca7043707e3a5d7170685e471a174ff900aec065448490ed50090",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Atualizações e wiki: teliendan.com · Pacote de comportamento do Overkill Weapon Pack: granadas, um lança-chamas, uma motosserra, galões de combustível e um canhão de trilho.",
-              "based_on": "9d6b22c81ef68e017d22461731c777f3c34bbc912336dabba358a8627a9af7e2",
+              "text": "Atualizações e wiki: teliendan.com · Pacote de comportamento do Overkill Weapon Pack: granadas, um lança-granadas, um lança-chamas, uma motosserra, galões de combustível e um canhão de trilho.",
+              "based_on": "4353e4abfd1ca7043707e3a5d7170685e471a174ff900aec065448490ed50090",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Updates und Wiki: teliendan.com · Verhaltenspaket für Overkill Weapon Pack: Granaten, ein Flammenwerfer, eine Kettensäge, Kraftstoffkanister und eine Railgun.",
-              "based_on": "9d6b22c81ef68e017d22461731c777f3c34bbc912336dabba358a8627a9af7e2",
+              "text": "Updates und Wiki: teliendan.com · Verhaltenspaket für Overkill Weapon Pack: Granaten, ein Granatwerfer, ein Flammenwerfer, eine Kettensäge, Kraftstoffkanister und eine Railgun.",
+              "based_on": "4353e4abfd1ca7043707e3a5d7170685e471a174ff900aec065448490ed50090",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Mises à jour et wiki : teliendan.com · Pack de comportement d'Overkill Weapon Pack : des grenades, un lance-flammes, une tronçonneuse, des jerricans de carburant et un canon électrique.",
-              "based_on": "9d6b22c81ef68e017d22461731c777f3c34bbc912336dabba358a8627a9af7e2",
+              "text": "Mises à jour et wiki : teliendan.com · Pack de comportement d'Overkill Weapon Pack : des grenades, un lance-grenades, un lance-flammes, une tronçonneuse, des jerricans de carburant et un canon électrique.",
+              "based_on": "4353e4abfd1ca7043707e3a5d7170685e471a174ff900aec065448490ed50090",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Aktualizacje i wiki: teliendan.com · Paczka zachowań Overkill Weapon Pack: granaty, miotacz ognia, piła łańcuchowa, kanistry z paliwem i działo szynowe.",
-              "based_on": "9d6b22c81ef68e017d22461731c777f3c34bbc912336dabba358a8627a9af7e2",
+              "text": "Aktualizacje i wiki: teliendan.com · Paczka zachowań Overkill Weapon Pack: granaty, granatnik, miotacz ognia, piła łańcuchowa, kanistry z paliwem i działo szynowe.",
+              "based_on": "4353e4abfd1ca7043707e3a5d7170685e471a174ff900aec065448490ed50090",
               "status": "ai-draft"
             }
           }
@@ -3407,6 +3407,336 @@
             "pl_PL": {
               "text": "Od pustego do pełnego: %s min",
               "based_on": "40cb96918c9c19accaac236767ddd8cedc8137cc51ac94b5713baf3a36be175f",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "item.tel_overkill:grenade_launcher": {
+          "source": "Grenade Launcher",
+          "context": {
+            "meaning": "Hand-held launcher that fires the mod's Grenades much further than a throw: hold use to load one from the inventory, press again to fire. A weapon, not a block or a vanilla item.",
+            "location": "overkill_weapons_rp: inventory tooltip, item name",
+            "trigger": "Viewed in inventory, Creative inventory or when held.",
+            "tone": "Clear Minecraft UI",
+            "grammar": "Standalone noun phrase, no sentence punctuation.",
+            "constraints": "Preserve namespace IDs, commands, coordinates, color codes, placeholder order and lore proper names. Action-bar labels must stay short; no assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Granátomet",
+              "based_on": "ee29d13af1315c52e0554b67c23e3835e5d90276de721e6041ef159b438eb097",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Lanzagranadas",
+              "based_on": "ee29d13af1315c52e0554b67c23e3835e5d90276de721e6041ef159b438eb097",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Lanzagranadas",
+              "based_on": "ee29d13af1315c52e0554b67c23e3835e5d90276de721e6041ef159b438eb097",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Lança-Granadas",
+              "based_on": "ee29d13af1315c52e0554b67c23e3835e5d90276de721e6041ef159b438eb097",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Lança-Granadas",
+              "based_on": "ee29d13af1315c52e0554b67c23e3835e5d90276de721e6041ef159b438eb097",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Granatwerfer",
+              "based_on": "ee29d13af1315c52e0554b67c23e3835e5d90276de721e6041ef159b438eb097",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Lance-grenades",
+              "based_on": "ee29d13af1315c52e0554b67c23e3835e5d90276de721e6041ef159b438eb097",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Granatnik",
+              "based_on": "ee29d13af1315c52e0554b67c23e3835e5d90276de721e6041ef159b438eb097",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.grenade_launcher.about": {
+          "source": "A Grenade only flies as far as I can throw it. A short barrel, loaded like a crossbow, could send it much further.",
+          "context": {
+            "meaning": "Weapons Manual, Blueprint page of the Grenade Launcher: research notes in the first person, written before the weapon exists. The idea of what it should become. Natural and short, no gendered forms. Panel about 23 characters wide, 13 lines in all.",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "A tinkerer thinking on paper: plain, curious, a little dry",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Granát doletí jen tak daleko, jak ho hodím. Krátká hlaveň nabitá jako samostříl by ho poslala mnohem dál.",
+              "based_on": "af8e9e3b8e8d878e14f56212d6824681f0234197b16fa7e28adc789b06e1bcd3",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Una granada llega solo hasta donde la lanzo. Un cañón corto, cargado como una ballesta, la enviaría mucho más lejos.",
+              "based_on": "af8e9e3b8e8d878e14f56212d6824681f0234197b16fa7e28adc789b06e1bcd3",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Una granada llega solo hasta donde la lanzo. Un cañón corto, cargado como una ballesta, la enviaría mucho más lejos.",
+              "based_on": "af8e9e3b8e8d878e14f56212d6824681f0234197b16fa7e28adc789b06e1bcd3",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Uma granada só vai até onde a consigo atirar. Um cano curto, carregado como uma besta, mandava-a muito mais longe.",
+              "based_on": "af8e9e3b8e8d878e14f56212d6824681f0234197b16fa7e28adc789b06e1bcd3",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Uma granada só vai até onde consigo arremessar. Um cano curto, carregado como uma besta, a mandaria muito mais longe.",
+              "based_on": "af8e9e3b8e8d878e14f56212d6824681f0234197b16fa7e28adc789b06e1bcd3",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Eine Granate fliegt nur so weit, wie ich werfen kann. Ein kurzer Lauf, geladen wie eine Armbrust, schickt sie viel weiter.",
+              "based_on": "af8e9e3b8e8d878e14f56212d6824681f0234197b16fa7e28adc789b06e1bcd3",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Une grenade ne va pas plus loin que mon bras. Un canon court, chargé comme une arbalète, l'enverrait bien plus loin.",
+              "based_on": "af8e9e3b8e8d878e14f56212d6824681f0234197b16fa7e28adc789b06e1bcd3",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Granat leci tylko tak daleko, jak go rzucę. Krótka lufa ładowana jak kusza posłałaby go znacznie dalej.",
+              "based_on": "af8e9e3b8e8d878e14f56212d6824681f0234197b16fa7e28adc789b06e1bcd3",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.grenade_launcher.clue": {
+          "source": "Something to push it out hard without setting it off. A Breeze hurls gusts of wind. Whatever drives them might do.",
+          "context": {
+            "meaning": "Hint at the Breeze Rod (dropped by the Breeze, a wind mob of the Trial Chambers), which unlocks the recipe; the Breeze may be named, the rod not. Weapons Manual, Blueprint page of the Grenade Launcher: research notes in the first person, written before the weapon exists. Under the heading 'Still missing': a guess that points toward the item that unlocks the recipe and never names it. Natural and short, no gendered forms. Panel about 23 characters wide, 13 lines in all.",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "A tinkerer thinking on paper: plain, curious, a little dry",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Něco, co ho prudce vymrští a neodpálí. Vánek vrhá poryvy větru. Co je pohání, by mohlo stačit.",
+              "based_on": "44b56f4d0426434942e27bab06e2d241e8b4738d0f169edff7dd60aab7fa0335",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Algo que la empuje fuerte sin hacerla estallar. La Brisa lanza ráfagas de viento; lo que las impulsa podría servir.",
+              "based_on": "44b56f4d0426434942e27bab06e2d241e8b4738d0f169edff7dd60aab7fa0335",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Algo que la empuje fuerte sin hacerla estallar. La Vorágine lanza ráfagas de viento; lo que las impulsa podría servir.",
+              "based_on": "44b56f4d0426434942e27bab06e2d241e8b4738d0f169edff7dd60aab7fa0335",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Algo que a empurre com força sem a fazer explodir. A Brisa lança rajadas de vento; o que as move pode servir.",
+              "based_on": "44b56f4d0426434942e27bab06e2d241e8b4738d0f169edff7dd60aab7fa0335",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Algo que a empurre com força sem detoná-la. O Vórtice lança rajadas de vento; o que as move pode servir.",
+              "based_on": "44b56f4d0426434942e27bab06e2d241e8b4738d0f169edff7dd60aab7fa0335",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Etwas, das sie kräftig hinausstößt, ohne sie zu zünden. Eine Böe schleudert Windstöße; was sie antreibt, könnte reichen.",
+              "based_on": "44b56f4d0426434942e27bab06e2d241e8b4738d0f169edff7dd60aab7fa0335",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "De quoi la propulser fort sans la faire exploser. Le Breeze projette des rafales ; ce qui les pousse pourrait suffire.",
+              "based_on": "44b56f4d0426434942e27bab06e2d241e8b4738d0f169edff7dd60aab7fa0335",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Coś, co mocno go wypchnie, ale nie odpali. Bryza ciska podmuchami wiatru; to, co je napędza, może się nadać.",
+              "based_on": "44b56f4d0426434942e27bab06e2d241e8b4738d0f169edff7dd60aab7fa0335",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.grenade_launcher.use": {
+          "source": "Hold the use button until it clicks to load a Grenade from your inventory. Press it again to fire.",
+          "context": {
+            "meaning": "Weapons Manual, Recipe page of the Grenade Launcher: how to use the finished weapon, under the heading 'How to use'.",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Držte tlačítko použití, dokud necvakne: nabije granát z inventáře. Dalším stisknutím vystřelíte.",
+              "based_on": "e2b86c6703cf9aefac346677876b689033a04433b63702a7e38c30d303de2d05",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Mantén pulsado el botón de usar hasta oír el clic para cargar una granada del inventario. Vuelve a pulsarlo para disparar.",
+              "based_on": "e2b86c6703cf9aefac346677876b689033a04433b63702a7e38c30d303de2d05",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Mantén presionado el botón de usar hasta oír el clic para cargar una granada del inventario. Vuelve a presionarlo para disparar.",
+              "based_on": "e2b86c6703cf9aefac346677876b689033a04433b63702a7e38c30d303de2d05",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Mantém premido o botão de usar até ouvires o clique para carregar uma granada do inventário. Prime-o de novo para disparar.",
+              "based_on": "e2b86c6703cf9aefac346677876b689033a04433b63702a7e38c30d303de2d05",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Segure o botão de usar até ouvir o clique para carregar uma granada do inventário. Aperte de novo para disparar.",
+              "based_on": "e2b86c6703cf9aefac346677876b689033a04433b63702a7e38c30d303de2d05",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Halte die Benutzen-Taste bis zum Klicken, um eine Granate aus dem Inventar zu laden. Drück sie erneut, um zu feuern.",
+              "based_on": "e2b86c6703cf9aefac346677876b689033a04433b63702a7e38c30d303de2d05",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Maintenez le bouton d'utilisation jusqu'au déclic pour charger une grenade de l'inventaire. Appuyez à nouveau pour tirer.",
+              "based_on": "e2b86c6703cf9aefac346677876b689033a04433b63702a7e38c30d303de2d05",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Przytrzymaj przycisk użycia do kliknięcia, aby załadować granat z ekwipunku. Naciśnij go ponownie, aby strzelić.",
+              "based_on": "e2b86c6703cf9aefac346677876b689033a04433b63702a7e38c30d303de2d05",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.stat.load": {
+          "source": "Loading: %s s",
+          "context": {
+            "meaning": "One line of the Stats list on a Recipe page: short, no full stop. How long the use button is held to load one Grenade into the Grenade Launcher; s = seconds.",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [
+            {
+              "name": "argument_1",
+              "type": "string",
+              "meaning": "seconds (2)"
+            }
+          ],
+          "translations": {
+            "cs_CZ": {
+              "text": "Nabíjení: %s s",
+              "based_on": "e79f62f524c02aa076a2ae94634ef0ebcabaaf8dcf987a1a362000dc13214c9f",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Carga: %s s",
+              "based_on": "e79f62f524c02aa076a2ae94634ef0ebcabaaf8dcf987a1a362000dc13214c9f",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Carga: %s s",
+              "based_on": "e79f62f524c02aa076a2ae94634ef0ebcabaaf8dcf987a1a362000dc13214c9f",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Carregamento: %s s",
+              "based_on": "e79f62f524c02aa076a2ae94634ef0ebcabaaf8dcf987a1a362000dc13214c9f",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Carregamento: %s s",
+              "based_on": "e79f62f524c02aa076a2ae94634ef0ebcabaaf8dcf987a1a362000dc13214c9f",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Ladezeit: %s s",
+              "based_on": "e79f62f524c02aa076a2ae94634ef0ebcabaaf8dcf987a1a362000dc13214c9f",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Chargement : %s s",
+              "based_on": "e79f62f524c02aa076a2ae94634ef0ebcabaaf8dcf987a1a362000dc13214c9f",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Ładowanie: %s s",
+              "based_on": "e79f62f524c02aa076a2ae94634ef0ebcabaaf8dcf987a1a362000dc13214c9f",
+              "status": "ai-draft"
+            }
+          }
+        },
+        "tel_overkill.manual.stat.ammo": {
+          "source": "Ammo: Grenades",
+          "context": {
+            "meaning": "One line of the Stats list on a Recipe page: short, no full stop. The Grenade Launcher fires the mod's Grenades, taken from the inventory.",
+            "location": "overkill_weapons_rp: Weapons Manual (styled form)",
+            "trigger": "The player opens the Weapons Manual.",
+            "tone": "Clear, brief field manual; the clues may tease",
+            "grammar": "Headings, tabs, labels and stat lines without a full stop; notes are full sentences.",
+            "constraints": "Keep it short: the notes panel is narrow. Keep %s where the number belongs. No assumed player gender."
+          },
+          "placeholders": [],
+          "translations": {
+            "cs_CZ": {
+              "text": "Střelivo: granáty",
+              "based_on": "68a33cbb672e72e829b9a47e4916fe5d3bbc174229814f82c7a5d291b4925031",
+              "status": "ai-draft"
+            },
+            "es_ES": {
+              "text": "Munición: granadas",
+              "based_on": "68a33cbb672e72e829b9a47e4916fe5d3bbc174229814f82c7a5d291b4925031",
+              "status": "ai-draft"
+            },
+            "es_MX": {
+              "text": "Munición: granadas",
+              "based_on": "68a33cbb672e72e829b9a47e4916fe5d3bbc174229814f82c7a5d291b4925031",
+              "status": "ai-draft"
+            },
+            "pt_PT": {
+              "text": "Munição: granadas",
+              "based_on": "68a33cbb672e72e829b9a47e4916fe5d3bbc174229814f82c7a5d291b4925031",
+              "status": "ai-draft"
+            },
+            "pt_BR": {
+              "text": "Munição: granadas",
+              "based_on": "68a33cbb672e72e829b9a47e4916fe5d3bbc174229814f82c7a5d291b4925031",
+              "status": "ai-draft"
+            },
+            "de_DE": {
+              "text": "Munition: Granaten",
+              "based_on": "68a33cbb672e72e829b9a47e4916fe5d3bbc174229814f82c7a5d291b4925031",
+              "status": "ai-draft"
+            },
+            "fr_FR": {
+              "text": "Munitions : grenades",
+              "based_on": "68a33cbb672e72e829b9a47e4916fe5d3bbc174229814f82c7a5d291b4925031",
+              "status": "ai-draft"
+            },
+            "pl_PL": {
+              "text": "Amunicja: granaty",
+              "based_on": "68a33cbb672e72e829b9a47e4916fe5d3bbc174229814f82c7a5d291b4925031",
               "status": "ai-draft"
             }
           }

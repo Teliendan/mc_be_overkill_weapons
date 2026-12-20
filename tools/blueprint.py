@@ -38,6 +38,7 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import make_graphics as mg  # noqa: E402
 import make_railgun as mr  # noqa: E402  (extends make_weapon_icons' ramps and SIDE_KEY)
+import make_launcher as ml  # noqa: E402  (adds the olive and breeze keys)
 
 mw = mr.mw
 
@@ -313,5 +314,6 @@ DRAWINGS = {
     "flamethrower": lambda: render(flamethrower_grid(), FLAME_KEY, 32),
     "chainsaw": lambda: render(mw.chainsaw_grid(32), mw.SIDE_KEY, 32),
     "railgun": lambda: render(mr.held_grid(0), mw.SIDE_KEY, 32),
+    "grenade_launcher": lambda: render(ml.held_grid("empty"), mw.SIDE_KEY, 32),
     "charging_station": station,
 }

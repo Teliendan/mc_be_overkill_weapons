@@ -383,6 +383,119 @@
       "sounds": [
         "sounds/tel/overkill/station_full"
       ]
+    },
+    "tel_overkill.launcher.load_start": {
+      "category": "player",
+      "min_distance": 4.0,
+      "max_distance": 24.0,
+      "sounds": [
+        "sounds/crossbow/loading_start"
+      ]
+    },
+    "tel_overkill.launcher.load_start.self": {
+      "category": "player",
+      "min_distance": 4.0,
+      "max_distance": 24.0,
+      "sounds": [
+        {
+          "name": "sounds/crossbow/loading_start",
+          "is3D": false
+        }
+      ]
+    },
+    "tel_overkill.launcher.load_middle": {
+      "category": "player",
+      "min_distance": 4.0,
+      "max_distance": 24.0,
+      "sounds": [
+        "sounds/crossbow/loading_middle1",
+        "sounds/crossbow/loading_middle2",
+        "sounds/crossbow/loading_middle3",
+        "sounds/crossbow/loading_middle4"
+      ]
+    },
+    "tel_overkill.launcher.load_middle.self": {
+      "category": "player",
+      "min_distance": 4.0,
+      "max_distance": 24.0,
+      "sounds": [
+        {
+          "name": "sounds/crossbow/loading_middle1",
+          "is3D": false
+        },
+        {
+          "name": "sounds/crossbow/loading_middle2",
+          "is3D": false
+        },
+        {
+          "name": "sounds/crossbow/loading_middle3",
+          "is3D": false
+        },
+        {
+          "name": "sounds/crossbow/loading_middle4",
+          "is3D": false
+        }
+      ]
+    },
+    "tel_overkill.launcher.loaded": {
+      "category": "player",
+      "min_distance": 4.0,
+      "max_distance": 24.0,
+      "sounds": [
+        "sounds/crossbow/loading_end"
+      ]
+    },
+    "tel_overkill.launcher.loaded.self": {
+      "category": "player",
+      "min_distance": 4.0,
+      "max_distance": 24.0,
+      "sounds": [
+        {
+          "name": "sounds/crossbow/loading_end",
+          "is3D": false
+        }
+      ]
+    },
+    "tel_overkill.launcher.fire": {
+      "category": "player",
+      "min_distance": 4.0,
+      "max_distance": 24.0,
+      "sounds": [
+        {
+          "name": "sounds/item/wind_charge/wind_burst1",
+          "pitch": 0.8
+        },
+        {
+          "name": "sounds/item/wind_charge/wind_burst2",
+          "pitch": 0.8
+        },
+        {
+          "name": "sounds/item/wind_charge/wind_burst3",
+          "pitch": 0.8
+        }
+      ]
+    },
+    "tel_overkill.launcher.fire.self": {
+      "category": "player",
+      "min_distance": 4.0,
+      "max_distance": 24.0,
+      "sounds": [
+        {
+          "name": "sounds/item/wind_charge/wind_burst1",
+          "pitch": 0.8,
+          "is3D": false
+        },
+        {
+          "name": "sounds/item/wind_charge/wind_burst2",
+          "pitch": 0.8,
+          "is3D": false
+        },
+        {
+          "name": "sounds/item/wind_charge/wind_burst3",
+          "pitch": 0.8,
+          "is3D": false
+        }
+      ]
     }
   }
 }
