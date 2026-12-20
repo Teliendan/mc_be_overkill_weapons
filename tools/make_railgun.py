@@ -35,12 +35,15 @@ mw.RAMPS['green'] = ['#0d3319', '#16502a', '#24873f', '#3dc35a', '#7af58a', '#d4
 mw.RAMPS['gold'] = ['#7a4c10', '#b8862a', '#e3b53c', '#fdf55f']
 mw.RAMPS['amethyst'] = ['#4f2e83', '#8a63c7', '#c79cf5']
 mw.RIM.update({'steel': (2, 0), 'green': None, 'gold': (1, 0), 'amethyst': None})
-mw.SIDE_KEY.update({
+NEW_KEYS = {
     **{ch: ('steel', i) for i, ch in enumerate('STUVWXY')},
     **{ch: ('green', i) for i, ch in enumerate('LMNOPQ')},
     **{ch: ('gold', i) for i, ch in enumerate('hijo')},
     'v': ('amethyst', 2), 'A': ('amethyst', 1),
-})
+}
+# SIDE_KEY is shared by every drawing (tools/blueprint.py imports all generators): a key taken twice repaints the other weapon.
+assert not set(NEW_KEYS) & set(mw.SIDE_KEY), f'keys already taken: {sorted(set(NEW_KEYS) & set(mw.SIDE_KEY))}'
+mw.SIDE_KEY.update(NEW_KEYS)
 
 FRAMES = 9  # held frames 0..8: lit bar segments; 8 = charged
 SEGMENTS = 8

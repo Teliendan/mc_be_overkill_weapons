@@ -147,15 +147,16 @@ def fuel_can():
 # A weapon is authored as its side view, pointing right with its top up, on a grid whose row r is the diagonal line
 # b = SIDE_B0 + r and whose column i is u = i - 8 along it (texel x = u + ceil(b/2), y = floor(b/2) - u). One column is
 # 1.4 texels long, one row 0.7 texels thick, so a part looks right drawn about twice as tall as wide. Keys:
-# iron a-g, copper 0-6, wood w-z, glow F G H J K, paint p-u, diamond A-E (ramp steps from dark), chain k l m (iron
-# 0/2/3 without a rim; diamond has none either), '~' a hole the derived rim must not fill, '.' empty. The canvas is a
-# diamond in this grid: rows far from b 15 hold only the middle columns (the assertion in side_view names a texel that falls off); keep the rim off the edge.
+# iron a-g, copper 0-6, wood w-z, glow F G H J K, paint p-u (ramp steps from dark), diamond B-E (steps 1-4), chain k l m
+# (iron 0/2/3 without a rim; diamond has none either), '~' a hole the derived rim must not fill, '.' empty. The canvas
+# is a diamond in this grid: rows far from b 15 hold only the middle columns (the assertion in side_view names a texel
+# that falls off); keep the rim off the edge.
 SIDE_B0 = 8
 SIDE_KEY = {**{ch: ('iron', i) for i, ch in enumerate('abcdefg')}, **{ch: ('copper', i) for i, ch in enumerate('0123456')},
             **{ch: ('wood', i) for i, ch in enumerate('wxyz')}, **{ch: ('glow', i) for i, ch in enumerate('FGHJK')},
             **{ch: ('paint', i) for i, ch in enumerate('pqrstu')},
             'k': ('chain', 0), 'l': ('chain', 2), 'm': ('chain', 3),
-            **{ch: ('diamond', i) for i, ch in enumerate('ABCDE')}}
+            **{ch: ('diamond', i) for i, ch in enumerate('BCDE', start=1)}}
 
 
 def side_view(rows, after=(), size=16):
