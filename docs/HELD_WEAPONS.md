@@ -7,7 +7,8 @@ The Chainsaw also swaps four running-chain frames; the Railgun swaps `railgun_ch
 The Grenade Launcher uses the Railgun's grip cell (11, 29), sprite line and rest pose, but does not aim: while loading (`variable.load`, 0-1 over 20 ticks)
 it tips by `sin(load * 180)` (first person x +25, z -10, down 1.5 px; third person x +30) with a jolt at half time, then the item switch to the loaded
 launcher ends the use [in game, accepted by the owner].
-Accepted by the owner [in game]: Flamethrower and Chainsaw aim ("You nailed it!"), Railgun aim ("perfect").
+Accepted by the owner [in game]: Chainsaw aim ("You nailed it!"), Railgun aim ("perfect"). The Flamethrower's 32x32 sprite (2026-12-20)
+keeps the Railgun's grip cell and muzzle line and takes its pose numbers: to check in game.
 
 ## Files (RP unless noted)
 
@@ -17,7 +18,7 @@ Accepted by the owner [in game]: Flamethrower and Chainsaw aim ("You nailed it!"
 | Grip point and sprite orientation | `models/entity/okw_<weapon>.geo.json` |
 | All pose numbers (both views) | `animations/<weapon>.animation.json` |
 | Chain frame array | `render_controllers/chainsaw.render_controllers.json` (the Flamethrower uses vanilla `controller.render.item_default`) |
-| Chain frames (32x32) | `tools/make_weapon_icons.py` -> `textures/tel/overkill/attachables/chainsaw_run_0..3.png`; review sheet `--sheet` |
+| Held sprites (32x32) | `tools/make_weapon_icons.py` -> `textures/tel/overkill/attachables/flamethrower.png`, `chainsaw_run_0..3.png`; review sheets `--sheet` |
 | First-person pose solver | `tools/held_fp/` (`fk.py` orientation, `tip_fp.py` positions, `solve_tip_fp.py`, `lift_fp.py`, `rail_fp.py`; numpy; run from that folder) |
 
 ## How it is built
@@ -25,7 +26,7 @@ Accepted by the owner [in game]: Flamethrower and Chainsaw aim ("You nailed it!"
 - One bone `rightitem` (binds to the player's hand bone by name) holds the mesh and gets all pose and tilt from the animation. Its x
   rotation is applied first, so x alone turns the sprite inside its own plane (the tilt). A `texture_meshes` entry in a CHILD bone is not
   drawn at all in an attachable, in any view, with no Content Log message [in game].
-- Geometry: `local_pivot` = the grip texel `[x, 0.5, y]` (Chainsaw `[2, 0.5, 29]` in 32x32, Flamethrower `[3.5, 0.5, 13.5]` in 16x16),
+- Geometry: `local_pivot` = the grip texel `[x, 0.5, y]` (Chainsaw `[2, 0.5, 29]`, Railgun, Launcher and Flamethrower `[11, 0.5, 29]`, all 32x32),
   `position [0,0,0]` puts it in the hand; `rotation [0, 45, 90]` turns the sprite's top-right (nozzle/bar) to the hand's forward axis, its
   top-left up, the flat side out. `texture_width/height` must equal the held texture's size. The Chainsaw's frames are 32x32 at the same
   1/16-block texel (owner: wider bar, reach about 2 blocks; grip to tip 35 texels = 2.2 blocks); a bigger canvas with the same grip cell and
@@ -34,16 +35,15 @@ Accepted by the owner [in game]: Flamethrower and Chainsaw aim ("You nailed it!"
   variables do not persist between frames the release snaps instead of easing).
 - Third person: the arm stays the normal held-item arm (owner); in use the item pitches with the view (`c.owning_entity->query.target_x_rotation`)
   and yaws with the head (`target_y_rotation`), so it points where the jet / saw hits though the arm hangs.
-- First person: the Flamethrower keeps y and z fixed and changes only x between rest and use; the Chainsaw and Railgun lerp all three axes.
+- First person: rest and use lerp all three axes.
 
 ## Tuning
 
 | Number | Bone, axis | Meaning |
 |---|---|---|
-| `16.5, 57.1, -121.3` | `rightitem` x, y, z, first person in use, Flamethrower | nozzle from the hand toward the crosshair, top up |
-| `3.7, 58.4, -120.9` | same, Chainsaw | bar end on the crosshair, solved with `tools/held_fp/` |
-| `14.6, 64.9, -120.3` | same, Railgun | muzzle (texel 29, 3.5; grip 11, 29) at the crosshair's height about 5 degrees right of it; `rail_fp.py` with a measured offset: in game the gun sat about 5 degrees higher and 0.7 left than the Chainsaw-calibrated model said |
-| `-33.5` (+ `57.1`, `-121.3`) | x (y, z), first person rest | the Flamethrower in-use pose raised 50 degrees in the sprite plane; the Chainsaw and Railgun share this rest |
+| `3.7, 58.4, -120.9` | `rightitem` x, y, z, first person in use, Chainsaw | bar end on the crosshair, solved with `tools/held_fp/` |
+| `14.6, 64.9, -120.3` | same, Railgun and Flamethrower (same grip and muzzle line) | muzzle (texel 29, 3.5; grip 11, 29) at the crosshair's height about 5 degrees right of it; `rail_fp.py` with a measured offset: in game the gun sat about 5 degrees higher and 0.7 left than the Chainsaw-calibrated model said |
+| `-33.5` (+ `57.1`, `-121.3`) | x (y, z), first person rest | shared by the Flamethrower, Chainsaw and Railgun |
 | `-20.0` / `18.0` | x, third person rest / in use | tip about 38 degrees up at rest; 18 cancels the vanilla holding-arm raise so the tip is level at pitch 0 |
 | `-60, 60` / `-45, 45` | clamps | view pitch / head yaw the item follows |
 | `/ 4.0`, `* 5.0` | attachable `pre_animation` | blend-in ticks; blend-out speed |

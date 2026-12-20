@@ -17,7 +17,7 @@ from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import make_weapon_icons as mw  # noqa: E402  (side-view grid, rim, review helpers)
-import make_railgun as rg  # noqa: E402,F401  (registers the gunmetal 'S'..'Y' and gold 'h i j o' keys)
+import make_railgun as rg  # noqa: E402,F401  (the Railgun's grip cell and pose; gunmetal and gold keys are shared in mw)
 
 TEXTURES = mw.TEXTURES
 SHEET_DIR = mw.SHEET_DIR

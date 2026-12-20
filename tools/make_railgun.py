@@ -28,17 +28,12 @@ ROOT = mw.ROOT
 TEXTURES = mw.TEXTURES
 SHEET_DIR = mw.SHEET_DIR
 
-# Gunmetal: a cooler, darker steel than vanilla iron so the green and the copper read against it.
-mw.RAMPS['steel'] = ['#1c2026', '#2a3038', '#38404a', '#4a535e', '#606b77', '#828e9a', '#aab6c0']
 # Two greens: dark "off" tones (L M) and the glow (N faint .. Q hot core).
 mw.RAMPS['green'] = ['#0d3319', '#16502a', '#24873f', '#3dc35a', '#7af58a', '#d4ffd9']
-mw.RAMPS['gold'] = ['#7a4c10', '#b8862a', '#e3b53c', '#fdf55f']
 mw.RAMPS['amethyst'] = ['#4f2e83', '#8a63c7', '#c79cf5']
-mw.RIM.update({'steel': (2, 0), 'green': None, 'gold': (1, 0), 'amethyst': None})
+mw.RIM.update({'green': None, 'amethyst': None})
 NEW_KEYS = {
-    **{ch: ('steel', i) for i, ch in enumerate('STUVWXY')},
     **{ch: ('green', i) for i, ch in enumerate('LMNOPQ')},
-    **{ch: ('gold', i) for i, ch in enumerate('hijo')},
     'v': ('amethyst', 2), 'A': ('amethyst', 1),
 }
 # SIDE_KEY is shared by every drawing (tools/blueprint.py imports all generators): a key taken twice repaints the other weapon.

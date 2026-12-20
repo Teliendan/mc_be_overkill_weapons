@@ -1,6 +1,7 @@
-"""Generate the 16x16 item icons of the Fuel Can, Flamethrower and Chainsaw and the chainsaw's 32x32 held frames.
+"""Generate the 16x16 item icons of the Fuel Can, Flamethrower and Chainsaw, the Flamethrower's 32x32 held sprite and the
+Chainsaw's four 32x32 held frames.
 
-    python -B tools/make_weapon_icons.py                 write the three icons and the four held chainsaw frames into the RP
+    python -B tools/make_weapon_icons.py                 write the three icons and the held sprites into the RP
     python -B tools/make_weapon_icons.py --sheet [DIR]   review sheets, not the RP (default temp/overkill_weapons/review):
                                                          the icons beside vanilla references and in a 2x hotbar, the
                                                          chainsaw's held frame and 2D in-hand mock, a GIF of the chain
@@ -10,7 +11,8 @@ black outline: the rim is derived (every empty texel beside a part takes that pa
 colour, lighter on the top-left as vanilla iron and copper ingots). The fuel can is a front view drawn by rule; the
 weapons lie in the vanilla tool diagonal (grip bottom-left, business end top-right) and are authored as side-view grids
 (see "weapons: side-view grids"). Owner picks (2026-12-04/05): fuel can with the stamped X and a flame, the gun-profile
-flamethrower, the chainsaw with a 5-texel bar; the other candidates were dropped on acceptance (commit 0e3798f). After
+flamethrower, the chainsaw with a 5-texel bar; 2026-12-20: the house style of docs/GRAPHICS_TASKS.md (Flamethrower
+"shrouded" at 32x32, Chainsaw gunmetal handles and darker bar); the other candidates were dropped on acceptance (commit 0e3798f). After
 any change rebuild the PBR maps (docs/GRAPHICS_TASKS.md); `mods regen overkill_weapons` proves the RP matches.
 """
 import argparse
@@ -34,10 +36,14 @@ RAMPS = {
     'glow': ['#953300', '#cd5600', '#ffa300', '#ffe000', '#ffffb5'],
     'paint': ['#521a1a', '#8c2620', '#b83a26', '#d9572e', '#ef7d3e', '#f9a865'],
     'diamond': ['#0e3f36', '#1e8a77', '#27b29a', '#33ebcb', '#a4fdf0'],
+    # Gunmetal: the weapons' shared dark chassis, cooler and darker than vanilla iron so copper and glow read against it.
+    'steel': ['#1c2026', '#2a3038', '#38404a', '#4a535e', '#606b77', '#828e9a', '#aab6c0'],
+    'gold': ['#7a4c10', '#b8862a', '#e3b53c', '#fdf55f'],
 }
 RAMPS['chain'] = RAMPS['iron']
 # Derived outline per material: (rim on the lit top-left side, rim on the shadow side) as ramp steps. None = no rim.
-RIM = {'iron': (1, 0), 'copper': (2, 0), 'wood': (1, 0), 'paint': (1, 0), 'glow': None, 'chain': None, 'diamond': None}
+RIM = {'iron': (1, 0), 'copper': (2, 0), 'wood': (1, 0), 'paint': (1, 0), 'glow': None, 'chain': None, 'diamond': None,
+       'steel': (2, 0), 'gold': (1, 0)}
 
 
 def rgb(h):
@@ -147,7 +153,8 @@ def fuel_can():
 # A weapon is authored as its side view, pointing right with its top up, on a grid whose row r is the diagonal line
 # b = SIDE_B0 + r and whose column i is u = i - 8 along it (texel x = u + ceil(b/2), y = floor(b/2) - u). One column is
 # 1.4 texels long, one row 0.7 texels thick, so a part looks right drawn about twice as tall as wide. Keys:
-# iron a-g, copper 0-6, wood w-z, glow F G H J K, paint p-u (ramp steps from dark), diamond B-E (steps 1-4), chain k l m
+# iron a-g, copper 0-6, wood w-z, glow F G H J K, paint p-u, gunmetal S-Y, gold h i j o (ramp steps from dark), diamond B-E
+# (steps 1-4), chain k l m
 # (iron 0/2/3 without a rim; diamond has none either), '~' a hole the derived rim must not fill, '.' empty. The canvas
 # is a diamond in this grid: rows far from b 15 hold only the middle columns (the assertion in side_view names a texel
 # that falls off); keep the rim off the edge.
@@ -156,7 +163,8 @@ SIDE_KEY = {**{ch: ('iron', i) for i, ch in enumerate('abcdefg')}, **{ch: ('copp
             **{ch: ('wood', i) for i, ch in enumerate('wxyz')}, **{ch: ('glow', i) for i, ch in enumerate('FGHJK')},
             **{ch: ('paint', i) for i, ch in enumerate('pqrstu')},
             'k': ('chain', 0), 'l': ('chain', 2), 'm': ('chain', 3),
-            **{ch: ('diamond', i) for i, ch in enumerate('BCDE', start=1)}}
+            **{ch: ('diamond', i) for i, ch in enumerate('BCDE', start=1)},
+            **{ch: ('steel', i) for i, ch in enumerate('STUVWXY')}, **{ch: ('gold', i) for i, ch in enumerate('hijo')}}
 
 
 def side_view(rows, after=(), size=16):
@@ -196,42 +204,96 @@ def side_cell(r, i, size=16):
 
 
 # ------------------------------------------------------------------------------------------------------ flamethrower
-#                    u = -8      0      7
-FLAME = [           # 0123456789012345
+# One design, drawn twice: the 16x16 icon and the 32x32 held sprite (attachables/flamethrower.json). The held grid keeps the
+# Railgun's grip cell (24, 7) and barrel line, so the Railgun's pose numbers fit (docs/HELD_WEAPONS.md). Gunmetal receiver
+# with a panel seam, the barrel inside a gunmetal heat shroud with vent slots between two copper bands, a short flared
+# iron nozzle with the igniter flame past it, the round copper tank on a valve with a gold handwheel under the shroud,
+# a gunmetal hose from the tank to the receiver, a wooden pistol grip with a gold trigger (the Railgun's).
+FLAME_HELD = [
+    #         1111111111222222222233
+    #1234567890123456789012345678901
+    '................................',  # 0
+    '................................',  # 1
+    '................................',  # 2
+    '................................',  # 3
+    '................................',  # 4
+    '................................',  # 5
+    '................................',  # 6
+    '................................',  # 7
+    '................................',  # 8
+    '................................',  # 9
+    '................................',  # 10
+    '...YYYYYYYYYY...................',  # 11 receiver top
+    '..XXXXXXTYXXX5YYYYYYYYYY5...g...',  # 12 panel seam; copper bands round the shroud; nozzle flare
+    '..WWWWWWTYWWW5XXXXXXXXXX5gggff..',  # 13
+    '..WWWWWWTYWWW4WSWSWSWSWS4fffee..',  # 14 vent slots: dark, a lit lower lip
+    '..VVVVVVTXVVV3WSWSWSWSWS3eeedd..',  # 15
+    '..VVVVVVTXVVV3VXVXVXVXVX3dddcc..',  # 16
+    '..UUUUUUTXUUU2UUUUUUUUUU2cccbb..',  # 17
+    '..UUUUUUTXUUU1UUUjUUhUUU1...a...',  # 18 gold handwheel either side of the valve
+    '...TTTTTTTTTT.....dc............',  # 19 receiver bottom; valve neck
+    '.......UUUUUUSS..654............',  # 20 trigger guard top; hose; tank
+    '.......yyx.j.US.65554...........',  # 21 grip, gold trigger
+    '.......yyx..UU.5644443..........',  # 22
+    '......yyx......4333332..........',  # 23
+    '......yyx......3222221..........',  # 24 grip (held here)
+    '......yyx......3222221..........',  # 25
+    '......yyx.......21110...........',  # 26
+    '......xxw........210............',  # 27 grip end; tank bottom
+]
+FLAME_HELD_GLOW = ['.' * 32] * 13 + [
+    '..............................G.',  # 13 igniter flame past the muzzle: hot core K, cooler tips
+    '..............................J.',  # 14
+    '..............................KJ',  # 15
+    '..............................KH',  # 16
+    '..............................H.',  # 17
+]
+FLAME_GRIP = (24, 7)
+FLAME = [           # 0123456789012345   the icon: the held design at half size
     '................',  # b 8
     '................',  # b 9
     '................',  # b10
     '................',  # b11
-    '................',  # b12
-    '............d...',  # b13  nozzle flare
-    '...deeee....ee..',  # b14  receiver top
-    '...cddddfffffg..',  # b15  receiver, barrel, nozzle ring
-    '...bccccddddde..',  # b16
-    '.....zy..c..c...',  # b17  pistol grip under the receiver, tank valve, nozzle flare
-    '.....zx.45......',  # b18  copper tank under the barrel
-    '.....z.3564.....',  # b19
-    '.....y.3454.....',  # b20
-    '.....x.2343.....',  # b21
-    '........23......',  # b22
+    '............f...',  # b12  nozzle flare
+    '..YYYYYYYYYYfe..',  # b13  receiver and shroud top, nozzle (no copper band: it merged with the tank)
+    '..XXXXTSXSXXed..',  # b14  seam between receiver and shroud; vents
+    '..WWWWTSWSWWdc..',  # b15
+    '..VVVVVXVXVVc...',  # b16  vent lips
+    '...UUU..j.......',  # b17  receiver bottom, gold handwheel
+    '...yj..454......',  # b18  grip, trigger, copper tank
+    '...yx.35543.....',  # b19
+    '...yx.24432.....',  # b20
+    '...xw..221......',  # b21
+    '................',  # b22
 ]
-FLAME_GLOW = ['................'] * 6 + [
-    '..............H.',  # b14  igniter flame just past the muzzle
-    '..............K.',  # b15
-    '..............J.',  # b16
+FLAME_GLOW = ['................'] * 5 + [
+    '..............H.',  # b13  igniter flame just past the muzzle
+    '..............K.',  # b14
+    '..............J.',  # b15
 ]
 
 
 def flamethrower():
-    """Gun profile: iron receiver, barrel and flared nozzle with the igniter flame at the muzzle, a wooden pistol grip
-    and a round copper tank on a valve under the barrel."""
+    """16x16 icon (see FLAME_HELD for the design)."""
     return side_view(FLAME, after=[FLAME_GLOW])
+
+
+def flamethrower_held():
+    """32x32 held sprite."""
+    return side_view(FLAME_HELD, after=[FLAME_HELD_GLOW], size=32)
+
+
+def flamethrower_grip():
+    """Texel of the held grip cell: the geometry's local_pivot is [x, 0.5, y] of it."""
+    assert FLAME_HELD[FLAME_GRIP[0]][FLAME_GRIP[1]] not in '.~', 'the grip cell must be painted'
+    return side_cell(*FLAME_GRIP, 32)
 
 
 # ---------------------------------------------------------------------------------------------------------- chainsaw
 # One design, drawn twice: the 16x16 hotbar icon and the 32x32 held frames (attachables/chainsaw.json).
 # Vanilla precedent: the spear's held texture is 32x32 (spear.geo.json texture_width 32) while its icon stays 16x16, so
 # a long held item keeps the 1/16-block texel and simply gets a bigger canvas. Each drawing is a body grid (rear D-handle,
-# painted housing with cooling slots, front handle tube, iron clutch cover) laid over a procedural guide bar whose edge
+# painted housing with cooling slots, gunmetal front handle tube, painted clutch cover) laid over a procedural guide bar whose edge
 # is the chain. Run frames: the chain is a closed loop of cells (top edge toward the tip, round the nose, bottom edge
 # back); the teeth repeat every len(CHAIN_TEETH) cells as a sawtooth (an asymmetric ramp so the direction reads) and
 # frame f shifts them f cells. The loop's seam (last cell -> first) lies under the clutch cover, so the loop length
@@ -239,15 +301,16 @@ def flamethrower():
 # uses the same teeth phase at 16x16, so both show the same chain pattern (not the same pixels: different canvases).
 CHAIN_FRAMES = 4
 CHAIN_TEETH = 'klmD'  # three iron links, then the diamond cutter (the recipe's diamond teeth)
-# Bar plate rows between the two chain rows, top to bottom, by their count: lit top rail, mid steel, shadowed lower rail.
-PLATE = {2: 'fd', 3: 'fec', 4: 'feec', 5: 'ffeec', 6: 'ffeedc'}
+# Bar plate rows between the two chain rows, top to bottom, by their count: lit top rail, mid steel, shadowed lower rail;
+# one iron step darker than a plain iron part so the diamond cutters stand out (owner pick V2).
+PLATE = {2: 'ec', 3: 'edb', 4: 'eddb', 5: 'eeddb', 6: 'eeddcb'}
 
 # A body is parts in canvas cells (row, column of the side-view grid). In this grid the light (top-left in the texture)
 # comes from the TOP rows, so parts are shaded by row: lit top edge, mid tones, shadowed bottom (no left/right shading).
 #   housing (top, bottom, left, right)  painted box, corners cut at the rear
-#   front   (top, left, right)          iron tube arching over the housing: 2-row top, legs down to the housing
-#   rear    (top, bottom, left)         iron D-handle: grip column `left`, members to the housing, hole inside
-#   cover   (top, bottom, left, right)  iron clutch cover over the bar root, one bolt
+#   front   (top, left, right)          gunmetal tube arching over the housing: 2-row top, legs down to the housing
+#   rear    (top, bottom, left)         gunmetal D-handle (the weapons' shared chassis colour): grip column `left`, members to the housing, hole inside
+#   cover   (top, bottom, left, right)  painted clutch cover over the bar root, one iron bolt
 #   intake  (top, bottom, left, right)  dark air intake on the housing with a lit lip below, or None
 #   grip    (row, column)               the cell held in the fist (32x32: the geometry's local_pivot)
 # bar = (top, bottom, root, tip) rows/columns incl. both chain rows; nose = corner cut depth; cutters = protruding teeth.
@@ -278,22 +341,22 @@ def saw_body(v):
                 cells[r, c] = 'q' if r == it else 'p'
     ft, fl, fr = v['front']
     for c in range(fl + 1, fr):
-        cells[ft, c] = 'f'
-        cells[ft + 1, c] = 'd'
+        cells[ft, c] = 'Y'
+        cells[ft + 1, c] = 'W'
         for r in range(ft + 2, ht):
             cells[r, c] = '~'
     for r in range(ft + 1, ht):
-        cells[r, fl] = 'f' if r == ft + 1 else 'e'
-        cells[r, fr] = 'd' if r == ft + 1 else 'c'
+        cells[r, fl] = 'Y' if r == ft + 1 else 'X'
+        cells[r, fr] = 'W' if r == ft + 1 else 'V'
     dt, db, dl = v['rear']
     for c in range(dl, hl):
-        cells[dt, c] = 'e'
-        cells[db, c] = 'c'
+        cells[dt, c] = 'X'
+        cells[db, c] = 'V'
         for r in range(dt + 1, db):
             cells[r, c] = '~'
     for r in range(dt, db + 1):
         t = (r - dt) / (db - dt)
-        cells[r, dl] = 'f' if r == dt else 'e' if t < 0.4 else 'd' if t < 0.8 else 'c'
+        cells[r, dl] = 'Y' if r == dt else 'X' if t < 0.4 else 'W' if t < 0.8 else 'V'
     ct, cb, cl, cr = v['cover']  # painted like the housing (a real clutch cover is its plastic), seam on the rear edge
     for r in range(ct, cb + 1):
         t = (r - ct) / (cb - ct)
@@ -439,6 +502,12 @@ def chainsaw_review(out_dir):
     x += cw[2]
     sheet.alpha_composite(in_hand_mock(frames[0], grip), (x, y))
     sheet.save(out_dir / 'chainsaw_review.png')
+    held = flamethrower_held().image()
+    fl = Image.new('RGBA', (32 * 6 + 60 * 4 + 24, rh + 6), (225, 225, 225, 255))
+    fl.alpha_composite(_on(held, 6, LIGHT, 0), (6, 18))
+    fl.alpha_composite(in_hand_mock(held, flamethrower_grip()), (32 * 6 + 16, 18))
+    ImageDraw.Draw(fl).text((6, 4), f'flamethrower held, grip {flamethrower_grip()}', fill=(0, 0, 0, 255))
+    fl.save(out_dir / 'flamethrower_review.png')
     seq = [_on(fr, 8, SKY, 8).convert('P') for fr in frames]
     seq[0].save(out_dir / 'chain_anim.gif', save_all=True, append_images=seq[1:], duration=100, loop=0)
     return out_dir / 'chainsaw_review.png'
@@ -520,6 +589,8 @@ def main(argv=None):
         build(item).save(TEXTURES / f'{item}.png')
         print(f'{item}.png written')
     (TEXTURES / 'tel/overkill/attachables').mkdir(exist_ok=True)
+    flamethrower_held().image().save(TEXTURES / 'tel/overkill/attachables/flamethrower.png')
+    print(f'attachables/flamethrower.png written (held Flamethrower, grip texel {flamethrower_grip()})')
     for f in range(CHAIN_FRAMES):
         chainsaw_frame(f).image().save(TEXTURES / f'tel/overkill/attachables/chainsaw_run_{f}.png')
     print(f'attachables/chainsaw_run_0..{CHAIN_FRAMES - 1}.png written (held chainsaw frames)')

@@ -2,7 +2,7 @@
 spec: .claude/skills/bedrock-art/references/pack-icons.md).
 
 The subject is the Flamethrower firing (owner pick 2026-12-06, over V groups of all three weapons that read as a
-tangle): the shipped texture drawn as the game holds an item (every opaque texel a 1x1x1 box, turned so its edge
+tangle; since 2026-12-20 its 32x32 held sprite): the shipped texture drawn as the game holds an item (every opaque texel a 1x1x1 box, turned so its edge
 shows) through the shared orthographic camera, and its real jet: the tel_overkill:flame_jet particle frames along the barrel
 diagonal, growing, tinted and fading by the particle's own size, tint and flipbook rules, over a warm halo (the flame
 emits light in game).
@@ -23,12 +23,12 @@ import pack_icon as pi  # noqa: E402
 
 PACKS = ('overkill_weapons_bp', 'overkill_weapons_rp')
 RP = MOD / 'overkill_weapons_rp'
-SPRITE = RP / 'textures/tel/overkill/flamethrower.png'
+SPRITE = RP / 'textures/tel/overkill/attachables/flamethrower.png'   # the 32x32 held sprite
 FLAME = RP / 'textures/tel/overkill/particle/okw_flame.png'   # 16 x 64: four 16 x 16 flipbook frames, young to old
-NOZZLE = (14.0, 1.5)   # sprite texel at the igniter tip (x right, y down)
+NOZZLE = (30.0, 1.5)   # sprite texel at the igniter flame (x right, y down)
 YAW = -28              # front turned to the lit (left) side; the right edge shows the item's thickness
-SCALE = 10             # pixels per texel
-JET = 14               # jet length shown, in texels along the barrel diagonal
+SCALE = 6              # pixels per texel
+JET = 18               # jet length shown, in texels along the barrel diagonal
 PARTICLES = 16
 SEED = 3
 SHIFT = (-2, 2)        # screen offset of the item + jet box from the house-style centre

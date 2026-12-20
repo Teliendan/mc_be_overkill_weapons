@@ -188,6 +188,18 @@
             "palette": "GLOW"
           },
           "like": "items/blaze_powder"
+        },
+        {
+          "select": {
+            "palette": "STEEL"
+          },
+          "like": "items/netherite_ingot"
+        },
+        {
+          "select": {
+            "palette": "GOLD"
+          },
+          "like": "items/gold_ingot"
         }
       ]
     },
@@ -210,6 +222,12 @@
             "palette": "DIAMOND"
           },
           "like": "items/diamond"
+        },
+        {
+          "select": {
+            "palette": "STEEL"
+          },
+          "like": "items/netherite_ingot"
         }
       ]
     },
@@ -259,6 +277,12 @@
             "palette": "DIAMOND"
           },
           "like": "items/diamond"
+        },
+        {
+          "select": {
+            "palette": "STEEL"
+          },
+          "like": "items/netherite_ingot"
         }
       ]
     },
@@ -281,6 +305,12 @@
             "palette": "DIAMOND"
           },
           "like": "items/diamond"
+        },
+        {
+          "select": {
+            "palette": "STEEL"
+          },
+          "like": "items/netherite_ingot"
         }
       ]
     },
@@ -303,6 +333,12 @@
             "palette": "DIAMOND"
           },
           "like": "items/diamond"
+        },
+        {
+          "select": {
+            "palette": "STEEL"
+          },
+          "like": "items/netherite_ingot"
         }
       ]
     },
@@ -325,6 +361,12 @@
             "palette": "DIAMOND"
           },
           "like": "items/diamond"
+        },
+        {
+          "select": {
+            "palette": "STEEL"
+          },
+          "like": "items/netherite_ingot"
         }
       ]
     },
@@ -1132,6 +1174,46 @@
         {
           "select": "rest",
           "like": "items/turtle_helmet"
+        }
+      ]
+    },
+    "tel/overkill/attachables/flamethrower": {
+      "regions": [
+        {
+          "select": {
+            "palette": "IRON"
+          },
+          "like": "items/bucket_empty"
+        },
+        {
+          "select": {
+            "palette": "COPPER"
+          },
+          "like": "items/copper_ingot"
+        },
+        {
+          "select": {
+            "palette": "WOOD"
+          },
+          "like": "items/stick"
+        },
+        {
+          "select": {
+            "palette": "GLOW"
+          },
+          "like": "items/blaze_powder"
+        },
+        {
+          "select": {
+            "palette": "STEEL"
+          },
+          "like": "items/netherite_ingot"
+        },
+        {
+          "select": {
+            "palette": "GOLD"
+          },
+          "like": "items/gold_ingot"
         }
       ]
     }
