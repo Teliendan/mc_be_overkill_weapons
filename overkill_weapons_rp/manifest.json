@@ -27,16 +27,6 @@
             ]
         }
     ],
-    "dependencies": [
-        {
-            "uuid": "b80702b8-9267-47f9-813f-1a759bd64e09",
-            "version": [
-                0,
-                13,
-                0
-            ]
-        }
-    ],
     "capabilities": [
         "pbr"
     ]
