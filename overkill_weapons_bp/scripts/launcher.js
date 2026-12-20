@@ -2,18 +2,18 @@
 // inventory, then a press on the loaded launcher fires it far, followed by a 0.5 s recoil shared by all launchers. Rules are
 // pure (launcher_rules.js); this file is the engine glue. The flying grenade and its blast are the hand grenade's (main.js),
 // with the shooter as the projectile's owner.
-// Per loading user: two timeouts and three sounds per press, no per-tick work. Per shot: 1 spawn, 1 shoot, 1 slot write, 1 sound.
+// Per loading user: three timeouts and three sounds per press, no per-tick work. Per shot: 1 spawn, 1 shoot, 1 slot write, 1 sound.
 import * as server from "@minecraft/server";
 import {
-  LAUNCHER, LOADED, PROJECTILE, LAUNCHED_EVENT, LOAD_TICKS, LOAD_MIDDLE_TICKS, RECOIL_TICKS, COOLDOWN,
-  loadRefusal, fireRefusal, loadsOnEnd, grenadeSlot, launchVelocity, muzzle,
+  LAUNCHER, LOADED, PROJECTILE, LAUNCHED_EVENT, LOAD_TICKS, LOAD_MIDDLE_TICKS, LATCH_TICKS, RECOIL_TICKS, COOLDOWN,
+  loadRefusal, fireRefusal, loadsNow, grenadeSlot, launchVelocity, muzzle,
 } from "./launcher_rules.js";
 import { isWaterBlock } from "./fuel_rules.js";
 import { okwDef, playDef } from "./weapon_sounds.js";
 
 const { world, system, ItemStack } = server;
 
-// Sounds (docs/AUDIO.md): vanilla crossbow loading files and the wind charge burst under mod ids, each with its `.self` twin.
+// Sounds (docs/AUDIO.md): vanilla vault and iron trapdoor files and the wind charge burst under mod ids, each with its `.self` twin.
 export const SOUNDS = {
   loadStart: okwDef("tel_overkill.launcher.load_start"),
   loadMiddle: okwDef("tel_overkill.launcher.load_middle"),
@@ -24,7 +24,7 @@ const SOUND_EMPTY_CLICK = "random.click";
 const SOUND_WATER = "tel_overkill.weapon.water_fizz.self"; // the shared under-water refusal (docs/AUDIO.md)
 const CLICK_GAP_TICKS = 10; // a refused press repeats while the button is held
 
-const sessions = new Map(); // player id -> { player, slot, start }
+const sessions = new Map(); // player id -> { player, slot }: a loading hold
 const lastClick = new Map(); // player id -> tick
 
 const containerOf = (player) => player.getComponent("minecraft:inventory")?.container;
@@ -58,14 +58,15 @@ function swapped(stack, typeId) {
 }
 
 // ---- loading ----
-function finishLoad(session) {
+// The hold reached LOAD_TICKS: spend the earliest Grenade and switch the slot to the loaded launcher at once, button still down.
+function loadNow(session) {
   if (sessions.get(session.player.id) !== session) return;
   sessions.delete(session.player.id);
   const player = session.player;
   if (!player.isValid) return;
   const container = containerOf(player);
   const stack = container?.getItem(session.slot);
-  if (!loadsOnEnd({ held: system.currentTick - session.start, slotType: stack?.typeId })) return;
+  if (!loadsNow({ selected: player.selectedSlotIndex, slot: session.slot, slotType: stack?.typeId })) return;
   if (!isCreative(player)) {
     const slot = grenadeSlot(inventoryTypes(container));
     if (slot < 0) { clickLater(player, SOUND_EMPTY_CLICK); return; } // the grenades left the inventory during the hold
@@ -75,23 +76,39 @@ function finishLoad(session) {
       container.setItem(slot, grenades);
     } else container.setItem(slot, undefined);
   }
+  latch(player);
   container.setItem(session.slot, swapped(stack, LOADED));
+  playDef(player, SOUNDS.loaded);
+}
+
+// player id -> { started }: the held button's restart on the loaded launcher, swallowed until release.
+const latches = new Map();
+function latch(player) {
+  const entry = { started: false };
+  latches.set(player.id, entry);
+  system.runTimeout(() => { if (latches.get(player.id) === entry && !entry.started) latches.delete(player.id); }, LATCH_TICKS);
 }
 
 world.afterEvents.itemStartUse.subscribe(({ source: player, itemStack }) => {
-  if (itemStack?.typeId === LOADED) { fire(player); return; }
+  if (itemStack?.typeId === LOADED) {
+    const held = latches.get(player.id);
+    if (held) { held.started = true; return; } // still the loading press
+    fire(player);
+    return;
+  }
   if (itemStack?.typeId !== LAUNCHER) return;
-  const session = { player, slot: player.selectedSlotIndex, start: system.currentTick };
+  const session = { player, slot: player.selectedSlotIndex };
   sessions.set(player.id, session);
   playDef(player, SOUNDS.loadStart);
   system.runTimeout(() => { if (sessions.get(player.id) === session) playDef(player, SOUNDS.loadMiddle); }, LOAD_MIDDLE_TICKS);
-  system.runTimeout(() => { if (sessions.get(player.id) === session) playDef(player, SOUNDS.loaded); }, LOAD_TICKS);
+  system.runTimeout(() => loadNow(session), LOAD_TICKS);
 });
 
-// Release and stop both end a hold (a release fires both, a slot switch or Q only the stop); the first one decides.
-const onEnd = ({ source }) => {
-  const session = sessions.get(source.id);
-  if (session) finishLoad(session);
+// Release and stop end a hold (a release fires both, a slot switch or Q only the stop): before LOAD_TICKS nothing is loaded.
+// The end of the loaded launcher's restarted use (the button let go) ends the latch.
+const onEnd = ({ source, itemStack }) => {
+  sessions.delete(source.id);
+  if (itemStack?.typeId === LOADED && latches.get(source.id)?.started) latches.delete(source.id);
 };
 world.afterEvents.itemReleaseUse.subscribe(onEnd);
 world.afterEvents.itemStopUse.subscribe(onEnd);
@@ -138,6 +155,6 @@ world.beforeEvents.itemUse.subscribe((event) => {
   if (reason === "water") clickLater(player, SOUND_WATER);
 });
 
-const forget = (id) => { sessions.delete(id); lastClick.delete(id); };
+const forget = (id) => { sessions.delete(id); latches.delete(id); lastClick.delete(id); };
 world.afterEvents.entityDie.subscribe(({ deadEntity }) => sessions.delete(deadEntity.id), { entityTypes: ["minecraft:player"] });
 world.afterEvents.playerLeave.subscribe(({ playerId }) => forget(playerId));

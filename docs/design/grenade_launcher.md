@@ -49,10 +49,12 @@ Rejected by the owner: tripwire hook (no other weapon has one), a block of metal
   (menu `none`, `display_name` = the launcher's key). Both: stack 1, `hand_equipped`, `use_modifiers` 3600 s (movement 0.35 loading, 1.0 loaded),
   `minecraft:cooldown` category `tel_overkill:grenade_launcher` with duration 0 (only the script starts it). No durability, `enchantable`, `repairable`.
   A swap keeps the custom name.
-- **Loading**: `itemStartUse` on the empty one opens a session (slot, start tick) and plays start, middle (10 ticks) and loaded (20 ticks) by
-  timeouts; no per-tick work. Release or stop (first one wins): held >= `LOAD_TICKS` and the slot still holds the empty launcher -> take one
-  Grenade from the earliest stack (none left: click) and write the loaded item. Q-drop: nothing. Slot switch after the clunk: the old slot loads.
-  The Grenade leaves at the release, not at the clunk, so nothing needs a refund.
+- **Loading**: `itemStartUse` on the empty one opens a session (slot) and plays start and middle (10 ticks) by timeouts; no per-tick work.
+  At `LOAD_TICKS`, if the session is still open (no release or stop) and the same slot is selected with the empty launcher in it: take one
+  Grenade from the earliest stack (none left: click), write the loaded item at once with the button still down, play the click. Writing it
+  at the release showed the empty sprite for a moment and a late icon [in game, owner].
+- **Latch**: with the button held, the engine restarts the use on the new item [in game, after a shot]. The first `itemStartUse` of the
+  loaded launcher within `LATCH_TICKS` after loading is swallowed until its release; with no restart the latch lapses, so the next press fires.
 - **Firing**: `itemStartUse` on the loaded one: write the empty item, `startItemCooldown(category, RECOIL_TICKS)`, sound, then
   `spawnEntity(projectile, muzzle, { spawnEvent: "tel_overkill:launched" })`, `owner = player`, `shoot(velocity, { uncertainty: 0 })` [D].
   `main.js` takes the attacker from the hit event's `source`, else from the projectile's `owner`.
@@ -62,10 +64,10 @@ Rejected by the owner: tripwire hook (no other weapon has one), a block of metal
 ## 6. Art and sound
 
 - `tools/make_launcher.py` (regen row `make_launcher`): side view like the other guns, Railgun grip cell and line so its pose fits. Short fat iron
-  barrel, copper band and muzzle ring, gunmetal breech with a side window (dark empty, the olive Grenade loaded), leaf sight, breeze-blue gas
+  barrel, copper band and muzzle ring, gunmetal breech with a side window (dark empty, the olive Grenade loaded; in the 16 px icon a brighter green so it reads), leaf sight, breeze-blue gas
   tube under the barrel, wooden grip, gold trigger. Icons empty/loaded 16x16, held 32x32. PBR: iron, copper, gunmetal, gold, wood, breeze rod,
   the Grenade's paint (`tools/pbr_spec.json`).
-- Sounds: vanilla crossbow loading and the wind charge burst under mod ids ([AUDIO.md](../AUDIO.md)). The launched grenade has no pin sound
+- Sounds: breech open (iron trapdoor), Grenade in (vault insert), latch (click), shot (wind charge burst), vanilla files under mod ids ([AUDIO.md](../AUDIO.md)). The launched grenade has no pin sound
   ([FLIGHT.md](../FLIGHT.md)). Fired with no arm swing: the sound and the grenade leaving are the feedback.
 
 ## 7. Vanilla parity (counterpart: Crossbow)
@@ -74,12 +76,12 @@ Kept from the crossbow: load by holding, stays loaded in storage, slowed while l
 Left out on purpose: enchantments (Quick Charge, Multishot, Piercing: owner, no enchantments), durability and repair, offhand ammo, firework
 ammo, mob use (Pillagers), dispenser use of the launcher (dispensers fire Grenades already), fuel. No rarity colour (the other weapons have none).
 
-## 8. Open, in game
+## 8. In game
 
-1. Range at speed 1.8 (about 30 blocks level, 65 best), and the feel of 1 s load + 0.5 s recoil. Next speed to try: 2.5.
-2. After a shot the button is still down: does the empty launcher start loading by itself (fine), or stay in a use pose without loading?
-   If the pose sticks, end the use by the hotbar blink ([weapons.md](weapons.md), "Under water").
-3. Kill credit and XP from a launched grenade; no hit on the shooter at the muzzle; the launched grenade without the pin sound.
-4. The loaded sprite appears at the clunk while holding; the native cooldown greys both items for 0.5 s.
+Confirmed by the owner: loading and firing, kills with XP and player-kill drops, friendly fire, the block damage setting, the loaded
+launcher dropped and picked up, holding after a shot loads again (accepted). Range: not judged yet (speed 1.8, about 30 blocks level).
+
+Open: the switch at the click with the button still down (the latch: no shot until the button is let go), the loading motion, the new
+sounds, the greener Grenade in the loaded icon.
 
 Tests: suite `launcher` (`tests/launcher_rules.mjs`, `tests/launcher_glue.mjs`); `tests/blast_damage.mjs` covers the owner fallback.

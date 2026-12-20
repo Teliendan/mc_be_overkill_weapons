@@ -4,8 +4,9 @@ Flat extruded sprites in hand (attachables `tel_overkill:flamethrower`, `tel_ove
 the use button is held they tilt forward so the nozzle / bar / muzzle points along the view; released, they return to a normal held look.
 The Chainsaw also swaps four running-chain frames; the Railgun swaps `railgun_charge_0..8` by charge. Hotbar icons are the static
 `textures/tel/overkill/<item>.png`. Method and solver: `bedrock-items` `attachables.md` (first-person aiming); the rules of hold-use items: `hold-use-items.md`.
-The Grenade Launcher reuses the Railgun's grip cell (11, 29), sprite line and pose numbers (`animations/grenade_launcher.animation.json`, a copy);
-the empty launcher aims while loading and shows the loaded sprite from 20 ticks of use (`variable.loaded`), the loaded one stays at rest. Not seen in game.
+The Grenade Launcher uses the Railgun's grip cell (11, 29), sprite line and rest pose, but does not aim: while loading (`variable.load`, 0-1 over 20 ticks)
+it tips by `sin(load * 180)` (first person x +25, z -10, down 1.5 px; third person x +30) with a jolt at half time, then the item switch to the loaded
+launcher ends the use [in game: the owner prefers the switch at the click to a sprite change at release]. Motion not seen in game.
 Accepted by the owner [in game]: Flamethrower and Chainsaw aim ("You nailed it!"), Railgun aim ("perfect").
 
 ## Files (RP unless noted)

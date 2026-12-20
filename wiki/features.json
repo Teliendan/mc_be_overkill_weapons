@@ -74,11 +74,11 @@
         },
         {
           "path": "overkill_weapons_bp/scripts/launcher.js",
-          "sha256": "55817177b4933bba45284abba0f61f38eee74b58dd628d77f31b627ea8a2c8ae"
+          "sha256": "216054f9299254d9a79d0081d45da9dfa7f4f45c264392933790849532198a73"
         },
         {
           "path": "overkill_weapons_bp/scripts/launcher_rules.js",
-          "sha256": "cfd79cfd62fbc1728f29297a7a62b5905b74bca6eccc76ec998ea7ad64866e7c"
+          "sha256": "4ccc421bd62c833c577d1ccf1241f8c00c10f9470504ddab24d90dde2f50e058"
         }
       ]
     },

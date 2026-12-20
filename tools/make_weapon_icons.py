@@ -25,17 +25,19 @@ TEXTURES = ROOT / 'overkill_weapons_rp/textures'
 SHEET_DIR = WORKSPACE / 'temp/overkill_weapons/review'
 
 # Ramps run dark -> light. IRON and COPPER are vanilla's own (items/iron_ingot + bucket_empty, items/copper_ingot without
-# its near-duplicate #9c4e31), WOOD is the iron axe's handle, GLOW is blaze powder's.
+# its near-duplicate #9c4e31), WOOD is the iron axe's handle, GLOW is blaze powder's, DIAMOND the diamond tools' heads
+# (the Chainsaw's cutters: its recipe has diamond teeth).
 RAMPS = {
     'iron': ['#353535', '#5e5e5e', '#727272', '#828282', '#a8a8a8', '#d8d8d8', '#ffffff'],
     'copper': ['#6d3421', '#8a4129', '#9c4529', '#c15a36', '#e77c56', '#fc9982', '#fbc3b6'],
     'wood': ['#281e0b', '#493615', '#684e1e', '#896727'],
     'glow': ['#953300', '#cd5600', '#ffa300', '#ffe000', '#ffffb5'],
     'paint': ['#521a1a', '#8c2620', '#b83a26', '#d9572e', '#ef7d3e', '#f9a865'],
+    'diamond': ['#0e3f36', '#1e8a77', '#27b29a', '#33ebcb', '#a4fdf0'],
 }
 RAMPS['chain'] = RAMPS['iron']
 # Derived outline per material: (rim on the lit top-left side, rim on the shadow side) as ramp steps. None = no rim.
-RIM = {'iron': (1, 0), 'copper': (2, 0), 'wood': (1, 0), 'paint': (1, 0), 'glow': None, 'chain': None}
+RIM = {'iron': (1, 0), 'copper': (2, 0), 'wood': (1, 0), 'paint': (1, 0), 'glow': None, 'chain': None, 'diamond': None}
 
 
 def rgb(h):
@@ -145,14 +147,15 @@ def fuel_can():
 # A weapon is authored as its side view, pointing right with its top up, on a grid whose row r is the diagonal line
 # b = SIDE_B0 + r and whose column i is u = i - 8 along it (texel x = u + ceil(b/2), y = floor(b/2) - u). One column is
 # 1.4 texels long, one row 0.7 texels thick, so a part looks right drawn about twice as tall as wide. Keys:
-# iron a-g, copper 0-6, wood w-z, glow F G H J K, paint p-u (ramp steps from dark), chain k l m n (iron 0/2/3/4 without
-# a rim), '~' a hole the derived rim must not fill, '.' empty. The canvas is a diamond in this grid: rows far from b 15
-# hold only the middle columns (the assertion in side_view names a texel that falls off); keep the rim off the edge.
+# iron a-g, copper 0-6, wood w-z, glow F G H J K, paint p-u, diamond A-E (ramp steps from dark), chain k l m (iron
+# 0/2/3 without a rim; diamond has none either), '~' a hole the derived rim must not fill, '.' empty. The canvas is a
+# diamond in this grid: rows far from b 15 hold only the middle columns (the assertion in side_view names a texel that falls off); keep the rim off the edge.
 SIDE_B0 = 8
 SIDE_KEY = {**{ch: ('iron', i) for i, ch in enumerate('abcdefg')}, **{ch: ('copper', i) for i, ch in enumerate('0123456')},
             **{ch: ('wood', i) for i, ch in enumerate('wxyz')}, **{ch: ('glow', i) for i, ch in enumerate('FGHJK')},
             **{ch: ('paint', i) for i, ch in enumerate('pqrstu')},
-            'k': ('chain', 0), 'l': ('chain', 2), 'm': ('chain', 3), 'n': ('chain', 4)}
+            'k': ('chain', 0), 'l': ('chain', 2), 'm': ('chain', 3),
+            **{ch: ('diamond', i) for i, ch in enumerate('ABCDE')}}
 
 
 def side_view(rows, after=(), size=16):
@@ -234,7 +237,7 @@ def flamethrower():
 # need not divide by the period; CHAIN_FRAMES must (frame 4 == frame 0). Frame 0 is the saw at rest in hand; the icon
 # uses the same teeth phase at 16x16, so both show the same chain pattern (not the same pixels: different canvases).
 CHAIN_FRAMES = 4
-CHAIN_TEETH = 'klmn'
+CHAIN_TEETH = 'klmD'  # three iron links, then the diamond cutter (the recipe's diamond teeth)
 # Bar plate rows between the two chain rows, top to bottom, by their count: lit top rail, mid steel, shadowed lower rail.
 PLATE = {2: 'fd', 3: 'fec', 4: 'feec', 5: 'ffeec', 6: 'ffeedc'}
 
@@ -351,7 +354,7 @@ def chainsaw_grid(size, f=0):
         tooth = CHAIN_TEETH[(p - f) % len(CHAIN_TEETH)]
         cells[cell] = tooth
         if v['cutters'] and tooth == CHAIN_TEETH[-1] and cell in out:
-            cells[out[cell]] = 'k'
+            cells[out[cell]] = 'B'  # the cutter's protruding edge, a darker diamond step
     for (r, c), ch in bar_details(v).items():
         cells[r, c] = ch
     cells.update(saw_body(v))

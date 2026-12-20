@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
   LAUNCHER, LOADED, GRENADE, LOAD_TICKS, RECOIL_TICKS, COOLDOWN, SPEED, LIFT_DEGREES,
-  loadRefusal, fireRefusal, loadsOnEnd, grenadeSlot, launchVelocity, muzzle,
+  loadRefusal, fireRefusal, loadsNow, grenadeSlot, launchVelocity, muzzle,
 } from "../overkill_weapons_bp/scripts/launcher_rules.js";
 
 const read = (rel) => JSON.parse(readFileSync(new URL(`../${rel}`, import.meta.url), "utf-8"));
@@ -19,11 +19,11 @@ const close = (a, b, msg) => assert.ok(Math.abs(a - b) < 1e-9, `${msg}: ${a} vs 
   assert.equal(fireRefusal({ submerged: false, cooldown: 0 }), undefined);
   console.log("ok refusals");
 }
-{ // loading needs the full hold and the launcher still in its slot
-  assert.equal(loadsOnEnd({ held: LOAD_TICKS - 1, slotType: LAUNCHER }), false);
-  assert.equal(loadsOnEnd({ held: LOAD_TICKS, slotType: LAUNCHER }), true);
-  assert.equal(loadsOnEnd({ held: 200, slotType: undefined }), false, "dropped with Q: nothing loaded");
-  assert.equal(loadsOnEnd({ held: 200, slotType: LOADED }), false);
+{ // loading needs the launcher still selected in its slot
+  assert.equal(loadsNow({ selected: 0, slot: 0, slotType: LAUNCHER }), true);
+  assert.equal(loadsNow({ selected: 1, slot: 0, slotType: LAUNCHER }), false, "switched away");
+  assert.equal(loadsNow({ selected: 0, slot: 0, slotType: undefined }), false, "dropped with Q: nothing loaded");
+  assert.equal(loadsNow({ selected: 0, slot: 0, slotType: LOADED }), false);
   assert.equal(grenadeSlot([undefined, "minecraft:dirt", GRENADE, GRENADE]), 2, "the earliest stack");
   assert.equal(grenadeSlot(["minecraft:dirt"]), -1);
   console.log("ok loading");
@@ -43,8 +43,8 @@ const close = (a, b, msg) => assert.ok(Math.abs(a - b) < 1e-9, `${msg}: ${a} vs 
   assert.ok(m.z > 0 && m.y < 65.62, "ahead of and a little below the eye");
   console.log("ok launch velocity");
 }
-{ // pack files agree: both items share the cooldown category with no native duration; the attachable shows the grenade at
-  // LOAD_TICKS; only the empty launcher is in the Creative menu and has the recipe
+{ // pack files agree: both items share the cooldown category with no native duration; the attachable's loading motion runs
+  // over LOAD_TICKS; only the empty launcher is in the Creative menu and has the recipe
   for (const [file, id] of [["grenade_launcher", LAUNCHER], ["grenade_launcher_loaded", LOADED]]) {
     const item = read(`overkill_weapons_bp/items/${file}.json`)["minecraft:item"];
     assert.equal(item.description.identifier, id);
@@ -54,7 +54,7 @@ const close = (a, b, msg) => assert.ok(Math.abs(a - b) < 1e-9, `${msg}: ${a} vs 
   }
   assert.equal(read("overkill_weapons_bp/items/grenade_launcher_loaded.json")["minecraft:item"].description.menu_category.category, "none");
   const att = read("overkill_weapons_rp/attachables/grenade_launcher.json")["minecraft:attachable"].description;
-  assert.ok(att.scripts.pre_animation.some((l) => l.includes(`>= ${LOAD_TICKS}.0`)), "attachable shows the grenade at LOAD_TICKS");
+  assert.ok(att.scripts.pre_animation.some((l) => l.includes(`/ ${LOAD_TICKS}.0`)), "the loading motion runs over LOAD_TICKS");
   const recipe = read("overkill_weapons_bp/recipes/grenade_launcher.json")["minecraft:recipe_shaped"];
   assert.equal(recipe.result.item, LAUNCHER);
   assert.deepEqual(recipe.unlock, [{ item: "minecraft:breeze_rod" }]);

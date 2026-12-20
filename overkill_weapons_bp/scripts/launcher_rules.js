@@ -8,11 +8,16 @@ export const PROJECTILE = "tel_overkill:grenade_projectile";
 // Spawn event of a launched grenade: sets the synced property that keeps the client from playing the hand throw's pin sound.
 export const LAUNCHED_EVENT = "tel_overkill:launched";
 
-// Hold use this long on the empty launcher to load it (owner: 1 s). The attachable shows the grenade in the window from the
-// same tick (its `>= 20.0`), so keep both equal.
+// Hold use this long on the empty launcher to load it (owner: 1 s): at that tick the Grenade is taken and the item becomes
+// the loaded launcher, with the button still down (owner: the switch may end the loading animation). The attachable's
+// loading motion runs over the same ticks (its `/ 20.0`), so keep both equal.
 export const LOAD_TICKS = 20;
-// The loading sound: crossbow-style start on the press, middle halfway, the clunk when loaded.
+// The loading sounds: the breech opens on the press, the Grenade goes in halfway, it latches when loaded.
 export const LOAD_MIDDLE_TICKS = 10;
+// After the switch the held button restarts the use on the loaded launcher [in game: holding after a shot starts loading];
+// that start must not fire. It is swallowed until the button is let go; with no restart within this many ticks the latch
+// lapses so the next real press fires.
+export const LATCH_TICKS = 10;
 // After a shot all launchers rest this long (owner: recoil 0.5 s): one cooldown category, so a row of loaded launchers in the
 // hotbar is no faster than loading one. A shot per LOAD_TICKS + RECOIL_TICKS = 1.5 s.
 export const RECOIL_TICKS = 10;
@@ -36,9 +41,9 @@ export function fireRefusal({ submerged, cooldown }) {
   return cooldown > 0 ? "recoil" : undefined;
 }
 
-// The hold ended after `held` ticks: load it only when the hold reached LOAD_TICKS and the slot still holds the empty
-// launcher (a Q-drop empties the slot: nothing loaded, nothing spent).
-export const loadsOnEnd = ({ held, slotType }) => held >= LOAD_TICKS && slotType === LAUNCHER;
+// At LOAD_TICKS: load only when the player still holds the empty launcher in the slot the hold began in (a switch or a Q-drop
+// ends the hold first: nothing loaded, nothing spent).
+export const loadsNow = ({ selected, slot, slotType }) => selected === slot && slotType === LAUNCHER;
 
 // The slot index of the Grenade to spend: the earliest one (as a bow takes its arrows), or -1.
 export function grenadeSlot(types) {

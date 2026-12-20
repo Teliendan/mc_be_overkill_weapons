@@ -51,20 +51,37 @@ const release = (player) => {
 };
 const grenadesLeft = (player) => player.slots.filter((s) => s?.typeId === R.GRENADE).reduce((n, s) => n + s.amount, 0);
 
-{ // a 1 s hold loads: three loading sounds, the earliest Grenade spent, the slot now the loaded launcher
-  const { world, player } = await scenario({ grenades: [[7, 2], [3, 1]] });
+const restart = (player) => mock.fire("itemStartUse", { source: player, itemStack: player.slots[player.selectedSlotIndex], useDuration: 72000 });
+
+{ // a 1 s hold loads at the click: three loading sounds, the earliest Grenade spent, the slot the loaded launcher at once;
+  // the held button's restart on it does not fire, the next press does
+  const { world, player, launched } = await scenario({ grenades: [[7, 2], [3, 1]] });
   use(player);
-  await mock.advance(R.LOAD_TICKS);
+  await mock.advance(R.LOAD_TICKS - 1);
+  assert.equal(player.slots[0].typeId, R.LAUNCHER);
+  await mock.advance(1);
   assert.deepEqual(world.log.sounds.filter((s) => s.startsWith("tel_overkill.launcher")),
     ["tel_overkill.launcher.load_start.self", "tel_overkill.launcher.load_middle.self", "tel_overkill.launcher.loaded.self"]);
-  assert.equal(player.slots[0].typeId, R.LAUNCHER, "still empty until the button is let go");
-  release(player);
-  assert.equal(player.slots[0].typeId, R.LOADED);
+  assert.equal(player.slots[0].typeId, R.LOADED, "loaded at the click, button still down");
   assert.equal(player.slots[3], undefined, "slot 3 (the earliest) gave its last Grenade");
   assert.equal(player.slots[7].amount, 2);
-  await mock.advance(5);
+  restart(player);
+  await mock.advance(R.LATCH_TICKS + 5);
+  assert.equal(launched.length, 0, "the loading press does not fire");
+  release(player);
+  use(player);
+  assert.equal(launched.length, 1, "the next press fires");
   assert.deepEqual(errors, []);
   console.log("ok load");
+}
+{ // no restart after the click: the latch lapses and the next press fires
+  const { player, launched } = await scenario();
+  use(player);
+  await mock.advance(R.LOAD_TICKS + R.LATCH_TICKS + 1);
+  release(player);
+  use(player);
+  assert.equal(launched.length, 1);
+  console.log("ok latch lapses");
 }
 { // let go early: nothing loaded, nothing spent, no clunk
   const { world, player } = await scenario();
@@ -86,33 +103,33 @@ const grenadesLeft = (player) => player.slots.filter((s) => s?.typeId === R.GREN
   const creative = await scenario({ grenades: [], gameMode: "Creative" });
   use(creative.player);
   await mock.advance(R.LOAD_TICKS);
-  release(creative.player);
   assert.equal(creative.player.slots[0].typeId, R.LOADED);
   console.log("ok no grenades, Creative");
 }
-{ // Q-drop after the clunk: the slot is empty, nothing loaded or spent; a slot switch after the clunk loads the old slot
+{ // Q-drop or a slot switch during the hold: nothing loaded or spent
   const { player } = await scenario();
   use(player);
-  await mock.advance(R.LOAD_TICKS + 3);
+  await mock.advance(5);
   player.slots[0] = undefined;
   mock.fire("itemStopUse", { source: player, itemStack: undefined, useDuration: 1 });
+  await mock.advance(R.LOAD_TICKS);
   assert.equal(grenadesLeft(player), 3);
   const sw = await scenario();
   use(sw.player);
-  await mock.advance(R.LOAD_TICKS);
+  await mock.advance(5);
   sw.player.selectedSlotIndex = 1;
   mock.fire("itemStopUse", { source: sw.player, itemStack: undefined, useDuration: 1 });
-  assert.equal(sw.player.slots[0].typeId, R.LOADED);
-  assert.equal(grenadesLeft(sw.player), 2);
+  await mock.advance(R.LOAD_TICKS);
+  assert.equal(sw.player.slots[0].typeId, R.LAUNCHER);
+  assert.equal(grenadesLeft(sw.player), 3);
   console.log("ok drop and switch");
 }
 { // the Grenades left the inventory during the hold: click, not loaded
   const { player } = await scenario();
   use(player);
-  await mock.advance(R.LOAD_TICKS);
+  await mock.advance(5);
   player.slots[5] = undefined;
-  release(player);
-  await mock.advance(1);
+  await mock.advance(R.LOAD_TICKS);
   assert.equal(player.slots[0].typeId, R.LAUNCHER);
   assert.ok(player.sounds.includes("random.click"));
   console.log("ok grenades gone during the hold");

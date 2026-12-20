@@ -114,7 +114,7 @@ tel_overkill.manual.stat.full_charge=Empty to full: %s min
 ## Context: Hand-held launcher that fires the mod's Grenades much further than a throw: hold use to load one from the inventory, press again to fire. A weapon, not a block or a vanilla item.
 item.tel_overkill:grenade_launcher=Grenade Launcher
 ## Context: Weapons Manual, Blueprint page of the Grenade Launcher: research notes in the first person, written before the weapon exists. The idea of what it should become. Natural and short, no gendered forms. Panel about 23 characters wide, 13 lines in all.
-tel_overkill.manual.grenade_launcher.about=A Grenade only flies as far as I can throw it. A short barrel, loaded like a crossbow, could send it much further.
+tel_overkill.manual.grenade_launcher.about=Any Grenade I make will only fly as far as I can throw it. A short barrel, loaded like a crossbow, could send it much further.
 ## Context: Hint at the Breeze Rod (dropped by the Breeze, a wind mob of the Trial Chambers), which unlocks the recipe; the Breeze may be named, the rod not. Weapons Manual, Blueprint page of the Grenade Launcher: research notes in the first person, written before the weapon exists. Under the heading 'Still missing': a guess that points toward the item that unlocks the recipe and never names it. Natural and short, no gendered forms. Panel about 23 characters wide, 13 lines in all.
 tel_overkill.manual.grenade_launcher.clue=Something to push it out hard without setting it off. A Breeze hurls gusts of wind. Whatever drives them might do.
 ## Context: Weapons Manual, Recipe page of the Grenade Launcher: how to use the finished weapon, under the heading 'How to use'.

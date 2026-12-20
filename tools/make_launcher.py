@@ -26,8 +26,11 @@ VANILLA = mw.VANILLA
 # The Grenade's own olive (make_graphics.py) and the Breeze Rod's blues (vanilla items/breeze_rod).
 mw.RAMPS['olive'] = ['#252e24', '#3b4a2f', '#566637', '#778640', '#9da653', '#c8c77c']
 mw.RAMPS['breeze'] = ['#2f527f', '#576c9d', '#7a82c4', '#b5a5ca']
-mw.RIM.update({'olive': None, 'breeze': (0, 0)})
+# The icon's window is too small for the olive to read against the gunmetal: a brighter green there (owner).
+mw.RAMPS['grenade_lit'] = ['#38592a', '#578a33', '#7cb340', '#a5d95c']
+mw.RIM.update({'olive': None, 'breeze': (0, 0), 'grenade_lit': None})
 mw.SIDE_KEY.update({
+    **{ch: ('grenade_lit', i) for i, ch in enumerate('RZ%&')},
     **{ch: ('olive', i) for i, ch in enumerate('BCDEI', start=1)},
     **{ch: ('breeze', i) for i, ch in enumerate('789+')},
 })
@@ -118,7 +121,8 @@ ICON = [
     '...yx...........',  # 11
     '...xw...........',  # 12
 ]
-I_WINDOW = {'empty': ['TTT', 'SSS', 'SSS'], 'loaded': ['CDh', 'DEi', 'BCh']}
+# icon window: dark chamber, or the Grenade in the lit green R Z % & with its brass cap toward the muzzle
+I_WINDOW = {'empty': ['TTT', 'SSS', 'SSS'], 'loaded': ['%&h', 'Z%i', 'RZh']}
 
 
 def icon_grid(state):

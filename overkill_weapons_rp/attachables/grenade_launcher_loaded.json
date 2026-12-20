@@ -19,7 +19,7 @@
             },
             "scripts": {
                 "pre_animation": [
-                    "variable.aim = 0.0;"
+                    "variable.load = 0.0;"
                 ],
                 "animate": [
                     "hold"

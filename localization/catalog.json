@@ -3466,7 +3466,7 @@
           }
         },
         "tel_overkill.manual.grenade_launcher.about": {
-          "source": "A Grenade only flies as far as I can throw it. A short barrel, loaded like a crossbow, could send it much further.",
+          "source": "Any Grenade I make will only fly as far as I can throw it. A short barrel, loaded like a crossbow, could send it much further.",
           "context": {
             "meaning": "Weapons Manual, Blueprint page of the Grenade Launcher: research notes in the first person, written before the weapon exists. The idea of what it should become. Natural and short, no gendered forms. Panel about 23 characters wide, 13 lines in all.",
             "location": "overkill_weapons_rp: Weapons Manual (styled form)",
@@ -3478,43 +3478,43 @@
           "placeholders": [],
           "translations": {
             "cs_CZ": {
-              "text": "Granát doletí jen tak daleko, jak ho hodím. Krátká hlaveň nabitá jako samostříl by ho poslala mnohem dál.",
-              "based_on": "af8e9e3b8e8d878e14f56212d6824681f0234197b16fa7e28adc789b06e1bcd3",
+              "text": "Granát, který vyrobím, doletí jen tak daleko, jak ho hodím. Krátká hlaveň nabitá jako samostříl by ho poslala mnohem dál.",
+              "based_on": "5c420fff346045a5afbacec1dbb72609303ba059804c4a5beef1e872e11df40a",
               "status": "ai-draft"
             },
             "es_ES": {
-              "text": "Una granada llega solo hasta donde la lanzo. Un cañón corto, cargado como una ballesta, la enviaría mucho más lejos.",
-              "based_on": "af8e9e3b8e8d878e14f56212d6824681f0234197b16fa7e28adc789b06e1bcd3",
+              "text": "Una granada que fabrique solo llegará hasta donde la lance. Un cañón corto, cargado como una ballesta, la enviaría mucho más lejos.",
+              "based_on": "5c420fff346045a5afbacec1dbb72609303ba059804c4a5beef1e872e11df40a",
               "status": "ai-draft"
             },
             "es_MX": {
-              "text": "Una granada llega solo hasta donde la lanzo. Un cañón corto, cargado como una ballesta, la enviaría mucho más lejos.",
-              "based_on": "af8e9e3b8e8d878e14f56212d6824681f0234197b16fa7e28adc789b06e1bcd3",
+              "text": "Una granada que fabrique solo llegará hasta donde la lance. Un cañón corto, cargado como una ballesta, la enviaría mucho más lejos.",
+              "based_on": "5c420fff346045a5afbacec1dbb72609303ba059804c4a5beef1e872e11df40a",
               "status": "ai-draft"
             },
             "pt_PT": {
-              "text": "Uma granada só vai até onde a consigo atirar. Um cano curto, carregado como uma besta, mandava-a muito mais longe.",
-              "based_on": "af8e9e3b8e8d878e14f56212d6824681f0234197b16fa7e28adc789b06e1bcd3",
+              "text": "Uma granada que eu faça só irá até onde a conseguir atirar. Um cano curto, carregado como uma besta, mandava-a muito mais longe.",
+              "based_on": "5c420fff346045a5afbacec1dbb72609303ba059804c4a5beef1e872e11df40a",
               "status": "ai-draft"
             },
             "pt_BR": {
-              "text": "Uma granada só vai até onde consigo arremessar. Um cano curto, carregado como uma besta, a mandaria muito mais longe.",
-              "based_on": "af8e9e3b8e8d878e14f56212d6824681f0234197b16fa7e28adc789b06e1bcd3",
+              "text": "Uma granada que eu fizer só vai até onde eu conseguir arremessar. Um cano curto, carregado como uma besta, a mandaria muito mais longe.",
+              "based_on": "5c420fff346045a5afbacec1dbb72609303ba059804c4a5beef1e872e11df40a",
               "status": "ai-draft"
             },
             "de_DE": {
-              "text": "Eine Granate fliegt nur so weit, wie ich werfen kann. Ein kurzer Lauf, geladen wie eine Armbrust, schickt sie viel weiter.",
-              "based_on": "af8e9e3b8e8d878e14f56212d6824681f0234197b16fa7e28adc789b06e1bcd3",
+              "text": "Eine Granate, die ich baue, fliegt nur so weit, wie ich werfen kann. Ein kurzer Lauf, geladen wie eine Armbrust, würde sie viel weiter schicken.",
+              "based_on": "5c420fff346045a5afbacec1dbb72609303ba059804c4a5beef1e872e11df40a",
               "status": "ai-draft"
             },
             "fr_FR": {
-              "text": "Une grenade ne va pas plus loin que mon bras. Un canon court, chargé comme une arbalète, l'enverrait bien plus loin.",
-              "based_on": "af8e9e3b8e8d878e14f56212d6824681f0234197b16fa7e28adc789b06e1bcd3",
+              "text": "Une grenade que je fabriquerai n'ira pas plus loin que mon bras. Un canon court, chargé comme une arbalète, l'enverrait bien plus loin.",
+              "based_on": "5c420fff346045a5afbacec1dbb72609303ba059804c4a5beef1e872e11df40a",
               "status": "ai-draft"
             },
             "pl_PL": {
-              "text": "Granat leci tylko tak daleko, jak go rzucę. Krótka lufa ładowana jak kusza posłałaby go znacznie dalej.",
-              "based_on": "af8e9e3b8e8d878e14f56212d6824681f0234197b16fa7e28adc789b06e1bcd3",
+              "text": "Granat, który zrobię, poleci tylko tak daleko, jak go rzucę. Krótka lufa ładowana jak kusza posłałaby go znacznie dalej.",
+              "based_on": "5c420fff346045a5afbacec1dbb72609303ba059804c4a5beef1e872e11df40a",
               "status": "ai-draft"
             }
           }

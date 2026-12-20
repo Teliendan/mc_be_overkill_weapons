@@ -66,6 +66,13 @@
       "#576c9d",
       "#7a82c4",
       "#b5a5ca"
+    ],
+    "DIAMOND": [
+      "#0e3f36",
+      "#1e8a77",
+      "#27b29a",
+      "#33ebcb",
+      "#a4fdf0"
     ]
   },
   "textures": {
@@ -197,6 +204,12 @@
             "palette": "PAINT"
           },
           "like": "items/turtle_helmet"
+        },
+        {
+          "select": {
+            "palette": "DIAMOND"
+          },
+          "like": "items/diamond"
         }
       ]
     },
@@ -240,6 +253,12 @@
             "palette": "PAINT"
           },
           "like": "items/turtle_helmet"
+        },
+        {
+          "select": {
+            "palette": "DIAMOND"
+          },
+          "like": "items/diamond"
         }
       ]
     },
@@ -256,6 +275,12 @@
             "palette": "PAINT"
           },
           "like": "items/turtle_helmet"
+        },
+        {
+          "select": {
+            "palette": "DIAMOND"
+          },
+          "like": "items/diamond"
         }
       ]
     },
@@ -272,6 +297,12 @@
             "palette": "PAINT"
           },
           "like": "items/turtle_helmet"
+        },
+        {
+          "select": {
+            "palette": "DIAMOND"
+          },
+          "like": "items/diamond"
         }
       ]
     },
@@ -288,6 +319,12 @@
             "palette": "PAINT"
           },
           "like": "items/turtle_helmet"
+        },
+        {
+          "select": {
+            "palette": "DIAMOND"
+          },
+          "like": "items/diamond"
         }
       ]
     },
