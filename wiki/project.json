@@ -171,5 +171,8 @@
       "featureId": "tel_overkill:weapons_manual",
       "behaviorId": "tel_overkill:weapons_manual/setting"
     }
-  ]
+  ],
+  "inventoryItems": {
+    "tel_overkill:grenade_launcher": "tel_overkill:grenade_launcher"
+  }
 }
