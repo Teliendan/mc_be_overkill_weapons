@@ -423,7 +423,8 @@ def opening_page():
     tabs = [marked("sides_{}".format(p), p * ENTRIES + RAIL, sides(p, "open_")) for p in range(PAGES)]
     tabs += [marked("rail_{}".format(side), base + entry, rail_tabs(side, None, "open_tab_{}".format(side)))
              for side, entry in enumerate((RAIL, LOCK))]
-    return page_panel("opening", base, ["okw_manual_home"], [holder("open_tabs", (0, 0, *CASE), tabs)])
+    # Layers add up through parents: a holder above 0 would lift the tabs over the padlock and the frame of the open tab.
+    return page_panel("opening", base, ["okw_manual_home"], [holder("open_tabs", (0, 0, *CASE), tabs, layer=0)])
 
 
 def build_ui():

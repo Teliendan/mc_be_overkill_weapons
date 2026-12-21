@@ -45,6 +45,18 @@ pages.forEach((page, p) => {
   assert.deepEqual(ROLES.map((_, i) => found.get(i)), ROLES, `entries of page ${p}`);
   assert.equal(Number(JSON.stringify(page).match(/"\$body_index":(\d+)/)[1]), p * ENTRIES + 1);
 });
+// Layers add up through parents: on every page, the opening one too, the marks lie over the tabs and their labels.
+const topOf = (node, above = 0) => {
+  const at = above + (node.layer ?? 0);
+  return Math.max(at, ...(node.controls ?? []).map((c) => topOf(Object.values(c)[0], at)));
+};
+const LABEL = 1; // a tab's own label or icon, in the template it refers to
+pages.forEach((page, p) => {
+  const tabs = page.controls.filter((c) => /^(other|here|tab_|open_tabs)/.test(Object.keys(c)[0])).map((c) => Object.values(c)[0]);
+  assert.ok(tabs.length, `page ${p} has tabs`);
+  const top = Math.max(...tabs.map((tab) => topOf(tab))) + LABEL;
+  for (const mark of ["rail", "lock"]) assert.ok(body(mark, page.controls).layer > top, `${mark} of page ${p} lies over the tabs`);
+});
 assert.equal(pageOf(manual.buildManual(0, ALL), 0).filter((e) => e.kind === "button").length, manual.BUTTONS_PER_PAGE);
 assert.deepEqual(pageOf(manual.buildManual(0, ALL), 0).map((e) => e.kind), ["header", "label", ...Array(14).fill("button")]);
 // The layout answers to exactly this form's title, and the vanilla look hides for it.
