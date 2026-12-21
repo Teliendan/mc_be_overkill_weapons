@@ -67,6 +67,8 @@ Route "form + JSON UI" of the `bedrock-scripting` reference `guide-books.md`; sa
   mark shows the right tabs: in the original's weapon-mark entry the page tabs, in the copy's weapon-mark (blueprint) or
   lock-mark entry (recipe) the weapon tabs. Only Close acts; Esc is mapped onto it
   and saves the page too. All of this works [in game].
+- The padlock and the weapon frame are overlays (layer 9) over the tabs (5). The opening page's extra tab stack (`open_tabs`)
+  must stay at layer 0, or its tabs cover both at open; suite `manual` checks it on every page.
 - Selected tabs are marked in the line white, not green (owner); green is only the device's light.
 
 ## More weapons
