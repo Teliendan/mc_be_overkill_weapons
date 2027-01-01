@@ -2,6 +2,12 @@
 
 Player-facing changes of each published release, newest first.
 
+## 0.13.1 (2027-01-01)
+
+### Fixed
+
+- **Overkill Weapons Research Log**: The padlock on the Recipe tab and the frame around the selected weapon now show as soon as you open it, not only after you change the page.
+
 ## 0.13.0 (2026-12-20)
 
 ### New
