@@ -4,7 +4,7 @@ A grenade and a launcher to fire it far, a flamethrower, a chainsaw and a railgu
 
 > **Status: Stable, in development.** Safe to play in your worlds, and new features are still on the way. Download: [Releases page](https://github.com/Teliendan/mc_be_overkill_weapons/releases).
 
-**Project page:** [teliendan.com](https://teliendan.com/mods/overkill-weapons/?utm_source=github&utm_medium=referral&utm_campaign=profile&utm_content=readme) · **Wiki:** [the weapons in detail](https://teliendan.com/wiki/overkill-weapons/?utm_source=github&utm_medium=referral&utm_campaign=profile&utm_content=readme)
+**Project page:** [teliendan.com](https://teliendan.com/mods/overkill-weapons/?utm_source=github&utm_medium=referral&utm_campaign=overkill-weapons&utm_content=readme) · **Wiki:** [the weapons in detail](https://teliendan.com/wiki/overkill-weapons/?utm_source=github&utm_medium=referral&utm_campaign=overkill-weapons&utm_content=readme)
 
 ## Features
 
@@ -33,7 +33,7 @@ A grenade and a launcher to fire it far, a flamethrower, a chainsaw and a railgu
 2. Open the file with Minecraft on Windows, Android or iPhone/iPad; it imports both packs.
 3. In the world settings, turn on the Overkill Weapon Pack **behavior pack** (its resource pack comes with it). New and existing worlds both work.
 
-**Updating a world from before the December 2026 update?** The add-on's internal names changed then, so convert the world with the [world converter](https://teliendan.com/world-converter/?utm_source=github&utm_medium=referral&utm_campaign=profile&utm_content=readme) before you update; otherwise what the add-on added to it disappears.
+**Updating a world from before the December 2026 update?** The add-on's internal names changed then, so convert the world with the [world converter](https://teliendan.com/world-converter/?utm_source=github&utm_medium=referral&utm_campaign=overkill-weapons&utm_content=readme) before you update; otherwise what the add-on added to it disappears.
 
 Xbox, PlayStation and Switch can't import add-on files directly, but console players can join a world that already has it.
 
@@ -49,16 +49,16 @@ Coming from the Grenade add-on: grenades from those builds do not carry over int
 
 ## Feedback
 
-Found a bug or have an idea? Tell me through the [report form](https://teliendan.com/contact/?project=overkill-weapons&utm_source=github&utm_medium=referral&utm_campaign=profile&utm_content=readme#report).
+Found a bug or have an idea? Tell me through the [report form](https://teliendan.com/contact/?project=overkill-weapons&utm_source=github&utm_medium=referral&utm_campaign=overkill-weapons&utm_content=readme#report).
 
 ## Credits
 
-Made by [Teliendan](https://teliendan.com/?utm_source=github&utm_medium=referral&utm_campaign=profile&utm_content=readme).
+Made by [Teliendan](https://teliendan.com/?utm_source=github&utm_medium=referral&utm_campaign=overkill-weapons&utm_content=readme).
 
 - Code written with AI coding agents, directed and tested by Teliendan.
 - The item sprites and the Charging Station are drawn by scripts written for this mod, using Minecraft's own iron and copper colours.
 - The chainsaw, flamethrower and grenade pin sounds were generated with the open MOSS-SoundEffect model (Apache-2.0) and picked by ear.
-- **Translations** into Czech, German, French, Polish, Spanish and Portuguese are made with AI and are not word for word. Anything Minecraft already names keeps the game's own word in your language: the Fuel Can is *Kanystr s palivem* in Czech, with the furnace's own word for fuel, *palivo*. The rest is written to read naturally. Corrections from native speakers are welcome through the [report form](https://teliendan.com/contact/?project=overkill-weapons&type=translation&utm_source=github&utm_medium=referral&utm_campaign=profile&utm_content=readme#report).
+- **Translations** into Czech, German, French, Polish, Spanish and Portuguese are made with AI and are not word for word. Anything Minecraft already names keeps the game's own word in your language: the Fuel Can is *Kanystr s palivem* in Czech, with the furnace's own word for fuel, *palivo*. The rest is written to read naturally. Corrections from native speakers are welcome through the [report form](https://teliendan.com/contact/?project=overkill-weapons&type=translation&utm_source=github&utm_medium=referral&utm_campaign=overkill-weapons&utm_content=readme#report).
 - The Railgun sounds and the Charging Station's full sound are synthesized by a script written for this mod; putting a gun in and taking it out use Minecraft's item frame sounds.
 - The explosion, fire, pouring and breaking sounds and most particles are Minecraft's own.
 
